@@ -91,7 +91,7 @@ watch(
   () => room.value?.code,
   (value) => {
     if (value && route.query.room !== value)
-      router.replace({ query: { ...route.query, view: 'room', room: value } })
+      router.replace({ query: { ...route.query, room: value } })
   },
 )
 function exit() {

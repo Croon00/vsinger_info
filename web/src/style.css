@@ -139,6 +139,11 @@
   --icon-swap-blur: 2px;
   --icon-swap-start-scale: 0.25;
   --icon-swap-ease: ease-in-out;
+  --learn-shift: 2px;
+  --learn-spread: 8deg;
+  --learn-in: 350ms;
+  --learn-out: 350ms;
+  --learn-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 html {
   scroll-behavior: smooth;
@@ -4672,4 +4677,234 @@ button.original-song-thumb {
   background: var(--card);
   color: var(--foreground);
   font-size: 13px;
+}
+
+/* Transitions.dev: learn more hover */
+.t-learn-chevron {
+  display: inline-flex;
+  align-items: center;
+  transform: translateX(0);
+  transition: transform var(--learn-out) var(--learn-ease);
+}
+.t-learn-arm {
+  transform-box: view-box;
+  transform-origin: 10px 8px;
+  vector-effect: non-scaling-stroke;
+  transition: transform var(--learn-out) var(--learn-ease);
+}
+.t-learn:hover .t-learn-chevron,
+.t-learn:focus-within .t-learn-chevron {
+  transform: translateX(var(--learn-shift));
+  transition-duration: var(--learn-in);
+}
+.t-learn:hover .t-learn-arm,
+.t-learn:focus-within .t-learn-arm {
+  transition-duration: var(--learn-in);
+}
+.t-learn:hover .t-learn-arm-top,
+.t-learn:focus-within .t-learn-arm-top {
+  transform: rotate(var(--learn-spread));
+}
+.t-learn:hover .t-learn-arm-bot,
+.t-learn:focus-within .t-learn-arm-bot {
+  transform: rotate(calc(var(--learn-spread) * -1));
+}
+@media (prefers-reduced-motion: reduce) {
+  .t-learn-chevron,
+  .t-learn-arm {
+    transition: none !important;
+  }
+}
+
+/* Games Hub */
+.games-page {
+  --game-tone: var(--primary);
+}
+.games-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 840px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.games-list-item {
+  margin: 0;
+}
+.game-entry-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 24px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 3%);
+  transition:
+    border-color var(--duration-fast) var(--ease-smooth-out),
+    background-color var(--duration-fast) var(--ease-smooth-out),
+    box-shadow var(--duration-fast) var(--ease-smooth-out),
+    transform var(--duration-fast) var(--ease-smooth-out);
+}
+.game-entry-card[data-game='singer'] {
+  --game-tone: oklch(0.62 0.17 249);
+}
+.game-entry-card[data-game='worldcup'] {
+  --game-tone: oklch(0.72 0.17 74);
+}
+.game-entry-card[data-game='taste'] {
+  --game-tone: oklch(0.65 0.19 330);
+}
+.game-entry-card[data-game='room'] {
+  --game-tone: oklch(0.64 0.14 168);
+}
+.game-entry-card--beta {
+  border-style: dashed;
+  background-color: color-mix(in oklab, var(--muted) 32%, var(--card));
+}
+@media (hover: hover) {
+  .game-entry-card:hover {
+    border-color: color-mix(in oklab, var(--game-tone) 46%, var(--border));
+    background-color: color-mix(in oklab, var(--game-tone) 3%, var(--card));
+    box-shadow: 0 12px 28px -12px color-mix(in oklab, var(--game-tone) 24%, transparent);
+    transform: translateY(-2px);
+  }
+}
+.game-entry-card:focus-within {
+  border-color: color-mix(in oklab, var(--game-tone) 56%, var(--border));
+}
+.game-entry-card:active {
+  transform: scale(0.994);
+}
+.game-entry-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: color-mix(in oklab, var(--game-tone) 12%, var(--muted));
+  border: 1px solid color-mix(in oklab, var(--game-tone) 24%, var(--border));
+  color: color-mix(in oklab, var(--game-tone) 68%, var(--foreground));
+  transition:
+    background-color var(--duration-fast) var(--ease-smooth-out),
+    border-color var(--duration-fast) var(--ease-smooth-out),
+    transform var(--duration-fast) var(--ease-smooth-out);
+}
+.game-entry-icon > svg {
+  width: 24px;
+  height: 24px;
+}
+.game-entry-card:hover .game-entry-icon,
+.game-entry-card:focus-within .game-entry-icon {
+  background: color-mix(in oklab, var(--game-tone) 18%, var(--muted));
+  border-color: color-mix(in oklab, var(--game-tone) 40%, var(--border));
+  transform: scale(1.04);
+}
+.game-entry-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.game-entry-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.game-entry-category {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: color-mix(in oklab, var(--game-tone) 54%, var(--foreground));
+}
+.game-entry-progress {
+  border-color: color-mix(in oklab, var(--game-tone) 42%, var(--border));
+  background: color-mix(in oklab, var(--game-tone) 10%, var(--card));
+  color: color-mix(in oklab, var(--game-tone) 38%, var(--foreground));
+}
+.game-entry-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+.game-entry-link {
+  color: var(--foreground);
+}
+.game-entry-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.game-entry-link:focus-visible {
+  outline: none;
+}
+.game-entry-card:has(.game-entry-link:focus-visible) {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+.game-entry-description {
+  margin: 2px 0 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+.game-entry-chevron {
+  justify-content: center;
+  color: var(--muted-foreground);
+  transition: color var(--duration-quick) var(--ease-smooth-out);
+}
+.game-entry-card:hover .game-entry-chevron,
+.game-entry-card:focus-within .game-entry-chevron {
+  color: color-mix(in oklab, var(--game-tone) 64%, var(--foreground));
+}
+.games-beta-section {
+  max-width: 840px;
+}
+@media (max-width: 768px) {
+  .game-entry-card {
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+    gap: 16px;
+    padding: 16px;
+    border-radius: 16px;
+  }
+  .game-entry-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+  }
+  .game-entry-icon > svg {
+    width: 22px;
+    height: 22px;
+  }
+  .game-entry-title {
+    font-size: 17px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .game-entry-card,
+  .game-entry-icon,
+  .game-entry-chevron {
+    transition: none;
+  }
+  .game-entry-card:hover,
+  .game-entry-card:active,
+  .game-entry-card:hover .game-entry-icon,
+  .game-entry-card:focus-within .game-entry-icon {
+    transform: none;
+  }
 }

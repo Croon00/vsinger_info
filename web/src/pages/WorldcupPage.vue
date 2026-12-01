@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { RouterLink, useRoute, useRouter } from 'vue-router'
 import {
+  ArrowLeft,
   ArrowUpRight,
   ChartNoAxesColumnIncreasing,
   Play,
@@ -336,6 +337,12 @@ function views(song: WorldcupSong) {
 
 <template>
   <div class="page-container page-enter worldcup-page">
+    <Button as-child variant="ghost" class="back-link">
+      <RouterLink to="/games">
+        <ArrowLeft data-icon="inline-start" />
+        게임 목록
+      </RouterLink>
+    </Button>
     <div class="page-heading">
       <h1>{{ headingKind }} 곡 월드컵</h1>
     </div>
