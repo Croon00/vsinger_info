@@ -27,6 +27,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import { Field, FieldGroup, FieldLabel } from '@/components/ui/field'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
+import QuizClipDialog, { type QuizClipTarget } from '@/components/QuizClipDialog.vue'
 
 // Listening time before answering; the server sends the same per question (shorter for short songs).
 const LISTEN_SECONDS: Record<SingerDifficulty, number> = { easy: 120, normal: 60, hard: 30 }
@@ -148,6 +149,7 @@ async function begin() {
       source: source.value,
     })
     if (!round.questions.length) throw new Error('문제를 만들 수 있는 가창 기록이 없어요.')
+    clip.value = null
     run.value = { round, answers: round.questions.map(() => null), agencies: [...agencies.value] }
     resetListening()
   } catch (e) {
@@ -157,6 +159,7 @@ async function begin() {
   }
 }
 function quit() {
+  clip.value = null
   run.value = null
 }
 
@@ -246,6 +249,21 @@ function answerName(i: number) {
   const q = run.value!.round.questions[i]!
   const artist = q.choices.find((c) => c.id === q.answer_id)!
   return displayName(artist.name, artist.name_ko)
+}
+const clip = ref<QuizClipTarget | null>(null)
+function openClip(question: SingerQuestion, i: number) {
+  clip.value = {
+    title: songTitle(question),
+    subtitle: [
+      answerName(i),
+      question.song?.original_artist ? `원곡 ${question.song.original_artist}` : '',
+    ]
+      .filter(Boolean)
+      .join(' · '),
+    archiveId: question.archive_id ?? null,
+    videoId: question.video_id,
+    start: question.start_seconds,
+  }
 }
 </script>
 
@@ -523,23 +541,18 @@ function answerName(i: number) {
         </span>
         <div class="min-w-0">
           <p class="quiz-song-title">{{ songTitle(question) }}</p>
-          <p class="quiz-muted">{{ answerName(i) }} · {{ formatDate(question.broadcast_at) }}</p>
+          <p class="quiz-muted">{{ answerName(i) }}</p>
         </div>
-        <Button as-child size="sm" variant="outline">
-          <a
-            :href="`https://www.youtube.com/watch?v=${question.video_id}&t=${question.start_seconds}s`"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            YouTube
-          </a>
+        <Button size="sm" variant="outline" @click="openClip(question, i)">
+          <Play data-icon="inline-start" />
+          다시 듣기
         </Button>
       </li>
     </ol>
     <div class="quiz-result-actions">
       <Button size="lg" :disabled="starting" @click="begin">
         <RotateCcw data-icon="inline-start" />
-        같은 설정으로 다시
+        다시 풀기
       </Button>
       <Button size="lg" variant="outline" @click="quit">
         <Settings2 data-icon="inline-start" />
@@ -548,4 +561,5 @@ function answerName(i: number) {
     </div>
     <p v-if="startError" class="worldcup-pool" role="alert">{{ startError }}</p>
   </section>
+  <QuizClipDialog :clip="clip" @close="clip = null" />
 </template>
