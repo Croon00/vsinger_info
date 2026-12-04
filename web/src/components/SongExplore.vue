@@ -108,7 +108,7 @@ const singleArtist = computed(
   () => ['utawaku', 'cover'].includes(kind.value) && route.query.song_single === '1',
 )
 // 弾き語り/アカペラ/sleep-inducing/アニソン縛り/ボカロ縛り streams: all of them, or one kind.
-const STREAM_STYLES = ['hikigatari', 'acapella', 'sleep', 'anisong', 'vocaloid'] as const
+const STREAM_STYLES = ['hikigatari', 'acapella', 'sleep', 'anisong', 'vocaloid', 'piano', 'unplugged'] as const
 type StreamStyle = (typeof STREAM_STYLES)[number]
 const isStreamStyle = (value: unknown): value is StreamStyle =>
   STREAM_STYLES.includes(value as StreamStyle)
@@ -533,6 +533,8 @@ function videoUrl(song: ExploredSong) {
               <SelectItem value="sleep">수면 도입</SelectItem>
               <SelectItem value="anisong">애니송</SelectItem>
               <SelectItem value="vocaloid">보카로</SelectItem>
+              <SelectItem value="piano">피아노</SelectItem>
+              <SelectItem value="unplugged">어쿠스틱</SelectItem>
             </SelectGroup>
           </SelectContent>
         </Select>
@@ -651,8 +653,8 @@ function videoUrl(song: ExploredSong) {
     </p>
     <p v-if="kind === 'acoustic'" class="mb-5 text-xs text-muted-foreground">
       방송 제목에 弾き語り(히키가타리), アカペラ(아카펠라), 睡眠導入·安眠·寝落ち 같은 수면 도입
-      표현, アニソン縛り·アニソン歌枠 같은 애니송이나 ボカロ縛り·ボカロ歌枠 같은 보카로
-      표현이 들어간 우타와꾸예요. 제목에 적지 않은 방송은 빠지고, 일부만 그렇게 부른 방송도
+      표현, アニソン縛り·アニソン歌枠 같은 애니송이나 ボカロ縛り·ボカロ歌枠 같은 보카로,
+      ピアノ(피아노)나 アコースティック·アコギ·ギター 같은 어쿠스틱 표현이 들어간 우타와꾸예요. 제목에 적지 않은 방송은 빠지고, 일부만 그렇게 부른 방송도
       포함돼요. 검색은 방송에서 부른 곡도 찾아요.
     </p>
     <p v-if="kind === 'original'" class="mb-5 text-xs text-muted-foreground">
@@ -729,6 +731,8 @@ function videoUrl(song: ExploredSong) {
                   <Badge v-if="song.sleep" variant="outline">수면 도입</Badge>
                   <Badge v-if="song.anisong" variant="outline">애니송</Badge>
                   <Badge v-if="song.vocaloid" variant="outline">보카로</Badge>
+                  <Badge v-if="song.piano" variant="outline">피아노</Badge>
+                  <Badge v-if="song.unplugged" variant="outline">어쿠스틱</Badge>
                 </div>
                 <p>
                   {{ song.artist_name || '아티스트 미확인' }}

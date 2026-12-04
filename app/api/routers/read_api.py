@@ -30,7 +30,7 @@ Limit = Annotated[int, Query(ge=1,le=100)]
 @router.get('/explore/songs', response_model=Page[SongExploreRead])
 def explore_songs(service:Catalog,response:Response,
                   kind:Literal['utawaku','cover','original','acoustic']='utawaku',
-                  style:Literal['all','hikigatari','acapella','sleep','anisong','vocaloid']='all',
+                  style:Literal['all','hikigatari','acapella','sleep','anisong','vocaloid','piano','unplugged']='all',
                   agency:Annotated[str,Query(min_length=1,max_length=200)]='all',
                   agency_names:Annotated[list[Annotated[str,Field(min_length=1,max_length=200)]]|None,Query(max_length=100)]=None,
                   q:Annotated[str,Query(max_length=200)]='',

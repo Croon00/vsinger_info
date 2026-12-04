@@ -24,6 +24,10 @@ def _only_pattern(genre: str) -> str:
 # Both also count when the title names the stream itself (アニソン歌枠, アニメソング歌枠, Anime Song Karaoke, ボカロ歌枠).
 ANISONG_PATTERN = _only_pattern('アニソン|アニメ|anime|anison|anisong') + '|(アニソン|アニメソング|アニメ曲) ?歌枠|anime ?songs?'
 VOCALOID_PATTERN = _only_pattern('ボカロ|ボーカロイド|vocaloid') + '|(ボカロ|ボーカロイド|vocaloid)(曲)? ?歌枠|vocaloid ?songs?'
+# Instrument streams, by the same title-only rule. Piano covers ピアノ伴奏 and piano 弾き語り alike;
+# unplugged covers アコースティック, アコギ, guitar and ukulele streams.
+PIANO_PATTERN = 'ピアノ|piano|ぴあの'
+UNPLUGGED_PATTERN = 'アコースティック|acoustic|アコステ|アコギ|ギター|guitar|ウクレレ|ukulele'
 
 # Same visibility rules as the utawaku song tab (song_explore.explore kind='utawaku'),
 # limited to performances matched to a song master.

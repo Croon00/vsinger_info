@@ -63,3 +63,12 @@ spec 009 FR-009, T012. 계약은 [곡 탐색](../../song-exploration.md#히키�
 - 구분·배지 이름을 `보카로 시바리`에서 `보카로`로 바꿨다.
 - 실데이터(서비스 직접 호출, 읽기 전용): 전체 4,973개(히키가타리 3,013, 아카펠라 127, 수면 도입 1,559, 애니송 490, 보카로 205).
 - 검증: `test_genre_only_patterns_need_an_only_word`(ボカロ歌枠·ボーカロイド歌枠 포함) 통과, PostgreSQL fixture는 건너뜀(미실행). `test_song_explore.py` 15 passed, 21 skipped. `vue-tsc` 통과, `vitest` 97 passed. 브라우저 확인은 하지 않았다.
+
+## 피아노·어쿠스틱 구분 추가 (2026-12-05)
+
+- 요청: "피아노 관련 분류도 넣어주고, 어쿠스틱도 있으면 어쿠스틱 분류도 새로 넣어줘".
+- 신규 DB 조회(읽기 전용): 우타와꾸 방송 중 제목에 ピアノ·piano가 있는 방송 1,212개(세트리스트 있음 1,177), 그중 히키가타리 845개. 나머지 367개는 ピアノ伴奏 201·piano only 31·ピアノ歌枠 15 등 반주 음원 방송이 대부분이다. 어쿠스틱은 アコースティック·acoustic 139개(히키가타리 14), アコギ 137개(115), ギター·guitar 366개(320), ウクレレ 13개(6), アンプラグド·unplugged 0개.
+- 변경: `PIANO_PATTERN`(ピアノ|piano|ぴあの, 피아노 弾き語り도 포함), `UNPLUGGED_PATTERN`(アコースティック|acoustic|アコステ|アコギ|ギター|guitar|ウクレレ|ukulele). 탭 내부 이름이 `kind=acoustic`이라 어쿠스틱 구분 값은 `style=unplugged`, 응답 필드 `unplugged`, 화면 이름 `어쿠스틱`으로 했다. 피아노는 `style=piano`, 응답 `piano`. 웹 구분 선택·카드 배지·안내 문구 추가.
+- 알려진 한계: 제목 기준이라 🎸 이모지만 있는 방송, "アコギ練習"처럼 노래보다 연습 위주인 방송, "Acoustic Live" 같이 보기(同時視聴)도 우타와꾸로 저장돼 있으면 포함된다.
+- 실데이터(서비스 직접 호출, 읽기 전용): 전체 5,362개(히키가타리 3,014, 아카펠라 127, 수면 도입 1,559, 애니송 490, 보카로 205, 피아노 1,212, 어쿠스틱 632). 전체 최근순 1.02초, `style=piano` 0.24초, `style=unplugged` 0.22초.
+- 검증: `test_acoustic_stream_contract`(piano·unplugged 포함)·`test_instrument_patterns` 통과, PostgreSQL fixture(피아노·어쿠스틱 제목 조회 포함)는 건너뜀(미실행). `test_song_explore.py` 16 passed, 21 skipped. `vue-tsc` 통과, `vitest` 97 passed. 브라우저 확인은 하지 않았다.
