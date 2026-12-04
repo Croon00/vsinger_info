@@ -30,7 +30,7 @@ Limit = Annotated[int, Query(ge=1,le=100)]
 @router.get('/explore/songs', response_model=Page[SongExploreRead])
 def explore_songs(service:Catalog,response:Response,
                   kind:Literal['utawaku','cover','original','acoustic']='utawaku',
-                  style:Literal['all','hikigatari','acapella','sleep']='all',
+                  style:Literal['all','hikigatari','acapella','sleep','anisong','vocaloid']='all',
                   agency:Annotated[str,Query(min_length=1,max_length=200)]='all',
                   agency_names:Annotated[list[Annotated[str,Field(min_length=1,max_length=200)]]|None,Query(max_length=100)]=None,
                   q:Annotated[str,Query(max_length=200)]='',
@@ -47,9 +47,9 @@ def explore_songs(service:Catalog,response:Response,
     if kind=='utawaku' and (start or end):
         raise HTTPException(422,'영상 등록일 범위는 커버·오리지널 탐색에서 사용합니다.')
     if style != 'all' and kind != 'acoustic':
-        raise HTTPException(422,'히키가타리·아카펠라·수면 도입 구분은 해당 방송 목록에서 사용합니다.')
+        raise HTTPException(422,'테마 방송 구분은 해당 방송 목록에서 사용합니다.')
     if kind=='acoustic' and (published_only or single_artist):
-        raise HTTPException(422,'히키가타리·아카펠라·수면 도입 방송 목록에서 쓰지 않는 필터입니다.')
+        raise HTTPException(422,'테마 방송 목록에서 쓰지 않는 필터입니다.')
     if kind=='utawaku' and published_only:
         raise HTTPException(422,'게시된 영상 필터는 커버·오리지널 탐색에서 사용합니다.')
     if agency_names and agency != 'all':

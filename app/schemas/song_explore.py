@@ -36,6 +36,8 @@ class SongExploreRead(BaseModel):
     image_url: str | None = Field(default=None, description='우타와꾸: 카드 이미지. 원곡 공식 MV 썸네일, 없으면 앨범 커버(Spotify). 둘 다 없으면 null')
     image_source: Literal['mv', 'album'] | None = Field(default=None, description='우타와꾸: image_url의 출처')
     sleep: bool | None = Field(default=None, description='acoustic: 방송 제목에 수면 도입 표현(睡眠·安眠·寝落ち 등)이 있음')
+    anisong: bool | None = Field(default=None, description='acoustic: 방송 제목에 애니송 시바리(アニソン縛り·アニメソング限定·アニソンONLY 등)나 애니송 歌枠(アニソン歌枠·Anime Song Karaoke 등) 표현이 있음')
+    vocaloid: bool | None = Field(default=None, description='acoustic: 방송 제목에 보카로 시바리(ボカロ縛り·ボカロ限定·VOCALOID ONLY 등)나 보카로 歌枠(ボカロ歌枠 등) 표현이 있음')
     singer_name: str | None = Field(default=None, description='우타와꾸: 현재 범위에서 부른 아티스트가 한 명이면 그 아티스트의 원어 이름')
     singer_name_ko: str | None = Field(default=None, description='우타와꾸: singer_name의 한국어 이름. 없으면 null')
     song_title_ko: str | None = Field(default=None, description='커버: 영상 제목에서 찾은 원곡의 한국어 제목(곡 마스터 title_ko). 찾지 못하면 null')

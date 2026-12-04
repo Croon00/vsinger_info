@@ -574,7 +574,7 @@ def test_acoustic_stream_contract(monkeypatch):
     app.dependency_overrides[catalog] = lambda: SimpleNamespace(query_ms=0, query_count=0, explore_songs=explore_songs)
     monkeypatch.setattr(settings, 'api_key', 'fixture')
     with TestClient(app, headers={'X-API-Key': 'fixture'}) as client:
-        for style in ['all', 'hikigatari', 'acapella', 'sleep']:
+        for style in ['all', 'hikigatari', 'acapella', 'sleep', 'anisong', 'vocaloid']:
             response = client.get('/api/explore/songs', params=dict(kind='acoustic', style=style, start='2026-01-01'))
             assert response.status_code == 200 and calls[-1]['style'] == style and calls[-1]['kind'] == 'acoustic'
         for params in [dict(kind='utawaku', style='hikigatari'), dict(kind='acoustic', style='bad'),
@@ -596,6 +596,7 @@ def test_acoustic_streams_by_title_with_setlist_search(store):
         assert found['total'] == 1 and found['items'][0]['key'] == f'live:{archive}'
         assert found['items'][0]['hikigatari'] is True and found['items'][0]['acapella'] is False
         assert page(style='acapella')['total'] == 0 and page(style='sleep')['total'] == 0
+        assert page(style='anisong')['total'] == 0 and page(style='vocaloid')['total'] == 0
         assert page(q='Title')['total'] == 1          # a song sung in the stream
         assert page(artist_ids=[original])['total'] == 0
     db.execute("UPDATE videos SET title='【睡眠導入歌枠】おやすみ前に' WHERE id=%s", (video,))
@@ -603,6 +604,16 @@ def test_acoustic_streams_by_title_with_setlist_search(store):
     with Session(engine) as s:
         found = explore(s, kind='acoustic', agency='all', q='', order='latest', offset=0, limit=24, style='sleep')
         assert found['total'] == 1 and found['items'][0]['sleep'] is True and found['items'][0]['hikigatari'] is False
+    db.execute("UPDATE videos SET title='【歌枠】アニソン縛り！' WHERE id=%s", (video,))
+    db.commit()
+    with Session(engine) as s:
+        found = explore(s, kind='acoustic', agency='all', q='', order='latest', offset=0, limit=24, style='anisong')
+        assert found['total'] == 1 and found['items'][0]['anisong'] is True and found['items'][0]['sleep'] is False
+    db.execute("UPDATE videos SET title='【歌枠】ボカロ縛り！' WHERE id=%s", (video,))
+    db.commit()
+    with Session(engine) as s:
+        found = explore(s, kind='acoustic', agency='all', q='', order='latest', offset=0, limit=24, style='vocaloid')
+        assert found['total'] == 1 and found['items'][0]['vocaloid'] is True and found['items'][0]['anisong'] is False
 
 
 def test_sleep_pattern_skips_chat_and_song_titles():
@@ -611,6 +622,22 @@ def test_sleep_pattern_skips_chat_and_song_titles():
     hit = lambda title: re.search(SLEEP_PATTERN, title, re.IGNORECASE) is not None
     assert all(hit(t) for t in ['【 睡眠導入歌枠 】', '深夜にひっそり安眠歌枠', '寝落ち・作業用枠', '眠れない夜に一曲どうぞ', 'おやすみ前にpiano伴奏縛り'])
     assert not any(hit(t) for t in ['最近ずっと眠いねん', '【歌枠】おやすみ世界', '冬眠したい'])
+
+
+def test_genre_only_patterns_need_an_only_word():
+    import re
+    from app.repositories.utawaku_recommend import ANISONG_PATTERN, VOCALOID_PATTERN
+    ani = lambda title: re.search(ANISONG_PATTERN, title, re.IGNORECASE) is not None
+    voc = lambda title: re.search(VOCALOID_PATTERN, title, re.IGNORECASE) is not None
+    assert all(ani(t) for t in ['【歌枠】アニソン縛り！', 'アニメソングしばりッ！！！', 'アニソンONLY歌枠！',
+                                '平成アニソン限定歌枠', 'ロボットアニメ縛り歌枠', 'アニソンオンリー🌠', '令和アニソンのみ！',
+                                '《 アニソン歌枠 / KARAOKE 》', '【 #アニソン 歌枠 】', 'アニメソング歌枠ッ！', 'Singing Anime Songs'])
+    assert not any(ani(t) for t in ['アニソンもボカロも好きよね？', '【歌枠】アニソン歌う★', 'ボカロ縛り歌枠',
+                                    '好きなアニソンを好きなだけ', 'アニソン✨一曲だけ聴いて'])
+    assert all(voc(t) for t in ['ボカロ縛り歌枠', 'ボカロしばりッ！！！', 'VOCALOID ONLY', 'ボカロ曲限定で歌うよ',
+                                'ボカロオンリー歌枠', 'ボカロだけ！', 'ボカロのみで癒しの時間',
+                                '【 ボカロ歌枠 】', '縦型ボカロ歌枠', 'ボーカロイド歌枠'])
+    assert not any(voc(t) for t in ['ボカロ多め', 'ボカロを好きなだけ歌おう', 'ボカロをピアノ伴奏だけで', 'アニソン縛り'])
 
 
 def test_utawaku_artwork_prefers_mv_then_album_else_none():

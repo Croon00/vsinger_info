@@ -255,8 +255,8 @@ export const backendApi = {
       mvOnly?: boolean
       /** Utawaku/cover: songs only one catalog artist has sung or covered. */
       singleArtist?: boolean
-      /** Acoustic streams: every kind, or only 弾き語り / アカペラ / sleep-inducing. */
-      style?: 'all' | 'hikigatari' | 'acapella' | 'sleep'
+      /** Acoustic streams: every kind, or only 弾き語り / アカペラ / sleep-inducing / アニソン縛り / ボカロ縛り. */
+      style?: 'all' | 'hikigatari' | 'acapella' | 'sleep' | 'anisong' | 'vocaloid'
     } = {},
   ): Promise<Page<ExploredSong>> {
     const params = new URLSearchParams({

@@ -14,6 +14,16 @@ ACAPELLA_PATTERN = 'アカペラ|a ?cappella|acappella|acapella'
 # Same title-only rule for sleep-inducing streams (睡眠導入, 安眠, 寝落ち, 眠れない夜に ...).
 # Bare 眠 / おやすみ are left out: "眠い" chat and songs titled おやすみ are not sleep streams.
 SLEEP_PATTERN = '睡眠|安眠|寝落ち|寝かしつけ|子守[歌唄]|眠れ|眠りたい|眠るまで|眠くなるまで|眠たくなるまで|おやすみ前'
+# Same title-only rule for genre-only streams: the genre word, then within 8 characters 縛り, 限定, オンリー,
+# only or のみ (アニソン縛り, アニメソング限定, ボカロONLY, 令和アニソンのみ ...), or だけ right after it (ボカロだけ).
+# A looser だけ is left out ("好きなだけ", "一曲だけ"), and so is the bare genre word: "アニソンもボカロも" streams mix genres.
+def _only_pattern(genre: str) -> str:
+    return f'({genre}).{{0,8}}(縛り|しばり|シバリ|縛って|限定|オンリー|only|のみ)|({genre})(曲)?だけ'
+
+
+# Both also count when the title names the stream itself (アニソン歌枠, アニメソング歌枠, Anime Song Karaoke, ボカロ歌枠).
+ANISONG_PATTERN = _only_pattern('アニソン|アニメ|anime|anison|anisong') + '|(アニソン|アニメソング|アニメ曲) ?歌枠|anime ?songs?'
+VOCALOID_PATTERN = _only_pattern('ボカロ|ボーカロイド|vocaloid') + '|(ボカロ|ボーカロイド|vocaloid)(曲)? ?歌枠|vocaloid ?songs?'
 
 # Same visibility rules as the utawaku song tab (song_explore.explore kind='utawaku'),
 # limited to performances matched to a song master.

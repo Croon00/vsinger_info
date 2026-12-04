@@ -47,19 +47,19 @@ def explore(session, *, kind, agency, q, order, offset, limit, repository=None, 
     ``recording_ids``: recordings whose Korean title answers match ``q`` (original tab).
     ``only_keys``: restrict to these entry keys (single-artist songs, resolved by the service).
     ``kind='acoustic'``: utawaku streams (one entry per stream, ``live:<archive id>``) whose title says
-    弾き語り, アカペラ or a sleep-inducing word (睡眠導入 ...); ``style`` keeps one of them
-    (hikigatari, acapella, sleep)."""
+    弾き語り, アカペラ, a sleep-inducing word (睡眠導入 ...) or an anime-song-only / vocaloid-only word
+    (アニソン縛り, ボカロ縛り ...); ``style`` keeps one of them (hikigatari, acapella, sleep, anisong, vocaloid)."""
     repo = repository or CatalogReadRepository(session)
     params = {'agency': agency, 'agency_names': agency_names or [], 'artists':artist_ids or [], 'start':start,'end':end,'song_keys': list(song_keys or []), 'only_keys': list(only_keys or []), 'recording_ids': list(recording_ids or []), 'query': '%' + q.replace('\\', '\\\\').replace('%', '\\%').replace('_', '\\_') + '%', 'short_marker': SHORT_MARKER, **COVER_TITLE_PARAMS, **RELEASED_COVER_PARAMS, **SHARED_PARAMS}
     scope = f"a.archived_at IS NULL AND a.show_in_catalog AND {AGENCY_SCOPE_SQL}"
     if kind == 'acoustic':
-        from app.repositories.utawaku_recommend import ACAPELLA_PATTERN, HIKIGATARI_PATTERN, SLEEP_PATTERN
-        patterns = {'hikigatari': HIKIGATARI_PATTERN, 'acapella': ACAPELLA_PATTERN, 'sleep': SLEEP_PATTERN}
-        params.update(hiki=HIKIGATARI_PATTERN, acap=ACAPELLA_PATTERN, sleep=SLEEP_PATTERN,
+        from app.repositories.utawaku_recommend import ACAPELLA_PATTERN, ANISONG_PATTERN, HIKIGATARI_PATTERN, SLEEP_PATTERN, VOCALOID_PATTERN
+        patterns = {'hikigatari': HIKIGATARI_PATTERN, 'acapella': ACAPELLA_PATTERN, 'sleep': SLEEP_PATTERN, 'anisong': ANISONG_PATTERN, 'vocaloid': VOCALOID_PATTERN}
+        params.update(hiki=HIKIGATARI_PATTERN, acap=ACAPELLA_PATTERN, sleep=SLEEP_PATTERN, anisong=ANISONG_PATTERN, vocaloid=VOCALOID_PATTERN,
                       style_pattern=patterns.get(style, '|'.join(patterns.values())))
         sql = f"""WITH streams AS MATERIALIZED (
           SELECT l.id,l.primary_artist_id,v.platform_video_id,v.title,COALESCE(l.broadcast_at,v.published_at) published_at,
-            v.title ~* :hiki hikigatari,v.title ~* :acap acapella,v.title ~* :sleep sleep
+            v.title ~* :hiki hikigatari,v.title ~* :acap acapella,v.title ~* :sleep sleep,v.title ~* :anisong anisong,v.title ~* :vocaloid vocaloid
           FROM live_archives l JOIN videos v ON v.id=l.video_id
           WHERE l.archived_at IS NULL AND v.archived_at IS NULL AND v.availability IN ('public','unlisted','unknown')
             AND v.title ~* :style_pattern
@@ -76,13 +76,13 @@ def explore(session, *, kind, agency, q, order, offset, limit, repository=None, 
           s.platform_video_id youtube_video_id,NULL::bigint view_count,NULL::timestamptz views_updated_at,
           (SELECT count(*) FROM performances p WHERE p.archive_id=s.id AND p.archived_at IS NULL) performance_count,
           NULL::bigint artist_count,s.id archive_id,NULL::integer start_seconds,s.published_at,
-          s.hikigatari,s.acapella,s.sleep,
+          s.hikigatari,s.acapella,s.sleep,s.anisong,s.vocaloid,
           concat_ws(' ',string_agg(DISTINCT c.search,' '),
             (SELECT string_agg(concat_ws(' ',p.raw_title,p.raw_artist,so.title_native,so.title_ko),' ')
              FROM performances p LEFT JOIN songs so ON so.id=p.song_id AND so.archived_at IS NULL
              WHERE p.archive_id=s.id AND p.archived_at IS NULL)) search_text
           FROM streams s JOIN credited c ON c.archive_id=s.id
-          GROUP BY s.id,s.title,s.platform_video_id,s.published_at,s.hikigatari,s.acapella,s.sleep
+          GROUP BY s.id,s.title,s.platform_video_id,s.published_at,s.hikigatari,s.acapella,s.sleep,s.anisong,s.vocaloid
           HAVING cardinality(CAST(:artists AS integer[]))=0 OR bool_or(c.artist_id=ANY(CAST(:artists AS integer[])))"""
     elif kind == 'utawaku':
         sql = f"""WITH artist_search AS MATERIALIZED (

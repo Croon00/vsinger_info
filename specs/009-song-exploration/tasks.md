@@ -17,7 +17,7 @@
 - [x] T010 FR-007~008 커버 모달 같은 곡 커버 목록(`GET /api/explore/cover-siblings`)과 우타와꾸 부른 아티스트 수 정렬, 테스트와 로컬 화면 확인. [2026-12-04 기록](../../docs/records/backend/cover-siblings-artist-sort-2026-12-04.md)
 - [x] T011 FR-007 커버 옆 패널(`CoverSiblingsPanel`)·공용 목록(`CoverSiblingsList`)과 썸네일·연속 재생을 오리지널과 같은 흐름으로 변경, 로컬 화면 확인. [2026-12-04 기록](../../docs/records/backend/cover-siblings-artist-sort-2026-12-04.md)
 - [x] T013 FR-010 우타와꾸 카드 이미지(`image_url`·`image_source`, `with_artwork`), 테스트와 로컬 화면 확인. [2026-12-04 기록](../../docs/records/backend/utawaku-artwork-2026-12-04.md)
-- [x] T012 FR-009 `kind=acoustic`·`style` API, 히키가타리·아카펠라 탭과 세트리스트 패널, 수면 도입 구분(`style=sleep`), 테스트와 로컬 화면 확인. [2026-12-04 기록](../../docs/records/backend/acoustic-streams-2026-12-04.md)
+- [x] T012 FR-009 `kind=acoustic`·`style` API, 히키가타리·아카펠라 탭과 세트리스트 패널, 수면 도입 구분(`style=sleep`), 애니송·보카로 시바리 구분(`style=anisong|vocaloid`), 테스트와 로컬 화면 확인. [2026-12-04 기록](../../docs/records/backend/acoustic-streams-2026-12-04.md)
 - [ ] T003 [US1] 최적화 배포 후 API Server-Timing과 PostgreSQL fixture를 확인한다. 관련 코드·원본 경로는 plan.md를 따른다. FR-001~003, SC-001~003.
 - [ ] T004 [US1] 미확정 원곡·Shorts·업로더 미연결 자료를 검수하고 조회수 갱신 주기·예산을 확정한다. 관련 코드·원본 경로는 plan.md를 따른다. FR-001~003, SC-001~003.
 - [ ] T005 [US1] 대규모 통계 서버 페이지·검색·정렬과 곡 상세·월별 통계는 별도 요구로 구체화한다. 관련 코드·원본 경로는 plan.md를 따른다. FR-001~003, SC-001~003.

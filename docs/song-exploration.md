@@ -17,7 +17,7 @@
 | `song_artists`(반복) | 선택한 아티스트 |
 | `song_start`, `song_end` | 영상 등록 기간(커버·오리지널) |
 | `song_single` | `1`이면 한 명만 부른·커버한 곡(우타와꾸·커버) |
-| `song_style` | 히키가타리·아카펠라·수면 탭의 구분(`hikigatari`, `acapella`, `sleep`) |
+| `song_style` | 테마 방송 탭의 구분(`hikigatari`, `acapella`, `sleep`, `anisong`, `vocaloid`) |
 
 새로고침·정렬·검색·더보기에 같은 필터를 전달한다.
 
@@ -31,8 +31,8 @@
 
 | 파라미터 | 값 |
 | --- | --- |
-| `kind` | `utawaku`(기본), `cover`, `original`, `acoustic`(제목에 弾き語り·アカペラ가 있는 우타와꾸 방송, 방송 하나가 항목 하나) |
-| `style` | `acoustic` 전용. `all`(기본), `hikigatari`, `acapella`. 다른 종류에서 `all`이 아니면 422 |
+| `kind` | `utawaku`(기본), `cover`, `original`, `acoustic`(제목에 弾き語り·アカペラ·수면 도입·애니송/보카로 시바리 표현이 있는 우타와꾸 방송, 방송 하나가 항목 하나) |
+| `style` | `acoustic` 전용. `all`(기본), `hikigatari`, `acapella`, `sleep`, `anisong`, `vocaloid`. 다른 종류에서 `all`이 아니면 422 |
 | `order` | `high`(기본), `low`, `latest`, `name`. 우타와꾸는 `artists_high`·`artists_low`(현재 범위의 부른 아티스트 수, 같으면 부른 횟수 많은 순)도 쓴다. 다른 종류에서 쓰면 422 |
 | `agency` | `all`(기본), `independent`, 소속사 원어명(1~200자) |
 | `q` | 최대 200자. 원어·한국어 곡명과 아티스트 원어·한국어·영문 이름 및 별칭 부분 검색 |
@@ -212,9 +212,9 @@
 
 ## 히키가타리·아카펠라 방송 (2026-12-04)
 
-곡 탐색의 네 번째 탭(`kind=acoustic`, 화면 이름 `히키가타리·아카펠라·수면`)은 방송 제목에 弾き語り(`HIKIGATARI_PATTERN`: 弾き語り·弾語り·ひきがたり·hikigatari), アカペラ(`ACAPELLA_PATTERN`: アカペラ·a cappella·acappella·acapella)나 수면 도입 표현(`SLEEP_PATTERN`: 睡眠·安眠·寝落ち·寝かしつけ·子守歌/唄·眠れ·眠りたい·眠るまで·眠くなるまで·眠たくなるまで·おやすみ前, 같은 날 추가)이 있는 공개 우타와꾸 방송을 방송 단위로 보여 준다. 제목에 적지 않은 방송은 빠지고, 일부만 그렇게 부른 방송도 통째로 포함된다.
+곡 탐색의 네 번째 탭(`kind=acoustic`, 화면 이름 `테마 방송`, 2026-12-05 변경)은 방송 제목에 弾き語り(`HIKIGATARI_PATTERN`: 弾き語り·弾語り·ひきがたり·hikigatari), アカペラ(`ACAPELLA_PATTERN`: アカペラ·a cappella·acappella·acapella)나 수면 도입 표현(`SLEEP_PATTERN`: 睡眠·安眠·寝落ち·寝かしつけ·子守歌/唄·眠れ·眠りたい·眠るまで·眠くなるまで·眠たくなるまで·おやすみ前, 같은 날 추가), 애니송 시바리(`ANISONG_PATTERN`: アニソン·アニメ·anime·anison·anisong)나 보카로 시바리(`VOCALOID_PATTERN`: ボカロ·ボーカロイド·vocaloid) 표현(장르 단어 뒤 8자 안에 縛り·しばり·シバリ·縛って·限定·オンリー·only·のみ, 또는 바로 뒤 (曲)だけ, 같은 날 추가. 2026-12-05부터 アニソン歌枠·アニメソング歌枠·アニメ曲歌枠·anime song(s), ボカロ(曲)歌枠·ボーカロイド歌枠·vocaloid song(s)처럼 방송 자체를 애니송·보카로 歌枠로 적은 제목도 포함)이 있는 공개 우타와꾸 방송을 방송 단위로 보여 준다. 제목에 적지 않은 방송은 빠지고, 일부만 그렇게 부른 방송도 통째로 포함된다.
 
-- 항목: `key=live:<archive_id>`, `title`(방송 제목), `artist_name`(방송의 공개 카탈로그 아티스트, 소속사 범위), `performance_count`(세트리스트 곡 수), `published_at`(방송일, 없으면 영상 게시일), `archive_id`, `hikigatari`, `acapella`, `sleep`. `style=hikigatari|acapella|sleep`으로 하나만 고른다. 수면 도입은 "眠い" 같은 잡담이나 おやすみ가 든 곡 제목을 피하려고 맨 `眠`·`おやすみ`는 넣지 않았다.
+- 항목: `key=live:<archive_id>`, `title`(방송 제목), `artist_name`(방송의 공개 카탈로그 아티스트, 소속사 범위), `performance_count`(세트리스트 곡 수), `published_at`(방송일, 없으면 영상 게시일), `archive_id`, `hikigatari`, `acapella`, `sleep`, `anisong`, `vocaloid`. `style=hikigatari|acapella|sleep|anisong|vocaloid`로 하나만 고른다. 수면 도입은 "眠い" 같은 잡담이나 おやすみ가 든 곡 제목을 피하려고 맨 `眠`·`おやすみ`는 넣지 않았다. 애니송·보카로는 "アニソンもボカロも"·"アニソン歌う"처럼 섞어 부르는 방송을 피하려고 맨 장르 단어는 넣지 않았고, "好きなだけ"·"一曲だけ" 오탐 때문에 떨어진 `だけ`는 받지 않는다.
 - 필터: 소속사·아티스트·방송 기간(`start`,`end`)·검색(방송 제목, 아티스트 이름·별칭, 세트리스트 원문 곡명·원곡자·곡 마스터 제목). `single_artist`·`published_only`·`artists_*` 정렬은 422.
 - 정렬: `high`/`low` 곡 수, `latest` 방송일, `name` 방송 제목. 화면 기본값은 `latest`(최근 방송 순)이고, 이 탭으로 들어오거나 나갈 때 고른 정렬(URL `song_order`)은 이어지지 않는다(API 기본값은 다른 탭과 같은 `high`).
 - 화면: 다른 탭과 같은 카드/목록. 썸네일·제목은 목록 옆 패널(플레이어 + 세트리스트, `LiveSetlistPanel`)에서 재생하고 세트리스트 곡을 누르면 그 시작 시각부터 재생한다. 크게 보기/옆에 작게 보기, 방송 페이지(`/lives/:id`) 링크. 연속 재생·즐겨찾기는 없다. [기록](records/backend/acoustic-streams-2026-12-04.md)

@@ -131,6 +131,8 @@ export interface ExploredSong {
   hikigatari?: boolean | null
   acapella?: boolean | null
   sleep?: boolean | null
+  anisong?: boolean | null
+  vocaloid?: boolean | null
   /** Utawaku: original MV thumbnail, else album cover; null keeps the music-note placeholder. */
   image_url?: string | null
   image_source?: 'mv' | 'album' | null

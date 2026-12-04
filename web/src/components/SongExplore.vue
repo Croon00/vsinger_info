@@ -107,8 +107,8 @@ function selectedTags(key: string) {
 const singleArtist = computed(
   () => ['utawaku', 'cover'].includes(kind.value) && route.query.song_single === '1',
 )
-// 弾き語り/アカペラ/sleep-inducing streams: all of them, or one kind.
-const STREAM_STYLES = ['hikigatari', 'acapella', 'sleep'] as const
+// 弾き語り/アカペラ/sleep-inducing/アニソン縛り/ボカロ縛り streams: all of them, or one kind.
+const STREAM_STYLES = ['hikigatari', 'acapella', 'sleep', 'anisong', 'vocaloid'] as const
 type StreamStyle = (typeof STREAM_STYLES)[number]
 const isStreamStyle = (value: unknown): value is StreamStyle =>
   STREAM_STYLES.includes(value as StreamStyle)
@@ -417,7 +417,7 @@ function videoUrl(song: ExploredSong) {
         <TabsTrigger value="utawaku">우타와꾸 곡</TabsTrigger>
         <TabsTrigger value="cover">커버 곡</TabsTrigger>
         <TabsTrigger value="original">오리지널 곡</TabsTrigger>
-        <TabsTrigger value="acoustic">히키가타리·아카펠라·수면</TabsTrigger>
+        <TabsTrigger value="acoustic">테마 방송</TabsTrigger>
       </TabsList>
     </Tabs>
     <div class="explore-toolbar">
@@ -522,7 +522,7 @@ function videoUrl(song: ExploredSong) {
           </SelectContent>
         </Select>
         <Select v-if="kind === 'acoustic'" :model-value="style" @update:model-value="selectStyle">
-          <SelectTrigger class="explore-filter" aria-label="히키가타리·아카펠라·수면 도입 구분">
+          <SelectTrigger class="explore-filter" aria-label="테마 방송 구분">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -531,6 +531,8 @@ function videoUrl(song: ExploredSong) {
               <SelectItem value="hikigatari">히키가타리</SelectItem>
               <SelectItem value="acapella">아카펠라</SelectItem>
               <SelectItem value="sleep">수면 도입</SelectItem>
+              <SelectItem value="anisong">애니송</SelectItem>
+              <SelectItem value="vocaloid">보카로</SelectItem>
             </SelectGroup>
           </SelectContent>
         </Select>
@@ -648,7 +650,8 @@ function videoUrl(song: ExploredSong) {
       부제나 원곡 가수 표기만 다른 같은 제목은 함께 세요.
     </p>
     <p v-if="kind === 'acoustic'" class="mb-5 text-xs text-muted-foreground">
-      방송 제목에 弾き語り(히키가타리), アカペラ(아카펠라)나 睡眠導入·安眠·寝落ち 같은 수면 도입
+      방송 제목에 弾き語り(히키가타리), アカペラ(아카펠라), 睡眠導入·安眠·寝落ち 같은 수면 도입
+      표현, アニソン縛り·アニソン歌枠 같은 애니송이나 ボカロ縛り·ボカロ歌枠 같은 보카로
       표현이 들어간 우타와꾸예요. 제목에 적지 않은 방송은 빠지고, 일부만 그렇게 부른 방송도
       포함돼요. 검색은 방송에서 부른 곡도 찾아요.
     </p>
@@ -724,6 +727,8 @@ function videoUrl(song: ExploredSong) {
                   <Badge v-if="song.hikigatari" variant="secondary">히키가타리</Badge>
                   <Badge v-if="song.acapella" variant="outline">아카펠라</Badge>
                   <Badge v-if="song.sleep" variant="outline">수면 도입</Badge>
+                  <Badge v-if="song.anisong" variant="outline">애니송</Badge>
+                  <Badge v-if="song.vocaloid" variant="outline">보카로</Badge>
                 </div>
                 <p>
                   {{ song.artist_name || '아티스트 미확인' }}
