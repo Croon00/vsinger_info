@@ -1,4 +1,5 @@
 """Original-song world cup: browser submissions and public song statistics."""
+from datetime import datetime
 from typing import Annotated, Literal
 from uuid import UUID
 
@@ -73,3 +74,41 @@ class WorldcupPoolSummary(BaseModel):
     total: int
     agencies: list[PoolCount]
     artists: list[ArtistPoolCount]
+
+
+class UtawakuSongOption(BaseModel):
+    """A song that several catalog singers sang in public singing streams."""
+    song_id: int
+    title: str
+    title_ko: str | None = None
+    original_artist: str | None = None
+    singers: int
+
+
+class UtawakuSongPage(BaseModel):
+    items: list[UtawakuSongOption]
+    total: int
+    offset: int
+    limit: int
+
+
+class UtawakuEntry(BaseModel):
+    """One singer's most recent playable take of the song."""
+    artist_id: int
+    name: str
+    name_ko: str | None = None
+    avatar_url: str | None = None
+    agency: str | None = None
+    video_id: str
+    video_title: str = ''
+    start_seconds: int
+    end_seconds: int | None = None
+    broadcast_at: datetime | None = None
+
+
+class UtawakuBracket(BaseModel):
+    song_id: int
+    title: str
+    title_ko: str | None = None
+    original_artist: str | None = None
+    entries: list[UtawakuEntry]

@@ -190,3 +190,61 @@ def test_pool_summary_endpoint_caches_per_kind(api, monkeypatch):
     assert calls == ['cover', 'original', 'original:mv']
     assert client.get('/api/worldcup/pool-summary?song_kind=live').status_code == 422
     assert client.get('/api/worldcup/pool-summary?song_kind=cover&mv_only=true').status_code == 422
+
+
+def test_utawaku_songs_filter_order_and_cache(api, monkeypatch):
+    client, _ = api
+    from app.services import worldcup_utawaku as service
+    calls = []
+    monkeypatch.setattr(service, '_cache', None)
+    monkeypatch.setattr(service, 'unplayable_videos', lambda: frozenset({'blockedvid1'}))
+
+    def counts(session, min_singers, blocked):
+        calls.append((min_singers, blocked))
+        return {1: 3, 2: 9, 3: 3}
+    monkeypatch.setattr(service.repository, 'song_singer_counts', counts)
+    monkeypatch.setattr(service.quiz_repository, 'songs', lambda session, ids: {
+        1: dict(title='B曲', title_ko=None, original_artist='X'),
+        2: dict(title='アイドル', title_ko='아이돌', original_artist='YOASOBI'),
+        3: dict(title='A曲', title_ko=None, original_artist=None)})
+    response = client.get('/api/worldcup/utawaku/songs')
+    assert response.status_code == 200, response.text
+    assert [item['song_id'] for item in response.json()['items']] == [2, 3, 1]
+    assert response.json()['items'][0] == dict(song_id=2, title='アイドル', title_ko='아이돌',
+                                               original_artist='YOASOBI', singers=9)
+    assert client.get('/api/worldcup/utawaku/songs?q=yoasobi').json()['total'] == 1
+    assert client.get('/api/worldcup/utawaku/songs?q=아이돌').json()['items'][0]['song_id'] == 2
+    page = client.get('/api/worldcup/utawaku/songs?offset=1&limit=1').json()
+    assert page['total'] == 3 and [item['song_id'] for item in page['items']] == [3]
+    assert calls == [(2, ['blockedvid1'])]  # cached after the first read
+    assert client.get('/api/worldcup/utawaku/songs?limit=0').status_code == 422
+
+
+def test_utawaku_bracket_uses_each_singers_latest_take(api, monkeypatch):
+    client, _ = api
+    from datetime import datetime, timezone
+    from app.services import worldcup_utawaku as service
+    monkeypatch.setattr(service, 'unplayable_videos', frozenset)
+    monkeypatch.setattr(service.quiz_repository, 'songs', lambda session, ids: {
+        7: dict(title='Song', title_ko='곡', original_artist='Orig')} if 7 in list(ids) else {})
+    take = lambda artist, video_id, start, **extra: dict(dict(
+        artist_id=artist, performance_id=artist, archive_id=artist, start_seconds=start, end_seconds=None,
+        video_id=video_id, video_title=f'Stream {artist}', video_duration_seconds=None,
+        broadcast_at=datetime(2026, 12, artist, tzinfo=timezone.utc), next_start_seconds=None,
+        song_seconds=None), **extra)
+    takes = {7: [take(2, 'video2video2', 600, next_start_seconds=700, song_seconds=240),
+                 take(1, 'video1video1', 100, song_seconds=200),
+                 take(3, 'video3video3', 50)]}
+    monkeypatch.setattr(service.repository, 'latest_takes', lambda session, song_id, blocked: takes.get(song_id, []))
+    monkeypatch.setattr(service.quiz_repository, 'artists', lambda session, ids: {
+        1: dict(name='One', name_ko='원', avatar_url=None, agency='L'),
+        2: dict(name='Two', name_ko=None, avatar_url='a.webp', agency=None)})
+    response = client.get('/api/worldcup/utawaku/songs/7')
+    assert response.status_code == 200, response.text
+    body = response.json()
+    assert body['title_ko'] == '곡' and [e['artist_id'] for e in body['entries']] == [2, 1]  # unknown singer 3 dropped
+    assert body['entries'][0]['end_seconds'] == 700  # cut at the next setlist song
+    assert body['entries'][1]['end_seconds'] == 300  # start + song length
+    takes[7] = takes[7][:1]
+    assert client.get('/api/worldcup/utawaku/songs/7').status_code == 404  # one singer is not a world cup
+    assert client.get('/api/worldcup/utawaku/songs/8').status_code == 404

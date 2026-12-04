@@ -7,8 +7,9 @@ from sqlalchemy.orm import Session
 from app.core.security import require_api_key
 from app.db.catalog_session import CatalogIdentityError, catalog_runtime_session, get_catalog_session
 from app.repositories import worldcup as repository
-from app.schemas.worldcup import (VideoId, WorldcupPoolSummary, WorldcupStatsPage, WorldcupSubmission,
-                                  WorldcupSubmitResult)
+from app.schemas.worldcup import (UtawakuBracket, UtawakuSongPage, VideoId, WorldcupPoolSummary,
+                                  WorldcupStatsPage, WorldcupSubmission, WorldcupSubmitResult)
+from app.services import worldcup_utawaku
 from app.services.worldcup import (CLIENT_RUNS_PER_HOUR, SubmissionRejected, address_limiter, check_pace,
                                    validate_bracket)
 from app.services.worldcup_pool import pool_summary
@@ -98,3 +99,23 @@ def pool(session: Annotated[Session, Depends(get_catalog_session)], response: Re
         raise HTTPException(422, 'mv_only is only available for original songs')
     response.headers['Cache-Control'] = 'private, max-age=300'
     return pool_summary(session, song_kind, mv_only=mv_only)
+
+
+@router.get('/utawaku/songs', response_model=UtawakuSongPage)
+def utawaku_songs(session: Annotated[Session, Depends(get_catalog_session)], response: Response,
+                  q: Annotated[str, Query(max_length=200)] = '',
+                  offset: Annotated[int, Query(ge=0, le=100000)] = 0,
+                  limit: Annotated[int, Query(ge=1, le=2000)] = 100):
+    """Songs sung by two or more singers in public singing streams, most singers first (cached briefly)."""
+    response.headers['Cache-Control'] = 'private, max-age=300'
+    return worldcup_utawaku.song_page(session, q=q, offset=offset, limit=limit)
+
+
+@router.get('/utawaku/songs/{song_id}', response_model=UtawakuBracket)
+def utawaku_bracket(song_id: int, session: Annotated[Session, Depends(get_catalog_session)], response: Response):
+    """Each singer's most recent playable singing-stream take of the song."""
+    result = worldcup_utawaku.bracket(session, song_id)
+    if result is None:
+        raise HTTPException(404, 'Song not found or sung by fewer than two singers')
+    response.headers['Cache-Control'] = 'private, max-age=300'
+    return result

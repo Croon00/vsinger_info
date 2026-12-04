@@ -1470,6 +1470,74 @@ button.original-song-thumb {
   font-size: 12px;
   color: var(--muted-foreground);
 }
+.worldcup-song-search {
+  display: flex;
+  gap: 8px;
+}
+.worldcup-song-search > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+.worldcup-song-list {
+  display: flex;
+  flex-direction: column;
+  max-height: 320px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.worldcup-song-option {
+  display: flex;
+  width: 100%;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  text-align: left;
+  font-size: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.worldcup-song-list li:last-child .worldcup-song-option {
+  border-bottom: 0;
+}
+.worldcup-song-option:hover {
+  background: var(--accent);
+}
+.worldcup-song-option:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+.worldcup-song-option.active {
+  background: var(--accent);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--primary);
+}
+.worldcup-song-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.worldcup-song-meta {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted-foreground);
+}
+.worldcup-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.worldcup-card-heading > div {
+  min-width: 0;
+}
+.worldcup-avatar {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  object-fit: cover;
+}
 .worldcup-start {
   display: flex;
   flex-wrap: wrap;

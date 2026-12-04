@@ -1,10 +1,13 @@
-// Original-song world cup: candidate draw, bracket progress and results.
+// Song world cup: candidate draw, bracket progress and results.
 // Pure functions over plain data so a run can be saved to localStorage and resumed.
+// Original and cover runs use power-of-two brackets; utawaku runs (one song, every singer's take) use the
+// singer count, so an odd round sends one entrant straight to the next round (a bye).
 
 export const WORLDCUP_SIZES = [8, 16, 32, 64, 128] as const
 export type WorldcupSize = (typeof WORLDCUP_SIZES)[number]
 export type WorldcupMode = 'agency' | 'artists' | 'random'
 export type WorldcupDraw = 'random' | 'popular'
+export type WorldcupKind = 'original' | 'cover' | 'utawaku'
 
 export interface WorldcupSong {
   key: string
@@ -12,6 +15,14 @@ export interface WorldcupSong {
   title: string
   artist: string
   viewCount: number | null
+  /** Utawaku takes: where the song starts and ends in the stream (seconds). */
+  start?: number
+  end?: number | null
+  /** Shown under the title instead of ``artist`` (utawaku: agency and broadcast date). */
+  subtitle?: string
+  /** Utawaku takes: the stream title. */
+  detail?: string
+  avatarUrl?: string | null
 }
 
 export interface WorldcupMatch {
@@ -24,15 +35,16 @@ export interface WorldcupState {
   version: 2
   label: string
   scopeKind: WorldcupMode
-  /** Original MVs or covers; runs saved before covers existed are originals. */
-  songKind?: 'original' | 'cover'
+  /** Original MVs, covers or utawaku takes; runs saved before covers existed are originals. */
+  songKind?: WorldcupKind
   /** Idempotency key for the result submission. */
   submissionId: string
   startedAt: number
   /** Video IDs of every pick, in play order (sent to the statistics API). */
   matches: WorldcupMatch[]
   submitted?: boolean
-  size: WorldcupSize
+  /** WorldcupSize for original and cover runs; the number of singers (2 or more) for utawaku runs. */
+  size: number
   songs: Record<string, WorldcupSong>
   /** Keys still in the current round, in bracket order (pairs are [0,1], [2,3], ...). */
   round: string[]
@@ -146,10 +158,15 @@ export function start(
   random: Random = Math.random,
   scopeKind: WorldcupMode = 'agency',
   now = Date.now(),
-  songKind: 'original' | 'cover' = 'original',
+  songKind: WorldcupKind = 'original',
 ): WorldcupState {
-  const size = songs.length as WorldcupSize
-  if (!WORLDCUP_SIZES.includes(size)) throw new Error('Unsupported bracket size')
+  const size = songs.length
+  if (
+    songKind === 'utawaku'
+      ? size < 2 || new Set(songs.map((song) => song.key)).size !== size
+      : !WORLDCUP_SIZES.includes(size as WorldcupSize)
+  )
+    throw new Error('Unsupported bracket size')
   const seeded = seed(songs, random)
   return {
     version: 2,
@@ -183,7 +200,7 @@ export function roundName(remaining: number) {
 }
 
 export function progress(state: WorldcupState) {
-  const matches = state.round.length / 2
+  const matches = Math.floor(state.round.length / 2)
   return {
     round: roundName(state.round.length),
     match: Math.min(state.winners.length + 1, matches),
@@ -212,9 +229,11 @@ export function choose(state: WorldcupState, side: 0 | 1): WorldcupState {
     matches: state.matches,
   }
   const history = [...state.history, snapshot].slice(-HISTORY_LIMIT)
-  if (winners.length * 2 < state.round.length)
+  if (winners.length < Math.floor(state.round.length / 2))
     return { ...state, winners, eliminated, matches, history }
-  return { ...state, round: winners, winners: [], eliminated, matches, history }
+  // An odd round's last entrant has a bye; it opens the next round so it cannot get two byes in a row.
+  const bye = state.round.length % 2 ? [state.round[state.round.length - 1]] : []
+  return { ...state, round: [...bye, ...winners], winners: [], eliminated, matches, history }
 }
 
 export function undo(state: WorldcupState): WorldcupState {
@@ -268,9 +287,68 @@ export function ranking(state: WorldcupState) {
   return {
     winner: state.songs[state.round[0]],
     runnerUp: (state.eliminated[2] ?? []).map((key) => state.songs[key])[0] ?? null,
-    semifinal: (state.eliminated[4] ?? []).map((key) => state.songs[key]),
-    quarterfinal: (state.eliminated[8] ?? []).map((key) => state.songs[key]),
+    semifinal: out(3, 4),
+    quarterfinal: out(5, 8),
   }
+  // Odd utawaku rounds (3, 5, 7 left) count with the next power of two.
+  function out(from: number, to: number) {
+    return Object.entries(state.eliminated)
+      .filter(([remaining]) => Number(remaining) >= from && Number(remaining) <= to)
+      .sort(([a], [b]) => Number(a) - Number(b))
+      .flatMap(([, keys]) => keys.map((key) => state.songs[key]))
+  }
+}
+
+/** Utawaku sizes: every singer, or a smaller power of two (4 and up). */
+export function utawakuSizes(count: number): number[] {
+  if (count < 2) return []
+  const sizes = [4, 8, 16, 32, 64].filter((size) => size < count)
+  return [...sizes, count]
+}
+
+export interface UtawakuTake {
+  artist_id: number
+  name: string
+  name_ko: string | null
+  avatar_url: string | null
+  agency: string | null
+  video_id: string
+  video_title: string
+  start_seconds: number
+  end_seconds: number | null
+  broadcast_at: string | null
+}
+
+/** One candidate per singer, in the API's order (newest broadcast first). */
+export function toUtawakuCandidates(takes: UtawakuTake[]): WorldcupSong[] {
+  const bySinger = new Map<number, WorldcupSong>()
+  for (const take of takes) {
+    if (!VIDEO_ID.test(take.video_id) || bySinger.has(take.artist_id)) continue
+    const name = take.name_ko || take.name
+    const date = take.broadcast_at ? broadcastDate(take.broadcast_at) : ''
+    bySinger.set(take.artist_id, {
+      key: `artist:${take.artist_id}`,
+      videoId: take.video_id,
+      title: name,
+      artist: name,
+      viewCount: null,
+      start: take.start_seconds,
+      end: take.end_seconds,
+      subtitle: [take.agency, date && `${date} 방송`].filter(Boolean).join(' · '),
+      detail: take.video_title,
+      avatarUrl: take.avatar_url,
+    })
+  }
+  return [...bySinger.values()]
+}
+
+function broadcastDate(value: string) {
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return ''
+  // Asia/Seoul calendar date, like the rest of the site.
+  return new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' })
+    .format(date)
+    .replaceAll('-', '.')
 }
 
 const STORAGE_KEY = 'utamowa-worldcup-v2'

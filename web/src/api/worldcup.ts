@@ -113,3 +113,57 @@ export async function worldcupPoolSummary(
 export function percent(value: number | null) {
   return value == null ? '—' : `${(value * 100).toFixed(1)}%`
 }
+
+// Utawaku world cup: one song, every singer's latest singing-stream take (read-only).
+export interface UtawakuSongOption {
+  song_id: number
+  title: string
+  title_ko: string | null
+  original_artist: string | null
+  singers: number
+}
+export interface UtawakuEntry {
+  artist_id: number
+  name: string
+  name_ko: string | null
+  avatar_url: string | null
+  agency: string | null
+  video_id: string
+  video_title: string
+  start_seconds: number
+  end_seconds: number | null
+  broadcast_at: string | null
+}
+export interface UtawakuBracket {
+  song_id: number
+  title: string
+  title_ko: string | null
+  original_artist: string | null
+  entries: UtawakuEntry[]
+}
+
+/** Every song sung by two or more singers, most singers first (about 1,300 on 2026-12-04). */
+export async function utawakuSongs(signal?: AbortSignal): Promise<UtawakuSongOption[]> {
+  if (isMock) return []
+  const response = await fetch('/api/worldcup/utawaku/songs?limit=2000', {
+    headers: { Accept: 'application/json' },
+    signal,
+  })
+  if (!response.ok) throw await failure(response)
+  return (await response.json()).items
+}
+
+export async function utawakuBracket(
+  songId: number,
+  signal?: AbortSignal,
+): Promise<UtawakuBracket> {
+  if (isMock) throw new WorldcupApiError(503, '목업 모드에서는 우타와꾸 월드컵을 열 수 없어요.')
+  const response = await fetch(`/api/worldcup/utawaku/songs/${songId}`, {
+    headers: { Accept: 'application/json' },
+    signal,
+  })
+  if (response.status === 404)
+    throw new WorldcupApiError(404, '이 곡은 두 명 이상이 부른 재생 가능한 우타와꾸가 없어요.')
+  if (!response.ok) throw await failure(response)
+  return response.json()
+}

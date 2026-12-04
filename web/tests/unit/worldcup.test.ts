@@ -12,6 +12,8 @@ import {
   submission,
   toCandidates,
   undo,
+  utawakuSizes,
+  toUtawakuCandidates,
   type WorldcupSong,
 } from '@/lib/worldcup'
 
@@ -185,5 +187,61 @@ describe('bracket', () => {
         Array.from({ length: 12 }, (_, i) => song(i)),
       ),
     ).toThrow()
+  })
+})
+
+describe('utawaku', () => {
+  const take = (n: number, at: string | null = '2026-12-01T15:30:00Z') => ({
+    artist_id: n,
+    name: `Singer ${n}`,
+    name_ko: n === 1 ? '가수 1' : null,
+    avatar_url: null,
+    agency: n === 1 ? 'Agency' : null,
+    video_id: `strm${String(n).padStart(7, '0')}`,
+    video_title: `Stream ${n}`,
+    start_seconds: 100 * n,
+    end_seconds: 100 * n + 240,
+    broadcast_at: at,
+  })
+  it('offers every singer or a smaller power of two', () => {
+    expect(utawakuSizes(1)).toEqual([])
+    expect(utawakuSizes(3)).toEqual([3])
+    expect(utawakuSizes(8)).toEqual([4, 8])
+    expect(utawakuSizes(91)).toEqual([4, 8, 16, 32, 64, 91])
+  })
+  it('keeps one take per singer with its stream position and Seoul broadcast date', () => {
+    const songs = toUtawakuCandidates([take(1), take(1, null), take(2, null)])
+    expect(songs).toHaveLength(2)
+    expect(songs[0]).toMatchObject({
+      key: 'artist:1',
+      title: '가수 1',
+      start: 100,
+      end: 340,
+      subtitle: 'Agency · 2026.12.02 방송',
+      detail: 'Stream 1',
+    })
+    expect(songs[1].subtitle).toBe('')
+  })
+  it('plays any singer count with byes and ranks everyone', () => {
+    const songs = toUtawakuCandidates([1, 2, 3, 4, 5].map((n) => take(n)))
+    let state = start('Song 우타와꾸 · 5명', songs, rng(3), 'artists', 0, 'utawaku')
+    expect(progress(state)).toMatchObject({ round: '5강', matches: 2, total: 4, done: 0 })
+    let picks = 0
+    while (!isFinished(state)) {
+      expect(currentPair(state)).not.toBeNull()
+      state = choose(state, 0)
+      picks++
+    }
+    expect(picks).toBe(4)
+    expect(progress(state).done).toBe(4)
+    const result = ranking(state)!
+    const everyone = [
+      result.winner,
+      result.runnerUp,
+      ...result.semifinal,
+      ...result.quarterfinal,
+    ].map((song) => song!.key)
+    expect(new Set(everyone).size).toBe(5)
+    expect(() => start('one', songs.slice(0, 1), rng(), 'artists', 0, 'utawaku')).toThrow()
   })
 })

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import {
   ArrowLeft,
@@ -7,6 +7,8 @@ import {
   ChartNoAxesColumnIncreasing,
   Play,
   RotateCcw,
+  Search,
+  Shuffle,
   Trophy,
   Undo2,
   X,
@@ -16,6 +18,8 @@ import type { Artist, ExploredSong, SongKind as ApiSongKind } from '@/api/types'
 import {
   percent,
   submitWorldcup,
+  utawakuBracket,
+  utawakuSongs,
   worldcupStats,
   WorldcupApiError,
   worldcupPoolSummary,
@@ -39,9 +43,12 @@ import {
   submission,
   shuffle,
   toCandidates,
+  toUtawakuCandidates,
   undo,
+  utawakuSizes,
   WORLDCUP_SIZES,
   type WorldcupDraw,
+  type WorldcupKind,
   type WorldcupMode,
   type WorldcupSize,
   type WorldcupSong,
@@ -50,6 +57,7 @@ import {
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Field, FieldGroup, FieldLabel } from '@/components/ui/field'
+import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'
 import {
   Select,
   SelectContent,
@@ -63,7 +71,8 @@ import ResourceState from '@/components/ResourceState.vue'
 import WorldcupRanking from '@/components/WorldcupRanking.vue'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 
-type SongKind = Extract<ApiSongKind, 'original' | 'cover'>
+type PoolKind = Extract<ApiSongKind, 'original' | 'cover'>
+type SongKind = WorldcupKind
 const MODES: { value: WorldcupMode; label: string }[] = [
   { value: 'agency', label: '소속사' },
   { value: 'artists', label: '아티스트 선택' },
@@ -72,12 +81,18 @@ const MODES: { value: WorldcupMode; label: string }[] = [
 const KINDS: { value: SongKind; label: string }[] = [
   { value: 'original', label: '오리지널' },
   { value: 'cover', label: '커버' },
+  { value: 'utawaku', label: '우타와꾸' },
 ]
 const VIDEO_SCOPES = [
   { value: 'all', label: '전체 (음원 포함)' },
   { value: 'mv', label: 'MV만' },
 ] as const
 const songKind = ref<SongKind>('original')
+const isUtawaku = computed(() => songKind.value === 'utawaku')
+// Original and cover pools (the utawaku kind has its own song picker below).
+const poolKind = computed<PoolKind | null>(() =>
+  isUtawaku.value ? null : (songKind.value as PoolKind),
+)
 // Originals only: official-channel uploads (MVs) vs. also Topic distribution audio.
 const mvOnly = ref(false)
 const onlyMv = computed(() => songKind.value === 'original' && mvOnly.value)
@@ -119,7 +134,11 @@ const {
   loading: summaryLoading,
   error: summaryError,
   reload: reloadSummary,
-} = useResource((signal) => worldcupPoolSummary(songKind.value, signal, onlyMv.value), [songKind, onlyMv])
+} = useResource(
+  async (signal) =>
+    poolKind.value ? worldcupPoolSummary(poolKind.value, signal, onlyMv.value) : null,
+  [poolKind, onlyMv],
+)
 const eligibleAgencies = computed(() =>
   (summary.value?.agencies ?? [])
     .filter((option) => option.count > 0)
@@ -127,7 +146,9 @@ const eligibleAgencies = computed(() =>
 )
 watch(eligibleAgencies, (options) => {
   if (!summary.value) return
-  const selected = agencyNames.value.filter((name) => options.some((option) => option.name === name))
+  const selected = agencyNames.value.filter((name) =>
+    options.some((option) => option.name === name),
+  )
   agencyNames.value = selected.length ? selected : options.slice(0, 1).map((option) => option.name)
 })
 // Originals credit approved groups (VESPERBELL, KMNZ, ...) as one artist, like the song tab;
@@ -159,8 +180,9 @@ watch(songKind, () => {
 
 const headingKind = computed(() => {
   const kind = run.value ? (run.value.songKind ?? 'original') : songKind.value
-  return kind === 'cover' ? '커버' : '오리지널'
+  return kind === 'cover' ? '커버' : kind === 'utawaku' ? '우타와꾸' : '오리지널'
 })
+const runIsUtawaku = computed(() => run.value?.songKind === 'utawaku')
 const poolNoun = computed(() =>
   songKind.value === 'cover'
     ? '커버 영상'
@@ -172,7 +194,7 @@ const PAGE = 100
 const MAX_PAGES = 20
 // Large pools (thousands of covers) are sampled from random pages instead of read in full.
 async function fetchPool(names: string[], ids: number[], signal: AbortSignal) {
-  const kind = songKind.value
+  const kind = poolKind.value!
   const mv = onlyMv.value
   const read = (offset: number) =>
     api.songPage(
@@ -211,6 +233,7 @@ const {
   reload: reloadPool,
 } = useResource(
   async (signal) => {
+    if (!poolKind.value) return null
     if (mode.value === 'agency')
       return summary.value?.song_kind === songKind.value &&
         Boolean(summary.value?.mv_only) === onlyMv.value &&
@@ -249,7 +272,95 @@ const label = computed(() => {
     : names.join(', ')
 })
 
+// Utawaku: pick one song, then every singer's latest take of it competes.
+const UTAWAKU_RANDOM_MIN = 4
+const utawakuList = ref<HTMLElement | null>(null)
+const utawakuQuery = ref('')
+const utawakuSongId = ref<number | null>(null)
+const utawakuSize = ref(16)
+const utawakuDraw = ref<'random' | 'recent'>('random')
+const {
+  data: utawakuOptions,
+  loading: utawakuOptionsLoading,
+  error: utawakuOptionsError,
+  reload: reloadUtawakuOptions,
+} = useResource(async (signal) => (isUtawaku.value ? utawakuSongs(signal) : null), [isUtawaku])
+const fold = (value: string | null) => (value ?? '').normalize('NFKC').toLocaleLowerCase()
+const utawakuMatches = computed(() => {
+  const needle = fold(utawakuQuery.value.trim())
+  const options = utawakuOptions.value ?? []
+  const matched = needle
+    ? options.filter((option) =>
+        [option.title, option.title_ko, option.original_artist].some((field) =>
+          fold(field).includes(needle),
+        ),
+      )
+    : options
+  return { items: matched, total: matched.length }
+})
+function songName(option: { title: string; title_ko: string | null }) {
+  return option.title_ko && option.title_ko !== option.title
+    ? `${option.title_ko} (${option.title})`
+    : option.title
+}
+function randomUtawakuSong() {
+  const options = (utawakuOptions.value ?? []).filter(
+    (option) => option.singers >= UTAWAKU_RANDOM_MIN && option.song_id !== utawakuSongId.value,
+  )
+  if (!options.length) return
+  utawakuQuery.value = ''
+  utawakuSongId.value = options[Math.floor(Math.random() * options.length)].song_id
+  // Show the drawn song in the (scrolling) list.
+  nextTick(() =>
+    utawakuList.value
+      ?.querySelector('.worldcup-song-option.active')
+      ?.scrollIntoView({ block: 'nearest' }),
+  )
+}
+const {
+  data: utawakuData,
+  loading: utawakuLoading,
+  error: utawakuError,
+  reload: reloadUtawaku,
+} = useResource(
+  async (signal) =>
+    isUtawaku.value && utawakuSongId.value != null
+      ? utawakuBracket(utawakuSongId.value, signal)
+      : null,
+  [isUtawaku, utawakuSongId],
+)
+const utawakuTakes = computed(() =>
+  utawakuData.value ? toUtawakuCandidates(utawakuData.value.entries) : [],
+)
+const utawakuSizeOptions = computed(() => utawakuSizes(utawakuTakes.value.length))
+watch(utawakuSizeOptions, (options) => {
+  if (options.length && !options.includes(utawakuSize.value))
+    utawakuSize.value = options.includes(16) ? 16 : options[options.length - 1]
+})
+const canStartUtawaku = computed(
+  () => !utawakuLoading.value && utawakuSizeOptions.value.includes(utawakuSize.value),
+)
+
+function beginUtawaku() {
+  const bracket = utawakuData.value
+  if (!canStartUtawaku.value || !bracket) return
+  const takes = utawakuTakes.value
+  const songs =
+    utawakuDraw.value === 'recent'
+      ? takes.slice(0, utawakuSize.value)
+      : drawSongs(takes, utawakuSize.value, 'random')
+  run.value = start(
+    `${songName(bracket)} 우타와꾸 · ${songs.length}명`,
+    songs,
+    Math.random,
+    'artists',
+    Date.now(),
+    'utawaku',
+  )
+}
+
 function begin() {
+  if (isUtawaku.value) return beginUtawaku()
   if (!canStart.value || !pool.value) return
   // Random mixes cap each artist so one prolific singer cannot fill the bracket.
   const cap = mode.value === 'random' ? Math.max(2, Math.ceil(size.value / 8)) : undefined
@@ -261,7 +372,7 @@ function begin() {
     Math.random,
     mode.value,
     Date.now(),
-    songKind.value,
+    poolKind.value!,
   )
 }
 const pair = computed(() => (run.value ? currentPair(run.value) : null))
@@ -291,7 +402,8 @@ const submitting = ref(false)
 const submitError = ref('')
 async function send() {
   const state = run.value
-  if (!state || !isFinished(state) || submitting.value) return
+  // Utawaku runs stay in the browser: stream videos hold many songs, so video-keyed stats do not fit.
+  if (!state || !isFinished(state) || submitting.value || state.songKind === 'utawaku') return
   submitting.value = true
   submitError.value = ''
   try {
@@ -302,8 +414,13 @@ async function send() {
     } else {
       const winner = ranking(state)!.winner.videoId
       winnerStat.value =
-        (await worldcupStats({ songKind: state.songKind, videoIds: [winner], limit: 1 }))
-          .items[0] ?? null
+        (
+          await worldcupStats({
+            songKind: state.songKind as PoolKind,
+            videoIds: [winner],
+            limit: 1,
+          })
+        ).items[0] ?? null
     }
   } catch (e) {
     submitError.value = e instanceof Error ? e.message : '결과를 저장하지 못했어요.'
@@ -328,7 +445,18 @@ function embedUrl(song: WorldcupSong) {
     rel: '0',
     origin: window.location.origin,
   })
+  if (song.start != null) params.set('start', String(song.start))
+  if (song.end != null) params.set('end', String(song.end))
   return `https://www.youtube.com/embed/${song.videoId}?${params}`
+}
+function watchUrl(song: WorldcupSong) {
+  return `https://www.youtube.com/watch?v=${song.videoId}${song.start ? `&t=${song.start}s` : ''}`
+}
+function sizeLabel(size: number) {
+  return size === utawakuTakes.value.length ? `전체 ${size}명` : `${size}강`
+}
+function byline(song: WorldcupSong) {
+  return song.subtitle ?? song.artist
 }
 function views(song: WorldcupSong) {
   return song.viewCount == null ? '' : `조회수 ${formatSubscribers(song.viewCount)}회`
@@ -362,7 +490,11 @@ function views(song: WorldcupSong) {
       </TabsContent>
       <TabsContent value="play">
         <section v-if="!run" class="worldcup-setup" aria-label="월드컵 설정">
-          <p class="worldcup-intro">
+          <p v-if="isUtawaku" class="worldcup-intro">
+            한 곡을 고르면 그 곡을 우타와꾸에서 부른 사람들이 겨뤄요. 사람마다 가장 최근에 부른
+            방송을 틀어 주니 둘씩 듣고 더 좋은 쪽을 골라 보세요. 진행 상황은 이 브라우저에 저장돼요.
+          </p>
+          <p v-else class="worldcup-intro">
             {{ poolNoun }} 중에서 두 곡씩 듣고 더 좋은 곡을 골라 보세요. 진행 상황은 이 브라우저에
             저장돼요.
           </p>
@@ -381,149 +513,270 @@ function views(song: WorldcupSong) {
                 </ToggleGroupItem>
               </ToggleGroup>
             </Field>
-            <Field v-if="songKind === 'original'">
-              <FieldLabel>영상 범위</FieldLabel>
-              <ToggleGroup
-                type="single"
-                variant="outline"
-                :model-value="mvOnly ? 'mv' : 'all'"
-                aria-label="영상 범위"
-                @update:model-value="(value) => value && (mvOnly = value === 'mv')"
-              >
-                <ToggleGroupItem
-                  v-for="option in VIDEO_SCOPES"
-                  :key="option.value"
-                  :value="option.value"
-                >
-                  {{ option.label }}
-                </ToggleGroupItem>
-              </ToggleGroup>
-              <p class="worldcup-hint">
-                MV만 고르면 아티스트 공식 채널 영상만 쓰고, 음원(Topic) 영상은 빼요.
-              </p>
-            </Field>
-            <Field>
-              <FieldLabel>후보 범위</FieldLabel>
-              <ToggleGroup
-                type="single"
-                variant="outline"
-                :model-value="mode"
-                aria-label="후보 범위"
-                @update:model-value="(value) => value && (mode = value as WorldcupMode)"
-              >
-                <ToggleGroupItem v-for="option in MODES" :key="option.value" :value="option.value">
-                  {{ option.label }}
-                </ToggleGroupItem>
-              </ToggleGroup>
-            </Field>
-
-            <ResourceState
-              v-if="mode !== 'random'"
-              :loading="artistsLoading || summaryLoading"
-              :error="artistsError || summaryError"
-              :empty="mode === 'agency' ? !eligibleAgencies.length : !pickableArtists.length"
-              :title="
-                mode === 'agency'
-                  ? '월드컵을 열 수 있는 소속사가 없어요'
-                  : `${poolNoun}을 가진 아티스트가 없어요`
-              "
-              :description="
-                mode === 'agency' ? `${poolNoun}이 있는 소속사만 보여요.` : ''
-              "
-              @retry="artistsError ? reloadArtists() : reloadSummary()"
-            >
-              <Field v-if="mode === 'agency'">
-                <FieldLabel for="worldcup-agency">소속사</FieldLabel>
-                <Select v-model="agencyNames" multiple>
-                  <SelectTrigger id="worldcup-agency" class="worldcup-select" aria-label="소속사">
-                    <SelectValue>
-                      {{ agencyNames.length > 1 ? `소속사 ${agencyNames.length}곳 선택` : agencyNames[0] || '소속사 선택' }}
-                    </SelectValue>
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectGroup>
-                      <SelectItem
-                        v-for="option in eligibleAgencies"
-                        :key="option.name"
-                        :value="option.name"
-                      >
-                        {{ option.name }} · {{ option.count.toLocaleString('ko-KR') }}곡
-                      </SelectItem>
-                    </SelectGroup>
-                  </SelectContent>
-                </Select>
-                <p class="worldcup-hint">
-                  소속사를 여러 곳 고를 수 있어요. 합쳐서 {{ MIN_POOL }}곡 이상이면 시작할 수 있어요.
-                </p>
-              </Field>
-              <Field v-else>
-                <FieldLabel for="worldcup-artists">아티스트</FieldLabel>
-                <Select v-model="artistIds" multiple>
-                  <SelectTrigger
-                    id="worldcup-artists"
-                    class="worldcup-select"
-                    aria-label="아티스트"
+            <template v-if="isUtawaku">
+              <Field>
+                <FieldLabel for="worldcup-utawaku-search">곡</FieldLabel>
+                <div class="worldcup-song-search">
+                  <InputGroup>
+                    <InputGroupAddon><Search /></InputGroupAddon>
+                    <InputGroupInput
+                      id="worldcup-utawaku-search"
+                      v-model="utawakuQuery"
+                      placeholder="곡 제목이나 원곡 가수로 찾기"
+                      autocomplete="off"
+                    />
+                  </InputGroup>
+                  <Button
+                    variant="outline"
+                    :disabled="!utawakuOptions?.length"
+                    @click="randomUtawakuSong"
                   >
-                    <SelectValue>
-                      {{
-                        artistIds.length ? `아티스트 ${artistIds.length}명 선택` : '아티스트 선택'
-                      }}
-                    </SelectValue>
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectGroup>
-                      <SelectItem
-                        v-for="artist in pickableArtists"
-                        :key="artist.id"
-                        :value="String(artist.id)"
+                    <Shuffle data-icon="inline-start" />
+                    무작위 곡
+                  </Button>
+                </div>
+                <ResourceState
+                  :loading="utawakuOptionsLoading"
+                  :error="utawakuOptionsError"
+                  :empty="!utawakuMatches.total"
+                  :title="utawakuQuery ? '찾는 곡이 없어요' : '여러 명이 부른 곡이 없어요'"
+                  description="두 명 이상이 우타와꾸에서 부른 곡만 보여요."
+                  @retry="reloadUtawakuOptions"
+                >
+                  <ul ref="utawakuList" class="worldcup-song-list" aria-label="곡 목록">
+                    <li v-for="option in utawakuMatches.items" :key="option.song_id">
+                      <button
+                        type="button"
+                        :class="[
+                          'worldcup-song-option',
+                          { active: option.song_id === utawakuSongId },
+                        ]"
+                        :aria-pressed="option.song_id === utawakuSongId"
+                        @click="utawakuSongId = option.song_id"
                       >
-                        {{ displayName(artist.name, artist.display_name) }} · {{ artist.count }}곡
-                      </SelectItem>
-                    </SelectGroup>
-                  </SelectContent>
-                </Select>
-                <p class="worldcup-hint">
-                  {{ poolNoun }}이 있는 아티스트만 보여요. 합쳐서 {{ MIN_POOL }}곡 이상이면 시작할
-                  수 있어요.
+                        <span class="worldcup-song-name">{{ songName(option) }}</span>
+                        <span class="worldcup-song-meta">
+                          <template v-if="option.original_artist">
+                            {{ option.original_artist }} ·
+                          </template>
+                          {{ option.singers }}명
+                        </span>
+                      </button>
+                    </li>
+                  </ul>
+                  <p class="worldcup-hint">
+                    {{ utawakuMatches.total.toLocaleString('ko-KR') }}곡 · 부른 사람이 많은
+                    순서예요. 목록을 스크롤하거나 검색해서 고르세요. 무작위 곡은
+                    {{ UTAWAKU_RANDOM_MIN }}명 이상이 부른 곡에서 골라요.
+                  </p>
+                </ResourceState>
+              </Field>
+              <Field>
+                <FieldLabel>규모</FieldLabel>
+                <ToggleGroup
+                  type="single"
+                  variant="outline"
+                  :model-value="String(utawakuSize)"
+                  aria-label="월드컵 규모"
+                  @update:model-value="(value) => value && (utawakuSize = Number(value))"
+                >
+                  <ToggleGroupItem
+                    v-for="option in utawakuSizeOptions"
+                    :key="option"
+                    :value="String(option)"
+                  >
+                    {{ sizeLabel(option) }}
+                  </ToggleGroupItem>
+                </ToggleGroup>
+                <p v-if="!utawakuSizeOptions.length" class="worldcup-hint">
+                  곡을 고르면 부른 사람 수에 맞춰 규모를 고를 수 있어요.
                 </p>
               </Field>
-            </ResourceState>
-
-            <Field>
-              <FieldLabel>규모</FieldLabel>
-              <ToggleGroup
-                type="single"
-                variant="outline"
-                :model-value="String(size)"
-                aria-label="월드컵 규모"
-                @update:model-value="(value) => value && (size = Number(value) as WorldcupSize)"
-              >
-                <ToggleGroupItem
-                  v-for="option in WORLDCUP_SIZES"
-                  :key="option"
-                  :value="String(option)"
-                  :disabled="!sizes.includes(option)"
+              <Field v-if="utawakuSize < utawakuTakes.length">
+                <FieldLabel>참가자 뽑기</FieldLabel>
+                <ToggleGroup
+                  type="single"
+                  variant="outline"
+                  :model-value="utawakuDraw"
+                  aria-label="참가자 뽑기"
+                  @update:model-value="
+                    (value) => value && (utawakuDraw = value as 'random' | 'recent')
+                  "
                 >
-                  {{ option }}강
-                </ToggleGroupItem>
-              </ToggleGroup>
-            </Field>
-            <Field>
-              <FieldLabel>후보 뽑기</FieldLabel>
-              <ToggleGroup
-                type="single"
-                variant="outline"
-                :model-value="draw"
-                aria-label="후보 뽑기"
-                @update:model-value="(value) => value && (draw = value as WorldcupDraw)"
+                  <ToggleGroupItem value="random">무작위</ToggleGroupItem>
+                  <ToggleGroupItem value="recent">최근에 부른 순</ToggleGroupItem>
+                </ToggleGroup>
+              </Field>
+            </template>
+            <template v-else>
+              <Field v-if="songKind === 'original'">
+                <FieldLabel>영상 범위</FieldLabel>
+                <ToggleGroup
+                  type="single"
+                  variant="outline"
+                  :model-value="mvOnly ? 'mv' : 'all'"
+                  aria-label="영상 범위"
+                  @update:model-value="(value) => value && (mvOnly = value === 'mv')"
+                >
+                  <ToggleGroupItem
+                    v-for="option in VIDEO_SCOPES"
+                    :key="option.value"
+                    :value="option.value"
+                  >
+                    {{ option.label }}
+                  </ToggleGroupItem>
+                </ToggleGroup>
+                <p class="worldcup-hint">
+                  MV만 고르면 아티스트 공식 채널 영상만 쓰고, 음원(Topic) 영상은 빼요.
+                </p>
+              </Field>
+              <Field>
+                <FieldLabel>후보 범위</FieldLabel>
+                <ToggleGroup
+                  type="single"
+                  variant="outline"
+                  :model-value="mode"
+                  aria-label="후보 범위"
+                  @update:model-value="(value) => value && (mode = value as WorldcupMode)"
+                >
+                  <ToggleGroupItem
+                    v-for="option in MODES"
+                    :key="option.value"
+                    :value="option.value"
+                  >
+                    {{ option.label }}
+                  </ToggleGroupItem>
+                </ToggleGroup>
+              </Field>
+
+              <ResourceState
+                v-if="mode !== 'random'"
+                :loading="artistsLoading || summaryLoading"
+                :error="artistsError || summaryError"
+                :empty="mode === 'agency' ? !eligibleAgencies.length : !pickableArtists.length"
+                :title="
+                  mode === 'agency'
+                    ? '월드컵을 열 수 있는 소속사가 없어요'
+                    : `${poolNoun}을 가진 아티스트가 없어요`
+                "
+                :description="mode === 'agency' ? `${poolNoun}이 있는 소속사만 보여요.` : ''"
+                @retry="artistsError ? reloadArtists() : reloadSummary()"
               >
-                <ToggleGroupItem value="random">무작위</ToggleGroupItem>
-                <ToggleGroupItem value="popular">조회수 상위</ToggleGroupItem>
-              </ToggleGroup>
-            </Field>
+                <Field v-if="mode === 'agency'">
+                  <FieldLabel for="worldcup-agency">소속사</FieldLabel>
+                  <Select v-model="agencyNames" multiple>
+                    <SelectTrigger id="worldcup-agency" class="worldcup-select" aria-label="소속사">
+                      <SelectValue>
+                        {{
+                          agencyNames.length > 1
+                            ? `소속사 ${agencyNames.length}곳 선택`
+                            : agencyNames[0] || '소속사 선택'
+                        }}
+                      </SelectValue>
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectGroup>
+                        <SelectItem
+                          v-for="option in eligibleAgencies"
+                          :key="option.name"
+                          :value="option.name"
+                        >
+                          {{ option.name }} · {{ option.count.toLocaleString('ko-KR') }}곡
+                        </SelectItem>
+                      </SelectGroup>
+                    </SelectContent>
+                  </Select>
+                  <p class="worldcup-hint">
+                    소속사를 여러 곳 고를 수 있어요. 합쳐서 {{ MIN_POOL }}곡 이상이면 시작할 수
+                    있어요.
+                  </p>
+                </Field>
+                <Field v-else>
+                  <FieldLabel for="worldcup-artists">아티스트</FieldLabel>
+                  <Select v-model="artistIds" multiple>
+                    <SelectTrigger
+                      id="worldcup-artists"
+                      class="worldcup-select"
+                      aria-label="아티스트"
+                    >
+                      <SelectValue>
+                        {{
+                          artistIds.length ? `아티스트 ${artistIds.length}명 선택` : '아티스트 선택'
+                        }}
+                      </SelectValue>
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectGroup>
+                        <SelectItem
+                          v-for="artist in pickableArtists"
+                          :key="artist.id"
+                          :value="String(artist.id)"
+                        >
+                          {{ displayName(artist.name, artist.display_name) }} · {{ artist.count }}곡
+                        </SelectItem>
+                      </SelectGroup>
+                    </SelectContent>
+                  </Select>
+                  <p class="worldcup-hint">
+                    {{ poolNoun }}이 있는 아티스트만 보여요. 합쳐서 {{ MIN_POOL }}곡 이상이면 시작할
+                    수 있어요.
+                  </p>
+                </Field>
+              </ResourceState>
+
+              <Field>
+                <FieldLabel>규모</FieldLabel>
+                <ToggleGroup
+                  type="single"
+                  variant="outline"
+                  :model-value="String(size)"
+                  aria-label="월드컵 규모"
+                  @update:model-value="(value) => value && (size = Number(value) as WorldcupSize)"
+                >
+                  <ToggleGroupItem
+                    v-for="option in WORLDCUP_SIZES"
+                    :key="option"
+                    :value="String(option)"
+                    :disabled="!sizes.includes(option)"
+                  >
+                    {{ option }}강
+                  </ToggleGroupItem>
+                </ToggleGroup>
+              </Field>
+              <Field>
+                <FieldLabel>후보 뽑기</FieldLabel>
+                <ToggleGroup
+                  type="single"
+                  variant="outline"
+                  :model-value="draw"
+                  aria-label="후보 뽑기"
+                  @update:model-value="(value) => value && (draw = value as WorldcupDraw)"
+                >
+                  <ToggleGroupItem value="random">무작위</ToggleGroupItem>
+                  <ToggleGroupItem value="popular">조회수 상위</ToggleGroupItem>
+                </ToggleGroup>
+              </Field>
+            </template>
           </FieldGroup>
 
-          <div class="worldcup-start">
+          <div v-if="isUtawaku" class="worldcup-start">
+            <p class="worldcup-pool" role="status" aria-live="polite">
+              <template v-if="utawakuSongId == null">곡을 골라 주세요.</template>
+              <template v-else-if="utawakuLoading">부른 사람들을 불러오는 중…</template>
+              <template v-else-if="utawakuError">
+                {{ utawakuError }}
+                <Button variant="link" size="sm" @click="reloadUtawaku">다시 시도</Button>
+              </template>
+              <template v-else-if="utawakuData">
+                {{ songName(utawakuData) }} · 부른 사람 {{ utawakuTakes.length }}명
+              </template>
+            </p>
+            <Button size="lg" :disabled="!canStartUtawaku" @click="begin">
+              <Trophy data-icon="inline-start" />
+              {{ sizeLabel(utawakuSize) }} 시작하기
+            </Button>
+          </div>
+          <div v-else class="worldcup-start">
             <p class="worldcup-pool" role="status" aria-live="polite">
               <template v-if="poolLoading">후보 곡을 불러오는 중…</template>
               <template v-else-if="poolError">
@@ -622,8 +875,24 @@ function views(song: WorldcupSong) {
                   </button>
                 </div>
                 <div class="worldcup-card-body">
-                  <h3 class="worldcup-title">{{ song.title }}</h3>
-                  <p class="worldcup-artist">{{ song.artist }}</p>
+                  <div class="worldcup-card-heading">
+                    <img
+                      v-if="song.avatarUrl"
+                      :src="song.avatarUrl"
+                      alt=""
+                      class="worldcup-avatar"
+                      width="40"
+                      height="40"
+                      loading="lazy"
+                    />
+                    <div>
+                      <h3 class="worldcup-title">{{ song.title }}</h3>
+                      <p v-if="byline(song)" class="worldcup-artist">{{ byline(song) }}</p>
+                    </div>
+                  </div>
+                  <p v-if="song.detail" class="worldcup-views" :title="song.detail">
+                    {{ song.detail }}
+                  </p>
                   <p v-if="views(song)" class="worldcup-views">{{ views(song) }}</p>
                 </div>
                 <Button
@@ -673,9 +942,15 @@ function views(song: WorldcupSong) {
                 우승
               </Badge>
               <h2 class="worldcup-title">{{ result.winner.title }}</h2>
-              <p class="worldcup-artist">{{ result.winner.artist }}</p>
+              <p v-if="byline(result.winner)" class="worldcup-artist">
+                {{ byline(result.winner) }}
+              </p>
+              <p v-if="result.winner.detail" class="worldcup-views">{{ result.winner.detail }}</p>
               <p v-if="views(result.winner)" class="worldcup-views">{{ views(result.winner) }}</p>
-              <p v-if="winnerStat" class="worldcup-winner-stats">
+              <p v-if="runIsUtawaku" class="worldcup-winner-stats">
+                우타와꾸 월드컵 결과는 랭킹에 집계하지 않고 이 브라우저에만 남아요.
+              </p>
+              <p v-else-if="winnerStat" class="worldcup-winner-stats">
                 전체 {{ winnerStat.appearances.toLocaleString('ko-KR') }}판 출전 · 우승
                 {{ winnerStat.championships.toLocaleString('ko-KR') }}회 ({{
                   percent(winnerStat.championship_rate)
@@ -691,11 +966,7 @@ function views(song: WorldcupSong) {
                 <Button variant="link" size="sm" @click="send">다시 시도</Button>
               </p>
               <Button as-child variant="outline" size="sm">
-                <a
-                  :href="`https://www.youtube.com/watch?v=${result.winner.videoId}`"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <a :href="watchUrl(result.winner)" target="_blank" rel="noopener noreferrer">
                   YouTube에서 보기
                   <ArrowUpRight data-icon="inline-end" />
                 </a>
@@ -707,21 +978,21 @@ function views(song: WorldcupSong) {
               <h3>준우승</h3>
               <p>
                 {{ result.runnerUp.title }}
-                <span>{{ result.runnerUp.artist }}</span>
+                <span>{{ byline(result.runnerUp) }}</span>
               </p>
             </div>
             <div v-if="result.semifinal.length">
               <h3>4강</h3>
               <p v-for="song in result.semifinal" :key="song.key">
                 {{ song.title }}
-                <span>{{ song.artist }}</span>
+                <span>{{ byline(song) }}</span>
               </p>
             </div>
             <div v-if="result.quarterfinal.length">
               <h3>8강</h3>
               <p v-for="song in result.quarterfinal" :key="song.key">
                 {{ song.title }}
-                <span>{{ song.artist }}</span>
+                <span>{{ byline(song) }}</span>
               </p>
             </div>
           </div>
@@ -730,7 +1001,7 @@ function views(song: WorldcupSong) {
               <RotateCcw data-icon="inline-start" />
               새 월드컵
             </Button>
-            <Button size="lg" variant="outline" @click="changeView('ranking')">
+            <Button v-if="!runIsUtawaku" size="lg" variant="outline" @click="changeView('ranking')">
               <ChartNoAxesColumnIncreasing data-icon="inline-start" />
               랭킹 보기
             </Button>

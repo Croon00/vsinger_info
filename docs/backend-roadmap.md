@@ -26,6 +26,7 @@
   - HONK THE HORN·NUROJUNK 멤버별 수집·일일 재대조 worker/API. [013](../specs/013-shared-member-catalog/tasks.md)
   - 홈 최근 곡·즐겨찾기 캐러셀(PC·모바일 화면 검수 포함). [011](../specs/011-home-recent-songs/tasks.md)
   - 곡 월드컵 공개 랭킹 및 8강: 2026-11-29 운영 DB에 migration 009를 적용하고 오리지널·커버 랭킹 조회를 확인했다. 첫 실제 8강 완료 판의 저장과 집계 반영을 확인한다. [8강 운영 적용 기록](records/backend/worldcup-eight-2026-11-29.md)
+  - 우타와꾸 곡 월드컵: 새 읽기 API(`/api/worldcup/utawaku/...`)를 포함한 백엔드를 먼저 배포한 뒤 웹을 배포하고 실제 재생·모바일 사용성을 확인한다. [2026-12-04 기록](records/backend/worldcup-utawaku-2026-12-04.md)
   - 월드컵 소속사 복수 선택: 새 백엔드에 반복 `agency_names` 필터를 먼저 반영한 뒤 웹을 배포한다. [복수 선택 검증](records/backend/worldcup-agencies-2026-11-26.md)
   - 퀴즈(취향 유형 테스트·누가 불렀게?): 로컬 검증만 완료. 추천 곡 태그 검수(019와 공동), 답하는 동안 플레이어를 가리는 방식의 YouTube 약관 확인 후 배포한다. 배포 환경에서 초반·중반·후반 듣기 구간의 실제 재생을 확인한다. [퀴즈](quiz.md)
   - 같이 맞추기(베타, 2026-12-01 로컬 검증, 같은 날 채팅 정답 방식으로 전환): 배포 후 운영 프록시를 거친 WebSocket·휴대폰 자동 재생 확인. 정답 자료(번역·독음) 전체 검수, 한국어 제목이 없는 커버·우타와꾸 곡의 정답 자료, 여러 API 인스턴스용 공유 저장소는 후속. 정답 편집(FR-015, 2026-12-02): 운영 DB에 migration 010 적용 완료. 배포 사이트에서 실제 편집·출제 반영 확인 남음. [020](../specs/020-quiz-rooms/tasks.md)
