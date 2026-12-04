@@ -16,6 +16,8 @@
 | `song_q` | 검색어 |
 | `song_artists`(반복) | 선택한 아티스트 |
 | `song_start`, `song_end` | 영상 등록 기간(커버·오리지널) |
+| `song_single` | `1`이면 한 명만 부른·커버한 곡(우타와꾸·커버) |
+| `song_style` | 히키가타리·아카펠라·수면 탭의 구분(`hikigatari`, `acapella`, `sleep`) |
 
 새로고침·정렬·검색·더보기에 같은 필터를 전달한다.
 
@@ -29,8 +31,9 @@
 
 | 파라미터 | 값 |
 | --- | --- |
-| `kind` | `utawaku`(기본), `cover`, `original` |
-| `order` | `high`(기본), `low`, `latest`, `name` |
+| `kind` | `utawaku`(기본), `cover`, `original`, `acoustic`(제목에 弾き語り·アカペラ가 있는 우타와꾸 방송, 방송 하나가 항목 하나) |
+| `style` | `acoustic` 전용. `all`(기본), `hikigatari`, `acapella`. 다른 종류에서 `all`이 아니면 422 |
+| `order` | `high`(기본), `low`, `latest`, `name`. 우타와꾸는 `artists_high`·`artists_low`(현재 범위의 부른 아티스트 수, 같으면 부른 횟수 많은 순)도 쓴다. 다른 종류에서 쓰면 422 |
 | `agency` | `all`(기본), `independent`, 소속사 원어명(1~200자) |
 | `q` | 최대 200자. 원어·한국어 곡명과 아티스트 원어·한국어·영문 이름 및 별칭 부분 검색 |
 | `offset`, `limit` | 0~100000, 1~100(기본 24) |
@@ -38,9 +41,10 @@
 | `start`, `end` | `YYYY-MM-DD`. 커버·오리지널의 영상 등록일 범위 |
 | `genres`, `moods` | 반복. 오리지널 전용([음악 분류](original-music-tags.md)) |
 | `published_only` | bool, 기본 false. 커버·오리지널 전용 |
+| `single_artist` | bool, 기본 false. 우타와꾸·커버 전용(오리지널은 422). 소속사·아티스트 필터와 관계없이 공개 카탈로그 아티스트 중 한 명만 부른 곡이다. 우타와꾸는 곡 키가 달라도 기본 제목(`base_title`: 전각·대소문자·제로폭 문자, 앞 물결표, 세트리스트 순번, 괄호·물결표 부제, ` - ` 꼬리, 끝의 `/ 원곡 가수`를 뺀 제목)이 같으면 같은 곡으로 보고 센 가창 아티스트 수(10분 캐시, 제목이 같은 다른 곡도 함께 센다), 커버는 영상 제목에서 맞춘 곡별 크레딧 아티스트 수(커버 탭 표시 조건 적용)가 1인 곡이다. 곡이 확인되지 않은 커버는 제외한다. [2026-12-04 기록](records/backend/song-single-artist-2026-12-04.md) |
 | `mv_only` | bool, 기본 false. 오리지널 전용 |
 
-- 검색어는 우타와꾸에서 부른 아티스트와 확인된 원곡 가수, 커버에서 공식 채널 소유 아티스트, 오리지널에서 등록된 가창 명의에 적용한다. 오리지널은 대체 곡명도 검색한다. 검색어에 맞는 곡을 찾되 곡별 횟수는 소속사 범위 전체 집계다. SQL wildcard 문자는 리터럴로 처리한다.
+- 검색어는 우타와꾸에서 부른 아티스트와 확인된 원곡 가수, 커버에서 영상 제목과 공식 채널 소유 아티스트, 오리지널에서 등록된 가창 명의에 적용한다. 오리지널은 대체 곡명과, 카드에 표시하는 곡 제목 퀴즈 정답(한국어 번역·독음·한자 독음·별칭, 파일 정답과 수정 내역)으로도 찾는다(공백·기호를 뺀 2자 이상). 커버는 영상 제목에서 맞춘 곡(`song_title_ko`와 같은 메모리 매칭)의 원어·영문·한국어 곡명과 원곡 가수의 원어·한국어·영문 이름·별칭으로도 찾는다(공백·기호를 뺀 2자 이상, 매칭 결과는 프로세스 메모리 10분 캐시). [2026-12-04 기록](records/backend/cover-korean-search-2026-12-04.md) 검색어에 맞는 곡을 찾되 곡별 횟수는 소속사 범위 전체 집계다. SQL wildcard 문자는 리터럴로 처리한다.
 - `artist_ids`: 커버·오리지널은 소속사 범위 내 연결 명의 중 선택한 아티스트가 하나라도 있는 곡을 조회한다. 명의 전체를 먼저 집계한 뒤 선택 여부를 판정하므로 같은 소속사의 협업 아티스트 표기를 잃지 않으며, 같은 영상이 여러 선택에 해당해도 한 번만 표시한다. 우타와꾸는 선택한 아티스트들의 가창 기록을 먼저 제한한 뒤 곡별 부른 횟수·가창자 수·최근 날짜를 집계한다. 같은 듀엣 가창은 여러 명을 골라도 한 번만 센다. 선택하지 않으면 해당 소속사 전체다.
 - `start`, `end`: `published_at`의 한국 시간 날짜 기준이며 양 끝을 포함한다. 한쪽만 지정할 수 있다. 영상 등록일이 없는 항목은 날짜 필터가 있을 때 제외한다. 우타와꾸 세트리스트의 방송일 범위와 구분한다.
 - `published_only=true`: 유효한 YouTube 영상 ID(11자 영문·숫자·밑줄·하이픈)가 있고 `published_at <= CURRENT_TIMESTAMP`인 행만 고른다. 게시일 미확인·미래 게시일·영상 없는 음원은 제외한다. 최신순은 기존 `published_at DESC NULLS LAST, key`를 유지한다([011](../specs/011-home-recent-songs/spec.md)).
@@ -48,7 +52,11 @@
 - 모든 필터는 정렬·총 개수·페이지 계산 전에 적용한다.
 - 422: 잘못된 열거값·범위·bool, 역전된 날짜 범위, 우타와꾸에 영상 날짜나 `published_only` 지정, 오리지널 이외에 `genres`·`moods`·`mv_only` 지정.
 
-응답은 `Page[SongExploreRead]`(`items,total,offset,limit`)다. 항목은 `key,title,title_ko,artist_name,youtube_video_id,view_count,views_updated_at,performance_count,artist_count,archive_id,start_seconds,published_at`과 오리지널 태그 필드다. 오리지널 항목은 `lyrics_recording_id`(활성 `recording_lyrics`가 있는 묶음 내 최소 녹음 ID, 없으면 null)도 포함하며 가사 본문은 `GET /api/recordings/{id}/lyrics`로 조회한다(2026-11-26). 해당되지 않거나 확인되지 않은 수치는 null이다.
+응답은 `Page[SongExploreRead]`(`items,total,offset,limit`)다. 항목은 `key,title,title_ko,artist_name,youtube_video_id,view_count,views_updated_at,performance_count,artist_count,archive_id,start_seconds,published_at`과 오리지널 태그 필드다. 오리지널 항목은 `lyrics_recording_id`(활성 `recording_lyrics`가 있는 묶음 내 최소 녹음 ID, 없으면 null)도 포함하며 가사 본문은 `GET /api/recordings/{id}/lyrics`로 조회한다(2026-11-26). 해당되지 않거나 확인되지 않은 수치는 null이다. `artist_name_ko`는 커버·오리지널에서 가창 아티스트, 우타와꾸에서 원곡 아티스트의 한국어 이름이다. 우타와꾸는 현재 범위에서 부른 아티스트가 한 명이면 `singer_name`·`singer_name_ko`를 준다. 카드는 원어 곡명을 먼저, 한국어 곡명(`title_ko`)을 그 아래에 표시한다(2026-12-04).
+
+### GET /api/explore/cover-siblings
+
+`key=cover:<id>`. 커버 영상 제목에서 맞춘 곡(`song_title_ko`와 같은 메모리 매칭, 10분 캐시)이 같은 커버를 그 커버까지 포함해 조회수 높은 순 최대 100개 반환한다. 응답은 `song_id`, `song_title`, `song_title_ko`, `items`(`SongExploreRead`, `artist_name_ko` 포함). 곡을 맞추지 못하면 `song_id=null`, 빈 `items`. 곡 탐색 커버 탭은 오리지널과 같이 썸네일·제목을 누르면 목록 옆 패널(플레이어 + 가사 자리에 같은 곡 커버 목록)로 재생하고, 크게 보기/옆에 작게 보기로 모달과 오가며(모달도 오른쪽에 같은 목록), 목록에서 고른 커버는 처음부터 재생한다. 보조 키·가운데 클릭은 YouTube로 연다(2026-12-04, [기록](records/backend/cover-siblings-artist-sort-2026-12-04.md)).
 
 ### GET /api/explore/song-performers
 
@@ -201,3 +209,24 @@
 ## 이력
 
 날짜별 기능 추가·검증·실데이터 수치는 [곡 탐색 이력](records/backend/song-exploration-history.md)을 따른다.
+
+## 히키가타리·아카펠라 방송 (2026-12-04)
+
+곡 탐색의 네 번째 탭(`kind=acoustic`, 화면 이름 `히키가타리·아카펠라·수면`)은 방송 제목에 弾き語り(`HIKIGATARI_PATTERN`: 弾き語り·弾語り·ひきがたり·hikigatari), アカペラ(`ACAPELLA_PATTERN`: アカペラ·a cappella·acappella·acapella)나 수면 도입 표현(`SLEEP_PATTERN`: 睡眠·安眠·寝落ち·寝かしつけ·子守歌/唄·眠れ·眠りたい·眠るまで·眠くなるまで·眠たくなるまで·おやすみ前, 같은 날 추가)이 있는 공개 우타와꾸 방송을 방송 단위로 보여 준다. 제목에 적지 않은 방송은 빠지고, 일부만 그렇게 부른 방송도 통째로 포함된다.
+
+- 항목: `key=live:<archive_id>`, `title`(방송 제목), `artist_name`(방송의 공개 카탈로그 아티스트, 소속사 범위), `performance_count`(세트리스트 곡 수), `published_at`(방송일, 없으면 영상 게시일), `archive_id`, `hikigatari`, `acapella`, `sleep`. `style=hikigatari|acapella|sleep`으로 하나만 고른다. 수면 도입은 "眠い" 같은 잡담이나 おやすみ가 든 곡 제목을 피하려고 맨 `眠`·`おやすみ`는 넣지 않았다.
+- 필터: 소속사·아티스트·방송 기간(`start`,`end`)·검색(방송 제목, 아티스트 이름·별칭, 세트리스트 원문 곡명·원곡자·곡 마스터 제목). `single_artist`·`published_only`·`artists_*` 정렬은 422.
+- 정렬: `high`/`low` 곡 수, `latest` 방송일, `name` 방송 제목. 화면 기본값은 `latest`(최근 방송 순)이고, 이 탭으로 들어오거나 나갈 때 고른 정렬(URL `song_order`)은 이어지지 않는다(API 기본값은 다른 탭과 같은 `high`).
+- 화면: 다른 탭과 같은 카드/목록. 썸네일·제목은 목록 옆 패널(플레이어 + 세트리스트, `LiveSetlistPanel`)에서 재생하고 세트리스트 곡을 누르면 그 시작 시각부터 재생한다. 크게 보기/옆에 작게 보기, 방송 페이지(`/lives/:id`) 링크. 연속 재생·즐겨찾기는 없다. [기록](records/backend/acoustic-streams-2026-12-04.md)
+
+
+## 우타와꾸 곡 카드 이미지 (2026-12-04)
+
+`kind=utawaku` 항목에 `image_url`·`image_source`를 붙인다(페이지 항목만 조회, `catalog_read.with_artwork`).
+
+1. `mv`: 곡 마스터와 연결된 녹음의 공식 MV(`recordings.official_video_id`, 공개 영상) 썸네일.
+2. `album`: 같은 녹음이 실린 앨범의 Spotify 커버(`albums.cover_image_url`).
+
+둘 다 없으면 null이고 카드는 기존 음표 배경을 보여 준다.
+
+MV·앨범은 녹음·앨범 아티스트가 곡의 원곡 아티스트(`song_artists`)일 때만 쓴다(VTuber 커버 앨범 제외). 곡 마스터와 연결되지 않은 원문 곡(`raw:`)은 이미지가 없다. 이미지를 새로 수집·저장하지 않으며 카드 이미지는 표시 전용이다. [기록](records/backend/utawaku-artwork-2026-12-04.md)

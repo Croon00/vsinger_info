@@ -1,7 +1,7 @@
 """Canonical unified-DB read API mounted at ``/api``."""
 from datetime import date
 from typing import Literal
-from app.schemas.song_explore import SongExploreRead, SongPerformerRead
+from app.schemas.song_explore import CoverSiblingsRead, SongExploreRead, SongPerformerRead
 from app.schemas.music_tags import GenreTag, MoodTag, MusicTagOptions
 from app.services.music_tags import MusicTagCatalogUnavailable, options as music_tag_options
 from typing import Annotated
@@ -29,32 +29,48 @@ Limit = Annotated[int, Query(ge=1,le=100)]
 
 @router.get('/explore/songs', response_model=Page[SongExploreRead])
 def explore_songs(service:Catalog,response:Response,
-                  kind:Literal['utawaku','cover','original']='utawaku',
+                  kind:Literal['utawaku','cover','original','acoustic']='utawaku',
+                  style:Literal['all','hikigatari','acapella','sleep']='all',
                   agency:Annotated[str,Query(min_length=1,max_length=200)]='all',
                   agency_names:Annotated[list[Annotated[str,Field(min_length=1,max_length=200)]]|None,Query(max_length=100)]=None,
                   q:Annotated[str,Query(max_length=200)]='',
-                  order:Literal['high','low','name','latest']='high',offset:Offset=0,limit:Limit=24,
+                  order:Literal['high','low','name','latest','artists_high','artists_low']='high',offset:Offset=0,limit:Limit=24,
                   artist_ids:Annotated[list[Annotated[int,Field(ge=1)]]|None,Query(max_length=100)]=None,
                   genres:Annotated[list[GenreTag]|None,Query(max_length=16)]=None,
                   moods:Annotated[list[MoodTag]|None,Query(max_length=10)]=None,
-                  start:date|None=None,end:date|None=None,published_only:bool=False,mv_only:bool=False):
+                  start:date|None=None,end:date|None=None,published_only:bool=False,mv_only:bool=False,
+                  single_artist:bool=False):
     if start and end and start>end:
         raise HTTPException(422,'시작일은 종료일보다 늦을 수 없습니다.')
     if kind != 'original' and (genres or moods):
         raise HTTPException(422,'장르·분위기 필터는 오리지널 곡에서 사용합니다.')
     if kind=='utawaku' and (start or end):
         raise HTTPException(422,'영상 등록일 범위는 커버·오리지널 탐색에서 사용합니다.')
+    if style != 'all' and kind != 'acoustic':
+        raise HTTPException(422,'히키가타리·아카펠라·수면 도입 구분은 해당 방송 목록에서 사용합니다.')
+    if kind=='acoustic' and (published_only or single_artist):
+        raise HTTPException(422,'히키가타리·아카펠라·수면 도입 방송 목록에서 쓰지 않는 필터입니다.')
     if kind=='utawaku' and published_only:
         raise HTTPException(422,'게시된 영상 필터는 커버·오리지널 탐색에서 사용합니다.')
     if agency_names and agency != 'all':
         raise HTTPException(422,'복수 소속사와 단일 소속사 필터는 함께 사용할 수 없습니다.')
     if mv_only and kind != 'original':
         raise HTTPException(422,'MV 필터는 오리지널 곡에서 사용합니다.')
+    if order.startswith('artists_') and kind != 'utawaku':
+        raise HTTPException(422,'부른 아티스트 수 정렬은 우타와꾸 곡에서 사용합니다.')
+    if single_artist and kind == 'original':
+        raise HTTPException(422,'한 명만 부른 곡 필터는 우타와꾸·커버 곡에서 사용합니다.')
     try:
-        result = service.explore_songs(kind=kind,agency=agency,agency_names=sorted(set(agency_names or [])),q=q.strip(),order=order,offset=offset,limit=limit,artist_ids=sorted(set(artist_ids or [])),start=start,end=end,genres=sorted(set(genres or [])),moods=sorted(set(moods or [])),published_only=published_only,mv_only=mv_only)
+        result = service.explore_songs(kind=kind,agency=agency,agency_names=sorted(set(agency_names or [])),q=q.strip(),order=order,offset=offset,limit=limit,artist_ids=sorted(set(artist_ids or [])),start=start,end=end,genres=sorted(set(genres or [])),moods=sorted(set(moods or [])),published_only=published_only,mv_only=mv_only,single_artist=single_artist,style=style)
     except MusicTagCatalogUnavailable:
         raise HTTPException(503, '음악 분류 자료를 사용할 수 없습니다. 장르·분위기 필터를 해제하거나 잠시 후 다시 시도하세요.') from None
     return finish(response,service,result)
+
+@router.get('/explore/cover-siblings', response_model=CoverSiblingsRead)
+def cover_siblings(service: Catalog, response: Response,
+                   key: Annotated[str, Query(pattern=r'^cover:[1-9][0-9]{0,17}$')]):
+    """Covers of the same song as ``key`` (titles matched in memory), for the cover player's side list."""
+    return finish(response, service, service.cover_siblings(key))
 
 @router.get('/explore/music-tags', response_model=MusicTagOptions)
 def music_tags(response: Response):

@@ -20,6 +20,7 @@
   - 단일 채널 owner의 새 가창 자동 연결 worker. [005](../specs/005-catalog-registration/tasks.md) T005
   - 디스코그래피 YouTube 링크 조회·웹 버튼. [006](../specs/006-discography-links/tasks.md) T005
   - 라이브·통계 아티스트 범위 SQL 최적화. [009](../specs/009-song-exploration/tasks.md) T003
+  - 커버 한국어 곡명·원곡 가수 검색과 한 명만 부른 곡 필터: PostgreSQL fixture 테스트를 PostgreSQL이 있는 환경에서 실행하고 배포 후 첫 검색 지연(캐시 생성 약 5초)을 확인한다. [2026-12-04 기록](records/backend/cover-korean-search-2026-12-04.md)
   - 오리지널 장르·분위기 필터. [010](../specs/010-original-music-tags/tasks.md) T004
   - 세트리스트 규칙 `setlist-rules-2`(모델 호출 없는 번호 타임스탬프 등). 장기 worker 적용 후 신규 수집 확인. [008](../specs/008-setlist-quality/tasks.md)
   - YouTube 오리지널 일일 수집: poll·collect worker 모두 새 코드 적용 후 일일 수집·실제 조회 검증. [012](../specs/012-youtube-original-daily/tasks.md), [계약](youtube-original-collection.md)

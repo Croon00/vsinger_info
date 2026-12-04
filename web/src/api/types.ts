@@ -96,7 +96,8 @@ export interface Page<T> {
   offset: number
   limit: number
 }
-export type SongKind = 'utawaku' | 'cover' | 'original'
+/** `acoustic`: utawaku streams titled 弾き語り/アカペラ, one entry per stream. */
+export type SongKind = 'utawaku' | 'cover' | 'original' | 'acoustic'
 export interface MusicTagOptions {
   genres: { value: string; label: string }[]
   moods: { value: string; label: string }[]
@@ -124,10 +125,27 @@ export interface ExploredSong {
   /** Originals: title quiz translation and Korean reading (unreviewed file data or edits). */
   title_translation_ko?: string | null
   title_reading_ko?: string | null
-  /** Covers and originals: singers' Korean names (original name where none), null when none */
+  /** Covers and originals: singers' Korean names; utawaku: original artists' (original name where none) */
   artist_name_ko?: string | null
+  /** Acoustic streams: the title says 弾き語り / アカペラ */
+  hikigatari?: boolean | null
+  acapella?: boolean | null
+  sleep?: boolean | null
+  /** Utawaku: original MV thumbnail, else album cover; null keeps the music-note placeholder. */
+  image_url?: string | null
+  image_source?: 'mv' | 'album' | null
+  /** Utawaku: the one artist who sang it in the current scope */
+  singer_name?: string | null
+  singer_name_ko?: string | null
   /** Covers: Korean title of the song matched from the video title */
   song_title_ko?: string | null
+}
+export interface CoverSiblings {
+  /** Song matched from the cover's video title; null (and no items) when none matched */
+  song_id: number | null
+  song_title: string | null
+  song_title_ko: string | null
+  items: ExploredSong[]
 }
 export interface Statistics extends ReturnType<
   typeof import('@/lib/artist-statistics').artistStatistics

@@ -1,5 +1,6 @@
 import type {
   CoverOrder,
+  CoverSiblings,
   Album,
   ExploredSong,
   MusicTagOptions,
@@ -234,6 +235,9 @@ export const backendApi = {
   },
   musicTags: (signal?: AbortSignal) =>
     cachedRead<MusicTagOptions>('/api/explore/music-tags', signal),
+  /** Covers of the same song as a cover key (`cover:<id>`), most viewed first. */
+  coverSiblings: (key: string, signal?: AbortSignal) =>
+    cachedRead<CoverSiblings>(`/api/explore/cover-siblings?key=${encodeURIComponent(key)}`, signal),
   songPage(
     kind: SongKind,
     agency: string,
@@ -249,6 +253,10 @@ export const backendApi = {
       publishedOnly?: boolean
       agencyNames?: string[]
       mvOnly?: boolean
+      /** Utawaku/cover: songs only one catalog artist has sung or covered. */
+      singleArtist?: boolean
+      /** Acoustic streams: every kind, or only 弾き語り / アカペラ / sleep-inducing. */
+      style?: 'all' | 'hikigatari' | 'acapella' | 'sleep'
     } = {},
   ): Promise<Page<ExploredSong>> {
     const params = new URLSearchParams({
@@ -263,6 +271,10 @@ export const backendApi = {
     for (const name of videoOptions.agencyNames ?? []) params.append('agency_names', name)
     if (videoOptions.publishedOnly) params.set('published_only', 'true')
     if (kind === 'original' && videoOptions.mvOnly) params.set('mv_only', 'true')
+    if ((kind === 'utawaku' || kind === 'cover') && videoOptions.singleArtist)
+      params.set('single_artist', 'true')
+    if (kind === 'acoustic' && videoOptions.style && videoOptions.style !== 'all')
+      params.set('style', videoOptions.style)
     if (period.start) params.set('start', period.start)
     if (period.end) params.set('end', period.end)
     if (kind === 'original') {

@@ -9,6 +9,11 @@ from app.repositories.youtube_video_format import SHORT_MARKER, SHORT_VISIBILITY
 # Title-only: streams that do not say so are missed, and a partly 弾き語り stream counts whole.
 # Fixed literal (no user input), also matched in Python for cover titles.
 HIKIGATARI_PATTERN = '弾き語り|弾語り|ひきがたり|hikigatari'
+# Same title-only rule for streams sung without accompaniment (アカペラ).
+ACAPELLA_PATTERN = 'アカペラ|a ?cappella|acappella|acapella'
+# Same title-only rule for sleep-inducing streams (睡眠導入, 安眠, 寝落ち, 眠れない夜に ...).
+# Bare 眠 / おやすみ are left out: "眠い" chat and songs titled おやすみ are not sleep streams.
+SLEEP_PATTERN = '睡眠|安眠|寝落ち|寝かしつけ|子守[歌唄]|眠れ|眠りたい|眠るまで|眠くなるまで|眠たくなるまで|おやすみ前'
 
 # Same visibility rules as the utawaku song tab (song_explore.explore kind='utawaku'),
 # limited to performances matched to a song master.

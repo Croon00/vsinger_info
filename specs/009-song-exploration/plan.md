@@ -26,7 +26,7 @@ AGENTS.md와 [프로젝트 원칙](../../.specify/memory/constitution.md)을 따
 
 ## 조사와 설계
 
-GET /api/explore/songs는 기본 24개 Page 응답이다. 가창자 조회와 /api/search는 같은 song_key·소속사·아티스트 범위를 사용한다. 조회수·Shorts는 명시적 갱신 도구로 확인한다. 라이브·통계 SQL은 archive ID 합집합으로 후보 범위를 먼저 제한한다.
+GET /api/explore/songs는 기본 24개 Page 응답이다. 가창자 조회와 /api/search는 같은 song_key·소속사·아티스트 범위를 사용한다. 조회수·Shorts는 명시적 갱신 도구로 확인한다. 라이브·통계 SQL은 archive ID 합집합으로 후보 범위를 먼저 제한한다. 커버 한국어 검색(FR-004)은 `app/services/catalog_read.py`의 `matching_cover_keys`가 커버 제목→곡 매칭과 곡 검색 문자열(`app/repositories/cover_song_search.py`)을 10분 캐시하고, 검색어에 맞는 곡의 커버 키를 `song_explore.explore(song_keys=...)`에 넘겨 SQL 검색 조건과 OR로 합친다. 오리지널 한국어 곡명 검색(FR-005)은 `matching_title_answer_recordings`가 `quiz_room_pool.title_answers()`에서 맞는 recording ID를 찾아 `explore(recording_ids=...)`로 넘기고, 표시와 같이 `recording_id`·`lyrics_recording_id`로 비교한다. 한 명만 부른 곡(FR-006)은 우타와꾸에서 `single_artist_utawaku_keys`가 범위 없이 곡 키별 가창자를 읽어(`song_explore.utawaku_key_singers`) `base_title`로 묶은 뒤 가창자 1명인 키를 `explore(only_keys=...)`로 넘기고, 커버에서 `single_artist_cover_keys`가 커버→곡 매칭 캐시와 크레딧 가수로 곡별 커버 아티스트 수를 세어 `explore(only_keys=...)`로 제한한다. 화면은 URL `song_single=1`로 보존한다.
 
 원본 계약과 근거는 다음 문서를 따른다.
 

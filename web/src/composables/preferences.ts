@@ -42,6 +42,7 @@ export const LIST_VIEW_SECTIONS = [
   'explore-utawaku',
   'explore-cover',
   'explore-original',
+  'explore-acoustic',
 ] as const
 export type ListViewSection = (typeof LIST_VIEW_SECTIONS)[number]
 const compactQuery = window.matchMedia('(max-width: 768px)')

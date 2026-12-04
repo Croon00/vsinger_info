@@ -25,6 +25,8 @@ import SongVideoDialog from '@/components/SongVideoDialog.vue'
 import ViewModeToggle from '@/components/ViewModeToggle.vue'
 import { listView } from '@/composables/preferences'
 import OriginalLyricsPanel from '@/components/OriginalLyricsPanel.vue'
+import CoverSiblingsPanel from '@/components/CoverSiblingsPanel.vue'
+import LiveSetlistPanel from '@/components/LiveSetlistPanel.vue'
 import PlaylistControls from '@/components/PlaylistControls.vue'
 import { usePlaylist } from '@/composables/usePlaylist'
 import StarButton from '@/components/StarButton.vue'
@@ -35,15 +37,19 @@ import BroadcastPeriodFilter from '@/components/BroadcastPeriodFilter.vue'
 const route = useRoute()
 const router = useRouter()
 const kind = computed<SongKind>(() =>
-  ['utawaku', 'cover', 'original'].includes(String(route.query.kind))
+  ['utawaku', 'cover', 'original', 'acoustic'].includes(String(route.query.kind))
     ? (route.query.kind as SongKind)
     : 'utawaku',
 )
 const agency = computed(() => String(route.query.song_agency ?? 'all'))
 const order = computed(() =>
-  ['high', 'low', 'latest', 'name'].includes(String(route.query.song_order))
+  ['high', 'low', 'latest', 'name'].includes(String(route.query.song_order)) ||
+  (kind.value === 'utawaku' &&
+    ['artists_high', 'artists_low'].includes(String(route.query.song_order)))
     ? String(route.query.song_order)
-    : 'high',
+    : kind.value === 'acoustic'
+      ? 'latest'
+      : 'high',
 )
 const query = ref(String(route.query.song_q ?? ''))
 const period = computed(() =>
@@ -66,6 +72,8 @@ function update(key: string, value: string | number) {
   const next = { ...route.query, [key]: value }
   if (key === 'song_agency' || key === 'kind') delete next.song_artists
   if (key === 'kind') {
+    // The stream tab sorts newest first by default; a sort picked there (or elsewhere) does not carry over.
+    if (value === 'acoustic' || kind.value === 'acoustic') delete next.song_order
     delete next.song_genres
     delete next.song_moods
   }
@@ -94,6 +102,32 @@ function selectedTags(key: string) {
       ),
     ),
   ].sort()
+}
+// Songs only one artist has sung (utawaku) or covered (cover), across every agency.
+const singleArtist = computed(
+  () => ['utawaku', 'cover'].includes(kind.value) && route.query.song_single === '1',
+)
+// 弾き語り/アカペラ/sleep-inducing streams: all of them, or one kind.
+const STREAM_STYLES = ['hikigatari', 'acapella', 'sleep'] as const
+type StreamStyle = (typeof STREAM_STYLES)[number]
+const isStreamStyle = (value: unknown): value is StreamStyle =>
+  STREAM_STYLES.includes(value as StreamStyle)
+const style = computed(() =>
+  kind.value === 'acoustic' && isStreamStyle(route.query.song_style)
+    ? route.query.song_style
+    : 'all',
+)
+function selectStyle(value: unknown) {
+  const next = { ...route.query }
+  if (isStreamStyle(value)) next.song_style = value
+  else delete next.song_style
+  router.replace({ query: next })
+}
+function selectSingleArtist(value: unknown) {
+  const next = { ...route.query }
+  if (value === 'single') next.song_single = '1'
+  else delete next.song_single
+  router.replace({ query: next })
 }
 const musicFilters = computed(() => ({
   genres: selectedTags('song_genres'),
@@ -176,10 +210,21 @@ const { data, loading, error, reload } = useResource(
       selectedArtists.value.map(Number),
       period.value,
       musicFilters.value,
+      { singleArtist: singleArtist.value, style: style.value },
     )
     return { page }
   },
-  [kind, agency, order, () => route.query.song_q, selectedArtists, period, musicFilters],
+  [
+    kind,
+    agency,
+    order,
+    () => route.query.song_q,
+    selectedArtists,
+    period,
+    musicFilters,
+    singleArtist,
+    style,
+  ],
 )
 watch(data, () => {
   moreController?.abort()
@@ -197,8 +242,9 @@ const agencies = computed(() =>
 const { editingSong, openEditor, closeEditor, onLyricsSaved, saveStatus, withLyrics } =
   useOriginalLyricsEditor()
 const songs = computed(() => [...(data.value?.page.items ?? []), ...extra.value].map(withLyrics))
-// Originals open docked beside the list (player + lyrics), like the artist page; the panel can
-// expand into the large player and come back, keeping the playback second. Covers use the dialog.
+// Originals and covers open docked beside the list (player + lyrics for originals, player + other
+// covers of the same song for covers), like the artist page; the panel can expand into the large
+// player and come back, keeping the playback second.
 const docked = shallowRef<ExploredSong | null>(null)
 const dockedStart = ref(0)
 const playingSong = shallowRef<ExploredSong | null>(null)
@@ -212,15 +258,13 @@ function dock(song: ExploredSong, event: MouseEvent) {
 }
 function openPlayer(song: ExploredSong, event: MouseEvent) {
   if (!videoUrl(song)) return
-  if (kind.value === 'original') return dock(song, event)
-  playerTrigger = event.currentTarget as HTMLElement
-  playingStart.value = 0
-  playingSong.value = song
+  dock(song, event)
 }
 const openLyrics = dock
-// A plain click on an original's thumbnail docks it; modified/middle clicks still open YouTube.
+// A plain click on an original's or cover's thumbnail docks it; modified/middle clicks still open
+// YouTube.
 function thumbClick(song: ExploredSong, event: MouseEvent) {
-  if (kind.value !== 'original' || event.button !== 0) return
+  if (kind.value === 'utawaku' || event.button !== 0) return
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
   event.preventDefault()
   dock(song, event)
@@ -236,7 +280,7 @@ function minimize(seconds: number) {
   playingSong.value = null
 }
 // Continuous playback (originals and covers) over the list as currently filtered and sorted:
-// originals continue in the docked panel or the large player, covers in the large player.
+// originals and covers continue in the docked panel or the large player.
 const playlist = usePlaylist(
   () => songs.value.filter((song) => videoUrl(song)),
   (song) => song.key,
@@ -261,7 +305,7 @@ const starredOnly = (song: ExploredSong) => isStarred(song.youtube_video_id)
 function startPlaylist(filter: ((song: ExploredSong) => boolean) | null = null) {
   const first = playlist.start(filter)
   if (!first) return
-  if (kind.value === 'original') {
+  if (kind.value !== 'utawaku') {
     playingSong.value = null
     dockedStart.value = 0
     docked.value = first
@@ -291,6 +335,16 @@ async function playNext() {
     docked.value = next
   }
 }
+// Another cover of the same song picked in the side list plays from the start where it was picked.
+function selectSibling(song: ExploredSong) {
+  if (playingSong.value) {
+    playingStart.value = 0
+    playingSong.value = song
+  } else {
+    dockedStart.value = 0
+    docked.value = song
+  }
+}
 function closeDocked() {
   docked.value = null
   playlist.stop()
@@ -303,7 +357,17 @@ function closePlayer() {
   })
 }
 watch(
-  [kind, agency, order, () => route.query.song_q, selectedArtists, period, musicFilters],
+  [
+    kind,
+    agency,
+    order,
+    () => route.query.song_q,
+    selectedArtists,
+    period,
+    musicFilters,
+    singleArtist,
+    style,
+  ],
   () => {
     playingSong.value = null
     docked.value = null
@@ -328,6 +392,7 @@ async function loadMore() {
       selectedArtists.value.map(Number),
       period.value,
       musicFilters.value,
+      { singleArtist: singleArtist.value, style: style.value },
     )
     if (!controller.signal.aborted && data.value === current) extra.value.push(...page.items)
   } catch (e) {
@@ -337,6 +402,8 @@ async function loadMore() {
     if (controller === moreController) moreLoading.value = false
   }
 }
+// Utawaku cards show the original's image when the song master has one, else the music-note placeholder.
+const artworkLabel = { mv: '원곡 MV', album: '원곡 앨범 커버' } as const
 function videoUrl(song: ExploredSong) {
   return /^[A-Za-z0-9_-]{11}$/.test(song.youtube_video_id ?? '')
     ? `https://www.youtube.com/watch?v=${song.youtube_video_id}`
@@ -346,10 +413,11 @@ function videoUrl(song: ExploredSong) {
 <template>
   <section aria-label="곡 탐색 목록">
     <Tabs :model-value="kind" @update:model-value="(value) => update('kind', value)">
-      <TabsList variant="line" class="mb-6 max-w-full">
+      <TabsList variant="line" class="mb-6 max-w-full justify-start overflow-x-auto">
         <TabsTrigger value="utawaku">우타와꾸 곡</TabsTrigger>
         <TabsTrigger value="cover">커버 곡</TabsTrigger>
         <TabsTrigger value="original">오리지널 곡</TabsTrigger>
+        <TabsTrigger value="acoustic">히키가타리·아카펠라·수면</TabsTrigger>
       </TabsList>
     </Tabs>
     <div class="explore-toolbar">
@@ -400,21 +468,75 @@ function videoUrl(song: ExploredSong) {
           <SelectContent>
             <SelectGroup>
               <SelectItem value="high">
-                {{ kind === 'utawaku' ? '부른 횟수 높은 순' : '조회수 높은 순' }}
+                {{
+                  kind === 'utawaku'
+                    ? '부른 횟수 높은 순'
+                    : kind === 'acoustic'
+                      ? '곡 많은 순'
+                      : '조회수 높은 순'
+                }}
               </SelectItem>
               <SelectItem value="low">
-                {{ kind === 'utawaku' ? '부른 횟수 낮은 순' : '조회수 낮은 순' }}
+                {{
+                  kind === 'utawaku'
+                    ? '부른 횟수 낮은 순'
+                    : kind === 'acoustic'
+                      ? '곡 적은 순'
+                      : '조회수 낮은 순'
+                }}
               </SelectItem>
               <SelectItem value="latest">
-                {{ kind === 'utawaku' ? '최근 부른 순' : '최신 영상 순' }}
+                {{
+                  kind === 'utawaku'
+                    ? '최근 부른 순'
+                    : kind === 'acoustic'
+                      ? '최근 방송 순'
+                      : '최신 영상 순'
+                }}
               </SelectItem>
-              <SelectItem value="name">곡 이름 순</SelectItem>
+              <template v-if="kind === 'utawaku'">
+                <SelectItem value="artists_high">부른 아티스트 수 많은 순</SelectItem>
+                <SelectItem value="artists_low">부른 아티스트 수 적은 순</SelectItem>
+              </template>
+              <SelectItem value="name">
+                {{ kind === 'acoustic' ? '방송 제목 순' : '곡 이름 순' }}
+              </SelectItem>
+            </SelectGroup>
+          </SelectContent>
+        </Select>
+        <Select
+          v-if="kind === 'utawaku' || kind === 'cover'"
+          :model-value="singleArtist ? 'single' : 'all'"
+          @update:model-value="selectSingleArtist"
+        >
+          <SelectTrigger class="explore-filter" aria-label="부른 아티스트 수 필터">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectGroup>
+              <SelectItem value="all">부른 아티스트 전체</SelectItem>
+              <SelectItem value="single">
+                {{ kind === 'utawaku' ? '한 명만 부른 곡' : '한 명만 커버한 곡' }}
+              </SelectItem>
+            </SelectGroup>
+          </SelectContent>
+        </Select>
+        <Select v-if="kind === 'acoustic'" :model-value="style" @update:model-value="selectStyle">
+          <SelectTrigger class="explore-filter" aria-label="히키가타리·아카펠라·수면 도입 구분">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectGroup>
+              <SelectItem value="all">방송 분류 전체</SelectItem>
+              <SelectItem value="hikigatari">히키가타리</SelectItem>
+              <SelectItem value="acapella">아카펠라</SelectItem>
+              <SelectItem value="sleep">수면 도입</SelectItem>
             </SelectGroup>
           </SelectContent>
         </Select>
         <BroadcastPeriodFilter
           v-if="kind !== 'utawaku'"
-          title="영상 등록 기간"
+          :title="kind === 'acoustic' ? '방송 기간' : '영상 등록 기간'"
           :start="period.start"
           :end="period.end"
           @apply="applyPeriod"
@@ -466,19 +588,32 @@ function videoUrl(song: ExploredSong) {
           <InputGroupInput
             v-model="query"
             aria-label="곡 또는 아티스트 이름"
-            placeholder="곡 또는 아티스트 이름으로 찾기"
+            :placeholder="
+              kind === 'acoustic'
+                ? '방송 제목, 아티스트, 부른 곡으로 찾기'
+                : '곡 또는 아티스트 이름으로 찾기'
+            "
           />
         </InputGroup>
       </form>
       <div class="result-count">
         <p aria-live="polite">
           {{ data?.page.total.toLocaleString('ko-KR') ?? '…'
-          }}{{ kind === 'cover' ? '개의 커버 영상' : '개의 곡' }} ·
-          {{ kind === 'utawaku' ? '수집된 세트리스트 기준' : 'YouTube 조회수 · 미확인은 마지막' }}
+          }}{{
+            kind === 'cover' ? '개의 커버 영상' : kind === 'acoustic' ? '개의 방송' : '개의 곡'
+          }}
+          ·
+          {{
+            kind === 'utawaku'
+              ? '수집된 세트리스트 기준'
+              : kind === 'acoustic'
+                ? '방송 제목 기준'
+                : 'YouTube 조회수 · 미확인은 마지막'
+          }}
         </p>
         <div class="result-count-tools">
           <PlaylistControls
-            v-if="kind !== 'utawaku'"
+            v-if="kind === 'cover' || kind === 'original'"
             v-model:mode="playlist.mode.value"
             :active="playlist.active.value"
             :disabled="!songs.some((song) => videoUrl(song))"
@@ -504,6 +639,18 @@ function videoUrl(song: ExploredSong) {
     </p>
     <p v-if="kind === 'cover'" class="mb-5 text-xs text-muted-foreground">
       Shorts 제외 · 짧은 영상은 일반 영상으로 확인된 뒤 표시됩니다.
+      <template v-if="singleArtist">
+        한 명만 커버한 곡은 영상 제목에서 곡이 확인된 커버 중 다른 아티스트의 커버가 없는 곡이에요.
+      </template>
+    </p>
+    <p v-if="kind === 'utawaku' && singleArtist" class="mb-5 text-xs text-muted-foreground">
+      소속사·아티스트 필터와 관계없이 우타와꾸에서 이 곡을 부른 아티스트가 한 명뿐인 곡이에요. 괄호
+      부제나 원곡 가수 표기만 다른 같은 제목은 함께 세요.
+    </p>
+    <p v-if="kind === 'acoustic'" class="mb-5 text-xs text-muted-foreground">
+      방송 제목에 弾き語り(히키가타리), アカペラ(아카펠라)나 睡眠導入·安眠·寝落ち 같은 수면 도입
+      표현이 들어간 우타와꾸예요. 제목에 적지 않은 방송은 빠지고, 일부만 그렇게 부른 방송도
+      포함돼요. 검색은 방송에서 부른 곡도 찾아요.
     </p>
     <p v-if="kind === 'original'" class="mb-5 text-xs text-muted-foreground">
       등록된 발매곡 기준이며, 커버 여부가 확인되지 않은 곡이 포함될 수 있어요. 장르·분위기는 공식
@@ -541,6 +688,19 @@ function videoUrl(song: ExploredSong) {
                   height="180"
                 />
               </a>
+              <div
+                v-else-if="song.image_url"
+                :class="['song-explore-thumb', `song-explore-art-${song.image_source}`]"
+                :title="artworkLabel[song.image_source ?? 'album']"
+              >
+                <img
+                  :src="song.image_url"
+                  :alt="artworkLabel[song.image_source ?? 'album']"
+                  loading="lazy"
+                  width="320"
+                  height="180"
+                />
+              </div>
               <div v-else class="song-explore-thumb song-explore-placeholder">
                 <Music2 aria-hidden="true" />
               </div>
@@ -550,17 +710,21 @@ function videoUrl(song: ExploredSong) {
                     v-if="kind !== 'utawaku' && videoUrl(song)"
                     type="button"
                     class="song-title-button"
-                    aria-haspopup="dialog"
                     @click="openPlayer(song, $event)"
                   >
-                    {{ song.title_ko || song.title }}
+                    {{ song.title }}
                   </button>
-                  <template v-else>{{ song.title_ko || song.title }}</template>
+                  <template v-else>{{ song.title }}</template>
                   <span v-if="titleGloss(song)" class="original-song-gloss">
                     {{ titleGloss(song) }}
                   </span>
                 </h3>
-                <p v-if="song.title_ko">{{ song.title }}</p>
+                <p v-if="song.title_ko && song.title_ko !== song.title">{{ song.title_ko }}</p>
+                <div v-if="kind === 'acoustic'" class="mt-1 flex flex-wrap gap-1.5">
+                  <Badge v-if="song.hikigatari" variant="secondary">히키가타리</Badge>
+                  <Badge v-if="song.acapella" variant="outline">아카펠라</Badge>
+                  <Badge v-if="song.sleep" variant="outline">수면 도입</Badge>
+                </div>
                 <p>
                   {{ song.artist_name || '아티스트 미확인' }}
                   <template v-if="song.artist_name_ko && song.artist_name_ko !== song.artist_name">
@@ -606,16 +770,27 @@ function videoUrl(song: ExploredSong) {
                   {{
                     kind === 'utawaku'
                       ? `${song.performance_count?.toLocaleString('ko-KR')}회`
-                      : song.view_count == null
-                        ? '—'
-                        : `${formatSubscribers(song.view_count)}회`
+                      : kind === 'acoustic'
+                        ? `${song.performance_count?.toLocaleString('ko-KR')}곡`
+                        : song.view_count == null
+                          ? '—'
+                          : `${formatSubscribers(song.view_count)}회`
                   }}
                 </strong>
                 <span>
-                  {{ kind === 'utawaku' ? `${song.artist_count}명의 아티스트` : 'YouTube 조회수' }}
+                  {{
+                    kind === 'utawaku'
+                      ? `${song.artist_count}명의 아티스트`
+                      : kind === 'acoustic'
+                        ? '세트리스트'
+                        : 'YouTube 조회수'
+                  }}
+                </span>
+                <span v-if="kind === 'utawaku' && song.singer_name" class="song-explore-singer">
+                  {{ displayName(song.singer_name, song.singer_name_ko) }}
                 </span>
                 <span v-if="kind !== 'utawaku' && song.published_at" :title="song.published_at">
-                  {{ formatDate(song.published_at) }} 등록
+                  {{ formatDate(song.published_at) }} {{ kind === 'acoustic' ? '방송' : '등록' }}
                 </span>
                 <div v-if="kind === 'original'" class="flex flex-wrap justify-end gap-1">
                   <Button
@@ -654,7 +829,14 @@ function videoUrl(song: ExploredSong) {
                 </RouterLink>
               </Button>
               <div v-else-if="videoUrl(song)" class="song-explore-foot">
-                <StarButton :video-id="song.youtube_video_id!" :title="song.title" />
+                <StarButton
+                  v-if="kind !== 'acoustic'"
+                  :video-id="song.youtube_video_id!"
+                  :title="song.title"
+                />
+                <Button v-else as-child variant="ghost" size="sm">
+                  <RouterLink :to="`/lives/${song.archive_id}`">방송 페이지</RouterLink>
+                </Button>
                 <Button as-child variant="ghost" size="icon-sm">
                   <a
                     :href="videoUrl(song)"
@@ -681,8 +863,26 @@ function videoUrl(song: ExploredSong) {
           <p v-if="moreError" role="alert" class="mt-3 text-sm text-destructive">{{ moreError }}</p>
         </ResourceState>
       </div>
+      <LiveSetlistPanel
+        v-if="docked && kind === 'acoustic'"
+        :key="docked.key"
+        :song="docked"
+        :start="dockedStart"
+        @close="closeDocked"
+        @expand="expand"
+      />
+      <CoverSiblingsPanel
+        v-else-if="docked && kind === 'cover'"
+        :key="docked.key"
+        :song="docked"
+        :start="dockedStart"
+        @close="closeDocked"
+        @ended="playNext"
+        @expand="expand"
+        @select="selectSibling"
+      />
       <OriginalLyricsPanel
-        v-if="docked"
+        v-else-if="docked"
         :key="docked.key"
         :song="withLyrics(docked)"
         :start="dockedStart"
@@ -694,8 +894,10 @@ function videoUrl(song: ExploredSong) {
     <SongVideoDialog
       :song="playingSong && withLyrics(playingSong)"
       :start="playingStart"
-      :minimizable="kind === 'original'"
+      :minimizable="kind !== 'utawaku'"
       :lyrics-open="kind === 'original'"
+      :cover-siblings="kind === 'cover'"
+      @select="selectSibling"
       @close="closePlayer"
       @minimize="minimize"
       @ended="playNext"

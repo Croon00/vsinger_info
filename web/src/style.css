@@ -563,6 +563,126 @@ button.original-song-thumb {
   overscroll-behavior: contain;
   padding: 4px 20px 8px;
 }
+/* Other covers of the same song beside the cover player; scrolls by itself like the lyrics. */
+.cover-siblings {
+  padding: 12px 12px 8px;
+}
+.cover-siblings-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 4px 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.cover-siblings-title span {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted-foreground);
+}
+.cover-sibling {
+  display: flex;
+  width: 100%;
+  gap: 10px;
+  padding: 6px;
+  border-radius: var(--radius);
+  text-align: left;
+}
+.cover-sibling:hover:not(:disabled) {
+  background: var(--accent);
+}
+.cover-sibling:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+.cover-sibling.active {
+  background: var(--accent);
+  box-shadow: inset 3px 0 0 var(--primary);
+}
+.cover-sibling img {
+  flex: none;
+  width: 112px;
+  height: 63px;
+  object-fit: cover;
+  border-radius: calc(var(--radius) - 2px);
+  background: var(--muted);
+}
+.cover-sibling-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11px;
+  color: var(--muted-foreground);
+}
+.cover-sibling-copy strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--foreground);
+}
+.cover-sibling-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Setlist of a 弾き語り/アカペラ stream beside its player; a song plays from its start. */
+.live-setlist {
+  padding: 12px 8px 8px;
+}
+.live-setlist-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted-foreground);
+}
+.live-setlist-link svg {
+  width: 14px;
+  height: 14px;
+}
+.live-setlist-item {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px;
+  border-radius: var(--radius);
+  text-align: left;
+}
+.live-setlist-item:hover {
+  background: var(--accent);
+}
+.live-setlist-item:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+.live-setlist-item.active {
+  background: var(--accent);
+  box-shadow: inset 3px 0 0 var(--primary);
+}
+.live-setlist-index,
+.live-setlist-time {
+  font-size: 11px;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+.live-setlist-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  font-size: 11px;
+  color: var(--muted-foreground);
+}
+.live-setlist-copy strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--foreground);
+}
 /* Narrow side columns: tighter lines so more of the song fits beside the video. */
 :is(.song-video-lyrics, .original-lyrics-panel-body) .lyric-line {
   margin-bottom: 10px;
@@ -600,6 +720,11 @@ button.original-song-thumb {
 .song-explore-metric span {
   font-size: 11px;
   color: var(--muted-foreground);
+}
+.song-explore-metric .song-explore-singer {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--foreground);
 }
 @media (max-width: 768px) {
   .song-explore-row {
@@ -5599,4 +5724,9 @@ div.result-count {
   .song-explore-row > .song-explore-foot {
     grid-column: 2 / -1;
   }
+}
+
+/* Utawaku card image: a square album cover sits whole on the muted 16:9 box. */
+.song-explore-thumb.song-explore-art-album img {
+  object-fit: contain;
 }

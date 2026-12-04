@@ -17,16 +17,24 @@ import {
 import { Button } from '@/components/ui/button'
 import LyricsLines from './LyricsLines.vue'
 import ResourceState from './ResourceState.vue'
+import CoverSiblingsList from './CoverSiblingsList.vue'
 
 // `minimizable` shows a button that hands the song (and its current second) back to a docked
-// player; `start` and `lyricsOpen` continue a song coming from there.
+// player; `start` and `lyricsOpen` continue a song coming from there. `coverSiblings` lists the
+// other covers of the same song beside the player; picking one emits `select`.
 const props = defineProps<{
   song: ExploredSong | null
   start?: number
   minimizable?: boolean
   lyricsOpen?: boolean
+  coverSiblings?: boolean
 }>()
-const emit = defineEmits<{ close: []; minimize: [seconds: number]; ended: [] }>()
+const emit = defineEmits<{
+  close: []
+  minimize: [seconds: number]
+  ended: []
+  select: [song: ExploredSong]
+}>()
 const player = useTemplateRef<HTMLIFrameElement>('player')
 const { time } = useEmbedTime(player, () => emit('ended'))
 const videoId = computed(() =>
@@ -56,6 +64,18 @@ watch(
   },
   { immediate: true },
 )
+const siblingKey = computed(() =>
+  props.coverSiblings && props.song?.key.startsWith('cover:') ? props.song.key : null,
+)
+const siblings = useResource(
+  (signal) =>
+    siblingKey.value ? api.coverSiblings(siblingKey.value, signal) : Promise.resolve(null),
+  [siblingKey],
+)
+// Shown once the song is known and someone else (or another take) covered it too.
+const showSiblings = computed(
+  () => !showLyrics.value && !!siblingKey.value && (siblings.data.value?.items.length ?? 0) > 1,
+)
 const lyrics = useResource(
   (signal) =>
     showLyrics.value && recordingId.value
@@ -77,7 +97,7 @@ const lyrics = useResource(
       :class="
         cn(
           'song-video-dialog gap-0 overflow-hidden p-0 sm:max-w-[min(94vw,1200px)]',
-          showLyrics && 'with-lyrics sm:max-w-[min(96vw,1600px)]',
+          (showLyrics || showSiblings) && 'with-lyrics sm:max-w-[min(96vw,1600px)]',
         )
       "
     >
@@ -111,6 +131,15 @@ const lyrics = useResource(
             referrerpolicy="strict-origin-when-cross-origin"
           />
         </div>
+        <section
+          v-if="showSiblings && siblings.data.value"
+          class="song-video-lyrics"
+          aria-label="같은 곡의 다른 커버"
+        >
+          <div class="song-video-lyrics-scroll">
+            <CoverSiblingsList :song-key="siblingKey!" @select="(item) => emit('select', item)" />
+          </div>
+        </section>
         <section v-if="showLyrics" class="song-video-lyrics" aria-label="가사">
           <div class="song-video-lyrics-scroll">
             <ResourceState

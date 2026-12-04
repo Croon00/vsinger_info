@@ -1,4 +1,5 @@
 from datetime import datetime
+from typing import Literal
 from pydantic import BaseModel, Field
 from app.schemas.music_tags import GenreTag, MoodTag, MusicTagSource
 
@@ -29,5 +30,20 @@ class SongExploreRead(BaseModel):
     lyrics_recording_id: int | None = Field(default=None, description='오리지널 곡: 가사가 등록된 녹음 ID. 없으면 null')
     title_translation_ko: str | None = Field(default=None, description='오리지널 곡: 같이 맞추기 정답의 제목 한국어 번역(검수 전 자료 또는 편집본)')
     title_reading_ko: str | None = Field(default=None, description='오리지널 곡: 같이 맞추기 정답의 제목 한글 독음')
-    artist_name_ko: str | None = Field(default=None, description='커버·오리지널: 가창 아티스트의 한국어 이름(없는 이름은 원어 그대로). 하나도 없으면 null')
+    artist_name_ko: str | None = Field(default=None, description='커버·오리지널: 가창 아티스트, 우타와꾸: 원곡 아티스트의 한국어 이름(없는 이름은 원어 그대로). 하나도 없으면 null')
+    hikigatari: bool | None = Field(default=None, description='acoustic: 방송 제목에 弾き語り가 있음')
+    acapella: bool | None = Field(default=None, description='acoustic: 방송 제목에 アカペラ가 있음')
+    image_url: str | None = Field(default=None, description='우타와꾸: 카드 이미지. 원곡 공식 MV 썸네일, 없으면 앨범 커버(Spotify). 둘 다 없으면 null')
+    image_source: Literal['mv', 'album'] | None = Field(default=None, description='우타와꾸: image_url의 출처')
+    sleep: bool | None = Field(default=None, description='acoustic: 방송 제목에 수면 도입 표현(睡眠·安眠·寝落ち 등)이 있음')
+    singer_name: str | None = Field(default=None, description='우타와꾸: 현재 범위에서 부른 아티스트가 한 명이면 그 아티스트의 원어 이름')
+    singer_name_ko: str | None = Field(default=None, description='우타와꾸: singer_name의 한국어 이름. 없으면 null')
     song_title_ko: str | None = Field(default=None, description='커버: 영상 제목에서 찾은 원곡의 한국어 제목(곡 마스터 title_ko). 찾지 못하면 null')
+
+
+class CoverSiblingsRead(BaseModel):
+    """Covers of the same song as one cover (matched from video titles in memory), most viewed first."""
+    song_id: int | None = Field(default=None, description='영상 제목에서 맞춘 곡 ID. 맞추지 못하면 null이고 items는 비어 있다')
+    song_title: str | None = None
+    song_title_ko: str | None = None
+    items: list[SongExploreRead] = Field(default_factory=list)

@@ -19,15 +19,72 @@ ORIGINAL_RECORDING_PARAMS = COVER_TITLE_PARAMS | RELEASED_COVER_PARAMS
 # auto-generated "- Topic" distribution audio, whose accounts are not owned by any artist.
 OFFICIAL_CHANNEL_VIDEO_SQL = """EXISTS(SELECT 1 FROM artist_external_accounts mv_owner
   WHERE mv_owner.account_id=v.source_account_id AND mv_owner.relationship='owner')"""
+UTAWAKU_KEY_SQL = """CASE WHEN s.id IS NOT NULL THEN 'song:'||s.id::text ELSE
+              'raw:'||md5(lower(btrim(p.raw_title))||'/'||lower(btrim(COALESCE(p.raw_artist,'')))) END"""
+UTAWAKU_FROM_SQL = """FROM performances p JOIN live_archives l ON l.id=p.archive_id
+          JOIN videos v ON v.id=l.video_id LEFT JOIN songs s ON s.id=p.song_id AND s.archived_at IS NULL
+          LEFT JOIN performance_artists pa ON pa.performance_id=p.id
+          JOIN artists a ON a.id=COALESCE(pa.artist_id,l.primary_artist_id)"""
+UTAWAKU_VISIBLE_SQL = """p.archived_at IS NULL AND l.archived_at IS NULL AND v.archived_at IS NULL
+            AND v.availability IN ('public','unlisted','unknown')"""
+
+
+def utawaku_key_singers(session):
+    """Every utawaku song key with its display title and the public catalog artists who sang it, regardless of
+    agency/artist filters (input to the service's single-artist filter)."""
+    from sqlalchemy import text
+    return session.execute(text(f"""SELECT {UTAWAKU_KEY_SQL} key,min(COALESCE(s.title_native,p.raw_title)) title,
+        array_agg(DISTINCT a.id) artists {UTAWAKU_FROM_SQL}
+      WHERE {UTAWAKU_VISIBLE_SQL} AND a.archived_at IS NULL AND a.show_in_catalog GROUP BY 1""")).all()
+
+
 AGENCY_SCOPE_SQL = """(:agency='all' OR (:agency='independent' AND g.id IS NULL) OR g.name_native=:agency)
   AND (cardinality(CAST(:agency_names AS text[]))=0 OR g.name_native=ANY(CAST(:agency_names AS text[])))"""
 
 
-def explore(session, *, kind, agency, q, order, offset, limit, repository=None, artist_ids=None, agency_names=None, start=None, end=None, genres=None, moods=None, music_tags=None, published_only=False, mv_only=False):
+def explore(session, *, kind, agency, q, order, offset, limit, repository=None, style='all', artist_ids=None, agency_names=None, start=None, end=None, genres=None, moods=None, music_tags=None, published_only=False, mv_only=False, song_keys=None, recording_ids=None, only_keys=None):
+    """``song_keys``: extra entry keys that match ``q`` through their matched song (cover tab).
+    ``recording_ids``: recordings whose Korean title answers match ``q`` (original tab).
+    ``only_keys``: restrict to these entry keys (single-artist songs, resolved by the service).
+    ``kind='acoustic'``: utawaku streams (one entry per stream, ``live:<archive id>``) whose title says
+    弾き語り, アカペラ or a sleep-inducing word (睡眠導入 ...); ``style`` keeps one of them
+    (hikigatari, acapella, sleep)."""
     repo = repository or CatalogReadRepository(session)
-    params = {'agency': agency, 'agency_names': agency_names or [], 'artists':artist_ids or [], 'start':start,'end':end,'query': '%' + q.replace('\\', '\\\\').replace('%', '\\%').replace('_', '\\_') + '%', 'short_marker': SHORT_MARKER, **COVER_TITLE_PARAMS, **RELEASED_COVER_PARAMS, **SHARED_PARAMS}
+    params = {'agency': agency, 'agency_names': agency_names or [], 'artists':artist_ids or [], 'start':start,'end':end,'song_keys': list(song_keys or []), 'only_keys': list(only_keys or []), 'recording_ids': list(recording_ids or []), 'query': '%' + q.replace('\\', '\\\\').replace('%', '\\%').replace('_', '\\_') + '%', 'short_marker': SHORT_MARKER, **COVER_TITLE_PARAMS, **RELEASED_COVER_PARAMS, **SHARED_PARAMS}
     scope = f"a.archived_at IS NULL AND a.show_in_catalog AND {AGENCY_SCOPE_SQL}"
-    if kind == 'utawaku':
+    if kind == 'acoustic':
+        from app.repositories.utawaku_recommend import ACAPELLA_PATTERN, HIKIGATARI_PATTERN, SLEEP_PATTERN
+        patterns = {'hikigatari': HIKIGATARI_PATTERN, 'acapella': ACAPELLA_PATTERN, 'sleep': SLEEP_PATTERN}
+        params.update(hiki=HIKIGATARI_PATTERN, acap=ACAPELLA_PATTERN, sleep=SLEEP_PATTERN,
+                      style_pattern=patterns.get(style, '|'.join(patterns.values())))
+        sql = f"""WITH streams AS MATERIALIZED (
+          SELECT l.id,l.primary_artist_id,v.platform_video_id,v.title,COALESCE(l.broadcast_at,v.published_at) published_at,
+            v.title ~* :hiki hikigatari,v.title ~* :acap acapella,v.title ~* :sleep sleep
+          FROM live_archives l JOIN videos v ON v.id=l.video_id
+          WHERE l.archived_at IS NULL AND v.archived_at IS NULL AND v.availability IN ('public','unlisted','unknown')
+            AND v.title ~* :style_pattern
+        ), credited AS (
+          SELECT s.id archive_id,a.id artist_id,a.name_native,
+            concat_ws(' ',a.name_native,a.name_ko,a.name_latin,
+              (SELECT string_agg(al.alias,' ') FROM artist_aliases al WHERE al.artist_id=a.id)) search
+          FROM streams s JOIN artists a ON a.id=s.primary_artist_id
+            OR EXISTS(SELECT 1 FROM archive_artists aa WHERE aa.archive_id=s.id AND aa.artist_id=a.id)
+          LEFT JOIN agencies g ON g.id=a.agency_id AND g.archived_at IS NULL
+          WHERE {scope}
+        ) SELECT 'live:'||s.id::text key,s.title,NULL::text title_ko,
+          string_agg(DISTINCT c.name_native,' · ' ORDER BY c.name_native) artist_name,
+          s.platform_video_id youtube_video_id,NULL::bigint view_count,NULL::timestamptz views_updated_at,
+          (SELECT count(*) FROM performances p WHERE p.archive_id=s.id AND p.archived_at IS NULL) performance_count,
+          NULL::bigint artist_count,s.id archive_id,NULL::integer start_seconds,s.published_at,
+          s.hikigatari,s.acapella,s.sleep,
+          concat_ws(' ',string_agg(DISTINCT c.search,' '),
+            (SELECT string_agg(concat_ws(' ',p.raw_title,p.raw_artist,so.title_native,so.title_ko),' ')
+             FROM performances p LEFT JOIN songs so ON so.id=p.song_id AND so.archived_at IS NULL
+             WHERE p.archive_id=s.id AND p.archived_at IS NULL)) search_text
+          FROM streams s JOIN credited c ON c.archive_id=s.id
+          GROUP BY s.id,s.title,s.platform_video_id,s.published_at,s.hikigatari,s.acapella,s.sleep
+          HAVING cardinality(CAST(:artists AS integer[]))=0 OR bool_or(c.artist_id=ANY(CAST(:artists AS integer[])))"""
+    elif kind == 'utawaku':
         sql = f"""WITH artist_search AS MATERIALIZED (
           SELECT a.id,concat_ws(' ',a.name_native,a.name_ko,a.name_latin,
             (SELECT string_agg(al.alias,' ') FROM artist_aliases al WHERE al.artist_id=a.id)) singer_search
@@ -35,24 +92,20 @@ def explore(session, *, kind, agency, q, order, offset, limit, repository=None, 
         ), eligible AS (
           SELECT p.id,s.id song_id,p.raw_title,p.raw_artist,p.start_seconds,p.archive_id,
             v.platform_video_id,COALESCE(l.broadcast_at,v.published_at) published_at,a.id artist_id,
-            CASE WHEN s.id IS NOT NULL THEN 'song:'||s.id::text ELSE
-              'raw:'||md5(lower(btrim(p.raw_title))||'/'||lower(btrim(COALESCE(p.raw_artist,'')))) END key,
+            {UTAWAKU_KEY_SQL} key,
             COALESCE(s.title_native,p.raw_title) title,s.title_ko,
             asearch.singer_search
-          FROM performances p JOIN live_archives l ON l.id=p.archive_id
-          JOIN videos v ON v.id=l.video_id LEFT JOIN songs s ON s.id=p.song_id AND s.archived_at IS NULL
-          LEFT JOIN performance_artists pa ON pa.performance_id=p.id
-          JOIN artists a ON a.id=COALESCE(pa.artist_id,l.primary_artist_id)
+          {UTAWAKU_FROM_SQL}
           JOIN artist_search asearch ON asearch.id=a.id
           LEFT JOIN agencies g ON g.id=a.agency_id AND g.archived_at IS NULL
-          WHERE p.archived_at IS NULL AND l.archived_at IS NULL AND v.archived_at IS NULL
-            AND v.availability IN ('public','unlisted','unknown') AND {scope}
+          WHERE {UTAWAKU_VISIBLE_SQL} AND {scope}
             AND (cardinality(CAST(:artists AS integer[]))=0 OR a.id=ANY(CAST(:artists AS integer[])))
         ) SELECT key,min(title) title,min(title_ko) title_ko,
           COALESCE((SELECT string_agg(ar.name_native,' · ' ORDER BY sa.position,sa.id)
             FROM song_artists sa JOIN artists ar ON ar.id=sa.artist_id AND ar.archived_at IS NULL
             WHERE sa.song_id=min(e.song_id)),min(raw_artist),'') artist_name,
           count(DISTINCT id) performance_count,count(DISTINCT artist_id) artist_count,
+          CASE WHEN count(DISTINCT artist_id)=1 THEN min(artist_id) END singer_id,
           (array_agg(archive_id ORDER BY published_at DESC NULLS LAST,id DESC))[1] archive_id,
           (array_agg(start_seconds ORDER BY published_at DESC NULLS LAST,id DESC))[1] start_seconds,
           NULL::text youtube_video_id,NULL::bigint view_count,NULL::timestamptz views_updated_at,
@@ -130,7 +183,14 @@ def explore(session, *, kind, agency, q, order, offset, limit, repository=None, 
                 AND tags.recording_title=entries.title AND tags.recording_artist=entries.artist_name)
           WHERE (cardinality(CAST(:genres AS text[]))=0 OR tags.genres && CAST(:genres AS text[]))
             AND (cardinality(CAST(:moods AS text[]))=0 OR tags.moods && CAST(:moods AS text[]))"""
-    sql = f"SELECT * FROM ({sql}) entries WHERE concat_ws(' ',title,title_ko,artist_name,search_text) ILIKE :query"
+    extra_match = ''
+    if kind == 'original':
+        extra_match = """ OR recording_id=ANY(CAST(:recording_ids AS integer[]))
+      OR lyrics_recording_id=ANY(CAST(:recording_ids AS integer[]))"""
+    sql = f"""SELECT * FROM ({sql}) entries WHERE (concat_ws(' ',title,title_ko,artist_name,search_text) ILIKE :query
+      OR key=ANY(CAST(:song_keys AS text[])){extra_match})"""
+    if only_keys is not None:
+        sql += " AND key=ANY(CAST(:only_keys AS text[]))"
     if kind == 'utawaku':
         sql += " AND NULLIF(btrim(artist_name),'') IS NOT NULL"
     else:
@@ -142,8 +202,11 @@ def explore(session, *, kind, agency, q, order, offset, limit, repository=None, 
         ordering = 'q.title,q.key'
     elif order == 'latest':
         ordering = 'q.published_at DESC NULLS LAST,q.key'
+    elif order in ('artists_high', 'artists_low'):
+        ordering = (f"q.artist_count {'ASC' if order == 'artists_low' else 'DESC'} NULLS LAST,"
+                    "q.performance_count DESC,q.title,q.key")
     else:
-        metric = 'performance_count' if kind == 'utawaku' else 'view_count'
+        metric = 'performance_count' if kind in ('utawaku', 'acoustic') else 'view_count'
         ordering = f"q.{metric} {'ASC' if order == 'low' else 'DESC'} NULLS LAST,q.title,q.key"
     return repo.page(sql, params, offset, limit, ordering)
 

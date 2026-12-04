@@ -64,6 +64,12 @@ export const api = isMock
       ...mockApi,
       musicTags: async () => ({ genres: [], moods: [] }),
       songPerformers: async (..._args: Parameters<typeof backendApi.songPerformers>) => [],
+      coverSiblings: async (..._args: Parameters<typeof backendApi.coverSiblings>) => ({
+        song_id: null,
+        song_title: null,
+        song_title_ko: null,
+        items: [],
+      }),
       searchPerformers: async (..._args: Parameters<typeof backendApi.searchPerformers>) => [],
       songPage: async (
         ...args: Parameters<typeof backendApi.songPage>

@@ -358,3 +358,277 @@ def test_released_covers_are_not_originals(store):
         from app.repositories.recording_lyrics import released_cover_entries
         excluded={e['title'] for e in released_cover_entries(session)}
         assert {'Covered elsewhere','Plain title','Title'} <= excluded and 'Own song' not in excluded
+
+
+def test_cover_search_finds_korean_song_title_and_original_artist_names(store, monkeypatch):
+    """Covers have no song_id: the matched song's Korean title and original artists also find the cover."""
+    import app.services.catalog_read as catalog_read_service
+    from app.services.catalog_read import CatalogRead
+    monkeypatch.setattr(catalog_read_service, '_title_index', None)
+    monkeypatch.setattr(catalog_read_service, '_cover_songs', None)
+    db, engine = store
+    artist, *_ = seed(db)
+    account = db.execute('SELECT account_id FROM artist_external_accounts WHERE artist_id=%s',(artist,)).fetchone()[0]
+    for index, title in enumerate(['Title / Original (Cover)', 'Unrelated cover']):
+        video=row(db,'videos',platform='youtube',platform_video_id=f'kosearch{index:03}',title=title,duration_seconds=240,source_account_id=account)
+        row(db,'covers',video_id=video)
+    db.commit()
+    with Session(engine) as session:
+        service = CatalogRead(session)
+        search = lambda q: [r['title'] for r in service.explore_songs(kind='cover',agency='all',q=q,order='high',offset=0,limit=24)['items']]
+        for q in ['제목', '원곡자', 'Nickname', 'Romanized']:
+            assert search(q) == ['Title / Original (Cover)'], q
+        assert set(search('가창자')) == {'Title / Original (Cover)', 'Unrelated cover'}
+        assert search('없는곡') == []
+        # One normalized character only uses the title/singer match.
+        assert search('제') == []
+
+
+def test_matching_cover_keys_uses_matched_song_names_without_db(monkeypatch):
+    import app.services.catalog_read as service
+    import app.repositories.cover_song_search as repository
+    from app.services.cover_song_match import build_title_index
+    songs = [dict(id=1, title_native='フォニイ', title_latin='phony', artists=['ツミキ']),
+             dict(id=2, title_native='アイドル', title_latin=None, artists=['YOASOBI'])]
+    monkeypatch.setattr(service, '_title_index', (float('inf'), build_title_index(songs)))
+    monkeypatch.setattr(service, '_cover_songs', None)
+    monkeypatch.setattr(repository, 'cover_titles', lambda session: [
+        dict(cover_id=10, title='フォニイ / 星街すいせい(Cover)', singers=['星街すいせい']),
+        dict(cover_id=11, title='アイドル covered by 音ノ乃のの', singers=['音ノ乃のの']),
+        dict(cover_id=12, title='KING / 星街すいせい(Cover)', singers=['星街すいせい'])])
+    monkeypatch.setattr(repository, 'song_search_texts', lambda session: {
+        1: 'フォニイ phony 포니 ツミキ 츠미키 tsumiki', 2: 'アイドル 아이돌 YOASOBI 요아소비'})
+    assert service.matching_cover_keys(None, '포니') == ['cover:10']
+    assert service.matching_cover_keys(None, '츠미 키') == ['cover:10']
+    assert service.matching_cover_keys(None, '요아소비') == ['cover:11']
+    assert service.matching_cover_keys(None, '킹') == []
+    assert service.matching_cover_keys(None, '포') == []
+
+
+def test_original_search_matches_korean_title_answers_without_db(monkeypatch):
+    import app.services.catalog_read as service
+    import app.services.quiz_room_pool as pool
+    monkeypatch.setattr(pool, 'title_answers', lambda: {
+        1: dict(ko_translation='식충식물', ko_reading='쇼쿠추쇼쿠부츠', ko_hanja=None, aliases=[]),
+        2: dict(ko_translation='스텔라 스텔라', ko_reading='스텔라 스텔라', ko_hanja=None, aliases=['스텔스텔']),
+        3: dict(ko_translation=None, ko_reading=None, ko_hanja=None, aliases=None)})
+    assert service.matching_title_answer_recordings('식충 식물') == [1]
+    assert service.matching_title_answer_recordings('스텔라') == [2]
+    assert service.matching_title_answer_recordings('스텔스텔') == [2]
+    assert service.matching_title_answer_recordings('식') == []
+
+
+def test_original_search_includes_answer_recordings(store):
+    db, engine = store
+    seed(db)
+    db.commit()
+    with Session(engine) as session:
+        recording = session.execute(text('SELECT min(id) FROM recordings')).scalar()
+        found = explore(session, kind='original', agency='all', q='없는한국어제목', order='high', offset=0, limit=24,
+                        recording_ids=[recording])
+        missing = explore(session, kind='original', agency='all', q='없는한국어제목', order='high', offset=0, limit=24)
+        assert missing['total'] == 0
+        assert found['total'] <= 1 and all(r['recording_id'] == recording for r in found['items'])
+
+
+def test_single_artist_filter_contract(monkeypatch):
+    app = FastAPI()
+    app.include_router(router, prefix='/api')
+    calls = []
+    def explore_songs(**kwargs):
+        calls.append(kwargs)
+        return dict(items=[], total=0, offset=0, limit=24)
+    app.dependency_overrides[catalog] = lambda: SimpleNamespace(query_ms=0, query_count=0, explore_songs=explore_songs)
+    monkeypatch.setattr(settings, 'api_key', 'fixture')
+    with TestClient(app, headers={'X-API-Key': 'fixture'}) as client:
+        for kind in ['utawaku', 'cover']:
+            assert client.get('/api/explore/songs', params=dict(kind=kind, single_artist='true')).status_code == 200
+            assert calls[-1]['single_artist'] is True
+        assert client.get('/api/explore/songs', params=dict(kind='cover')).status_code == 200
+        assert calls[-1]['single_artist'] is False
+        assert client.get('/api/explore/songs', params=dict(kind='original', single_artist='true')).status_code == 422
+
+
+def test_single_artist_cover_keys_skip_shared_and_unmatched_songs_without_db(monkeypatch):
+    import app.services.catalog_read as service
+    import app.repositories.cover_song_search as repository
+    from app.services.cover_song_match import build_title_index
+    songs = [dict(id=1, title_native='フォニイ', title_latin=None, artists=['ツミキ']),
+             dict(id=2, title_native='アイドル', title_latin=None, artists=['YOASOBI'])]
+    monkeypatch.setattr(service, '_title_index', (float('inf'), build_title_index(songs)))
+    monkeypatch.setattr(service, '_cover_songs', None)
+    monkeypatch.setattr(repository, 'song_search_texts', lambda session: {})
+    monkeypatch.setattr(repository, 'cover_titles', lambda session: [
+        dict(cover_id=10, title='フォニイ / 星街すいせい(Cover)', singers=['星街すいせい']),
+        dict(cover_id=11, title='フォニイ (Cover) 2nd take / 星街すいせい', singers=['星街すいせい']),
+        dict(cover_id=12, title='アイドル covered by 音ノ乃のの', singers=['音ノ乃のの']),
+        dict(cover_id=13, title='アイドル / 獅子神レオナ (Cover)', singers=['獅子神レオナ']),
+        dict(cover_id=14, title='Unknown song / 星街すいせい(Cover)', singers=['星街すいせい'])])
+    # Same singer twice still counts as one; two singers of アイドル do not; unmatched titles are left out.
+    assert service.single_artist_cover_keys(None) == ['cover:10', 'cover:11']
+
+
+def test_base_title_groups_setlist_spellings_of_one_title():
+    from app.services.catalog_read import base_title
+    same = ['おジャ魔女カーニバル!!', '〜　おジャ魔女カーニバル', 'おジャ魔女カーニバル！！', '「おジャ魔女カーニバル」',
+            'おジャ魔女カーニバル (Ojamajo Carnival)', 'おジャ魔女カーニバル【アカペラ】', 'おジャ魔女カーニバル / MAHO堂',
+            '12.おジャ魔女カーニバル', 'おジャ魔女カーニバル～TV size～', 'おジャ魔女カーニバル - piano ver']
+    assert {base_title(t) for t in same} == {'おジャ魔女カーニバル'}
+    assert base_title('​香水') == base_title('香水')
+    assert base_title('傘 (初)') == '傘' and base_title('炎 (Homura) - LiSA piano ver') == '炎'
+    assert base_title('1/3の純情な感情') == '13の純情な感情'
+    assert base_title('1.2.3') == '123' and base_title('(未題)') == '未題'
+
+
+def test_single_artist_utawaku_keys_count_singers_per_base_title_without_db(monkeypatch):
+    import app.services.catalog_read as service
+    import app.repositories.song_explore as repository
+    monkeypatch.setattr(service, '_utawaku_single', None)
+    monkeypatch.setattr(repository, 'utawaku_key_singers', lambda session: [
+        ('song:1', 'ヒロイン', [1, 2]),
+        ('raw:a', 'ヒロイン (Heroine)', [3]),          # same title as song:1 sung by others
+        ('raw:b', '渡月橋～君想ふ～', [4]),
+        ('raw:c', '渡月橋 / 倉木麻衣', [4]),             # same singer, other spelling
+        ('raw:d', 'アローラ!!', [5]),
+        ('raw:e', 'アローラ！！', [6])])
+    assert service.single_artist_utawaku_keys(None) == ['raw:b', 'raw:c']
+
+
+def test_utawaku_single_artist_counts_every_catalog_singer_before_scope(store):
+    db, engine = store
+    artist, guest, original, archive, *_ = seed(db)
+    db.commit()
+    with Session(engine) as s:
+        def page(**kw): return explore(s, kind='utawaku', agency='all', q='', order='high', offset=0, limit=24, **kw)
+        import app.services.catalog_read as service
+        service._utawaku_single = None
+        keys = service.single_artist_utawaku_keys(s)
+        everyone = page()
+        solo = page(only_keys=keys)
+        assert solo['total'] <= everyone['total']
+        assert all(item['artist_count'] == 1 for item in solo['items'])
+        # Selecting one singer does not turn songs others also sang into single-artist songs.
+        shared = {item['key'] for item in everyone['items'] if item['artist_count'] > 1}
+        assert not shared & {item['key'] for item in page(only_keys=keys, artist_ids=[artist])['items']}
+        service._utawaku_single = None
+
+
+def test_artist_count_order_is_utawaku_only(monkeypatch):
+    app = FastAPI()
+    app.include_router(router, prefix='/api')
+    calls = []
+    def explore_songs(**kwargs):
+        calls.append(kwargs)
+        return dict(items=[], total=0, offset=0, limit=24)
+    app.dependency_overrides[catalog] = lambda: SimpleNamespace(query_ms=0, query_count=0, explore_songs=explore_songs)
+    monkeypatch.setattr(settings, 'api_key', 'fixture')
+    with TestClient(app, headers={'X-API-Key': 'fixture'}) as client:
+        for order in ['artists_high', 'artists_low']:
+            assert client.get('/api/explore/songs', params=dict(kind='utawaku', order=order)).status_code == 200
+            assert calls[-1]['order'] == order
+            for kind in ['cover', 'original']:
+                assert client.get('/api/explore/songs', params=dict(kind=kind, order=order)).status_code == 422
+
+
+def test_cover_siblings_lists_covers_of_the_matched_song(monkeypatch):
+    import app.services.catalog_read as service
+    import app.repositories.song_explore as song_explore
+    monkeypatch.setattr(service, '_cover_song_index', lambda session: ({1: 7, 2: 7, 3: 8, 4: None}, {}, {}))
+    seen = {}
+    def explore(session, **kwargs):
+        seen.update(kwargs)
+        return dict(items=[dict(key='cover:2', title='B', artist_name='S2'), dict(key='cover:1', title='A', artist_name='S1')])
+    monkeypatch.setattr(song_explore, 'explore', explore)
+    monkeypatch.setattr(service, 'with_korean_names', lambda session, page, kind: page)
+    session = SimpleNamespace(execute=lambda *a, **k: SimpleNamespace(first=lambda: ('曲', '곡')))
+    catalog_service = service.CatalogRead.__new__(service.CatalogRead)
+    catalog_service.repository = SimpleNamespace(session=session)
+    result = catalog_service.cover_siblings('cover:1')
+    assert sorted(seen['only_keys']) == ['cover:1', 'cover:2'] and seen['kind'] == 'cover'
+    assert result['song_title'] == '曲' and [i['key'] for i in result['items']] == ['cover:2', 'cover:1']
+    assert catalog_service.cover_siblings('cover:4')['items'] == []
+
+
+def test_service_drops_single_artist_flag_for_every_kind(monkeypatch):
+    """The router always passes single_artist; explore() itself never takes it (originals once failed with 500)."""
+    import app.services.catalog_read as service
+    import app.repositories.song_explore as song_explore
+    import app.services.music_tags as music_tags
+    seen = []
+    monkeypatch.setattr(song_explore, 'explore', lambda session, **kwargs: seen.append(kwargs) or dict(items=[]))
+    monkeypatch.setattr(music_tags, 'tag_rows', lambda: [])
+    catalog_service = service.CatalogRead.__new__(service.CatalogRead)
+    catalog_service.repository = SimpleNamespace(session=None)
+    for kind in ['utawaku', 'cover', 'original']:
+        catalog_service.explore_songs(kind=kind, agency='all', q='', order='high', offset=0, limit=24, single_artist=False)
+    assert len(seen) == 3 and all('single_artist' not in kwargs for kwargs in seen)
+
+
+def test_acoustic_stream_contract(monkeypatch):
+    app = FastAPI()
+    app.include_router(router, prefix='/api')
+    calls = []
+    def explore_songs(**kwargs):
+        calls.append(kwargs)
+        return dict(items=[], total=0, offset=0, limit=24)
+    app.dependency_overrides[catalog] = lambda: SimpleNamespace(query_ms=0, query_count=0, explore_songs=explore_songs)
+    monkeypatch.setattr(settings, 'api_key', 'fixture')
+    with TestClient(app, headers={'X-API-Key': 'fixture'}) as client:
+        for style in ['all', 'hikigatari', 'acapella', 'sleep']:
+            response = client.get('/api/explore/songs', params=dict(kind='acoustic', style=style, start='2026-01-01'))
+            assert response.status_code == 200 and calls[-1]['style'] == style and calls[-1]['kind'] == 'acoustic'
+        for params in [dict(kind='utawaku', style='hikigatari'), dict(kind='acoustic', style='bad'),
+                       dict(kind='acoustic', single_artist='true'), dict(kind='acoustic', published_only='true'),
+                       dict(kind='acoustic', order='artists_high')]:
+            assert client.get('/api/explore/songs', params=params).status_code == 422, params
+
+
+def test_acoustic_streams_by_title_with_setlist_search(store):
+    db, engine = store
+    artist, guest, original, archive, *_ = seed(db)
+    video = db.execute('SELECT video_id FROM live_archives WHERE id=%s', (archive,)).fetchone()[0]
+    db.execute("UPDATE videos SET title='【弾き語り】歌枠' WHERE id=%s", (video,))
+    db.commit()
+    with Session(engine) as s:
+        def page(**kw):
+            return explore(s, kind='acoustic', agency='all', q=kw.pop('q', ''), order='latest', offset=0, limit=24, **kw)
+        found = page()
+        assert found['total'] == 1 and found['items'][0]['key'] == f'live:{archive}'
+        assert found['items'][0]['hikigatari'] is True and found['items'][0]['acapella'] is False
+        assert page(style='acapella')['total'] == 0 and page(style='sleep')['total'] == 0
+        assert page(q='Title')['total'] == 1          # a song sung in the stream
+        assert page(artist_ids=[original])['total'] == 0
+    db.execute("UPDATE videos SET title='【睡眠導入歌枠】おやすみ前に' WHERE id=%s", (video,))
+    db.commit()
+    with Session(engine) as s:
+        found = explore(s, kind='acoustic', agency='all', q='', order='latest', offset=0, limit=24, style='sleep')
+        assert found['total'] == 1 and found['items'][0]['sleep'] is True and found['items'][0]['hikigatari'] is False
+
+
+def test_sleep_pattern_skips_chat_and_song_titles():
+    import re
+    from app.repositories.utawaku_recommend import SLEEP_PATTERN
+    hit = lambda title: re.search(SLEEP_PATTERN, title, re.IGNORECASE) is not None
+    assert all(hit(t) for t in ['【 睡眠導入歌枠 】', '深夜にひっそり安眠歌枠', '寝落ち・作業用枠', '眠れない夜に一曲どうぞ', 'おやすみ前にpiano伴奏縛り'])
+    assert not any(hit(t) for t in ['最近ずっと眠いねん', '【歌枠】おやすみ世界', '冬眠したい'])
+
+
+def test_utawaku_artwork_prefers_mv_then_album_else_none():
+    from app.services.catalog_read import with_artwork
+    class Rows:
+        def __init__(self, rows): self.rows = rows
+        def all(self): return self.rows
+    class FakeSession:
+        def execute(self, sql, params):
+            assert sorted(params['ids']) == [1, 2, 3]
+            return Rows([(1, 'mvVideo0001', 'https://i.scdn.co/a'), (2, None, 'https://i.scdn.co/b'), (3, 'bad', None)])
+    page = {'items': [
+        {'key': 'song:1'}, {'key': 'song:2'}, {'key': 'song:3'}, {'key': 'raw:abc'},
+    ]}
+    items = with_artwork(FakeSession(), page)['items']
+    assert [(i['image_url'], i['image_source']) for i in items] == [
+        ('https://i.ytimg.com/vi/mvVideo0001/mqdefault.jpg', 'mv'),
+        ('https://i.scdn.co/b', 'album'),
+        (None, None),
+        (None, None),
+    ]
