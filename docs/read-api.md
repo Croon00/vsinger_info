@@ -109,7 +109,8 @@ API는 기본 8000, 프론트는 http://localhost:5174 이다. `web/.env.local`�
 - 결과는 같은 `youtube_live_snapshot`에 `provider=holodex`로 정규화해 저장한다. `status`, `start_actual`, `start_scheduled`를 사용하며 예정 시각만으로 생방송 시작을 추정하지 않는다.
 - 상태 확인은 기존 생방송과 예정 시각이 된 영상 ID만 갱신한다. provider가 `live`로 확인한 항목을 `streams`로 옮기고, 아직 `upcoming`이면 제목·예정 시각을 갱신하며, 성공 응답에서 종료·누락된 확인 대상은 목록에서 제거한다. 미래·시각 미정 예정 방송은 유지하고 미등록 영상은 추가하지 않는다. 전체 조회의 `checked_at`·`next_check_at`은 보존하고 `live_checked_at`·`next_live_check_at`만 갱신한다. 두 조회는 같은 provider lease를 쓴다.
 - 실패/429/잘못된 응답은 snapshot을 보존하고 해당 주기와 더 긴 `Retry-After`를 존중한다. 성공한 빈 응답은 전체 조회에서는 해당 채널 목록을, 상태 확인에서는 확인 대상만 비운다. Holodex가 추적하지 않는 채널은 나오지 않을 수 있다.
-- 반영 지연: 미등록 방송과 예정 시각 전 조기 시작은 최대 약 1시간, 저장된 예정 방송의 시작 확인과 생방송 종료 반영은 약 3분에 provider 지연이 더해진다.
+- 운영 설정(2026-12-05, Railway·로컬 `.env`): `HOLODEX_POLL_SECONDS=600`, `HOLODEX_LIVE_CHECK_SECONDS=180`. [기록](records/backend/holodex-poll-interval-2026-12-05.md)
+- 반영 지연: 미등록 방송과 예정 시각 전 조기 시작은 최대 `HOLODEX_POLL_SECONDS`(기본 약 1시간, 운영 10분), 저장된 예정 방송의 시작 확인과 생방송 종료 반영은 약 3분에 provider 지연이 더해진다.
 - 원문 영상·채널 ID를 유지하며 아카이브·알림·LLM을 실행하지 않는다. 멀티뷰의 Holodex 링크와 adapter 소스에 [출처와 이용 조건](https://docs.holodex.net/)을 표시한다.
 
 ### 수집 (YouTube 모드)
