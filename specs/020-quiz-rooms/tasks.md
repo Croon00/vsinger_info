@@ -47,5 +47,7 @@
 - [x] T019 맞힐 것(곡 제목/부른 사람)·보기의 원곡 가수(FR-021, 2026-12-02): `quiz_room_pool.TARGETS`·`singer_distractors`·`draw(target=)`, 방 설정 `target`, 문제 `target`·`prompt`, 보기 `original_artist`, 웹 설정·문제 화면. [기록](../../docs/records/backend/quiz-rooms-artist-scope-2026-12-02.md)
 - [x] T020 4지선다 빠르기 점수(FR-022, 2026-12-02): `Hub._choice_points`, 웹 설명 문구. [기록](../../docs/records/backend/quiz-rooms-artist-scope-2026-12-02.md)
 - [x] T021 점수 카드·확정 표시·5초 카운트다운 소리·시작 팡파르(FR-023, 2026-12-02): `quiz_rooms.LEAD_MS` 5000, `QuizRoom.vue` 점수 카드, `RoomClipPlayer.vue` 카운트다운 숫자, `room-sounds.ts` `tick`·`go`·`start`. [기록](../../docs/records/backend/quiz-rooms-artist-scope-2026-12-02.md)
+- [x] T022 끝난 방을 대기실로 되돌려 설정을 바꾸고 다시 시작(FR-024, 2026-12-04): `Hub.to_lobby`, WebSocket `lobby`, 결과 화면 버튼, `tests/test_quiz_rooms.py::test_finished_room_returns_to_lobby_for_new_settings`.
+- [x] T023 부른 사람 맞히기 보기에 가수 프로필 이미지(2026-12-04 요청): `quiz_room_pool.Song.avatar_url`, 보기 `avatar_url`, `QuizRoom.vue` 보기 왼쪽 아바타("누가 불렀게?"와 같은 모양). 실데이터 커버·우타와꾸 각 10문제 보기 40개 모두 이미지 있음.
 
 로컬 실행: 백엔드 `.venv/Scripts/python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000`, 웹 `cd web && npm run dev` → http://localhost:5174/games/room . 두 참가자 진행 확인 스크립트는 `websockets`로 `/api/quiz/rooms/ws`에 `create`·`join`·`settings`·`start` 순서로 보내면 된다([검증 기록](../../docs/records/backend/quiz-rooms-2026-12-01.md)).

@@ -91,6 +91,8 @@ export interface RoomOption {
   ko_reading?: string | null
   /** covers and utawaku, title target: who released the song */
   original_artist?: string | null
+  /** singer target: the singer's profile image */
+  avatar_url?: string | null
 }
 export interface RoomChatMessage {
   id: number
@@ -203,6 +205,7 @@ export type RoomClientMessage =
   | { type: 'chat'; text: string }
   | { type: 'answer'; index: number; choice: number }
   | { type: 'next' }
+  | { type: 'lobby' }
   | { type: 'ping' }
 
 export function roomPool(source: RoomSource = 'original', signal?: AbortSignal): Promise<RoomPool> {

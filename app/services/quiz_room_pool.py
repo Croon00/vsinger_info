@@ -75,6 +75,7 @@ class Song:
     original_artist: str | None = None  # covers and utawaku: who released the song
     artist_ko: str | None = None  # Korean name(s) of the singers, same order as `artist`
     groups: frozenset[str] = frozenset()  # GROUPS the singers belong to (OTHER for unknown singers)
+    avatar_url: str | None = None  # covers and utawaku: the singer's profile image (singer options)
 
     @property
     def key(self) -> str:
@@ -119,14 +120,14 @@ def unplayable_videos() -> frozenset[str]:
 
 
 def _artists(session) -> dict[int, dict]:
-    """artist_id -> native name, Korean name, agency and every name/alias (singer bonus answers)."""
-    rows = session.execute(text('''SELECT a.id,a.name_native,a.name_ko,g.name_native,
+    """artist_id -> native name, Korean name, agency, profile image and every name/alias (singer bonus answers)."""
+    rows = session.execute(text('''SELECT a.id,a.name_native,a.name_ko,g.name_native,a.avatar_url,
             ARRAY_REMOVE(ARRAY[a.name_ko,a.name_latin] || ARRAY(SELECT al.alias FROM artist_aliases al
               WHERE al.artist_id=a.id), NULL) FROM artists a
             LEFT JOIN agencies g ON g.id=a.agency_id AND g.archived_at IS NULL WHERE a.archived_at IS NULL'''))
-    return {artist_id: dict(name=name, name_ko=name_ko, agency=agency,
+    return {artist_id: dict(name=name, name_ko=name_ko, agency=agency, avatar_url=avatar_url,
                             names=tuple(dict.fromkeys([name, *(others or [])])))
-            for artist_id, name, name_ko, agency, others in rows}
+            for artist_id, name, name_ko, agency, avatar_url, others in rows}
 
 
 def group_of(agency: str | None) -> str:
@@ -152,7 +153,7 @@ def _sung(song: dict, artist: dict, artist_id: int, **fields) -> Song:
     return Song(recording_id=song['recording_id'], title=song['title'], title_ko=song['title_ko'],
                 artist=artist['name'], artist_ko=artist.get('name_ko'), artist_ids=frozenset({artist_id}),
                 agencies=frozenset({artist['agency']} - {None}), artist_names=artist['names'],
-                groups=frozenset({group_of(artist['agency'])}),
+                groups=frozenset({group_of(artist['agency'])}), avatar_url=artist.get('avatar_url'),
                 aliases=song['aliases'], original_artist=song['original_artist'], **fields)
 
 
@@ -487,7 +488,8 @@ def draw(songs: list[Song], *, count: int, listen: int, rng: random.Random,
                 artist_answers=[],  # the singer is the answer, not a partial one
                 correct=options.index(song),
                 options=[dict(title=o.artist, title_ko=o.artist_ko, artist='', artist_ko=None,
-                              ko_translation=None, ko_reading=None, original_artist=None) for o in options],
+                              ko_translation=None, ko_reading=None, original_artist=None,
+                              avatar_url=o.avatar_url) for o in options],
                 # The song is shown while answering.
                 prompt=dict(title=display['clean_title'], ko_translation=display['ko_translation'] or song.title_ko,
                             ko_reading=display['ko_reading'], original_artist=song.original_artist),

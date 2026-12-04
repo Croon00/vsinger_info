@@ -268,6 +268,18 @@ class Hub:
                 p.score, p.answers, p.parts = 0, {}, {}
         await self._next_question(room)
 
+    async def to_lobby(self, room: Room, player: Player) -> None:
+        """After a game: everyone stays in the room and the host can change settings before starting again."""
+        self._require_host(room, player)
+        if room.state != 'finished':
+            raise RoomError('not_finished', '게임이 끝난 뒤에 대기실로 돌아갈 수 있어요.')
+        async with room.lock:
+            room.state = 'lobby'
+            room.questions, room.index = [], -1
+            for p in room.players.values():
+                p.score, p.answers, p.parts = 0, {}, {}
+        await self.broadcast_room(room)
+
     async def next(self, room: Room, player: Player) -> None:
         self._require_host(room, player)
         if room.state != 'reveal':

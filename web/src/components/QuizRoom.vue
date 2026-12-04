@@ -62,6 +62,7 @@ import { isMock } from '@/api/config'
 import { useResource } from '@/composables/useResource'
 import { useQuizRoom } from '@/composables/useQuizRoom'
 import RoomClipPlayer from '@/components/RoomClipPlayer.vue'
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import { Field, FieldGroup, FieldLabel } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
@@ -913,6 +914,10 @@ watch(
           :disabled="myChoice != null || !!reveal || countdown?.phase === 'ready'"
           @click="select(index)"
         >
+          <Avatar v-if="singerTarget" class="quiz-avatar">
+            <AvatarImage v-if="option.avatar_url" :src="option.avatar_url" alt="" />
+            <AvatarFallback>{{ option.title.slice(0, 1) }}</AvatarFallback>
+          </Avatar>
           <span class="min-w-0">
             <template v-if="singerTarget">
               <span class="quiz-choice-name">{{ displayName(option.title, option.title_ko) }}</span>
@@ -1022,11 +1027,17 @@ watch(
         </li>
       </ol>
       <div class="quiz-result-actions">
-        <Button v-if="isHost" size="lg" @click="send({ type: 'start' })">
-          <RotateCcw data-icon="inline-start" />
-          같은 설정으로 다시
-        </Button>
-        <p v-else class="quiz-muted">방장이 다시 시작할 수 있어요.</p>
+        <template v-if="isHost">
+          <Button size="lg" @click="send({ type: 'lobby' })">
+            <SlidersHorizontal data-icon="inline-start" />
+            설정 바꿔서 다시
+          </Button>
+          <Button size="lg" variant="outline" @click="send({ type: 'start' })">
+            <RotateCcw data-icon="inline-start" />
+            같은 설정으로 바로 다시
+          </Button>
+        </template>
+        <p v-else class="quiz-muted">방장이 설정을 바꾸거나 바로 다시 시작할 수 있어요.</p>
         <Button size="lg" variant="outline" @click="exit">
           <LogOut data-icon="inline-start" />
           나가기

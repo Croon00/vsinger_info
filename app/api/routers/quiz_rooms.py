@@ -111,6 +111,8 @@ async def room_socket(websocket: WebSocket):
                     await hub.answer(room, player, data)
                 elif kind == 'next':
                     await hub.next(room, player)
+                elif kind == 'lobby':
+                    await hub.to_lobby(room, player)
                 else:
                     raise RoomError('unknown', '알 수 없는 요청이에요.')
             except RoomError as exc:

@@ -592,6 +592,38 @@ def test_start_without_enough_songs_returns_to_lobby(monkeypatch):
     run(scenario())
 
 
+def test_finished_room_returns_to_lobby_for_new_settings(monkeypatch):
+    monkeypatch.setattr(pool, 'title_answers', lambda: ANSWERS)
+
+    async def scenario():
+        hub = Hub(songs)
+        inbox = Inbox()
+        room, host = await hub.create('a', inbox)
+        _, guest = await hub.join(room.code, 'b', None, Inbox())
+        with pytest.raises(RoomError) as early:
+            await hub.to_lobby(room, host)  # only after a game
+        assert early.value.code == 'not_finished'
+        await hub.update_settings(room, host, dict(count=10))
+        await hub.start(room, host)
+        host.score = 30
+        room.index = len(room.questions) - 1
+        await hub._next_question(room)
+        assert room.state == 'finished'
+        with pytest.raises(RoomError) as not_host:
+            await hub.to_lobby(room, guest)
+        assert not_host.value.code == 'not_host'
+        await hub.to_lobby(room, host)
+        snap = inbox.last()['room']
+        assert room.state == 'lobby' and snap['state'] == 'lobby' and 'ranking' not in snap
+        assert host.score == 0 and set(room.players) == {host.id, guest.id}  # everyone stays
+        await hub.update_settings(room, host, dict(count=20, mode='choice'))
+        await hub.start(room, host)
+        assert room.state == 'question' and room.count == 20 and room.mode == 'choice'
+        if room.timer:
+            room.timer.cancel()
+    run(scenario())
+
+
 def test_rooms_are_closed_unless_enabled(monkeypatch):
     monkeypatch.setattr(router_module.settings, 'quiz_rooms_enabled', False)
     app = FastAPI()
