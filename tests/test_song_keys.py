@@ -50,6 +50,22 @@ def test_lookup_keys_drop_setlist_numbering():
     assert lookup_keys("#KMNZ", None) == [("#kmnz", "")]
 
 
+def test_lookup_keys_drop_list_numbers_and_performance_notes():
+    from app.core.song_keys import strip_setlist_prefix
+    assert lookup_keys("05.それを愛と呼ぶなら / Uru", None) == [
+        ("05.それを愛と呼ぶなら / uru", ""), ("それを愛と呼ぶなら / uru", ""),
+        ("05.それを愛と呼ぶなら", "uru"), ("それを愛と呼ぶなら", "uru")]
+    assert lookup_keys("(弾き語り)丸の内サディスティック", "椎名林檎") == [
+        ("(弾き語り)丸の内サディスティック", "椎名林檎"), ("丸の内サディスティック", "椎名林檎")]
+    for title, bare in [("【初】One Last Kiss", "One Last Kiss"), ("（初）怪物", "怪物"),
+                        ("[Short Ver.] 都落ち", "都落ち"), ("01.(弾き語り)シャルル", "シャルル"),
+                        ("(TAKE2)夜に駆ける", "夜に駆ける"), ("10) 曲名", "曲名")]:
+        assert strip_setlist_prefix(title) == bare, title
+    # Titles that only look prefixed stay whole.
+    for title in ["8.32", "8.8", "0th (zeroth)", "[A]ddiction", "(please) forgive", "10 曲名", "1.2.3", "3) A", "55"]:
+        assert strip_setlist_prefix(title) is None, title
+
+
 def test_resolve_key_prefers_exact_and_refuses_ambiguous_splits():
     exact, split = ("w/x/y", ""), ("w/x", "y")
     assert resolve_key([exact, split], {exact: 1, split: 2}) == exact

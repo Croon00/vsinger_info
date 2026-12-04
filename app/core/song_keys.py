@@ -52,9 +52,38 @@ def strip_numbering(title: str | None) -> str | None:
     return title[match.end():] if match else None
 
 
+# Setlist list numbers written with punctuation ("05.曲", "10) 曲", "3: 曲"). A number without
+# punctuation, or one followed directly by digits ("8.32", "8.8"), is left alone: it can be the title.
+_LIST_NUMBER = re.compile(r"^\s*[0-9０-９]{1,3}\s*[.．:：)）、]\s*(?=[^\s0-9０-９])")
+# Performance notes written before the title. Only these reviewed words: other leading brackets
+# are often part of the title ("[A]ddiction", "(please) forgive").
+_PERFORMANCE_NOTE = re.compile(
+    r"^\s*[(（\[［【〔<＜]+\s*(?:(?:ギター|ピアノ)?弾き語り|アカペラ|初披露|初歌唱|初|新曲|声入り|リクエスト"
+    r"|short\s*ver\.?|full\s*ver\.?|tv\s*size|take\s*[0-9０-９]+)\s*[)）\]］】〕>＞]+\s*(?=\S)",
+    re.IGNORECASE)
+
+
+def strip_setlist_prefix(title: str | None) -> str | None:
+    """``title`` without leading list numbers ("05.") and performance notes ("(弾き語り)", "【初】"),
+    or None when there is none or too little title would remain."""
+    if not title:
+        return None
+    text = title
+    while True:
+        match = _LIST_NUMBER.match(text) or _PERFORMANCE_NOTE.match(text)
+        if not match:
+            break
+        text = text[match.end():]
+    rest = normalize_text(text)
+    if text == title or len(re.sub(r"[\s\W_]", "", rest)) < 2 or rest.isdigit():
+        return None
+    return text
+
+
 def lookup_keys(title: str | None, artist: str | None) -> list[tuple[str, str]]:
-    """Exact key first, then lookup-only variants: the title without a ``＃N`` number,
-    and every (title, artist) split of a combined line when no artist is given.
+    """Exact key first, then lookup-only variants: the title without a ``＃N`` number, the title
+    without leading list numbers and performance notes (`strip_setlist_prefix`), and every
+    (title, artist) split of a combined line when no artist is given.
 
     Variants are only lookup candidates against confirmed keys; they are never stored.
     """
@@ -62,12 +91,13 @@ def lookup_keys(title: str | None, artist: str | None) -> list[tuple[str, str]]:
     keys = [exact]
     if not title:
         return keys
-    bare = strip_numbering(title)
-    titles = [title] + ([bare] if bare else [])
-    if bare:
-        key = song_key(bare, artist)
-        if key[0] and key not in keys:
-            keys.append(key)
+    titles = [title]
+    for bare in (strip_numbering(title), strip_setlist_prefix(title)):
+        if bare and bare not in titles:
+            titles.append(bare)
+            key = song_key(bare, artist)
+            if key[0] and key not in keys:
+                keys.append(key)
     if exact[1]:
         return keys
     for text in titles:
