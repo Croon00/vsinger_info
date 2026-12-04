@@ -125,7 +125,7 @@ def _artists(session) -> dict[int, dict]:
             ARRAY_REMOVE(ARRAY[a.name_ko,a.name_latin] || ARRAY(SELECT al.alias FROM artist_aliases al
               WHERE al.artist_id=a.id), NULL) FROM artists a
             LEFT JOIN agencies g ON g.id=a.agency_id AND g.archived_at IS NULL WHERE a.archived_at IS NULL'''))
-    return {artist_id: dict(name=name, name_ko=name_ko, agency=agency, avatar_url=avatar_url,
+    return {artist_id: dict(name=name, name_ko=name_ko, agency=agency, avatar_url=avatar_url or None,
                             names=tuple(dict.fromkeys([name, *(others or [])])))
             for artist_id, name, name_ko, agency, avatar_url, others in rows}
 

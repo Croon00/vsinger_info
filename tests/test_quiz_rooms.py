@@ -316,6 +316,7 @@ def covers_by_many():
                 continue
             out.append(dataclasses.replace(song(n, artist=name, agency=agency or 'x'), artist_ko=ko,
                                            video_id=f'v{n:02d}{i:07d}', original_artist='原曲歌手',
+                                           avatar_url=f'https://img.example/{name}.png',
                                            agencies=frozenset({agency} - {None})))
     return out
 
@@ -329,6 +330,8 @@ def test_singer_target_asks_who_sings_with_other_singers_of_the_same_song():
         names = [o['title'] for o in q['options']]
         assert q['target'] == 'singer' and names[q['correct']] == singer and len(set(names)) == len(names) == 4
         assert pool.normalize_answer(singer) in q['answers'] and q['artist_answers'] == []
+        # Each singer option carries that singer's profile image.
+        assert [o['avatar_url'] for o in q['options']] == [f'https://img.example/{n}.png' for n in names]
         assert q['prompt']['title'] == q['song']['clean_title'] and q['prompt']['original_artist'] == '原曲歌手'
         title_key = pool.normalize(q['song']['title'])
         same_song = {c.artist for c in clips if c.key == title_key}
