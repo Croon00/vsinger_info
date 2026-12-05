@@ -76,6 +76,7 @@ class Song:
     artist_ko: str | None = None  # Korean name(s) of the singers, same order as `artist`
     groups: frozenset[str] = frozenset()  # GROUPS the singers belong to (OTHER for unknown singers)
     avatar_url: str | None = None  # covers and utawaku: the singer's profile image (singer options)
+    genres: frozenset[str] = frozenset()  # covers and utawaku: quiz_service.SINGER_GENRES of the song
 
     @property
     def key(self) -> str:
@@ -145,7 +146,8 @@ def _song_info(session, song_ids) -> dict[int, dict]:
     songs = quiz_repository.songs(session, song_ids)
     aliases = quiz_repository.song_aliases(session, song_ids)
     answer_recordings = quiz_repository.recording_songs(session, list(title_answers()))
-    return {song_id: dict(row, aliases=tuple(aliases.get(song_id, ())),
+    genres = quiz_service.song_genre_map()
+    return {song_id: dict(row, aliases=tuple(aliases.get(song_id, ())), genres=genres.get(song_id, frozenset()),
                           recording_id=answer_recordings.get(song_id)) for song_id, row in songs.items()}
 
 
@@ -154,7 +156,8 @@ def _sung(song: dict, artist: dict, artist_id: int, **fields) -> Song:
                 artist=artist['name'], artist_ko=artist.get('name_ko'), artist_ids=frozenset({artist_id}),
                 agencies=frozenset({artist['agency']} - {None}), artist_names=artist['names'],
                 groups=frozenset({group_of(artist['agency'])}), avatar_url=artist.get('avatar_url'),
-                aliases=song['aliases'], original_artist=song['original_artist'], **fields)
+                aliases=song['aliases'], original_artist=song['original_artist'],
+                genres=song.get('genres', frozenset()), **fields)
 
 
 def _load_cover(session) -> list[Song]:
@@ -241,8 +244,17 @@ def summary(songs: list[Song], artists: dict[int, dict] | None = None) -> dict:
         artists=singers)
 
 
-def scoped(songs: list[Song], agencies: list[str], artists: list[int] | None = None) -> list[Song]:
-    """Songs of the picked groups or of the picked singers (either matches); everything when nothing is picked."""
+def by_genre(songs: list[Song], genres: list[str] | None = None) -> list[Song]:
+    """Songs of any of ``genres`` (covers and utawaku, 2026-12-05); everything when none is picked."""
+    picked = set(genres or ())
+    return [s for s in songs if s.genres & picked] if picked else list(songs)
+
+
+def scoped(songs: list[Song], agencies: list[str], artists: list[int] | None = None,
+           genres: list[str] | None = None) -> list[Song]:
+    """Songs of the picked groups or of the picked singers (either matches), then of the picked genres;
+    everything when nothing is picked."""
+    songs = by_genre(songs, genres)
     groups, picked = set(agencies), set(artists or ())
     if not groups and not picked:
         return list(songs)

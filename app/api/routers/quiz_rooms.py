@@ -2,7 +2,7 @@
 import json
 import secrets
 import time
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Response, WebSocket, WebSocketDisconnect
 from fastapi.concurrency import run_in_threadpool
@@ -54,12 +54,18 @@ hub = Hub(_songs)
 
 @router.get('/pool', response_model=RoomPool, dependencies=[Depends(require_api_key)])
 def room_pool(session: Annotated[Session, Depends(get_catalog_session)], response: Response,
-              source: Annotated[str, Query(pattern='^(original|cover|utawaku)$')] = 'original'):
-    """Clip counts per source for the room setup screen (cached for 10 minutes)."""
+              source: Annotated[str, Query(pattern='^(original|cover|utawaku)$')] = 'original',
+              genre: Annotated[list[Literal['anime', 'jpop', 'vocaloid']] | None, Query(max_length=3)] = None):
+    """Clip counts per source for the room setup screen (cached for 10 minutes).
+
+    ``genre`` (covers and utawaku): count only songs of these genres (any of them)."""
     if not settings.quiz_rooms_enabled:
         raise HTTPException(404, 'Not Found')
     response.headers['Cache-Control'] = 'private, max-age=300'
-    return pool.summary(pool.load(session, source), pool.artist_names(session))
+    songs = pool.load(session, source)
+    if source != 'original':
+        songs = pool.by_genre(songs, genre)
+    return pool.summary(songs, pool.artist_names(session))
 
 
 @router.websocket('/ws')

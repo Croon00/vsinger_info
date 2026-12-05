@@ -38,6 +38,14 @@ export const ROOM_TARGETS = [
   { value: 'singer', label: '부른 사람' },
 ] as const
 export type RoomTarget = (typeof ROOM_TARGETS)[number]['value']
+/** Song genres for covers and utawaku (several can be picked; none means every song). An anime tie-in or
+ * vocaloid song is not counted as J-POP. */
+export const ROOM_GENRES = [
+  { value: 'anime', label: '애니송' },
+  { value: 'jpop', label: 'J-POP' },
+  { value: 'vocaloid', label: '보카로' },
+] as const
+export type RoomGenre = (typeof ROOM_GENRES)[number]['value']
 export function roomSource(value: RoomSource | undefined) {
   return ROOM_SOURCES.find((s) => s.value === value) ?? ROOM_SOURCES[0]
 }
@@ -66,6 +74,8 @@ export interface RoomSettings {
   agencies: string[]
   /** Single singers mixed in with the groups */
   artists: number[]
+  /** Song genres (covers and utawaku only); missing or empty means every song */
+  genres?: RoomGenre[]
   mode: RoomMode
   source: RoomSource
   target: RoomTarget
@@ -208,7 +218,11 @@ export type RoomClientMessage =
   | { type: 'lobby' }
   | { type: 'ping' }
 
-export function roomPool(source: RoomSource = 'original', signal?: AbortSignal): Promise<RoomPool> {
+export function roomPool(
+  source: RoomSource = 'original',
+  genres: RoomGenre[] = [],
+  signal?: AbortSignal,
+): Promise<RoomPool> {
   if (isMock)
     return Promise.resolve({
       total: 0,
@@ -216,7 +230,9 @@ export function roomPool(source: RoomSource = 'original', signal?: AbortSignal):
       agencies: ROOM_GROUPS.map((g) => ({ name: g.value, count: 0 })),
       artists: [],
     })
-  return request<RoomPool>(`/api/quiz/rooms/pool?source=${source}`, signal)
+  const params = new URLSearchParams({ source })
+  if (source !== 'original') for (const genre of genres) params.append('genre', genre)
+  return request<RoomPool>(`/api/quiz/rooms/pool?${params}`, signal)
 }
 
 export function roomSocketUrl(location: Pick<Location, 'protocol' | 'host'> = window.location) {

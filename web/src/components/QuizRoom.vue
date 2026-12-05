@@ -26,6 +26,7 @@ import {
 } from '@lucide/vue'
 import {
   ROOM_CHAT_MAX,
+  ROOM_GENRES,
   ROOM_GROUPS,
   ROOM_MAX_ARTISTS,
   ROOM_BASE_POINTS,
@@ -43,6 +44,7 @@ import {
   roomInviteUrl,
   roomPool,
   type RoomFoundKind,
+  type RoomGenre,
   type RoomOption,
   type RoomPoolArtist,
   type RoomSettings,
@@ -76,9 +78,14 @@ const router = useRouter()
 const { room, me, status, error, errorCode, chat, isHost, serverNow, create, join, leave, send } =
   useQuizRoom()
 const source = computed(() => roomSource(room.value?.settings.source))
+// Song genres apply to covers and utawaku only (original MVs carry no genre).
+const genreSource = computed(() => source.value.value !== 'original')
+const genres = computed<RoomGenre[]>(() =>
+  genreSource.value ? (room.value?.settings.genres ?? []) : [],
+)
 const { data: pool, error: poolError } = useResource(
-  (signal) => roomPool(source.value.value, signal),
-  [() => source.value.value],
+  (signal) => roomPool(source.value.value, genres.value, signal),
+  [() => source.value.value, () => genres.value.join(',')],
 )
 
 function loadName() {
@@ -137,6 +144,12 @@ async function copyInvite() {
 }
 function changeSettings(patch: Partial<RoomSettings>) {
   send({ type: 'settings', settings: patch })
+}
+function toggleGenre(value: RoomGenre) {
+  const picked = genres.value.includes(value)
+    ? genres.value.filter((genre) => genre !== value)
+    : [...genres.value, value]
+  changeSettings({ genres: ROOM_GENRES.map((g) => g.value).filter((g) => picked.includes(g)) })
 }
 // Scope: whole groups and single singers, mixed (see lib/quiz-room-scope.ts).
 const scope = computed<RoomScope>(() => ({
@@ -676,6 +689,44 @@ watch(
               {{ n }}초
             </ToggleGroupItem>
           </ToggleGroup>
+        </Field>
+        <Field v-if="genreSource">
+          <FieldLabel id="room-genre">곡 분류</FieldLabel>
+          <div class="quiz-agency-chips" role="group" aria-labelledby="room-genre">
+            <button
+              type="button"
+              class="quiz-agency-chip"
+              :aria-pressed="genres.length === 0"
+              :disabled="!isHost"
+              @click="changeSettings({ genres: [] })"
+            >
+              <Check v-if="genres.length === 0" class="quiz-agency-check" aria-hidden="true" />
+              전체
+            </button>
+            <button
+              v-for="genre in ROOM_GENRES"
+              :key="genre.value"
+              type="button"
+              class="quiz-agency-chip"
+              :aria-pressed="genres.includes(genre.value)"
+              :disabled="!isHost"
+              @click="toggleGenre(genre.value)"
+            >
+              <Check
+                v-if="genres.includes(genre.value)"
+                class="quiz-agency-check"
+                aria-hidden="true"
+              />
+              {{ genre.label }}
+            </button>
+          </div>
+          <p class="worldcup-hint">
+            <template v-if="genres.length">
+              고른 분류 중 하나에 해당하는 곡만 나와요. 애니송·보카로인 곡은 J-POP으로 치지 않고,
+              분류가 확인되지 않은 곡은 빠져요.
+            </template>
+            <template v-else>분류를 여러 개 고를 수 있어요.</template>
+          </p>
         </Field>
         <Field>
           <FieldLabel id="room-agency">출제 범위</FieldLabel>

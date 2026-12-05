@@ -162,6 +162,26 @@ def _taste_data(session):
                 tag_source=index['tag_source'], artists=repository.artists(session, profiles))
 
 
+# Song genres for the "같이 맞추기" genre filter (2026-12-05 user request). Genres come from the unreviewed
+# song tag list (utawaku_song_tags.json). Like the origin axis above, an anime tie-in or vocaloid song is
+# not J-POP even when also tagged J-POP.
+SINGER_GENRES = ('anime', 'jpop', 'vocaloid')
+
+
+def song_genres(tags) -> set[str]:
+    genres = set(tags or ()) & set(SINGER_GENRES)
+    return genres - {'jpop'} if genres & {'anime', 'vocaloid'} else genres
+
+
+def song_genre_map() -> dict[int, frozenset[str]]:
+    """song_id -> genres, for songs of the tag list that have one."""
+    try:
+        _, items = utawaku_recommend.tag_catalog()
+    except utawaku_recommend.TagCatalogUnavailable:
+        return {}
+    return {song_id: frozenset(genres) for song_id, (_, tags) in items.items() if (genres := song_genres(tags))}
+
+
 def taste_data(session):
     return _cached('taste', lambda: _taste_data(session))
 

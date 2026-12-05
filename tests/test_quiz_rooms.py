@@ -663,3 +663,47 @@ def test_websocket_create_join_and_api_key(monkeypatch):
     with client.websocket_connect('/api/quiz/rooms/ws', headers={'X-API-Key': 'secret'}) as allowed:
         allowed.send_json(dict(type='ping'))
         assert allowed.receive_json()['type'] == 'pong'
+
+
+def test_genre_setting_filters_cover_and_utawaku_songs(monkeypatch):
+    monkeypatch.setattr(pool, 'title_answers', lambda: ANSWERS)
+    tagged = [dataclasses.replace(s, genres=frozenset({'anime'} if i < 5 else {'vocaloid'} if i < 9 else set()))
+              for i, s in enumerate(SONGS)]
+    assert len(pool.scoped(tagged, [], genres=['anime'])) == 5
+    assert len(pool.scoped(tagged, [], genres=['anime', 'vocaloid'])) == 9
+    assert len(pool.scoped(tagged, [], genres=[])) == len(tagged)
+
+    async def by_source(source='original'):
+        return tagged
+
+    async def scenario():
+        hub = Hub(by_source, rng=random.Random(1))
+        inbox = Inbox()
+        room, host = await hub.create('a', inbox)
+        with pytest.raises(RoomError):
+            await hub.update_settings(room, host, dict(genres=['rock']))
+        with pytest.raises(RoomError):
+            await hub.update_settings(room, host, dict(genres='anime'))
+        await hub.update_settings(room, host, dict(source='cover', genres=['vocaloid', 'anime', 'anime']))
+        assert inbox.last()['room']['settings']['genres'] == ['anime', 'vocaloid']
+        await hub.update_settings(room, host, dict(count=30))
+        await hub.start(room, host)
+        assert len(room.questions) == 9  # only the 9 songs of the picked genres
+        room.timer.cancel()
+    run(scenario())
+
+
+def test_original_source_ignores_genres(monkeypatch):
+    monkeypatch.setattr(pool, 'title_answers', lambda: ANSWERS)
+
+    async def by_source(source='original'):
+        return SONGS  # original MVs carry no genre
+
+    async def scenario():
+        hub = Hub(by_source, rng=random.Random(1))
+        room, host = await hub.create('a', Inbox())
+        await hub.update_settings(room, host, dict(genres=['jpop']))
+        await hub.start(room, host)
+        assert len(room.questions) == 10
+        room.timer.cancel()
+    run(scenario())

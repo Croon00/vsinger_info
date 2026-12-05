@@ -212,3 +212,13 @@ def test_cover_round_uses_cover_pool(monkeypatch):
         assert (question['song'] is not None) == (question['answer_id'] < 3)
         if question['answer_id'] < 3:  # hard: the other singer of the same song is a choice
             assert {c['id'] for c in question['choices']} >= {1, 2}
+
+
+def test_song_genres_prefer_anime_and_vocaloid_over_jpop(monkeypatch):
+    assert quiz.song_genres(['jpop', 'upbeat']) == {'jpop'}
+    assert quiz.song_genres(['anime', 'jpop']) == {'anime'}
+    assert quiz.song_genres(['vocaloid', 'anime', 'jpop']) == {'anime', 'vocaloid'}
+    assert quiz.song_genres(['western']) == set()
+    monkeypatch.setattr(quiz.utawaku_recommend, 'tag_catalog', lambda: ('test', {
+        1: ('Anime', ['anime', 'jpop']), 2: ('Pop', ['jpop']), 3: ('Other', ['western'])}))
+    assert quiz.song_genre_map() == {1: frozenset({'anime'}), 2: frozenset({'jpop'})}
