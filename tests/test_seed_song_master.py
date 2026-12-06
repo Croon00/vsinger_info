@@ -116,6 +116,17 @@ def test_plan_joins_one_work_and_follows_catalog_rules(catalog):
     assert keys[k["haikei"]]["decided_by"] == "manual" and len(keys) == 5 and songs
 
 
+def test_plan_leaves_held_auto_keys_pending(catalog):
+    conn, a, s, k = catalog
+    data = inputs(a, s, k)
+    data["manual"]["hold_keys"] = [{"key_id": k["yoru"], "note": "held by the parent"}]
+    decisions = seed.plan(seed.load_state(conn), data)
+    conn.rollback()
+    assert k["yoru"] not in {x["key_id"] for x in decisions["keys"]}
+    assert "夜に駆ける" not in {x["title_native"] for x in decisions["new_songs"]}
+    assert "A001" not in {x["ref"] for x in decisions["new_artists"]}
+
+
 def test_apply_writes_everything_once_with_audit(catalog):
     conn, a, s, k = catalog
     decisions = seed.plan(seed.load_state(conn), inputs(a, s, k))

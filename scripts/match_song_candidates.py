@@ -197,7 +197,7 @@ def main() -> int:
     report["generated_at"] = stamp
     report["requests"] = {name: c.http.requests for name, c in clients.items() if c}
     report_path.write_text(json.dumps(report, ensure_ascii=False, indent=1, default=list), encoding="utf-8")
-    print(json.dumps({"report": str(report_path.relative_to(ROOT)), "requests": report["requests"],
+    print(json.dumps({"report": str(report_path.resolve().relative_to(ROOT.resolve())), "requests": report["requests"],
                       **report["summary"]}, ensure_ascii=False, indent=2))
     return 0
 

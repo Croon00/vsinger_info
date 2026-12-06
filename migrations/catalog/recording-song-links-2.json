@@ -1,0 +1,11113 @@
+{
+ "policy": "recording-song-links-v1",
+ "catalog_instance_id": "492225c1-03b5-4bc0-920b-71f20e29914d",
+ "summary": {
+  "recordings": 391,
+  "already_linked": 0,
+  "with_mb_recording": 202,
+  "with_mb_work": 167,
+  "untrusted_work_recordings": 0,
+  "links": 30,
+  "links_by_basis": {
+   "title_artist": 2,
+   "mb_work": 28
+  },
+  "linked_songs": 30,
+  "attach_works": 1,
+  "new_songs": 333,
+  "new_song_recordings": 335,
+  "new_songs_with_work": 124,
+  "review": 26,
+  "review_by_reason": {
+   "title_only": 25,
+   "cover_unknown": 1
+  },
+  "skipped": {},
+  "mb_covers": 1
+ },
+ "links": [
+  {
+   "recording_id": 7349,
+   "version": 5,
+   "title": "クライベイビー",
+   "isrc": "JPZ922014610",
+   "artist_ids": [
+    47
+   ],
+   "artists": [
+    "理芽"
+   ],
+   "mb_recordings": [
+    "297b82a1-5264-426f-8de1-34001d6ae934"
+   ],
+   "works": [
+    {
+     "id": "bf650489-791c-4312-8bc9-435e36b19d36",
+     "title": "クライベイビー",
+     "trusted": true,
+     "writers": [
+      "笹川真生"
+     ]
+    }
+   ],
+   "song_id": 2256,
+   "basis": "title_artist",
+   "attach_work": "bf650489-791c-4312-8bc9-435e36b19d36",
+   "song": {
+    "title": "クライベイビー",
+    "artists": [
+     "理芽"
+    ]
+   }
+  },
+  {
+   "recording_id": 8809,
+   "version": 6,
+   "title": "灼熱にて純情(wii-wii-woo)",
+   "isrc": "JPV752206568",
+   "artist_ids": [
+    114
+   ],
+   "artists": [
+    "星街すいせい"
+   ],
+   "mb_recordings": [
+    "befc6b98-fa97-4285-ab4e-7577d504687b"
+   ],
+   "works": [
+    {
+     "id": "8fed340c-b660-4318-a464-e48e270a5cf9",
+     "title": "灼熱にて純情(wii‐wii‐woo)",
+     "trusted": true,
+     "writers": [
+      "田淵智也"
+     ]
+    }
+   ],
+   "song_id": 1966,
+   "basis": "mb_work",
+   "attach_work": null,
+   "song": {
+    "title": "灼熱にて純情(wii‐wii‐woo)",
+    "artists": [
+     "星街すいせい"
+    ]
+   }
+  },
+  {
+   "recording_id": 8810,
+   "version": 8,
+   "title": "TEMPLATE",
+   "isrc": "JPV752205654",
+   "artist_ids": [
+    114
+   ],
+   "artists": [
+    "星街すいせい"
+   ],
+   "mb_recordings": [
+    "c88c4dca-de54-4bf6-8731-3b8c76c040bf"
+   ],
+   "works": [
+    {
+     "id": "533f09e0-e413-4b9a-888f-b0742e646a70",
+     "title": "TEMPLATE",
+     "trusted": true,
+     "writers": [
+      "キタニタツヤ"
+     ]
+    }
+   ],
+   "song_id": 3485,
+   "basis": "mb_work",
+   "attach_work": null,
+   "song": {
+    "title": "TEMPLATE",
+    "artists": [
+     "星街すいせい"
+    ]
+   }
+  },
+  {
+   "recording_id": 8811,
+   "version": 5,
+   "title": "みちづれ",
+   "isrc": "JPV752206779",
+   "artist_ids": [
+    114
+   ],
+   "artists": [
+    "星街すいせい"
+   ],
+   "mb_recordings": [
+    "bb904319-789b-425b-8dc4-bff49d1afa3f"
+   ],
+   "works": [
+    {
+     "id": "fadde3e3-e12f-4e05-8ba9-1bc3f0358798",
+     "title": "みちづれ",
+     "trusted": true,
+     "writers": [
+      "Ayase"
+     ]
+    }
+   ],
+   "song_id": 2975,
+   "basis": "mb_work",
+   "attach_work": null,
+   "song": {
+    "title": "みちづれ",
+    "artists": [
+     "星街すいせい"
+    ]
+   }
+  },
+  {
+   "recording_id": 8814,
+   "version": 8,
+   "title": "放送室",
+   "isrc": "JPV752206658",
+   "artist_ids": [
+    114
+   ],
+   "artists": [
+    "星街すいせい"
+   ],
+   "mb_recordings": [
+    "37feae51-c733-437e-bae2-3edbbdb78df9"
+   ],
+   "works": [
+    {
+     "id": "23f2532a-f3df-4937-9854-56acc6d2a349",
+     "title": "放送室",
+     "trusted": true,
+     "writers": [
+      "MI8k"
+     ]
+    }
+   ],
+   "song_id": 3916,
+   "basis": "mb_work",
+   "attach_work": null,
+   "song": {
+    "title": "放送室",
+    "artists": [
+     "星街すいせい"
+    ]
+   }
+  },
+  {
+   "recording_id": 8818,
+   "version": 8,
+   "title": "ソワレ",
+   "isrc": "JPV752206785",
+   "artist_ids": [
+    114
+   ],
+   "artists": [
+    "星街すいせい"
+   ],
+   "mb_recordings": [
+    "88d6dd15-25dc-4a11-b15f-4bcb7cfd7b61"
+   ],
+   "works": [
+    {
+     "id": "0cbbee05-c7ad-4922-bcc0-d9bdf95aba4b",
+     "title": "ソワレ",
+     "trusted": true,
+     "writers": [
+      "ナナホシ管弦楽団",
+      "岩見陸"
+     ]
+    }
+   ],
+   "song_id": 1263,
+   "basis": "mb_work",
+   "attach_work": null,
+   "song": {
+    "title": "ソワレ",
+    "artists": [
+     "星街すいせい"
+    ]
+   }
+  },
+  {
+   "recording_id": 8820,
+   "version": 7,
+   "title": "Stellar Stellar",
+   "isrc": "JPV752104954",
+   "artist_ids": [
+    114
+   ],
+   "artists": [
+    "星街すいせい"
+   ],
+   "mb_recordings": [
+    "32d6ffe7-6285-46a5-b9f6-7dae09824568"
+   ],
+   "works": [
+    {
+     "id": "aca37d83-971b-4169-aaa1-77334e7f6ed4",
+     "title": "Stellar Stellar",
+     "trusted": true,
+     "writers": [
+      "TAKU INOUE",
+      "星街すいせい"
+     ]
+    }
+   ],
+   "song_id": 1117,
+   "basis": "mb_work",
+   "attach_work": null,
+   "song": {
+    "title": "Stellar Stellar",
+    "artists": [
+     "星街すいせい"
+    ]
+   }
+  },
+  {
+   "recording_id": 8833,
+   "version": 7,
+   "title": "Starry night",
+   "isrc": "TCJPK2500326",
+   "artist_ids": [
+    976
+   ],
+   "artists": [
+    "稀羽すう"
+   ],
+   "mb_recordings": [
+    "534b1120-fba9-44b4-acce-835c5900535b"
+   ],
+   "works": [
+    {
+     "id": "44909a10-3744-4118-892a-2882805a3f1d",
+     "title": "Starry night",
+     "trusted": true,
+     "writers": [
+      "Remo"
+     ]
+    }
+   ],
+   "song_id": 3897,
+   "basis": "mb_work",
+   "attach_work": null,
+   "song": {
+    "title": "Starry night",
+    "artists": [
+     "稀羽すう"
+    ]
+   }
+  },
+  {
+   "recording_id": 8844,
+   "version": 9,
+   "title": "Fins",
+   "isrc": "JPV752307331",
+   "artist_ids": [
+    994
+   ],
+   "artists": [
+    "角巻わため"
+   ],
+   "mb_recordings": [
+    "48cb6738-588b-464f-a4c9-a66f84e63d03"
+   ],
+   "works": [
+    {
+     "id": "9272aa65-f589-49f8-90dd-c5517bdb1959",
+     "title": "Fins",
+     "trusted": true,
+     "writers": [
+      "tasuku",
+      "岡野昭仁",
+      "新藤晴一"
+     ]
+    }
+   ],
+   "song_id": 4189,
+   "basis": "mb_work",
+   "attach_work": null,
+   "song": {
+    "title": "Fins",
+    "artists": [
+     "角巻わため"
+    ]
+   }
+  },
+  {
+   "recording_id": 8847,
+   "version": 7,
+   "title": "What an amazing swing",
+   "isrc": "JPV752307830",
+   "artist_ids": [
+    994
+   ],
+   "artists": [
+    "角巻わため"
+   ],
+   "mb_recordings": [
+    "a2b3d0e8-8f06-4782-981d-f5601320a3fa"
+   ],
+   "works": [
+    {
+     "id": "dbac6214-7d10-4c6a-aad8-dcb53da3ebf5",
+     "title": "What an amazing swing",
+     "trusted": true,
+     "writers": [
+      "DYES IWASAKI",
+      "FAKE TYPE."
+     ]
+    }
+   ],
+   "song_id": 4319,
+   "basis": "mb_work",
+   "attach_work": null,
+   "song": {
+    "title": "What an amazing swing",
+    "artists": [
+     "角巻わため"
+    ]
+   }
+  },
+  {
+   "recording_id": 8861,
+   "version": 6,
+   "title": "My song",
+   "isrc": "JPV752105378",
+   "artist_ids": [
+    994
+   ],
+   "artists": [
+    "角巻わため"
+   ],
+   "mb_recordings": [
+    "519d694e-7f0a-4d43-8898-f9bd7c9d7ae4"
+   ],
+   "works": [
+    {
+     "id": "35d47e47-8681-48b3-9638-d8b6dc4cc85f",
+     "title": "My song",
+     "trusted": true,
+     "writers": [
+      "堀江晶太",
+      "田淵智也"
+     ]
+    }
+   ],
+   "song_id": 2968,
+   "basis": "mb_work",
+   "attach_work": null,
+   "song": {
+    "title": "My song",
+    "artists": [
+     "角巻わため"
+    ]
+   }
+  },
+  {
+   "recording_id": 8870,
+   "version": 8,
+   "title": "愛昧ショコラーテ",
+   "isrc": "JPV752003744",
+   "artist_ids": [
+    994
+   ],
+   "artists": [
+    "角巻わため"
+   ],
+   "mb_recordings": [
+    "2b5dc9ba-0054-4d24-bc21-9ba8cf7a6b0d"
+   ],
+   "works": [
+    {
+     "id": "89bb9d6f-82d5-4dc0-9b9d-529d8627faf2",
+     "title": "愛昧ショコラーテ",
+     "trusted": true,
+     "writers": [
+      "Junky"
+     ]
+    }
+   ],
+   "song_id": 3914,
+   "basis": "mb_work",
+   "attach_work": null,
+   "song": {
+    "title": "愛昧ショコラーテ",
+    "artists": [
+     "角巻わため"
+    ]
+   }
+  },
+  {
+   "recording_id": 8979,
+   "version": 7,
+   "title": "月に向かって撃て",
+   "isrc": "JPV752511254",
+   "artist_ids": [
+    114
+   ],
+   "artists": [
+    "星街すいせい"
+   ],
+   "mb_recordings": [
+    "58fe2447-63c4-45e0-901b-afacb9cf70c1"
+   ],
+   "works": [
+    {
+     "id": "c7246484-7eff-4a54-9746-edd0f8471c75",
+     "title": "月に向かって撃て",
+     "trusted": true,
+     "writers": [
+      "ナナホシ管弦楽団",
+      "岩見陸"
+     ]
+    }
+   ],
+   "song_id": 3606,
+   "basis": "mb_work",
+   "attach_work": null,
+   "song": {
+    "title": "月に向かって撃て",
+    "artists": [
+     "星街すいせい"
+    ]
+   }
+  },
+  {
+   "recording_id": 8987,
+   "version": 7,
+   "title": "もうどうなってもいいや",
+   "isrc": "JPU902501321",
+   "artist_ids": [
+    114
+   ],
+   "artists": [
+    "星街すいせい"
+   ],
+   "mb_recordings": [
+    "2a3ffbfe-fb43-492f-9090-a6b2e158c894"
+   ],
+   "works": [
+    {
+     "id": "84db0d27-8c1e-4d94-8cde-5b3ef60c0765",
+     "title": "もうどうなってもいいや",
+     "trusted": true,
+     "writers": [
+      "Naoki Itai",
+      "辻村有記"
+     ]
+    }
+   ],
+   "song_id": 3105,
+   "basis": "mb_work",
+   "attach_work": null,
+   "song": {
+    "title": "もうどうなってもいいや",
+    "artists": [
+     "星街すいせい"
+    ]
+   }
+  },
+  {
+   "recording_id": 9040,
+   "version": 6,
+   "title": "ココロノオト",
+   "isrc": "JPZ922406558",
+   "artist_ids": [
+    979
+   ],
+   "artists": [
+    "巫てんり"
+   ],
+   "mb_recordings": [
+    "2996f13c-d166-494e-9755-bbe8409fb2c5"
+   ],
+   "works": [
+    {
+     "id": "1ba3b70c-33f5-476d-8ee0-9838f1a6e021",
+     "title": "ココロノオト",
+     "trusted": true,
+     "writers": [
+      "佐々木貴之",
+      "巫てんり"
+     ]
+    }
+   ],
+   "song_id": 3574,
+   "basis": "mb_work",
+   "attach_work": null,
+   "song": {
+    "title": "ココロノオト",
+    "artists": [
+     "巫てんり"
+    ]
+   }
+  },
+  {
+   "recording_id": 9066,
+   "version": 7,
+   "title": "ムーンライト",
+   "isrc": "JPV752409247",
+   "artist_ids": [
+    114
+   ],
+   "artists": [
+    "星街すいせい"
+   ],
+   "mb_recordings": [
+    "72641f3d-b33b-483e-a21f-9fccf84e6033"
+   ],
+   "works": [
+    {
+     "id": "1b4d0fca-d0d6-4c8c-ab16-bcc06937b5c1",
+     "title": "ムーンライト",
+     "trusted": true,
+     "writers": [
+      "なとり"
+     ]
+    }
+   ],
+   "song_id": 3016,
+   "basis": "mb_work",
+   "attach_work": null,
+   "song": {
+    "title": "ムーンライト",
+    "artists": [
+     "星街すいせい"
+    ]
+   }
+  },
+  {
+   "recording_id": 9074,
+   "version": 6,
+   "title": "ビビデバ",
+   "isrc": "JPV752408464",
+   "artist_ids": [
+    114
+   ],
+   "artists": [
+    "星街すいせい"
+   ],
+   "mb_recordings": [
+    "a7a3c583-3ee6-4015-b0b0-93515045b27f"
+   ],
+   "works": [
+    {
+     "id": "05048ff3-564c-4529-a109-8d6a652cfc7a",
+     "title": "ビビデバ",
+     "trusted": true,
+     "writers": [
+      "ツミキ"
+     ]
+    }
+   ],
+   "song_id": 53,
+   "basis": "mb_work",
+   "attach_work": null,
+   "song": {
+    "title": "ビビデバ",
+    "artists": [
+     "星街すいせい"
+    ]
+   }
+  },
+  {
+   "recording_id": 9140,
+   "version": 5,
+   "title": "ザイオン",
+   "isrc": "JPV752307845",
+   "artist_ids": [
+    114
+   ],
+   "artists": [
+    "星街すいせい"
+   ],
+   "mb_recordings": [
+    "ea02df11-4ba6-4b9c-93c6-75364c041b83"
+   ],
+   "works": [
+    {
+     "id": "a104f90f-c591-4a6f-8473-1194b06789a3",
+     "title": "ザイオン",
+     "trusted": true,
+     "writers": [
+      "下村陽子",
+      "星街すいせい"
+     ]
+    }
+   ],
+   "song_id": 3451,
+   "basis": "mb_work",
+   "attach_work": null,
+   "song": {
+    "title": "ザイオン",
+    "artists": [
+     "星街すいせい"
+    ]
+   }
+  },
+  {
+   "recording_id": 9142,
+   "version": 7,
+   "title": "シュガーラッシュ",
+   "isrc": "JPV752307834",
+   "artist_ids": [
+    114
+   ],
+   "artists": [
+    "星街すいせい"
+   ],
+   "mb_recordings": [
+    "59828b2e-e7e6-4aa2-9319-97dd5cfdfd94"
+   ],
+   "works": [
+    {
+     "id": "e07264b4-0411-40cd-8aba-1d9c31f53411",
+     "title": "シュガーラッシュ",
+     "trusted": true,
+     "writers": [
+      "DECO*27",
+      "TAKU INOUE"
+     ]
+    }
+   ],
+   "song_id": 4218,
+   "basis": "mb_work",
+   "attach_work": null,
+   "song": {
+    "title": "シュガーラッシュ",
+    "artists": [
+     "miComet"
+    ]
+   }
+  },
+  {
+   "recording_id": 9157,
+   "version": 7,
+   "title": "Howling",
+   "isrc": "JPV752104920",
+   "artist_ids": [
+    1016
+   ],
+   "artists": [
+    "大神ミオ"
+   ],
+   "mb_recordings": [
+    "1b85c961-6018-4aab-a664-44fc3acaa94a"
+   ],
+   "works": [
+    {
+     "id": "da17360d-a62a-4bca-84a2-272c7bce61e9",
+     "title": "Howling",
+     "trusted": true,
+     "writers": [
+      "ZAQ"
+     ]
+    }
+   ],
+   "song_id": 3446,
+   "basis": "mb_work",
+   "attach_work": null,
+   "song": {
+    "title": "Howling",
+    "artists": [
+     "大神ミオ"
+    ]
+   }
+  },
+  {
+   "recording_id": 9166,
+   "version": 7,
+   "title": "Ready To Party",
+   "isrc": "TCJPA2452026",
+   "artist_ids": [
+    976
+   ],
+   "artists": [
+    "稀羽すう"
+   ],
+   "mb_recordings": [
+    "1cfaae28-56cd-44dc-ac6b-788424ae5f00"
+   ],
+   "works": [
+    {
+     "id": "791c8055-0893-49c1-ba06-481547735570",
+     "title": "Ready To Party",
+     "trusted": true,
+     "writers": [
+      "キツネリ"
+     ]
+    }
+   ],
+   "song_id": 4315,
+   "basis": "mb_work",
+   "attach_work": null,
+   "song": {
+    "title": "Ready To Party",
+    "artists": [
+     "稀羽すう"
+    ]
+   }
+  },
+  {
+   "recording_id": 9168,
+   "version": 7,
+   "title": "らしく。",
+   "isrc": "TCJPA2452003",
+   "artist_ids": [
+    976
+   ],
+   "artists": [
+    "稀羽すう"
+   ],
+   "mb_recordings": [
+    "625b9c77-a604-4912-96d9-a449c4de7451"
+   ],
+   "works": [
+    {
+     "id": "3f504877-9ebe-4ed1-b40d-20bc3913fd15",
+     "title": "らしく。",
+     "trusted": true,
+     "writers": [
+      "A4。"
+     ]
+    }
+   ],
+   "song_id": 3905,
+   "basis": "mb_work",
+   "attach_work": null,
+   "song": {
+    "title": "らしく。",
+    "artists": [
+     "稀羽すう"
+    ]
+   }
+  },
+  {
+   "recording_id": 9184,
+   "version": 5,
+   "title": "バイバイレイニー",
+   "isrc": "JPV752104925",
+   "artist_ids": [
+    114
+   ],
+   "artists": [
+    "星街すいせい"
+   ],
+   "mb_recordings": [],
+   "works": [],
+   "song_id": 3744,
+   "basis": "title_artist",
+   "attach_work": null,
+   "song": {
+    "title": "バイバイレイニー",
+    "artists": [
+     "星街すいせい"
+    ]
+   }
+  },
+  {
+   "recording_id": 9188,
+   "version": 7,
+   "title": "駆けろ",
+   "isrc": "JPV752104764",
+   "artist_ids": [
+    114
+   ],
+   "artists": [
+    "星街すいせい"
+   ],
+   "mb_recordings": [
+    "77bc03fd-ea0b-438a-9254-6e1d6aa72946"
+   ],
+   "works": [
+    {
+     "id": "c11c1b30-07d5-4ae6-b798-44dfa7e79acb",
+     "title": "駆けろ",
+     "trusted": true,
+     "writers": [
+      "みきとP"
+     ]
+    }
+   ],
+   "song_id": 3045,
+   "basis": "mb_work",
+   "attach_work": null,
+   "song": {
+    "title": "駆けろ",
+    "artists": [
+     "星街すいせい"
+    ]
+   }
+  },
+  {
+   "recording_id": 9189,
+   "version": 7,
+   "title": "天球、彗星は夜を跨いで",
+   "isrc": "JPV752104765",
+   "artist_ids": [
+    114
+   ],
+   "artists": [
+    "星街すいせい"
+   ],
+   "mb_recordings": [
+    "4e6eca9c-7eae-4ebe-96c8-43a0da9fb9a3"
+   ],
+   "works": [
+    {
+     "id": "1624dad2-de1c-41ab-924a-f7ffc0360385",
+     "title": "天球、彗星は夜を跨いで",
+     "trusted": true,
+     "writers": [
+      "キタニタツヤ"
+     ]
+    }
+   ],
+   "song_id": 3038,
+   "basis": "mb_work",
+   "attach_work": null,
+   "song": {
+    "title": "天球、彗星は夜を跨いで",
+    "artists": [
+     "星街すいせい"
+    ]
+   }
+  },
+  {
+   "recording_id": 9193,
+   "version": 7,
+   "title": "comet",
+   "isrc": "JPV752104729",
+   "artist_ids": [
+    114
+   ],
+   "artists": [
+    "星街すいせい"
+   ],
+   "mb_recordings": [
+    "a7963e02-c925-4503-9daa-6671803b874f"
+   ],
+   "works": [
+    {
+     "id": "e0ed60ce-05ec-4d39-a298-be76e9ec6bee",
+     "title": "comet",
+     "trusted": true,
+     "writers": [
+      "*Luna"
+     ]
+    }
+   ],
+   "song_id": 3883,
+   "basis": "mb_work",
+   "attach_work": null,
+   "song": {
+    "title": "comet",
+    "artists": [
+     "星街すいせい"
+    ]
+   }
+  },
+  {
+   "recording_id": 9196,
+   "version": 7,
+   "title": "GHOST",
+   "isrc": "JPV752104460",
+   "artist_ids": [
+    114
+   ],
+   "artists": [
+    "星街すいせい"
+   ],
+   "mb_recordings": [
+    "79416c00-a663-467f-be68-7a94c5b4f19a"
+   ],
+   "works": [
+    {
+     "id": "2d3f8e85-cd57-4d2d-893a-69a1f188decc",
+     "title": "GHOST",
+     "trusted": true,
+     "writers": [
+      "佐藤厚仁",
+      "星街すいせい"
+     ]
+    }
+   ],
+   "song_id": 1478,
+   "basis": "mb_work",
+   "attach_work": null,
+   "song": {
+    "title": "GHOST",
+    "artists": [
+     "星街すいせい"
+    ]
+   }
+  },
+  {
+   "recording_id": 9198,
+   "version": 7,
+   "title": "NEXT COLOR PLANET",
+   "isrc": "TCJPK2075268",
+   "artist_ids": [
+    114
+   ],
+   "artists": [
+    "星街すいせい"
+   ],
+   "mb_recordings": [
+    "7b3eaf6f-c335-4a17-983a-d9a3edef3988"
+   ],
+   "works": [
+    {
+     "id": "ab1b2cb2-743e-4724-b034-258648c48ed8",
+     "title": "NEXT COLOR PLANET",
+     "trusted": true,
+     "writers": [
+      "星街すいせい",
+      "酒井拓也"
+     ]
+    }
+   ],
+   "song_id": 3848,
+   "basis": "mb_work",
+   "attach_work": null,
+   "song": {
+    "title": "NEXT COLOR PLANET",
+    "artists": [
+     "星街すいせい"
+    ]
+   }
+  },
+  {
+   "recording_id": 9235,
+   "version": 7,
+   "title": "EXIST",
+   "isrc": "JPQ332290518",
+   "artist_ids": [
+    1000
+   ],
+   "artists": [
+    "久遠たま"
+   ],
+   "mb_recordings": [
+    "6c0c76d0-17d3-4859-9662-e6b352f530ac"
+   ],
+   "works": [
+    {
+     "id": "63e883b0-7f79-480f-8758-cb7e3f164746",
+     "title": "EXIST",
+     "trusted": true,
+     "writers": [
+      "ユプシロン"
+     ]
+    }
+   ],
+   "song_id": 4079,
+   "basis": "mb_work",
+   "attach_work": null,
+   "song": {
+    "title": "EXIST",
+    "artists": [
+     "久遠たま"
+    ]
+   }
+  },
+  {
+   "recording_id": 9444,
+   "version": 8,
+   "title": "いのち(2024 ver.)",
+   "isrc": "JPVI02401142",
+   "artist_ids": [
+    995
+   ],
+   "artists": [
+    "AZKi"
+   ],
+   "mb_recordings": [
+    "09f4dc67-390f-4c62-866b-c84f67ba20f5"
+   ],
+   "works": [
+    {
+     "id": "44a63711-2fbe-410d-a266-ec379d183294",
+     "title": "いのち",
+     "trusted": true,
+     "writers": [
+      "瀬名航"
+     ]
+    }
+   ],
+   "song_id": 3023,
+   "basis": "mb_work",
+   "attach_work": null,
+   "song": {
+    "title": "いのち",
+    "artists": [
+     "AZKi"
+    ]
+   }
+  }
+ ],
+ "new_songs": [
+  {
+   "ref": "n8834",
+   "title_native": "ナラタージュ",
+   "language_code": "ja",
+   "artist_ids": [
+    976
+   ],
+   "artists": [
+    "稀羽すう"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "d4670caf-3549-470c-b38b-afc804045068"
+    }
+   ],
+   "work_titles": [
+    "ナラタージュ"
+   ],
+   "writers": [
+    "南雲ゆうき"
+   ],
+   "recordings": [
+    {
+     "recording_id": 8834,
+     "version": 7,
+     "title": "ナラタージュ",
+     "isrc": "TCJPK2500340"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n8835",
+   "title_native": "思い出とペトリコール",
+   "language_code": "ja",
+   "artist_ids": [
+    976
+   ],
+   "artists": [
+    "稀羽すう"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "bc42326d-bf77-404c-9e71-eca8ecc9d10b"
+    }
+   ],
+   "work_titles": [
+    "思い出とペトリコール"
+   ],
+   "writers": [
+    "ライクア"
+   ],
+   "recordings": [
+    {
+     "recording_id": 8835,
+     "version": 7,
+     "title": "思い出とペトリコール",
+     "isrc": "TCJPK2500356"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n8836",
+   "title_native": "seaglass",
+   "language_code": "ja",
+   "artist_ids": [
+    728,
+    976
+   ],
+   "artists": [
+    "春野",
+    "稀羽すう"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "b9ed5704-cdbb-4892-af58-85fbcd7e0e8e"
+    }
+   ],
+   "work_titles": [
+    "seaglass"
+   ],
+   "writers": [
+    "春野"
+   ],
+   "recordings": [
+    {
+     "recording_id": 8836,
+     "version": 8,
+     "title": "seaglass",
+     "isrc": "TCJPH2556177"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n8846",
+   "title_native": "Now on step",
+   "language_code": null,
+   "artist_ids": [
+    994
+   ],
+   "artists": [
+    "角巻わため"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "b37bbef6-b37c-4216-8a35-fb65b4adf709"
+    }
+   ],
+   "work_titles": [
+    "Now on step"
+   ],
+   "writers": [
+    "佐藤陽介"
+   ],
+   "recordings": [
+    {
+     "recording_id": 8846,
+     "version": 8,
+     "title": "Now on step",
+     "isrc": "JPV752307975"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n8848",
+   "title_native": "WataMeister",
+   "language_code": "ja",
+   "artist_ids": [
+    994
+   ],
+   "artists": [
+    "角巻わため"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "e34ebb36-b0f4-419b-9dbc-a6fb908000e8"
+    }
+   ],
+   "work_titles": [
+    "WataMeister"
+   ],
+   "writers": [
+    "ケンモチヒデフミ"
+   ],
+   "recordings": [
+    {
+     "recording_id": 8848,
+     "version": 7,
+     "title": "WataMeister",
+     "isrc": "JPV752307976"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n8849",
+   "title_native": "君色ハナミズキ",
+   "language_code": "ja",
+   "artist_ids": [
+    994
+   ],
+   "artists": [
+    "角巻わため"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "d4350fdf-ba08-4b0f-913f-aee8c771e96e"
+    }
+   ],
+   "work_titles": [
+    "君色ハナミズキ"
+   ],
+   "writers": [
+    "柴山太朗",
+    "角巻わため"
+   ],
+   "recordings": [
+    {
+     "recording_id": 8849,
+     "version": 9,
+     "title": "君色ハナミズキ",
+     "isrc": "JPV752205890"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n8850",
+   "title_native": "夢見る羊",
+   "language_code": "ja",
+   "artist_ids": [
+    994
+   ],
+   "artists": [
+    "角巻わため"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "dae9ca1c-2272-4de4-85f6-350d455d3e0e"
+    }
+   ],
+   "work_titles": [
+    "夢見る羊"
+   ],
+   "writers": [
+    "堀江晶太",
+    "角巻わため"
+   ],
+   "recordings": [
+    {
+     "recording_id": 8850,
+     "version": 9,
+     "title": "夢見る羊",
+     "isrc": "JPV752206084"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n8852",
+   "title_native": "おはようのうた",
+   "language_code": "ja",
+   "artist_ids": [
+    617,
+    994
+   ],
+   "artists": [
+    "T-POCKET",
+    "角巻わため"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "9a230b95-8487-4f9c-b61f-7ba2fa82bfcc"
+    }
+   ],
+   "work_titles": [
+    "おはようのうた"
+   ],
+   "writers": [
+    "T‐POCKET"
+   ],
+   "recordings": [
+    {
+     "recording_id": 8852,
+     "version": 7,
+     "title": "おはようのうた",
+     "isrc": "JPV752105369"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n8853",
+   "title_native": "mayday,mayday",
+   "language_code": "ja",
+   "artist_ids": [
+    587,
+    994
+   ],
+   "artists": [
+    "Junky",
+    "角巻わため"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "e79bb1b9-2ee6-48e3-aaac-299165ce08ac"
+    }
+   ],
+   "work_titles": [
+    "mayday、mayday"
+   ],
+   "writers": [
+    "Junky"
+   ],
+   "recordings": [
+    {
+     "recording_id": 8853,
+     "version": 8,
+     "title": "mayday,mayday",
+     "isrc": "JPV752105370"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n8854",
+   "title_native": "キミだけのメロディ",
+   "language_code": "ja",
+   "artist_ids": [
+    994
+   ],
+   "artists": [
+    "角巻わため"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "77ba1c9a-1fcd-4a22-aa0f-4f3066515536"
+    }
+   ],
+   "work_titles": [
+    "キミだけのメロディ"
+   ],
+   "writers": [
+    "saji",
+    "おぐらあすか",
+    "彦田元気"
+   ],
+   "recordings": [
+    {
+     "recording_id": 8854,
+     "version": 7,
+     "title": "キミだけのメロディ",
+     "isrc": "JPV752105371"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n8855",
+   "title_native": "sweet night, sweet time…",
+   "language_code": "ja",
+   "artist_ids": [
+    994
+   ],
+   "artists": [
+    "角巻わため"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "4e861d5f-d343-456f-ad5f-6ca9045d3351"
+    }
+   ],
+   "work_titles": [
+    "sweet night, sweet time…"
+   ],
+   "writers": [
+    "佐高陵平"
+   ],
+   "recordings": [
+    {
+     "recording_id": 8855,
+     "version": 7,
+     "title": "sweet night, sweet time…",
+     "isrc": "JPV752105372"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n8856",
+   "title_native": "ゼロの足跡",
+   "language_code": "ja",
+   "artist_ids": [
+    994
+   ],
+   "artists": [
+    "角巻わため"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "89e81492-97b0-45df-89d6-1f97202f49a9"
+    }
+   ],
+   "work_titles": [
+    "ゼロの足跡"
+   ],
+   "writers": [
+    "砂守岳央"
+   ],
+   "recordings": [
+    {
+     "recording_id": 8856,
+     "version": 7,
+     "title": "ゼロの足跡",
+     "isrc": "JPV752105373"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n8857",
+   "title_native": "Everlasting Soul",
+   "language_code": "ja",
+   "artist_ids": [
+    994
+   ],
+   "artists": [
+    "角巻わため"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "b9ece160-d393-4b36-85e1-2b0aa4e336e9"
+    }
+   ],
+   "work_titles": [
+    "Everlasting Soul"
+   ],
+   "writers": [
+    "Tom-H@ck",
+    "hotaru"
+   ],
+   "recordings": [
+    {
+     "recording_id": 8857,
+     "version": 7,
+     "title": "Everlasting Soul",
+     "isrc": "JPV752105374"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n8858",
+   "title_native": "Holidays!",
+   "language_code": "ja",
+   "artist_ids": [
+    994,
+    172
+   ],
+   "artists": [
+    "角巻わため",
+    "ナノウ"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "293feb4e-d341-463c-9bf5-d8601f0177d1"
+    }
+   ],
+   "work_titles": [
+    "Holidays!"
+   ],
+   "writers": [
+    "ナノウ",
+    "角巻わため"
+   ],
+   "recordings": [
+    {
+     "recording_id": 8858,
+     "version": 7,
+     "title": "Holidays!",
+     "isrc": "JPV752105375"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n8859",
+   "title_native": "御伽の詩と永久なるミライ",
+   "language_code": "ja",
+   "artist_ids": [
+    994
+   ],
+   "artists": [
+    "角巻わため"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "9bfced56-225c-4c34-9408-2578d8b680b8"
+    }
+   ],
+   "work_titles": [
+    "御伽の詩と永久なるミライ"
+   ],
+   "writers": [
+    "おぐらあすか",
+    "佐藤陽介"
+   ],
+   "recordings": [
+    {
+     "recording_id": 8859,
+     "version": 7,
+     "title": "御伽の詩と永久なるミライ",
+     "isrc": "JPV752105376"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n8862",
+   "title_native": "ししわたクッキング",
+   "language_code": "ja",
+   "artist_ids": [
+    994
+   ],
+   "artists": [
+    "角巻わため"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "3865b539-5592-4643-818d-f8d2c80b1535"
+    }
+   ],
+   "work_titles": [
+    "ししわたクッキング"
+   ],
+   "writers": [
+    "REDALiCE",
+    "まろん"
+   ],
+   "recordings": [
+    {
+     "recording_id": 8862,
+     "version": 7,
+     "title": "ししわたクッキング feat. 獅白ぼたん",
+     "isrc": "JPV752105379"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n8864",
+   "title_native": "はらぺこのうた",
+   "language_code": null,
+   "artist_ids": [
+    994
+   ],
+   "artists": [
+    "角巻わため"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "2eedb341-206c-4110-bb14-1a9dbad20773"
+    }
+   ],
+   "work_titles": [
+    "はらぺこのうた"
+   ],
+   "writers": [
+    "角巻吟遊詩人団"
+   ],
+   "recordings": [
+    {
+     "recording_id": 8864,
+     "version": 5,
+     "title": "はらぺこのうた",
+     "isrc": "JPV752104631"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n8865",
+   "title_native": "わための子守唄",
+   "language_code": null,
+   "artist_ids": [
+    994
+   ],
+   "artists": [
+    "角巻わため"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "e585d224-6ede-4a56-8f31-89fe0254ac56"
+    }
+   ],
+   "work_titles": [
+    "わための子守唄"
+   ],
+   "writers": [
+    "角巻吟遊詩人団"
+   ],
+   "recordings": [
+    {
+     "recording_id": 8865,
+     "version": 7,
+     "title": "わための子守唄",
+     "isrc": "JPV752104632"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n8866",
+   "title_native": "わためラップ",
+   "language_code": null,
+   "artist_ids": [
+    994
+   ],
+   "artists": [
+    "角巻わため"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "6def663f-fada-4caf-9350-9927da5a8bf5"
+    }
+   ],
+   "work_titles": [
+    "わためラップ"
+   ],
+   "writers": [
+    "角巻吟遊詩人団"
+   ],
+   "recordings": [
+    {
+     "recording_id": 8866,
+     "version": 6,
+     "title": "わためラップ",
+     "isrc": "JPV752104633"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n8869",
+   "title_native": "曇天羊",
+   "language_code": null,
+   "artist_ids": [
+    617,
+    994
+   ],
+   "artists": [
+    "T-POCKET",
+    "角巻わため"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "92987dd4-3b2a-4b14-bfad-3059250ac51b"
+    }
+   ],
+   "work_titles": [
+    "曇天羊"
+   ],
+   "writers": [
+    "T‐POCKET"
+   ],
+   "recordings": [
+    {
+     "recording_id": 8869,
+     "version": 7,
+     "title": "曇天羊",
+     "isrc": "JPV752104636"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n8905",
+   "title_native": "夏宿り",
+   "language_code": "ja",
+   "artist_ids": [
+    1016
+   ],
+   "artists": [
+    "大神ミオ"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "8784e5e0-94cd-4da4-9119-ad208679e083"
+    }
+   ],
+   "work_titles": [
+    "夏宿り"
+   ],
+   "writers": [
+    "おぐらあすか"
+   ],
+   "recordings": [
+    {
+     "recording_id": 8905,
+     "version": 8,
+     "title": "夏宿り",
+     "isrc": "JPV752510350"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n8906",
+   "title_native": "たんぽぽ",
+   "language_code": "ja",
+   "artist_ids": [
+    1016
+   ],
+   "artists": [
+    "大神ミオ"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "77c9eb7b-77cf-435e-a732-96ee88f2e969"
+    }
+   ],
+   "work_titles": [
+    "たんぽぽ"
+   ],
+   "writers": [
+    "是"
+   ],
+   "recordings": [
+    {
+     "recording_id": 8906,
+     "version": 8,
+     "title": "たんぽぽ",
+     "isrc": "JPV752510204"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n8908",
+   "title_native": "Colorful Universe",
+   "language_code": "ja",
+   "artist_ids": [
+    1016
+   ],
+   "artists": [
+    "大神ミオ"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "993f172b-b1b3-44be-981c-a3c6f9017f8d"
+    }
+   ],
+   "work_titles": [
+    "Colorful Universe"
+   ],
+   "writers": [
+    "伊藤和馬"
+   ],
+   "recordings": [
+    {
+     "recording_id": 8908,
+     "version": 8,
+     "title": "Colorful Universe",
+     "isrc": "JPV752509775"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n8909",
+   "title_native": "ドッタバッタ珍道中！",
+   "language_code": "ja",
+   "artist_ids": [
+    1016
+   ],
+   "artists": [
+    "大神ミオ"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "0112df7e-0caa-4543-8b5b-fbc848540d29"
+    }
+   ],
+   "work_titles": [
+    "ドッタバッタ珍道中！"
+   ],
+   "writers": [
+    "ぼっちぼろまる"
+   ],
+   "recordings": [
+    {
+     "recording_id": 8909,
+     "version": 6,
+     "title": "ドッタバッタ珍道中！",
+     "isrc": "JPV752510352"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n8912",
+   "title_native": "小心旅行",
+   "language_code": "ja",
+   "artist_ids": [
+    1314,
+    1016
+   ],
+   "artists": [
+    "澤田空海理",
+    "大神ミオ"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "9ac80825-7658-436f-9eab-4055617d285a"
+    }
+   ],
+   "work_titles": [
+    "小心旅行"
+   ],
+   "writers": [
+    "澤田空海理"
+   ],
+   "recordings": [
+    {
+     "recording_id": 8912,
+     "version": 6,
+     "title": "小心旅行",
+     "isrc": "JPV752409087"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n8915",
+   "title_native": "夜光通信",
+   "language_code": "ja",
+   "artist_ids": [
+    1016
+   ],
+   "artists": [
+    "大神ミオ"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "7f81d289-58aa-4a16-be8b-65166a18c952"
+    }
+   ],
+   "work_titles": [
+    "夜光通信"
+   ],
+   "writers": [
+    "堀江晶太"
+   ],
+   "recordings": [
+    {
+     "recording_id": 8915,
+     "version": 8,
+     "title": "夜光通信",
+     "isrc": "JPV752206772"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n8917",
+   "title_native": "ナイトループ",
+   "language_code": null,
+   "artist_ids": [
+    185,
+    1016
+   ],
+   "artists": [
+    "DECO*27",
+    "大神ミオ"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "f9bf069c-ee9b-472d-8ffe-0968f68fe92e"
+    }
+   ],
+   "work_titles": [
+    "ナイトループ"
+   ],
+   "writers": [
+    "DECO*27"
+   ],
+   "recordings": [
+    {
+     "recording_id": 8917,
+     "version": 7,
+     "title": "ナイトループ",
+     "isrc": "JPV752307822"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n8918",
+   "title_native": "サヨナラは、まだ",
+   "language_code": null,
+   "artist_ids": [
+    1016
+   ],
+   "artists": [
+    "大神ミオ"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "992e61f7-889c-425d-b60e-94faa871ac5e"
+    }
+   ],
+   "work_titles": [
+    "サヨナラは、まだ"
+   ],
+   "writers": [
+    "山本恭平",
+    "河合泰志"
+   ],
+   "recordings": [
+    {
+     "recording_id": 8918,
+     "version": 8,
+     "title": "サヨナラは、まだ",
+     "isrc": "JPV752206774"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n8919",
+   "title_native": "カメリア",
+   "language_code": null,
+   "artist_ids": [
+    1016
+   ],
+   "artists": [
+    "大神ミオ"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "1cb5f39b-794a-4609-8ec7-45a9123211d3"
+    }
+   ],
+   "work_titles": [
+    "カメリア"
+   ],
+   "writers": [
+    "川江美奈子"
+   ],
+   "recordings": [
+    {
+     "recording_id": 8919,
+     "version": 6,
+     "title": "カメリア",
+     "isrc": "JPV752307823"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n8922",
+   "title_native": "夜明けのメロウ",
+   "language_code": "ja",
+   "artist_ids": [
+    1016
+   ],
+   "artists": [
+    "大神ミオ"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "68d8e604-2266-4ec9-b164-c161b13469af"
+    }
+   ],
+   "work_titles": [
+    "夜明けのメロウ"
+   ],
+   "writers": [
+    "如月結愛",
+    "星乃めぐり"
+   ],
+   "recordings": [
+    {
+     "recording_id": 8922,
+     "version": 8,
+     "title": "夜明けのメロウ",
+     "isrc": "JPV752307531"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n8925",
+   "title_native": "業火",
+   "language_code": null,
+   "artist_ids": [
+    977
+   ],
+   "artists": [
+    "獅子神レオナ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 8925,
+     "version": 5,
+     "title": "業火",
+     "isrc": "TCJPK2556672"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n8926",
+   "title_native": "未来の残滓",
+   "language_code": null,
+   "artist_ids": [
+    977
+   ],
+   "artists": [
+    "獅子神レオナ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 8926,
+     "version": 5,
+     "title": "未来の残滓",
+     "isrc": "TCJPK2556685"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n8933",
+   "title_native": "はなまるSinging Days!",
+   "language_code": null,
+   "artist_ids": [
+    977
+   ],
+   "artists": [
+    "獅子神レオナ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 8933,
+     "version": 6,
+     "title": "はなまるSinging Days!",
+     "isrc": "TCJPA2435281"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n8934",
+   "title_native": "ハレホリデイ",
+   "language_code": null,
+   "artist_ids": [
+    977
+   ],
+   "artists": [
+    "獅子神レオナ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 8934,
+     "version": 6,
+     "title": "ハレホリデイ",
+     "isrc": "TCJPA2468746"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n8935",
+   "title_native": "アフターレイン",
+   "language_code": null,
+   "artist_ids": [
+    977
+   ],
+   "artists": [
+    "獅子神レオナ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 8935,
+     "version": 8,
+     "title": "アフターレイン",
+     "isrc": "TCJPA2471964"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n8939",
+   "title_native": "ダウト",
+   "language_code": "ja",
+   "artist_ids": [
+    977
+   ],
+   "artists": [
+    "獅子神レオナ"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "a37d4923-264b-463b-aeb6-26165cfbacd6"
+    }
+   ],
+   "work_titles": [
+    "ダウト"
+   ],
+   "writers": [
+    "葵木ゴウ"
+   ],
+   "recordings": [
+    {
+     "recording_id": 8939,
+     "version": 6,
+     "title": "ダウト",
+     "isrc": "TCJPW2391883"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n8940",
+   "title_native": "きみのためのアマイせかい",
+   "language_code": "ja",
+   "artist_ids": [
+    977
+   ],
+   "artists": [
+    "獅子神レオナ"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "dc4d3a99-4e83-4a9e-a989-09337cd26b29"
+    }
+   ],
+   "work_titles": [
+    "きみのためのアマイせかい"
+   ],
+   "writers": [
+    "烏屋茶房"
+   ],
+   "recordings": [
+    {
+     "recording_id": 8940,
+     "version": 6,
+     "title": "きみのためのアマイせかい",
+     "isrc": "TCJPW2391859"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n8942",
+   "title_native": "頑張れ頑張れ超頑張れ",
+   "language_code": null,
+   "artist_ids": [
+    977
+   ],
+   "artists": [
+    "獅子神レオナ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 8942,
+     "version": 7,
+     "title": "頑張れ頑張れ超頑張れ",
+     "isrc": "TCJPP2156322"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n8943",
+   "title_native": "キズナイズム",
+   "language_code": null,
+   "artist_ids": [
+    977
+   ],
+   "artists": [
+    "獅子神レオナ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 8943,
+     "version": 7,
+     "title": "キズナイズム",
+     "isrc": "TCJPP2156329"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n8946",
+   "title_native": "ソラノハナ",
+   "language_code": null,
+   "artist_ids": [
+    977
+   ],
+   "artists": [
+    "獅子神レオナ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 8946,
+     "version": 7,
+     "title": "ソラノハナ",
+     "isrc": "TCJPP2156348"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n8947",
+   "title_native": "Brightenin'Hope",
+   "language_code": "ja",
+   "artist_ids": [
+    977
+   ],
+   "artists": [
+    "獅子神レオナ"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "92c7a31d-fba6-43d7-a709-21fc72ae226c"
+    }
+   ],
+   "work_titles": [
+    "Brightenin' Hope"
+   ],
+   "writers": [
+    "小野貴光",
+    "磯谷佳江"
+   ],
+   "recordings": [
+    {
+     "recording_id": 8947,
+     "version": 7,
+     "title": "Brightenin'Hope",
+     "isrc": "TCJPP2156362"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n8950",
+   "title_native": "Sing A Ring",
+   "language_code": null,
+   "artist_ids": [
+    977
+   ],
+   "artists": [
+    "獅子神レオナ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 8950,
+     "version": 7,
+     "title": "Sing A Ring",
+     "isrc": "TCJPP2156399"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n8951",
+   "title_native": "はっぴーでいず！",
+   "language_code": "ja",
+   "artist_ids": [
+    977
+   ],
+   "artists": [
+    "獅子神レオナ"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "1fc68f2c-13e6-413d-ac98-e729f2f566e3"
+    }
+   ],
+   "work_titles": [
+    "はっぴーでいず！"
+   ],
+   "writers": [
+    "Akki"
+   ],
+   "recordings": [
+    {
+     "recording_id": 8951,
+     "version": 7,
+     "title": "はっぴーでいず！",
+     "isrc": "TCJPP2156401"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n8962",
+   "title_native": "コイネガウ",
+   "language_code": "ja",
+   "artist_ids": [
+    1104,
+    1000
+   ],
+   "artists": [
+    "ZAQ",
+    "久遠たま"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "86c4b538-7776-4bf1-ac3b-a8bb7939ec02"
+    }
+   ],
+   "work_titles": [
+    "コイネガウ"
+   ],
+   "writers": [
+    "ZAQ"
+   ],
+   "recordings": [
+    {
+     "recording_id": 8962,
+     "version": 7,
+     "title": "コイネガウ",
+     "isrc": "JPZ922310407"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n8973",
+   "title_native": "Going My Way",
+   "language_code": "ja",
+   "artist_ids": [
+    114
+   ],
+   "artists": [
+    "星街すいせい"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "3eb86d5d-be44-44d2-97c4-a8083a799309"
+    }
+   ],
+   "work_titles": [
+    "Going My Way"
+   ],
+   "writers": [
+    "Diz"
+   ],
+   "recordings": [
+    {
+     "recording_id": 8973,
+     "version": 7,
+     "title": "Going My Way",
+     "isrc": "JPA3C2600120"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n8975",
+   "title_native": "プリマドンナ",
+   "language_code": "ja",
+   "artist_ids": [
+    114
+   ],
+   "artists": [
+    "星街すいせい"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "f778550e-0623-443c-b8ab-66f67bf6eb29"
+    }
+   ],
+   "work_titles": [
+    "プリマドンナ"
+   ],
+   "writers": [
+    "SHOW",
+    "酒井拓也"
+   ],
+   "recordings": [
+    {
+     "recording_id": 8975,
+     "version": 6,
+     "title": "プリマドンナ",
+     "isrc": "JPA3C2600070"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n8984",
+   "title_native": "彗星",
+   "language_code": "ja",
+   "artist_ids": [
+    86,
+    114
+   ],
+   "artists": [
+    "tuki.",
+    "星街すいせい"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "57de1caa-0df0-43ac-bc5f-5afce660c1ec"
+    }
+   ],
+   "work_titles": [
+    "彗星"
+   ],
+   "writers": [
+    "tuki."
+   ],
+   "recordings": [
+    {
+     "recording_id": 8984,
+     "version": 8,
+     "title": "彗星",
+     "isrc": "JPV752511525"
+    }
+   ],
+   "flags": [
+    "same_title"
+   ]
+  },
+  {
+   "ref": "n8988",
+   "title_native": "Orbital Period",
+   "language_code": "ja",
+   "artist_ids": [
+    650,
+    114
+   ],
+   "artists": [
+    "古川本舗",
+    "星街すいせい"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "9c6c6023-e7be-4eb9-8614-aa67a04ac395"
+    }
+   ],
+   "work_titles": [
+    "Orbital Period"
+   ],
+   "writers": [
+    "古川本舗"
+   ],
+   "recordings": [
+    {
+     "recording_id": 8988,
+     "version": 7,
+     "title": "Orbital Period",
+     "isrc": "JPV752509831"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n8996",
+   "title_native": "リスポーン!!",
+   "language_code": "ja",
+   "artist_ids": [
+    994
+   ],
+   "artists": [
+    "角巻わため"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "977a5437-3352-4bdb-b14b-be62989990ff"
+    }
+   ],
+   "work_titles": [
+    "リスポーン!!"
+   ],
+   "writers": [
+    "堀江晶太"
+   ],
+   "recordings": [
+    {
+     "recording_id": 8996,
+     "version": 6,
+     "title": "リスポーン!!",
+     "isrc": "JPVP02617201"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n8998",
+   "title_native": "灰色の証明",
+   "language_code": "ja",
+   "artist_ids": [
+    994
+   ],
+   "artists": [
+    "角巻わため"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "7ae7086b-144d-4927-a918-09e6377895fd"
+    }
+   ],
+   "work_titles": [
+    "灰色の証明"
+   ],
+   "writers": [
+    "岸田"
+   ],
+   "recordings": [
+    {
+     "recording_id": 8998,
+     "version": 7,
+     "title": "灰色の証明",
+     "isrc": "JPA3C2600140"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9002",
+   "title_native": "ぼくらのなぞなぞ",
+   "language_code": "ja",
+   "artist_ids": [
+    994
+   ],
+   "artists": [
+    "角巻わため"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "f57ffcf5-b927-45fd-b255-19775d1877f0"
+    }
+   ],
+   "work_titles": [
+    "ぼくらのなぞなぞ"
+   ],
+   "writers": [
+    "高村風太"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9002,
+     "version": 7,
+     "title": "ぼくらのなぞなぞ",
+     "isrc": "JPV752511592"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9004",
+   "title_native": "ビリ",
+   "language_code": "ja",
+   "artist_ids": [
+    185,
+    994
+   ],
+   "artists": [
+    "DECO*27",
+    "角巻わため"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "1458c91d-38b6-46ad-8ec8-e24833a5a070"
+    }
+   ],
+   "work_titles": [
+    "ビリ"
+   ],
+   "writers": [
+    "DECO*27",
+    "神田ジョン"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9004,
+     "version": 7,
+     "title": "ビリ",
+     "isrc": "JPV752510378"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9006",
+   "title_native": "ラムダック",
+   "language_code": "ja",
+   "artist_ids": [
+    1211,
+    994
+   ],
+   "artists": [
+    "jon-YAKITORY",
+    "角巻わため"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "39bf31ec-563a-4bf8-96aa-a5985f280c36"
+    }
+   ],
+   "work_titles": [
+    "ラムダック"
+   ],
+   "writers": [
+    "jon-YAKITORY"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9006,
+     "version": 7,
+     "title": "ラムダック",
+     "isrc": "JPV752510043"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9010",
+   "title_native": "Revival",
+   "language_code": "ja",
+   "artist_ids": [
+    587,
+    994
+   ],
+   "artists": [
+    "Junky",
+    "角巻わため"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "0a16e0c1-a408-4ff2-9eb5-85408abd2a36"
+    }
+   ],
+   "work_titles": [
+    "Revival"
+   ],
+   "writers": [
+    "Junky",
+    "角巻わため"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9010,
+     "version": 8,
+     "title": "Revival",
+     "isrc": "JPV752408654"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9011",
+   "title_native": "WataAme Pop",
+   "language_code": "ja",
+   "artist_ids": [
+    994
+   ],
+   "artists": [
+    "角巻わため"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "344ef244-a6bc-4bbe-993b-83eb5c08bc60"
+    }
+   ],
+   "work_titles": [
+    "WataAme Pop"
+   ],
+   "writers": [
+    "大槻政司"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9011,
+     "version": 7,
+     "title": "WataAme Pop",
+     "isrc": "JPV752409452"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9012",
+   "title_native": "Our step",
+   "language_code": "ja",
+   "artist_ids": [
+    994
+   ],
+   "artists": [
+    "角巻わため"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "1881871f-309a-4a48-9bad-3464be12432d"
+    }
+   ],
+   "work_titles": [
+    "Our step"
+   ],
+   "writers": [
+    "遠藤信吾"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9012,
+     "version": 7,
+     "title": "Our step",
+     "isrc": "JPV752409453"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9016",
+   "title_native": "Princess Viral",
+   "language_code": "ja",
+   "artist_ids": [
+    984
+   ],
+   "artists": [
+    "音ノ乃のの"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "55120c8f-4d5b-4c71-ba05-42b51941dea5"
+    }
+   ],
+   "work_titles": [
+    "Princess Viral"
+   ],
+   "writers": [
+    "yowanecity"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9016,
+     "version": 7,
+     "title": "Princess Viral",
+     "isrc": "JPR502602759"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9018",
+   "title_native": "HYPE SEEKER",
+   "language_code": null,
+   "artist_ids": [
+    984
+   ],
+   "artists": [
+    "音ノ乃のの"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9018,
+     "version": 7,
+     "title": "HYPE SEEKER",
+     "isrc": "JPPO02502558"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9019",
+   "title_native": "ロクデナシテンシ",
+   "language_code": null,
+   "artist_ids": [
+    984
+   ],
+   "artists": [
+    "音ノ乃のの"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9019,
+     "version": 7,
+     "title": "ロクデナシテンシ",
+     "isrc": "JPPO02501473"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9020",
+   "title_native": "ののの音々ネ！",
+   "language_code": null,
+   "artist_ids": [
+    984
+   ],
+   "artists": [
+    "音ノ乃のの"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9020,
+     "version": 7,
+     "title": "ののの音々ネ！",
+     "isrc": "JPPO02405666"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9021",
+   "title_native": "アルテマ",
+   "language_code": null,
+   "artist_ids": [
+    984
+   ],
+   "artists": [
+    "音ノ乃のの"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9021,
+     "version": 7,
+     "title": "アルテマ",
+     "isrc": "JPPO02403792"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9030",
+   "title_native": "明日と君とソラ",
+   "language_code": "ja",
+   "artist_ids": [
+    979
+   ],
+   "artists": [
+    "巫てんり"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "b4aac14e-70ba-49af-881c-3ed5240fbea2"
+    }
+   ],
+   "work_titles": [
+    "明日と君とソラ"
+   ],
+   "writers": [
+    "佐々木貴之",
+    "巫てんり"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9030,
+     "version": 7,
+     "title": "明日と君とソラ",
+     "isrc": "JPZ922505075"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9032",
+   "title_native": "oyasumi",
+   "language_code": "ja",
+   "artist_ids": [
+    979
+   ],
+   "artists": [
+    "巫てんり"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "435cc393-6d4e-42ca-b991-43e3196bfd16"
+    }
+   ],
+   "work_titles": [
+    "oyasumi"
+   ],
+   "writers": [
+    "佐々木貴之",
+    "巫てんり"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9032,
+     "version": 5,
+     "title": "oyasumi",
+     "isrc": "JPZ922505077"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9033",
+   "title_native": "DAISUKIパレード",
+   "language_code": "ja",
+   "artist_ids": [
+    979
+   ],
+   "artists": [
+    "巫てんり"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "92683b0e-ebfb-4b0e-b24f-02ae99c7d6d6"
+    }
+   ],
+   "work_titles": [
+    "DAISUKIパレード"
+   ],
+   "writers": [
+    "ユプシロン"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9033,
+     "version": 7,
+     "title": "DAISUKIパレード",
+     "isrc": "JPZ922505078"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9036",
+   "title_native": "光が満ちる",
+   "language_code": "ja",
+   "artist_ids": [
+    835,
+    979
+   ],
+   "artists": [
+    "水野あつ",
+    "巫てんり"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "a0b033d0-e1f0-4954-8b9c-144f1dcd89d0"
+    }
+   ],
+   "work_titles": [
+    "光が満ちる"
+   ],
+   "writers": [
+    "水野あつ"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9036,
+     "version": 7,
+     "title": "光が満ちる",
+     "isrc": "JPZ922505081"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9043",
+   "title_native": "イニミニまいご",
+   "language_code": "ja",
+   "artist_ids": [
+    1016
+   ],
+   "artists": [
+    "大神ミオ"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "676ef46f-b00b-4789-a50d-dc41527b7568"
+    }
+   ],
+   "work_titles": [
+    "イニミニまいご"
+   ],
+   "writers": [
+    "Akki"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9043,
+     "version": 5,
+     "title": "イニミニまいご",
+     "isrc": "JPV752511091"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9055",
+   "title_native": "刹那ノ華",
+   "language_code": null,
+   "artist_ids": [
+    1000
+   ],
+   "artists": [
+    "久遠たま"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9055,
+     "version": 7,
+     "title": "刹那ノ華",
+     "isrc": "QT66R2611686"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9060",
+   "title_native": "はうとぅアニオタ！",
+   "language_code": null,
+   "artist_ids": [
+    1000
+   ],
+   "artists": [
+    "久遠たま"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9060,
+     "version": 8,
+     "title": "はうとぅアニオタ！",
+     "isrc": "JPZ922504830"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9094",
+   "title_native": "ID",
+   "language_code": null,
+   "artist_ids": [
+    977
+   ],
+   "artists": [
+    "獅子神レオナ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9094,
+     "version": 7,
+     "title": "ID",
+     "isrc": "QT66U2631898"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9096",
+   "title_native": "ジャラランブル",
+   "language_code": null,
+   "artist_ids": [
+    977
+   ],
+   "artists": [
+    "獅子神レオナ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9096,
+     "version": 5,
+     "title": "ジャラランブル",
+     "isrc": "JP92E2500232"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9101",
+   "title_native": "もっと！",
+   "language_code": null,
+   "artist_ids": [
+    977
+   ],
+   "artists": [
+    "獅子神レオナ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9101,
+     "version": 5,
+     "title": "もっと！",
+     "isrc": "TCJPB2482670"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9102",
+   "title_native": "Den of Daylight",
+   "language_code": "ja",
+   "artist_ids": [
+    977
+   ],
+   "artists": [
+    "獅子神レオナ"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "636d2105-c901-4013-9666-cd9c5d1a8392"
+    }
+   ],
+   "work_titles": [
+    "Den of Daylight"
+   ],
+   "writers": [
+    "ユプシロン"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9102,
+     "version": 7,
+     "title": "Den of Daylight",
+     "isrc": "JPPC02311311"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9107",
+   "title_native": "天気雨",
+   "language_code": null,
+   "artist_ids": [
+    975
+   ],
+   "artists": [
+    "杏夜くもり"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9107,
+     "version": 7,
+     "title": "天気雨",
+     "isrc": "QT66S2618466"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9161",
+   "title_native": "ゆーえふおー",
+   "language_code": null,
+   "artist_ids": [
+    976
+   ],
+   "artists": [
+    "稀羽すう"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9161,
+     "version": 7,
+     "title": "ゆーえふおー",
+     "isrc": "QT66Q2693171"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9162",
+   "title_native": "star shine",
+   "language_code": null,
+   "artist_ids": [
+    976
+   ],
+   "artists": [
+    "稀羽すう"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9162,
+     "version": 7,
+     "title": "star shine",
+     "isrc": "QT66Q2668385"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9163",
+   "title_native": "Parallax",
+   "language_code": null,
+   "artist_ids": [
+    976
+   ],
+   "artists": [
+    "稀羽すう"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9163,
+     "version": 5,
+     "title": "Parallax",
+     "isrc": "QT66N2608268"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9171",
+   "title_native": "Distant Letter",
+   "language_code": null,
+   "artist_ids": [
+    990
+   ],
+   "artists": [
+    "茨むあん"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9171,
+     "version": 7,
+     "title": "Distant Letter",
+     "isrc": "QT66S2667574"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9172",
+   "title_native": "catch-22",
+   "language_code": null,
+   "artist_ids": [
+    990
+   ],
+   "artists": [
+    "茨むあん"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9172,
+     "version": 7,
+     "title": "catch-22",
+     "isrc": "JPZ922602103"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9183",
+   "title_native": "自分勝手Dazzling",
+   "language_code": null,
+   "artist_ids": [
+    114
+   ],
+   "artists": [
+    "星街すいせい"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9183,
+     "version": 7,
+     "title": "自分勝手Dazzling",
+     "isrc": "JPV752104924"
+    },
+    {
+     "recording_id": 9259,
+     "version": 7,
+     "title": "自分勝手Dazzling",
+     "isrc": "JPX302243010"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9192",
+   "title_native": "Bluerose",
+   "language_code": "ja",
+   "artist_ids": [
+    860,
+    114
+   ],
+   "artists": [
+    "夏代孝明",
+    "星街すいせい"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "bd8d459e-b587-4484-a712-a7f13c7eaa09"
+    }
+   ],
+   "work_titles": [
+    "Bluerose"
+   ],
+   "writers": [
+    "夏代孝明"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9192,
+     "version": 7,
+     "title": "Bluerose",
+     "isrc": "JPV752104728"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9199",
+   "title_native": "相対性インソムニア",
+   "language_code": null,
+   "artist_ids": [
+    974
+   ],
+   "artists": [
+    "神凪アンナ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9199,
+     "version": 5,
+     "title": "相対性インソムニア",
+     "isrc": "QT66S2665878"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9262",
+   "title_native": "VOiCE",
+   "language_code": null,
+   "artist_ids": [
+    997
+   ],
+   "artists": [
+    "宙月ティラ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9262,
+     "version": 7,
+     "title": "VOiCE",
+     "isrc": "TCJPH2524885"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9286",
+   "title_native": "くもりのうた",
+   "language_code": "ja",
+   "artist_ids": [
+    169,
+    975
+   ],
+   "artists": [
+    "buzzG",
+    "杏夜くもり"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "c37c2ec0-d6cb-4f87-adb4-d0db60e3bef6"
+    }
+   ],
+   "work_titles": [
+    "くもりのうた"
+   ],
+   "writers": [
+    "buzzG"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9286,
+     "version": 7,
+     "title": "くもりのうた",
+     "isrc": "JPY792400557"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9297",
+   "title_native": "5月のせいにして。",
+   "language_code": "ja",
+   "artist_ids": [
+    977
+   ],
+   "artists": [
+    "獅子神レオナ"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "5b87d8d9-99a5-4ea4-b1b4-e606e233ae47"
+    }
+   ],
+   "work_titles": [
+    "5月のせいにして。"
+   ],
+   "writers": [
+    "ぼっちぼろまる",
+    "小野貴光",
+    "玉木千尋"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9297,
+     "version": 7,
+     "title": "5月のせいにして。",
+     "isrc": "TCJPM2096725"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9337",
+   "title_native": "夜が明けないのなら",
+   "language_code": null,
+   "artist_ids": [
+    982
+   ],
+   "artists": [
+    "陽月るるふ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9337,
+     "version": 7,
+     "title": "夜が明けないのなら",
+     "isrc": "TCJPD2412063"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9338",
+   "title_native": "Glory sun",
+   "language_code": null,
+   "artist_ids": [
+    982
+   ],
+   "artists": [
+    "陽月るるふ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9338,
+     "version": 7,
+     "title": "Glory sun",
+     "isrc": "TCJPX2310555"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9339",
+   "title_native": "クラルテ",
+   "language_code": null,
+   "artist_ids": [
+    982
+   ],
+   "artists": [
+    "陽月るるふ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9339,
+     "version": 7,
+     "title": "クラルテ",
+     "isrc": "TCJPB2436504"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9340",
+   "title_native": "スターライト旅行記",
+   "language_code": null,
+   "artist_ids": [
+    982
+   ],
+   "artists": [
+    "陽月るるふ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9340,
+     "version": 7,
+     "title": "スターライト旅行記",
+     "isrc": "QT66T2615099"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9341",
+   "title_native": "アヲイチズ",
+   "language_code": null,
+   "artist_ids": [
+    982
+   ],
+   "artists": [
+    "陽月るるふ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9341,
+     "version": 7,
+     "title": "アヲイチズ",
+     "isrc": "QT66S2662993"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9355",
+   "title_native": "Lie",
+   "language_code": "ja",
+   "artist_ids": [
+    1446,
+    990
+   ],
+   "artists": [
+    "雨良",
+    "茨むあん"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "c1c82807-015d-4212-971f-2e55ab5a9d99"
+    }
+   ],
+   "work_titles": [
+    "Lie"
+   ],
+   "writers": [
+    "雨良"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9355,
+     "version": 7,
+     "title": "Lie",
+     "isrc": "JPZ922500930"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9358",
+   "title_native": "シルク",
+   "language_code": "ja",
+   "artist_ids": [
+    194,
+    990
+   ],
+   "artists": [
+    "内緒のピアス",
+    "茨むあん"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "92ebced6-9749-433a-a995-0635b8bfb6d6"
+    }
+   ],
+   "work_titles": [
+    "シルク"
+   ],
+   "writers": [
+    "内緒のピアス"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9358,
+     "version": 7,
+     "title": "シルク",
+     "isrc": "TCJPC2415473"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9359",
+   "title_native": "gift",
+   "language_code": "ja",
+   "artist_ids": [
+    990
+   ],
+   "artists": [
+    "茨むあん"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "3010f1bc-65eb-49a5-a72e-9609df0fbad6"
+    }
+   ],
+   "work_titles": [
+    "gift"
+   ],
+   "writers": [
+    "Kuroa*",
+    "Street"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9359,
+     "version": 7,
+     "title": "gift",
+     "isrc": "TCJPD2417064"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9362",
+   "title_native": "ハッピーエンドで眠らせて",
+   "language_code": null,
+   "artist_ids": [
+    990
+   ],
+   "artists": [
+    "茨むあん"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9362,
+     "version": 7,
+     "title": "ハッピーエンドで眠らせて",
+     "isrc": "QT66K2560746"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9378",
+   "title_native": "Don't Make It Harder",
+   "language_code": null,
+   "artist_ids": [
+    980
+   ],
+   "artists": [
+    "龍ヶ崎リン"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9378,
+     "version": 7,
+     "title": "Don't Make It Harder",
+     "isrc": "QT66Q2660442"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9380",
+   "title_native": "Right or Not",
+   "language_code": null,
+   "artist_ids": [
+    980
+   ],
+   "artists": [
+    "龍ヶ崎リン"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9380,
+     "version": 7,
+     "title": "Right or Not",
+     "isrc": "QT66L2646006"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9384",
+   "title_native": "風まかせ",
+   "language_code": null,
+   "artist_ids": [
+    980
+   ],
+   "artists": [
+    "龍ヶ崎リン"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9384,
+     "version": 7,
+     "title": "風まかせ",
+     "isrc": "QT66M2550563"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9397",
+   "title_native": "ネオンと残像",
+   "language_code": null,
+   "artist_ids": [
+    991
+   ],
+   "artists": [
+    "町田ちま"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9397,
+     "version": 5,
+     "title": "ネオンと残像",
+     "isrc": "JPPO02504789"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9399",
+   "title_native": "名前のない感情",
+   "language_code": "ja",
+   "artist_ids": [
+    1218,
+    991
+   ],
+   "artists": [
+    "ユリイ・カノン",
+    "町田ちま"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "a4c2d66e-d7d0-472c-8a8c-cf11ab86d2e5"
+    }
+   ],
+   "work_titles": [
+    "名前のない感情"
+   ],
+   "writers": [
+    "ユリイ・カノン"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9399,
+     "version": 8,
+     "title": "名前のない感情",
+     "isrc": "JPPO02300367"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9400",
+   "title_native": "背後に注意",
+   "language_code": "ja",
+   "artist_ids": [
+    824,
+    991
+   ],
+   "artists": [
+    "なきそ",
+    "町田ちま"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "e6811f18-d4e3-412e-8f16-56719579530b"
+    }
+   ],
+   "work_titles": [
+    "背後に注意"
+   ],
+   "writers": [
+    "なきそ"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9400,
+     "version": 8,
+     "title": "背後に注意",
+     "isrc": "JPPO02303085"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9401",
+   "title_native": "苛性瑠璃色真夜中",
+   "language_code": "ja",
+   "artist_ids": [
+    991
+   ],
+   "artists": [
+    "町田ちま"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "b4be9746-22f4-4091-8fe9-51bcc4146147"
+    }
+   ],
+   "work_titles": [
+    "苛性瑠璃色真夜中"
+   ],
+   "writers": [
+    "児玉雨子",
+    "未知瑠"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9401,
+     "version": 5,
+     "title": "苛性瑠璃色真夜中",
+     "isrc": "JPPO02303312"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9408",
+   "title_native": "Broken",
+   "language_code": null,
+   "artist_ids": [
+    992
+   ],
+   "artists": [
+    "戌亥とこ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9408,
+     "version": 8,
+     "title": "Broken",
+     "isrc": "JPPO02603646"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9411",
+   "title_native": "傾奇浄瑠璃",
+   "language_code": null,
+   "artist_ids": [
+    992
+   ],
+   "artists": [
+    "戌亥とこ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9411,
+     "version": 8,
+     "title": "傾奇浄瑠璃",
+     "isrc": "TCJPY2492246"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9412",
+   "title_native": "テレスコープ",
+   "language_code": "ja",
+   "artist_ids": [
+    1132,
+    992
+   ],
+   "artists": [
+    "OSTER project",
+    "戌亥とこ"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "44365978-2cdc-4d6b-9a51-873b63c3647a"
+    }
+   ],
+   "work_titles": [
+    "テレスコープ"
+   ],
+   "writers": [
+    "OSTER project"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9412,
+     "version": 8,
+     "title": "テレスコープ",
+     "isrc": "JPPO02302877"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9413",
+   "title_native": "六道伍感さんぽ",
+   "language_code": "ja",
+   "artist_ids": [
+    595,
+    992
+   ],
+   "artists": [
+    "majiko",
+    "戌亥とこ"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "2c4bc6bc-4833-4ed4-bf5d-8f90e4a07fa4"
+    }
+   ],
+   "work_titles": [
+    "六道伍感さんぽ"
+   ],
+   "writers": [
+    "majiko"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9413,
+     "version": 6,
+     "title": "六道伍感さんぽ",
+     "isrc": "JPPO02300368"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9414",
+   "title_native": "Twilight Road",
+   "language_code": null,
+   "artist_ids": [
+    992
+   ],
+   "artists": [
+    "戌亥とこ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9414,
+     "version": 7,
+     "title": "Twilight Road",
+     "isrc": "JPPO02303474"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9418",
+   "title_native": "地獄屋八丁荒らし",
+   "language_code": "ja",
+   "artist_ids": [
+    595,
+    992
+   ],
+   "artists": [
+    "majiko",
+    "戌亥とこ"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "e5024bb3-ae1d-4513-98d1-7ecc85ecd6aa"
+    }
+   ],
+   "work_titles": [
+    "地獄屋八丁荒らし"
+   ],
+   "writers": [
+    "majiko"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9418,
+     "version": 8,
+     "title": "地獄屋八丁荒らし",
+     "isrc": "JPY252100137"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9427",
+   "title_native": "くんくん",
+   "language_code": null,
+   "artist_ids": [
+    991
+   ],
+   "artists": [
+    "町田ちま"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9427,
+     "version": 7,
+     "title": "くんくん",
+     "isrc": "QZTAT2557711"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9428",
+   "title_native": "Engaged Stories",
+   "language_code": null,
+   "artist_ids": [
+    992
+   ],
+   "artists": [
+    "戌亥とこ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9428,
+     "version": 7,
+     "title": "Engaged Stories",
+     "isrc": "JPY252100067"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9430",
+   "title_native": "6月のプレリュード",
+   "language_code": "ja",
+   "artist_ids": [
+    991
+   ],
+   "artists": [
+    "町田ちま"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "4f9ba009-7637-432b-be61-34c7726a0fce"
+    }
+   ],
+   "work_titles": [
+    "6月のプレリュード"
+   ],
+   "writers": [
+    "和田アヤナ",
+    "岩見直明"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9430,
+     "version": 7,
+     "title": "6月のプレリュード",
+     "isrc": "JPY252100052"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9436",
+   "title_native": "まいすとらてじー！",
+   "language_code": "ja",
+   "artist_ids": [
+    995
+   ],
+   "artists": [
+    "AZKi"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "7d62a114-3bdf-4351-9fee-8694c16d764b"
+    }
+   ],
+   "work_titles": [
+    "まいすとらてじー！"
+   ],
+   "writers": [
+    "ミト"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9436,
+     "version": 7,
+     "title": "まいすとらてじー！",
+     "isrc": "JPVI02401847"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9443",
+   "title_native": "map in the cup",
+   "language_code": "ja",
+   "artist_ids": [
+    7,
+    995
+   ],
+   "artists": [
+    "やなぎなぎ",
+    "AZKi"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "77f8c494-ddbf-47e1-af94-47a2ef50f2be"
+    }
+   ],
+   "work_titles": [
+    "map in the cup"
+   ],
+   "writers": [
+    "やなぎなぎ"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9443,
+     "version": 8,
+     "title": "map in the cup",
+     "isrc": "JPVI02401802"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9455",
+   "title_native": "Eternity Bright",
+   "language_code": "ja",
+   "artist_ids": [
+    995
+   ],
+   "artists": [
+    "AZKi"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "936715fd-4b70-4c9d-987a-f953a351db16"
+    }
+   ],
+   "work_titles": [
+    "Eternity Bright"
+   ],
+   "writers": [
+    "HAMA",
+    "SHiKiHO"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9455,
+     "version": 7,
+     "title": "Eternity Bright",
+     "isrc": "TCJPN2003540"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9456",
+   "title_native": "petal dance",
+   "language_code": "ja",
+   "artist_ids": [
+    607,
+    995
+   ],
+   "artists": [
+    "rionos",
+    "AZKi"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "760b2780-1c60-41d6-b578-0775c4418b27"
+    }
+   ],
+   "work_titles": [
+    "petal dance"
+   ],
+   "writers": [
+    "rionos"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9456,
+     "version": 5,
+     "title": "petal dance",
+     "isrc": "TCJPN2003541"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9462",
+   "title_native": "Intersection",
+   "language_code": null,
+   "artist_ids": [
+    995
+   ],
+   "artists": [
+    "AZKi"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "b897f169-1612-4eb1-b7de-b1c31e1923aa"
+    }
+   ],
+   "work_titles": [
+    "Intersection"
+   ],
+   "writers": [
+    "lapix"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9462,
+     "version": 7,
+     "title": "Intersection",
+     "isrc": "TCJPN2003548"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9463",
+   "title_native": "Take me to Heaven",
+   "language_code": null,
+   "artist_ids": [
+    995
+   ],
+   "artists": [
+    "AZKi"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "50d072df-e6a8-4cc1-96ca-acb76e6a70a4"
+    }
+   ],
+   "work_titles": [
+    "Take me to Heaven"
+   ],
+   "writers": [
+    "D.watt",
+    "七条レタス"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9463,
+     "version": 7,
+     "title": "Take me to Heaven",
+     "isrc": "TCJPN2003549"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9476",
+   "title_native": "のんびりと、",
+   "language_code": "ja",
+   "artist_ids": [
+    995
+   ],
+   "artists": [
+    "AZKi"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "8f57a954-1f92-41a6-b84d-e8b8fd30e2a6"
+    }
+   ],
+   "work_titles": [
+    "のんびりと、"
+   ],
+   "writers": [
+    "ぽて"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9476,
+     "version": 5,
+     "title": "のんびりと、",
+     "isrc": "JPN751910197"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9485",
+   "title_native": "未来カンパネラ",
+   "language_code": "ja",
+   "artist_ids": [
+    995
+   ],
+   "artists": [
+    "AZKi"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "abf3126a-cec8-4b52-beac-b5a83ec6b7dd"
+    }
+   ],
+   "work_titles": [
+    "未来カンパネラ"
+   ],
+   "writers": [
+    "TATSUNE",
+    "山田竜平"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9485,
+     "version": 7,
+     "title": "未来カンパネラ",
+     "isrc": "JPV752510534"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9488",
+   "title_native": "オキドキ",
+   "language_code": "ja",
+   "artist_ids": [
+    995
+   ],
+   "artists": [
+    "AZKi"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "0371b47e-b98a-4337-8467-334067da759b"
+    }
+   ],
+   "work_titles": [
+    "オキドキ"
+   ],
+   "writers": [
+    "喜介",
+    "渡辺拓也"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9488,
+     "version": 5,
+     "title": "オキドキ",
+     "isrc": "JPV752510959"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9501",
+   "title_native": "夢屑ケーキ",
+   "language_code": "ja",
+   "artist_ids": [
+    995
+   ],
+   "artists": [
+    "AZKi"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "8956b4a5-4b36-49b1-93c8-0768b37d116d"
+    }
+   ],
+   "work_titles": [
+    "夢屑ケーキ"
+   ],
+   "writers": [
+    "石井涼大",
+    "磯谷佳江"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9501,
+     "version": 7,
+     "title": "夢屑ケーキ",
+     "isrc": "JPVI02403661"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9502",
+   "title_native": "カゲロウノ調",
+   "language_code": "ja",
+   "artist_ids": [
+    995
+   ],
+   "artists": [
+    "AZKi"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "cc522e4a-f27f-4309-a550-b79630393632"
+    }
+   ],
+   "work_titles": [
+    "カゲロウノ調"
+   ],
+   "writers": [
+    "小野貴光"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9502,
+     "version": 7,
+     "title": "カゲロウノ調",
+     "isrc": "JPVI02403406"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9507",
+   "title_native": "エンドロールは終わらない",
+   "language_code": "ja",
+   "artist_ids": [
+    1398,
+    995
+   ],
+   "artists": [
+    "瀬名航",
+    "AZKi"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "23d06f73-4b9a-42a1-addd-4aea6b024aae"
+    }
+   ],
+   "work_titles": [
+    "エンドロールは終わらない"
+   ],
+   "writers": [
+    "瀬名航"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9507,
+     "version": 8,
+     "title": "エンドロールは終わらない",
+     "isrc": "JPVI02302335"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9509",
+   "title_native": "FreeGeo",
+   "language_code": "ja",
+   "artist_ids": [
+    995
+   ],
+   "artists": [
+    "AZKi"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "45e83607-07c5-408c-a830-7e730d7a209c"
+    }
+   ],
+   "work_titles": [
+    "FreeGeo"
+   ],
+   "writers": [
+    "Twinfield"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9509,
+     "version": 7,
+     "title": "FreeGeo",
+     "isrc": "JPVI02303775"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9510",
+   "title_native": "ω猫",
+   "language_code": "ja",
+   "artist_ids": [
+    802,
+    995
+   ],
+   "artists": [
+    "ナユタン星人",
+    "AZKi"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "e4315340-da58-498d-8f4c-d40087db8707"
+    }
+   ],
+   "work_titles": [
+    "ω猫"
+   ],
+   "writers": [
+    "ナユタン星人"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9510,
+     "version": 7,
+     "title": "ω猫",
+     "isrc": "JPVI02303777"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9512",
+   "title_native": "銀河と海路",
+   "language_code": "ja",
+   "artist_ids": [
+    1209,
+    995
+   ],
+   "artists": [
+    "伊東歌詞太郎",
+    "AZKi"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "f407d9c5-8eb5-465c-bc20-b774c82c6aea"
+    }
+   ],
+   "work_titles": [
+    "銀河と海路"
+   ],
+   "writers": [
+    "伊東歌詞太郎"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9512,
+     "version": 5,
+     "title": "銀河と海路 feat. 小岩井ことり",
+     "isrc": "JPV752307335"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9514",
+   "title_native": "equal",
+   "language_code": "ja",
+   "artist_ids": [
+    995
+   ],
+   "artists": [
+    "AZKi"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "18f5ca2c-7d1d-4d7c-897c-7db19659ab90"
+    }
+   ],
+   "work_titles": [
+    "equal"
+   ],
+   "writers": [
+    "AZKi",
+    "だいじろー"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9514,
+     "version": 7,
+     "title": "equal",
+     "isrc": "JPV752206591"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9516",
+   "title_native": "canopus",
+   "language_code": "ja",
+   "artist_ids": [
+    995
+   ],
+   "artists": [
+    "AZKi"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "4baa96d3-4496-4506-9e3e-e35cab6aed8e"
+    }
+   ],
+   "work_titles": [
+    "canopus"
+   ],
+   "writers": [
+    "AZKi",
+    "だいじろー"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9516,
+     "version": 7,
+     "title": "canopus",
+     "isrc": "JPV752206461"
+    }
+   ],
+   "flags": [
+    "same_title"
+   ]
+  },
+  {
+   "ref": "n9518",
+   "title_native": "petrichor",
+   "language_code": "ja",
+   "artist_ids": [
+    995
+   ],
+   "artists": [
+    "AZKi"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "6bfaa0ef-35fe-456f-a2bb-63112f36bb2f"
+    }
+   ],
+   "work_titles": [
+    "petrichor"
+   ],
+   "writers": [
+    "AZKi",
+    "だいじろー"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9518,
+     "version": 7,
+     "title": "petrichor",
+     "isrc": "JPV752206346"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9520",
+   "title_native": "afterglow",
+   "language_code": "ja",
+   "artist_ids": [
+    995
+   ],
+   "artists": [
+    "AZKi"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "85a1c105-da30-4ae6-b23f-9522ab928263"
+    }
+   ],
+   "work_titles": [
+    "afterglow"
+   ],
+   "writers": [
+    "AZKi",
+    "だいじろー"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9520,
+     "version": 7,
+     "title": "afterglow",
+     "isrc": "JPV752206144"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9557",
+   "title_native": "from A to Z",
+   "language_code": "ja",
+   "artist_ids": [
+    995
+   ],
+   "artists": [
+    "AZKi"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "377ca018-6e71-4e03-97ad-ca1bba39b60f"
+    }
+   ],
+   "work_titles": [
+    "from A to Z"
+   ],
+   "writers": [
+    "AZKi",
+    "流歌"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9557,
+     "version": 7,
+     "title": "from A to Z",
+     "isrc": "TCJPJ1919091"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9560",
+   "title_native": "Fake.Fake.Fake",
+   "language_code": "ja",
+   "artist_ids": [
+    995
+   ],
+   "artists": [
+    "AZKi"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "e8e3f679-e6db-4749-b118-e9339b103949"
+    }
+   ],
+   "work_titles": [
+    "Fake.Fake.Fake"
+   ],
+   "writers": [
+    "田仲圭太"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9560,
+     "version": 5,
+     "title": "Fake.Fake.Fake",
+     "isrc": "TCJPI1989564"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9563",
+   "title_native": "Starry Regrets",
+   "language_code": "ja",
+   "artist_ids": [
+    995
+   ],
+   "artists": [
+    "AZKi"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "79698bce-afe1-40ff-bdb8-00919e4d5e83"
+    }
+   ],
+   "work_titles": [
+    "Starry Regrets"
+   ],
+   "writers": [
+    "ハム"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9563,
+     "version": 5,
+     "title": "Starry Regrets",
+     "isrc": "TCJPI1974959"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9565",
+   "title_native": "I can't control myself",
+   "language_code": "ja",
+   "artist_ids": [
+    995
+   ],
+   "artists": [
+    "AZKi"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "d0e2974c-9350-4d39-8912-3100c9f5d4d7"
+    }
+   ],
+   "work_titles": [
+    "I can't control myself"
+   ],
+   "writers": [
+    "井口イチロウ"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9565,
+     "version": 7,
+     "title": "I can't control myself",
+     "isrc": "TCJPI1959834"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9567",
+   "title_native": "Creating world",
+   "language_code": "ja",
+   "artist_ids": [
+    995
+   ],
+   "artists": [
+    "AZKi"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "074828dd-90fe-4264-9333-16df318d9eff"
+    }
+   ],
+   "work_titles": [
+    "Creating world"
+   ],
+   "writers": [
+    "流歌"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9567,
+     "version": 5,
+     "title": "Creating world",
+     "isrc": "TCJPI1832458"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9569",
+   "title_native": "天界弩級オシゴトロード",
+   "language_code": "ja",
+   "artist_ids": [
+    995
+   ],
+   "artists": [
+    "AZKi"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "79648553-bd92-47a6-b9b1-53b8a0db3373"
+    }
+   ],
+   "work_titles": [
+    "天界弩級オシゴトロード"
+   ],
+   "writers": [
+    "まろん"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9569,
+     "version": 6,
+     "title": "天界弩級オシゴトロード",
+     "isrc": "JPV752409676"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9581",
+   "title_native": "yakusoku o'clock",
+   "language_code": null,
+   "artist_ids": [
+    1022
+   ],
+   "artists": [
+    "猫 The Sappiness"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9581,
+     "version": 4,
+     "title": "yakusoku o'clock",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9582",
+   "title_native": "nonfiction",
+   "language_code": null,
+   "artist_ids": [
+    1022
+   ],
+   "artists": [
+    "猫 The Sappiness"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9582,
+     "version": 4,
+     "title": "nonfiction",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9583",
+   "title_native": "Your Own Daybreak",
+   "language_code": null,
+   "artist_ids": [
+    1022
+   ],
+   "artists": [
+    "猫 The Sappiness"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9583,
+     "version": 4,
+     "title": "Your Own Daybreak",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9584",
+   "title_native": "Breezy Magic",
+   "language_code": null,
+   "artist_ids": [
+    1022
+   ],
+   "artists": [
+    "猫 The Sappiness"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9584,
+     "version": 4,
+     "title": "Breezy Magic",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9585",
+   "title_native": "猫のみぞ知る",
+   "language_code": null,
+   "artist_ids": [
+    1022
+   ],
+   "artists": [
+    "猫 The Sappiness"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9585,
+     "version": 4,
+     "title": "猫のみぞ知る",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9586",
+   "title_native": "1R Vacation",
+   "language_code": null,
+   "artist_ids": [
+    1022
+   ],
+   "artists": [
+    "猫 The Sappiness"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9586,
+     "version": 4,
+     "title": "1R Vacation",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9587",
+   "title_native": "散歩",
+   "language_code": null,
+   "artist_ids": [
+    1022
+   ],
+   "artists": [
+    "猫 The Sappiness"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9587,
+     "version": 4,
+     "title": "散歩",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9591",
+   "title_native": "RELOAD",
+   "language_code": null,
+   "artist_ids": [
+    13
+   ],
+   "artists": [
+    "KMNZ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9591,
+     "version": 2,
+     "title": "RELOAD",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9592",
+   "title_native": "MiMiMi",
+   "language_code": null,
+   "artist_ids": [
+    13
+   ],
+   "artists": [
+    "KMNZ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9592,
+     "version": 4,
+     "title": "MiMiMi",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9593",
+   "title_native": "METRO",
+   "language_code": null,
+   "artist_ids": [
+    13
+   ],
+   "artists": [
+    "KMNZ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9593,
+     "version": 2,
+     "title": "METRO",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9594",
+   "title_native": "Synchronizer",
+   "language_code": null,
+   "artist_ids": [
+    13
+   ],
+   "artists": [
+    "KMNZ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9594,
+     "version": 4,
+     "title": "Synchronizer",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9595",
+   "title_native": "Cont‘d",
+   "language_code": null,
+   "artist_ids": [
+    13
+   ],
+   "artists": [
+    "KMNZ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9595,
+     "version": 2,
+     "title": "Cont‘d",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9596",
+   "title_native": "POPSTA",
+   "language_code": null,
+   "artist_ids": [
+    13
+   ],
+   "artists": [
+    "KMNZ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9596,
+     "version": 2,
+     "title": "POPSTA",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9597",
+   "title_native": "WANTED",
+   "language_code": null,
+   "artist_ids": [
+    13
+   ],
+   "artists": [
+    "KMNZ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9597,
+     "version": 2,
+     "title": "WANTED",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9598",
+   "title_native": "Moon Engine",
+   "language_code": null,
+   "artist_ids": [
+    13
+   ],
+   "artists": [
+    "KMNZ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9598,
+     "version": 2,
+     "title": "Moon Engine",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9599",
+   "title_native": "Banger!!!",
+   "language_code": null,
+   "artist_ids": [
+    13
+   ],
+   "artists": [
+    "KMNZ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9599,
+     "version": 2,
+     "title": "Banger!!!",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9600",
+   "title_native": "THE AFTER",
+   "language_code": null,
+   "artist_ids": [
+    13
+   ],
+   "artists": [
+    "KMNZ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9600,
+     "version": 2,
+     "title": "THE AFTER",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9601",
+   "title_native": "OPENER",
+   "language_code": null,
+   "artist_ids": [
+    13
+   ],
+   "artists": [
+    "KMNZ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9601,
+     "version": 4,
+     "title": "OPENER",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9602",
+   "title_native": "THREE,TWO,WAN!",
+   "language_code": null,
+   "artist_ids": [
+    13
+   ],
+   "artists": [
+    "KMNZ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9602,
+     "version": 2,
+     "title": "THREE,TWO,WAN!",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9603",
+   "title_native": "Ride On",
+   "language_code": null,
+   "artist_ids": [
+    13
+   ],
+   "artists": [
+    "KMNZ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9603,
+     "version": 2,
+     "title": "Ride On",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9604",
+   "title_native": "POSSE",
+   "language_code": null,
+   "artist_ids": [
+    13
+   ],
+   "artists": [
+    "KMNZ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9604,
+     "version": 4,
+     "title": "POSSE",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9605",
+   "title_native": "TOKONATSU STYLE 2025",
+   "language_code": null,
+   "artist_ids": [
+    13
+   ],
+   "artists": [
+    "KMNZ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9605,
+     "version": 4,
+     "title": "TOKONATSU STYLE 2025",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9607",
+   "title_native": "GROWL",
+   "language_code": null,
+   "artist_ids": [
+    13
+   ],
+   "artists": [
+    "KMNZ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9607,
+     "version": 4,
+     "title": "GROWL",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9608",
+   "title_native": "DROP IN",
+   "language_code": null,
+   "artist_ids": [
+    13
+   ],
+   "artists": [
+    "KMNZ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9608,
+     "version": 4,
+     "title": "DROP IN",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9609",
+   "title_native": "META FICTION",
+   "language_code": null,
+   "artist_ids": [
+    13
+   ],
+   "artists": [
+    "KMNZ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9609,
+     "version": 2,
+     "title": "META FICTION",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9610",
+   "title_native": "NEW DAYS",
+   "language_code": null,
+   "artist_ids": [
+    13
+   ],
+   "artists": [
+    "KMNZ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9610,
+     "version": 2,
+     "title": "NEW DAYS",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9611",
+   "title_native": "BE NOISY!",
+   "language_code": null,
+   "artist_ids": [
+    13
+   ],
+   "artists": [
+    "KMNZ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9611,
+     "version": 4,
+     "title": "BE NOISY!",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9612",
+   "title_native": "MID JOURNEY",
+   "language_code": null,
+   "artist_ids": [
+    13
+   ],
+   "artists": [
+    "KMNZ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9612,
+     "version": 4,
+     "title": "MID JOURNEY",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9614",
+   "title_native": "VERSE",
+   "language_code": null,
+   "artist_ids": [
+    13
+   ],
+   "artists": [
+    "KMNZ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9614,
+     "version": 4,
+     "title": "VERSE",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9615",
+   "title_native": "STAR-LIGHT",
+   "language_code": null,
+   "artist_ids": [
+    13
+   ],
+   "artists": [
+    "KMNZ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9615,
+     "version": 2,
+     "title": "STAR-LIGHT",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9616",
+   "title_native": "OUR DAYS",
+   "language_code": null,
+   "artist_ids": [
+    13
+   ],
+   "artists": [
+    "KMNZ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9616,
+     "version": 2,
+     "title": "OUR DAYS",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9617",
+   "title_native": "WE ARE BACK",
+   "language_code": null,
+   "artist_ids": [
+    13
+   ],
+   "artists": [
+    "KMNZ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9617,
+     "version": 4,
+     "title": "WE ARE BACK",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9618",
+   "title_native": "OVERNIGHT",
+   "language_code": null,
+   "artist_ids": [
+    13
+   ],
+   "artists": [
+    "KMNZ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9618,
+     "version": 2,
+     "title": "OVERNIGHT",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9619",
+   "title_native": "driving",
+   "language_code": null,
+   "artist_ids": [
+    13
+   ],
+   "artists": [
+    "KMNZ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9619,
+     "version": 4,
+     "title": "driving",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9620",
+   "title_native": "PRACTICE",
+   "language_code": null,
+   "artist_ids": [
+    13
+   ],
+   "artists": [
+    "KMNZ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9620,
+     "version": 4,
+     "title": "PRACTICE",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9621",
+   "title_native": "Augmentation",
+   "language_code": null,
+   "artist_ids": [
+    13
+   ],
+   "artists": [
+    "KMNZ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9621,
+     "version": 4,
+     "title": "Augmentation (feat. Moe Shop)",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9622",
+   "title_native": "VR - Virtual Reality",
+   "language_code": null,
+   "artist_ids": [
+    13
+   ],
+   "artists": [
+    "KMNZ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9622,
+     "version": 4,
+     "title": "VR - Virtual Reality",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9623",
+   "title_native": "放-HANATE-",
+   "language_code": null,
+   "artist_ids": [
+    17
+   ],
+   "artists": [
+    "VESPERBELL"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9623,
+     "version": 4,
+     "title": "放-HANATE-",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9624",
+   "title_native": "MACH",
+   "language_code": null,
+   "artist_ids": [
+    17
+   ],
+   "artists": [
+    "VESPERBELL"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9624,
+     "version": 4,
+     "title": "MACH",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9625",
+   "title_native": "WINGS",
+   "language_code": null,
+   "artist_ids": [
+    17
+   ],
+   "artists": [
+    "VESPERBELL"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9625,
+     "version": 4,
+     "title": "WINGS",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9626",
+   "title_native": "NO MORE!!",
+   "language_code": null,
+   "artist_ids": [
+    17
+   ],
+   "artists": [
+    "VESPERBELL"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9626,
+     "version": 4,
+     "title": "NO MORE!!",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9627",
+   "title_native": "一閃",
+   "language_code": null,
+   "artist_ids": [
+    17
+   ],
+   "artists": [
+    "VESPERBELL"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9627,
+     "version": 4,
+     "title": "一閃",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9628",
+   "title_native": "Bell Ringer",
+   "language_code": null,
+   "artist_ids": [
+    17
+   ],
+   "artists": [
+    "VESPERBELL"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9628,
+     "version": 4,
+     "title": "Bell Ringer",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9629",
+   "title_native": "羽化",
+   "language_code": null,
+   "artist_ids": [
+    17
+   ],
+   "artists": [
+    "VESPERBELL"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9629,
+     "version": 4,
+     "title": "羽化",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9631",
+   "title_native": "RAMPAGE",
+   "language_code": null,
+   "artist_ids": [
+    17
+   ],
+   "artists": [
+    "VESPERBELL"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9631,
+     "version": 2,
+     "title": "RAMPAGE",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9632",
+   "title_native": "メイビス",
+   "language_code": null,
+   "artist_ids": [
+    19
+   ],
+   "artists": [
+    "カスカ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9632,
+     "version": 2,
+     "title": "メイビス",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9634",
+   "title_native": "RISE",
+   "language_code": null,
+   "artist_ids": [
+    17
+   ],
+   "artists": [
+    "VESPERBELL"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9634,
+     "version": 2,
+     "title": "RISE (2022 ver.)",
+     "isrc": null
+    },
+    {
+     "recording_id": 9640,
+     "version": 4,
+     "title": "RISE",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9635",
+   "title_native": "Revelation",
+   "language_code": null,
+   "artist_ids": [
+    17
+   ],
+   "artists": [
+    "VESPERBELL"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9635,
+     "version": 2,
+     "title": "Revelation",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9636",
+   "title_native": "Eclipse",
+   "language_code": null,
+   "artist_ids": [
+    17
+   ],
+   "artists": [
+    "VESPERBELL"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9636,
+     "version": 4,
+     "title": "Eclipse",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9637",
+   "title_native": "EX MACHINA",
+   "language_code": null,
+   "artist_ids": [
+    17
+   ],
+   "artists": [
+    "VESPERBELL"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9637,
+     "version": 2,
+     "title": "EX MACHINA",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9638",
+   "title_native": "ignition",
+   "language_code": null,
+   "artist_ids": [
+    17
+   ],
+   "artists": [
+    "VESPERBELL"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9638,
+     "version": 2,
+     "title": "ignition",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9639",
+   "title_native": "VERSUS",
+   "language_code": null,
+   "artist_ids": [
+    17
+   ],
+   "artists": [
+    "VESPERBELL"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9639,
+     "version": 2,
+     "title": "VERSUS",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9641",
+   "title_native": "DIM LIGHT",
+   "language_code": null,
+   "artist_ids": [
+    39
+   ],
+   "artists": [
+    "HONK THE HORN"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9641,
+     "version": 2,
+     "title": "DIM LIGHT",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9642",
+   "title_native": "808",
+   "language_code": null,
+   "artist_ids": [
+    39
+   ],
+   "artists": [
+    "HONK THE HORN"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9642,
+     "version": 4,
+     "title": "808",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9643",
+   "title_native": "WILD SIDE",
+   "language_code": null,
+   "artist_ids": [
+    39
+   ],
+   "artists": [
+    "HONK THE HORN"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9643,
+     "version": 4,
+     "title": "WILD SIDE",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9644",
+   "title_native": "SLOW FLAME",
+   "language_code": null,
+   "artist_ids": [
+    39
+   ],
+   "artists": [
+    "HONK THE HORN"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9644,
+     "version": 2,
+     "title": "SLOW FLAME",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9645",
+   "title_native": "NO LEASH",
+   "language_code": null,
+   "artist_ids": [
+    39
+   ],
+   "artists": [
+    "HONK THE HORN"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9645,
+     "version": 4,
+     "title": "NO LEASH",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9646",
+   "title_native": "Chase the Sun",
+   "language_code": null,
+   "artist_ids": [
+    24
+   ],
+   "artists": [
+    "NUROJUNK"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9646,
+     "version": 4,
+     "title": "Chase the Sun",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9647",
+   "title_native": "Rising a Tide",
+   "language_code": null,
+   "artist_ids": [
+    24
+   ],
+   "artists": [
+    "NUROJUNK"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9647,
+     "version": 2,
+     "title": "Rising a Tide",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9648",
+   "title_native": "DEMOLISHER",
+   "language_code": null,
+   "artist_ids": [
+    24
+   ],
+   "artists": [
+    "NUROJUNK"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9648,
+     "version": 4,
+     "title": "DEMOLISHER",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9649",
+   "title_native": "双つの余光",
+   "language_code": null,
+   "artist_ids": [
+    1045
+   ],
+   "artists": [
+    "鈍色聴"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9649,
+     "version": 4,
+     "title": "双つの余光",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9650",
+   "title_native": "夢渡りと告灰",
+   "language_code": null,
+   "artist_ids": [
+    1045
+   ],
+   "artists": [
+    "鈍色聴"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9650,
+     "version": 4,
+     "title": "夢渡りと告灰",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9651",
+   "title_native": "海月の骨",
+   "language_code": null,
+   "artist_ids": [
+    1045
+   ],
+   "artists": [
+    "鈍色聴"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9651,
+     "version": 4,
+     "title": "海月の骨",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9652",
+   "title_native": "Empty Vessel",
+   "language_code": null,
+   "artist_ids": [
+    1045
+   ],
+   "artists": [
+    "鈍色聴"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9652,
+     "version": 4,
+     "title": "Empty Vessel",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9654",
+   "title_native": "湖畔のサンクチュアリ",
+   "language_code": null,
+   "artist_ids": [
+    1045
+   ],
+   "artists": [
+    "鈍色聴"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9654,
+     "version": 4,
+     "title": "湖畔のサンクチュアリ",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9655",
+   "title_native": "苧環",
+   "language_code": null,
+   "artist_ids": [
+    1045
+   ],
+   "artists": [
+    "鈍色聴"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9655,
+     "version": 4,
+     "title": "苧環",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9656",
+   "title_native": "Polaris",
+   "language_code": null,
+   "artist_ids": [
+    1046
+   ],
+   "artists": [
+    "稍麦"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9656,
+     "version": 4,
+     "title": "Polaris",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9657",
+   "title_native": "disappear",
+   "language_code": null,
+   "artist_ids": [
+    1046
+   ],
+   "artists": [
+    "稍麦"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9657,
+     "version": 4,
+     "title": "disappear",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9663",
+   "title_native": "【オリジナル曲】トワイライト - Figaro【Vtuber】",
+   "language_code": null,
+   "artist_ids": [
+    941
+   ],
+   "artists": [
+    "Figaro"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9663,
+     "version": 2,
+     "title": "【オリジナル曲】トワイライト - Figaro【Vtuber】",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9664",
+   "title_native": "【崩壊:スターレイル/Original】Boom Boo Bomb Cooking ‐ 白玖ウタノ【HoYoFair】",
+   "language_code": null,
+   "artist_ids": [
+    978
+   ],
+   "artists": [
+    "白玖ウタノ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9664,
+     "version": 4,
+     "title": "【崩壊:スターレイル/Original】Boom Boo Bomb Cooking ‐ 白玖ウタノ【HoYoFair】",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9665",
+   "title_native": "未来証明",
+   "language_code": null,
+   "artist_ids": [
+    978
+   ],
+   "artists": [
+    "白玖ウタノ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9665,
+     "version": 4,
+     "title": " 未来証明 ",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9666",
+   "title_native": "[オリジナルMV] スティーラー [とんかつぺんぎん - Tonkatsu Penguin]",
+   "language_code": null,
+   "artist_ids": [
+    993
+   ],
+   "artists": [
+    "nayuta"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9666,
+     "version": 2,
+     "title": "[オリジナルMV] スティーラー [とんかつぺんぎん - Tonkatsu Penguin]",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9667",
+   "title_native": "[dai×nayuta]  ずっと、ふたり。[オリジナルMV]",
+   "language_code": null,
+   "artist_ids": [
+    993
+   ],
+   "artists": [
+    "nayuta"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9667,
+     "version": 4,
+     "title": "[dai×nayuta]  ずっと、ふたり。[オリジナルMV]",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9668",
+   "title_native": "〖 オリジナル楽曲 〗♡ Sweet Biting Cat ♡/ 猫乃ユキノ〖 Music Video 〗",
+   "language_code": null,
+   "artist_ids": [
+    1027
+   ],
+   "artists": [
+    "猫乃ユキノ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9668,
+     "version": 2,
+     "title": "〖 オリジナル楽曲 〗♡ Sweet Biting Cat ♡/ 猫乃ユキノ〖 Music Video 〗",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9669",
+   "title_native": "〖 オリジナル楽曲 〗Want You! / 猫乃ユキノ〖 Music Video 〗",
+   "language_code": null,
+   "artist_ids": [
+    1027
+   ],
+   "artists": [
+    "猫乃ユキノ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9669,
+     "version": 2,
+     "title": "〖 オリジナル楽曲 〗Want You! / 猫乃ユキノ〖 Music Video 〗",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9670",
+   "title_native": "【オリジナル楽曲】ARIADONE / 月紫アリア【Official Music Video】",
+   "language_code": null,
+   "artist_ids": [
+    1028
+   ],
+   "artists": [
+    "月紫アリア"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9670,
+     "version": 4,
+     "title": "【オリジナル楽曲】ARIADONE / 月紫アリア【Official Music Video】",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9671",
+   "title_native": "【オリジナル楽曲】しゅき好禁術 / 月紫アリア【Official Music Video】",
+   "language_code": null,
+   "artist_ids": [
+    1028
+   ],
+   "artists": [
+    "月紫アリア"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9671,
+     "version": 4,
+     "title": "【オリジナル楽曲】しゅき好禁術 / 月紫アリア【Official Music Video】",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9672",
+   "title_native": "【オリジナル楽曲】アリアの最強しもべ計画♡ / 月紫アリア【Official Music Video】",
+   "language_code": null,
+   "artist_ids": [
+    1028
+   ],
+   "artists": [
+    "月紫アリア"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9672,
+     "version": 4,
+     "title": "【オリジナル楽曲】アリアの最強しもべ計画♡ / 月紫アリア【Official Music Video】",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9674",
+   "title_native": "【Original song】afterglow【翠雨しの】",
+   "language_code": null,
+   "artist_ids": [
+    1044
+   ],
+   "artists": [
+    "翠雨しの"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9674,
+     "version": 4,
+     "title": "【Original song】afterglow【翠雨しの】",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9682",
+   "title_native": "エトランジュ オーヴァーロード",
+   "language_code": null,
+   "artist_ids": [
+    994
+   ],
+   "artists": [
+    "角巻わため"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9682,
+     "version": 4,
+     "title": "エトランジュ オーヴァーロード",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9683",
+   "title_native": "エトランジュ オーヴァーロード／角巻わため【original】",
+   "language_code": null,
+   "artist_ids": [
+    994
+   ],
+   "artists": [
+    "角巻わため"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9683,
+     "version": 4,
+     "title": "エトランジュ オーヴァーロード／角巻わため【original】",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9684",
+   "title_native": "ホロライブ言えるかな？／角巻わため【オリジナル曲】",
+   "language_code": null,
+   "artist_ids": [
+    994
+   ],
+   "artists": [
+    "角巻わため"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9684,
+     "version": 4,
+     "title": "ホロライブ言えるかな？／角巻わため【オリジナル曲】",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9685",
+   "title_native": "命巡 / よしか⁂ 【Official MV】",
+   "language_code": null,
+   "artist_ids": [
+    981
+   ],
+   "artists": [
+    "よしか⁂"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9685,
+     "version": 4,
+     "title": "命巡 / よしか⁂ 【Official MV】",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9686",
+   "title_native": "カモミールに踊って / よしか⁂ 【Official MV】",
+   "language_code": null,
+   "artist_ids": [
+    981
+   ],
+   "artists": [
+    "よしか⁂"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9686,
+     "version": 4,
+     "title": "カモミールに踊って / よしか⁂ 【Official MV】",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9687",
+   "title_native": "Shining at dawn / よしか⁂ 【Official MV】",
+   "language_code": null,
+   "artist_ids": [
+    981
+   ],
+   "artists": [
+    "よしか⁂"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9687,
+     "version": 4,
+     "title": "Shining at dawn / よしか⁂ 【Official MV】",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9688",
+   "title_native": "シング・サイン・シンフォニー / よしか⁂ 【Official MV】",
+   "language_code": null,
+   "artist_ids": [
+    981
+   ],
+   "artists": [
+    "よしか⁂"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9688,
+     "version": 4,
+     "title": "シング・サイン・シンフォニー / よしか⁂ 【Official MV】",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9689",
+   "title_native": "桜色√END / 苺咲べりぃ - Official Music Video",
+   "language_code": null,
+   "artist_ids": [
+    1042
+   ],
+   "artists": [
+    "苺咲べりぃ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9689,
+     "version": 2,
+     "title": "桜色√END / 苺咲べりぃ - Official Music Video",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9690",
+   "title_native": "【オリジナル曲】Start Roll / 苺咲べりぃ【Vtuber】",
+   "language_code": null,
+   "artist_ids": [
+    1042
+   ],
+   "artists": [
+    "苺咲べりぃ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9690,
+     "version": 2,
+     "title": "【オリジナル曲】Start Roll / 苺咲べりぃ【Vtuber】",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9691",
+   "title_native": "【オリジナル曲】Happy Lucky Strawberry / 苺咲べりぃ【Vtuber】",
+   "language_code": null,
+   "artist_ids": [
+    1042
+   ],
+   "artists": [
+    "苺咲べりぃ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9691,
+     "version": 4,
+     "title": "【オリジナル曲】Happy Lucky Strawberry / 苺咲べりぃ【Vtuber】",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9694",
+   "title_native": "【 Official MV 】咲き跡 / Figaro",
+   "language_code": null,
+   "artist_ids": [
+    941
+   ],
+   "artists": [
+    "Figaro"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9694,
+     "version": 4,
+     "title": "【 Official MV 】咲き跡 / Figaro",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9696",
+   "title_native": "【オリジナルMV】Decillion Encounter / nayuta",
+   "language_code": null,
+   "artist_ids": [
+    993
+   ],
+   "artists": [
+    "nayuta"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9696,
+     "version": 4,
+     "title": "【オリジナルMV】Decillion Encounter / nayuta",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9697",
+   "title_native": "Destination/猫乃ユキノ【オリジナル】",
+   "language_code": null,
+   "artist_ids": [
+    1027
+   ],
+   "artists": [
+    "猫乃ユキノ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9697,
+     "version": 4,
+     "title": "Destination/猫乃ユキノ【オリジナル】",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9698",
+   "title_native": "White Thunder/猫乃ユキノ【オリジナル】",
+   "language_code": null,
+   "artist_ids": [
+    1027
+   ],
+   "artists": [
+    "猫乃ユキノ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9698,
+     "version": 4,
+     "title": "White Thunder/猫乃ユキノ【オリジナル】",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9699",
+   "title_native": "ゴマカシハート/猫乃ユキノ【オリジナル】",
+   "language_code": null,
+   "artist_ids": [
+    1027
+   ],
+   "artists": [
+    "猫乃ユキノ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9699,
+     "version": 4,
+     "title": "ゴマカシハート/猫乃ユキノ【オリジナル】",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9700",
+   "title_native": "Yuki-Non-Stop!/猫乃ユキノ【オリジナル】",
+   "language_code": null,
+   "artist_ids": [
+    1027
+   ],
+   "artists": [
+    "猫乃ユキノ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9700,
+     "version": 4,
+     "title": "Yuki-Non-Stop!/猫乃ユキノ【オリジナル】",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9701",
+   "title_native": "キューティー・ポップ/猫乃ユキノ【オリジナル】",
+   "language_code": null,
+   "artist_ids": [
+    1027
+   ],
+   "artists": [
+    "猫乃ユキノ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9701,
+     "version": 4,
+     "title": "キューティー・ポップ/猫乃ユキノ【オリジナル】",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9702",
+   "title_native": "Chasing Love/猫乃ユキノ【オリジナル】",
+   "language_code": null,
+   "artist_ids": [
+    1027
+   ],
+   "artists": [
+    "猫乃ユキノ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9702,
+     "version": 4,
+     "title": "Chasing Love/猫乃ユキノ【オリジナル】",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9703",
+   "title_native": "Invisible Star/猫乃ユキノ【オリジナル】",
+   "language_code": null,
+   "artist_ids": [
+    1027
+   ],
+   "artists": [
+    "猫乃ユキノ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9703,
+     "version": 4,
+     "title": "Invisible Star/猫乃ユキノ【オリジナル】",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9704",
+   "title_native": "セントエルモの火 (St. Elmo's fire) - 皇 美緒奈 【Official MV】",
+   "language_code": null,
+   "artist_ids": [
+    71
+   ],
+   "artists": [
+    "皇美緒奈"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9704,
+     "version": 4,
+     "title": "セントエルモの火 (St. Elmo's fire) - 皇 美緒奈 【Official MV】",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9705",
+   "title_native": "【#VocaDuo2025】Blue Rush! / #ステラリウス【MV】",
+   "language_code": null,
+   "artist_ids": [
+    38
+   ],
+   "artists": [
+    "水瀬凪"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9705,
+     "version": 4,
+     "title": "【#VocaDuo2025】Blue Rush! / #ステラリウス【MV】",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9706",
+   "title_native": "彼は誰時の走り方 (Kawataredoki no Hashirikata) - 松永依織",
+   "language_code": null,
+   "artist_ids": [
+    69
+   ],
+   "artists": [
+    "松永依織"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9706,
+     "version": 4,
+     "title": "彼は誰時の走り方 (Kawataredoki no Hashirikata) - 松永依織",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9707",
+   "title_native": "【MV】ほしをみるひと。 / 稀羽すう",
+   "language_code": null,
+   "artist_ids": [
+    976
+   ],
+   "artists": [
+    "稀羽すう"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9707,
+     "version": 4,
+     "title": "【MV】ほしをみるひと。 / 稀羽すう",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9708",
+   "title_native": "【MV】Slow Dancing  / 稀羽すう",
+   "language_code": null,
+   "artist_ids": [
+    976
+   ],
+   "artists": [
+    "稀羽すう"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9708,
+     "version": 2,
+     "title": "【MV】Slow Dancing  / 稀羽すう",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9709",
+   "title_native": "Reboot of Mine",
+   "language_code": null,
+   "artist_ids": [
+    942
+   ],
+   "artists": [
+    "shin"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9709,
+     "version": 4,
+     "title": "Reboot of Mine",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9710",
+   "title_native": "彗星の夜明け",
+   "language_code": null,
+   "artist_ids": [
+    941
+   ],
+   "artists": [
+    "Figaro"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9710,
+     "version": 4,
+     "title": "彗星の夜明け",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9714",
+   "title_native": "傷と瘡蓋",
+   "language_code": "ja",
+   "artist_ids": [
+    25
+   ],
+   "artists": [
+    "MEDA"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "25bd30e6-f2bf-497b-861c-c9fe0af8865f"
+    }
+   ],
+   "work_titles": [
+    "傷と瘡蓋"
+   ],
+   "writers": [
+    "MEDA"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9714,
+     "version": 5,
+     "title": "傷と瘡蓋",
+     "isrc": "QT66V2675036"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9715",
+   "title_native": "春霞",
+   "language_code": null,
+   "artist_ids": [
+    32
+   ],
+   "artists": [
+    "CONA"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9715,
+     "version": 6,
+     "title": "春霞",
+     "isrc": "QT66V2631305"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9716",
+   "title_native": "Lost Ego",
+   "language_code": null,
+   "artist_ids": [
+    35
+   ],
+   "artists": [
+    "Diα"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9716,
+     "version": 5,
+     "title": "Lost Ego",
+     "isrc": "QT66W2623640"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9718",
+   "title_native": "送華",
+   "language_code": "ja",
+   "artist_ids": [
+    26
+   ],
+   "artists": [
+    "羽緒"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "51045501-47c9-4af7-8074-5c6f1aed610c"
+    }
+   ],
+   "work_titles": [
+    "送華"
+   ],
+   "writers": [
+    "丁",
+    "羽緒"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9718,
+     "version": 5,
+     "title": "送華",
+     "isrc": "QT66U2673874"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9741",
+   "title_native": "ほしつなぎ",
+   "language_code": null,
+   "artist_ids": [
+    51
+   ],
+   "artists": [
+    "CIEL"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9741,
+     "version": 5,
+     "title": "ほしつなぎ",
+     "isrc": "JPY392604136"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9743",
+   "title_native": "夜空を舞う",
+   "language_code": null,
+   "artist_ids": [
+    51
+   ],
+   "artists": [
+    "CIEL"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9743,
+     "version": 5,
+     "title": "夜空を舞う",
+     "isrc": "JPY392604138"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9768",
+   "title_native": "ふかいです！",
+   "language_code": null,
+   "artist_ids": [
+    47
+   ],
+   "artists": [
+    "理芽"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9768,
+     "version": 5,
+     "title": "ふかいです！",
+     "isrc": "JPVI02602736"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9769",
+   "title_native": "HOLIC",
+   "language_code": "ja",
+   "artist_ids": [
+    48
+   ],
+   "artists": [
+    "春猿火"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "65c52499-22cf-42de-8246-e13dbde7a3c2"
+    }
+   ],
+   "work_titles": [
+    "HOLIC"
+   ],
+   "writers": [
+    "G4CH4",
+    "PABLO",
+    "春猿火",
+    "田中秀典"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9769,
+     "version": 5,
+     "title": "HOLIC",
+     "isrc": "JPY392604070"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9770",
+   "title_native": "メドレーの観察",
+   "language_code": null,
+   "artist_ids": [
+    52
+   ],
+   "artists": [
+    "明透"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "41afda30-a68a-4281-ae33-233eccf084c0"
+    }
+   ],
+   "work_titles": [
+    "メドレーの観察"
+   ],
+   "writers": [
+    "Neuron"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9770,
+     "version": 5,
+     "title": "メドレーの観察",
+     "isrc": "JPY392604069"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9771",
+   "title_native": "1314",
+   "language_code": null,
+   "artist_ids": [
+    52,
+    63
+   ],
+   "artists": [
+    "明透",
+    "琶舞"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9771,
+     "version": 6,
+     "title": "1314",
+     "isrc": "QT9XL2626561"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9797",
+   "title_native": "オリエンス",
+   "language_code": null,
+   "artist_ids": [
+    982
+   ],
+   "artists": [
+    "陽月るるふ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9797,
+     "version": 5,
+     "title": "オリエンス",
+     "isrc": "QT66V2637681"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9799",
+   "title_native": "ビギナーズ・ハイ",
+   "language_code": "ja",
+   "artist_ids": [
+    1016
+   ],
+   "artists": [
+    "大神ミオ"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "ae24f2ea-d19e-4fe9-b2a5-f94926d187d8"
+    }
+   ],
+   "work_titles": [
+    "ビギナーズ・ハイ"
+   ],
+   "writers": [
+    "Adeliae"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9799,
+     "version": 5,
+     "title": "ビギナーズ・ハイ",
+     "isrc": "JPA3C2600213"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9814",
+   "title_native": "主人公になれるはずのストーリー",
+   "language_code": null,
+   "artist_ids": [
+    978
+   ],
+   "artists": [
+    "白玖ウタノ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9814,
+     "version": 7,
+     "title": "主人公になれるはずのストーリー",
+     "isrc": "JPZ532400112"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9816",
+   "title_native": "BREAK OUT DREAMER",
+   "language_code": null,
+   "artist_ids": [
+    978
+   ],
+   "artists": [
+    "白玖ウタノ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9816,
+     "version": 6,
+     "title": "BREAK OUT DREAMER",
+     "isrc": "JPZ532400115"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9818",
+   "title_native": "Blessed Rain",
+   "language_code": null,
+   "artist_ids": [
+    978
+   ],
+   "artists": [
+    "白玖ウタノ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9818,
+     "version": 7,
+     "title": "Blessed Rain",
+     "isrc": "JPZ532400141"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9821",
+   "title_native": "Door→",
+   "language_code": null,
+   "artist_ids": [
+    978
+   ],
+   "artists": [
+    "白玖ウタノ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9821,
+     "version": 6,
+     "title": "Door→",
+     "isrc": "JPZ532400145"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9823",
+   "title_native": "最高の僕へ",
+   "language_code": null,
+   "artist_ids": [
+    978
+   ],
+   "artists": [
+    "白玖ウタノ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9823,
+     "version": 5,
+     "title": "最高の僕へ",
+     "isrc": "JPZ532600062"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9824",
+   "title_native": "心象体温",
+   "language_code": null,
+   "artist_ids": [
+    993
+   ],
+   "artists": [
+    "nayuta"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9824,
+     "version": 5,
+     "title": "心象体温",
+     "isrc": "QT66W2654678"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9830",
+   "title_native": "汝、不可逆を倒せ",
+   "language_code": "ja",
+   "artist_ids": [
+    993
+   ],
+   "artists": [
+    "nayuta"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "aac7c84f-6a17-4a4e-ad63-66c779ce4867"
+    }
+   ],
+   "work_titles": [
+    "汝、不可逆を倒せ"
+   ],
+   "writers": [
+    "かそかそ",
+    "岩里祐穂"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9830,
+     "version": 6,
+     "title": "汝、不可逆を倒せ",
+     "isrc": "QT66U2617626"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9832",
+   "title_native": "Fragment of Love",
+   "language_code": "ja",
+   "artist_ids": [
+    993
+   ],
+   "artists": [
+    "nayuta"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "23df2024-4f07-4123-ae5a-dfc9c7bcfdf3"
+    }
+   ],
+   "work_titles": [
+    "Fragment of Love"
+   ],
+   "writers": [
+    "ハム"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9832,
+     "version": 5,
+     "title": "Fragment of Love",
+     "isrc": "QT66K2588732"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9836",
+   "title_native": "Floraflyra",
+   "language_code": "ja",
+   "artist_ids": [
+    993
+   ],
+   "artists": [
+    "nayuta"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "c568002d-760b-4d5d-832b-d67984863a95"
+    }
+   ],
+   "work_titles": [
+    "Floraflyra"
+   ],
+   "writers": [
+    "RD-Sounds"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9836,
+     "version": 5,
+     "title": "Floraflyra",
+     "isrc": "QT66K2588751"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9838",
+   "title_native": "ひとひらを紡いで",
+   "language_code": null,
+   "artist_ids": [
+    993
+   ],
+   "artists": [
+    "nayuta"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9838,
+     "version": 5,
+     "title": "ひとひらを紡いで",
+     "isrc": "TCJPH2572581"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9852",
+   "title_native": "遠くなる君",
+   "language_code": null,
+   "artist_ids": [
+    993
+   ],
+   "artists": [
+    "nayuta"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9852,
+     "version": 5,
+     "title": "遠くなる君",
+     "isrc": "TCJPH2572704"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9853",
+   "title_native": "Echoes Calling",
+   "language_code": "ja",
+   "artist_ids": [
+    993
+   ],
+   "artists": [
+    "nayuta"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "b21305c3-65e2-4301-af1a-f5cb93327a97"
+    }
+   ],
+   "work_titles": [
+    "Echoes Calling"
+   ],
+   "writers": [
+    "市瀬るぽ"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9853,
+     "version": 5,
+     "title": "Echoes Calling",
+     "isrc": "TCJPC2492668"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9856",
+   "title_native": "Smiles Left Behind",
+   "language_code": "ja",
+   "artist_ids": [
+    993
+   ],
+   "artists": [
+    "nayuta"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "73755865-0ac1-47ca-92d5-f63a5d877e7c"
+    }
+   ],
+   "work_titles": [
+    "Smiles Left Behind"
+   ],
+   "writers": [
+    "塚越雄一朗"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9856,
+     "version": 5,
+     "title": "Smiles Left Behind",
+     "isrc": "TCJPC2492671"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9858",
+   "title_native": "Sinking in the Rain",
+   "language_code": "ja",
+   "artist_ids": [
+    993
+   ],
+   "artists": [
+    "nayuta"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "5481c0f3-a37b-45a5-844f-488565266f38"
+    }
+   ],
+   "work_titles": [
+    "Sinking in the Rain"
+   ],
+   "writers": [
+    "グシミヤギ ヒデユキ"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9858,
+     "version": 5,
+     "title": "Sinking in the Rain",
+     "isrc": "TCJPC2492673"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9861",
+   "title_native": "determinism [機械仕掛けのココロ]",
+   "language_code": null,
+   "artist_ids": [
+    993
+   ],
+   "artists": [
+    "nayuta"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9861,
+     "version": 5,
+     "title": "determinism [機械仕掛けのココロ]",
+     "isrc": "TCJPA2454791"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9865",
+   "title_native": "until my last breath [生きる証を]",
+   "language_code": null,
+   "artist_ids": [
+    993
+   ],
+   "artists": [
+    "nayuta"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9865,
+     "version": 5,
+     "title": "until my last breath [生きる証を]",
+     "isrc": "TCJPA2454796"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9867",
+   "title_native": "Blue Departure",
+   "language_code": null,
+   "artist_ids": [
+    993
+   ],
+   "artists": [
+    "nayuta"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "4dc50858-6c94-4702-a907-679d799b21c9"
+    }
+   ],
+   "work_titles": [
+    "Blue Departure"
+   ],
+   "writers": [
+    "riya",
+    "菊地創"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9867,
+     "version": 5,
+     "title": "Blue Departure",
+     "isrc": "TCJPX2392985"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9869",
+   "title_native": "星掬い",
+   "language_code": null,
+   "artist_ids": [
+    993
+   ],
+   "artists": [
+    "nayuta"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "772dc2d7-43fd-4873-bed6-81555b27fece"
+    }
+   ],
+   "work_titles": [
+    "星掬い"
+   ],
+   "writers": [
+    "霜月はるか"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9869,
+     "version": 5,
+     "title": "星掬い",
+     "isrc": "TCJPX2392989"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9871",
+   "title_native": "Radiant Eyes",
+   "language_code": null,
+   "artist_ids": [
+    993
+   ],
+   "artists": [
+    "nayuta"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "5ff1663c-93ed-4d73-beb6-257e4495e9b6"
+    }
+   ],
+   "work_titles": [
+    "Radiant Eyes"
+   ],
+   "writers": [
+    "onoken",
+    "三澤秋"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9871,
+     "version": 5,
+     "title": "Radiant Eyes",
+     "isrc": "TCJPX2392999"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9876",
+   "title_native": "風が吹いたら",
+   "language_code": null,
+   "artist_ids": [
+    993
+   ],
+   "artists": [
+    "nayuta"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "70822bfa-81aa-434b-bba1-9ff88fdec091"
+    }
+   ],
+   "work_titles": [
+    "風が吹いたら"
+   ],
+   "writers": [
+    "nayuta",
+    "si-sounds",
+    "さんしお"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9876,
+     "version": 5,
+     "title": "風が吹いたら",
+     "isrc": "TCJPW2307422"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9883",
+   "title_native": "白日より淡く",
+   "language_code": "ja",
+   "artist_ids": [
+    993
+   ],
+   "artists": [
+    "nayuta"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "495fd084-273e-46f7-9e63-981c8da06452"
+    }
+   ],
+   "work_titles": [
+    "白日より淡く"
+   ],
+   "writers": [
+    "effe",
+    "比良坂"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9883,
+     "version": 5,
+     "title": "白日より淡く",
+     "isrc": "TCJPT2247555"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9893",
+   "title_native": "Blue Knots",
+   "language_code": null,
+   "artist_ids": [
+    993
+   ],
+   "artists": [
+    "nayuta"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "56a6f76e-6d56-4b93-b53e-4eb2304d1242"
+    }
+   ],
+   "work_titles": [
+    "Blue Knots"
+   ],
+   "writers": [
+    "nayuta",
+    "藤屋"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9893,
+     "version": 5,
+     "title": "Blue Knots",
+     "isrc": "TCJPS2226253"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9902",
+   "title_native": "Imaginary Arcadia",
+   "language_code": "ja",
+   "artist_ids": [
+    993
+   ],
+   "artists": [
+    "nayuta"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "0ea959d2-f23d-4803-8f81-b889370bcea6"
+    }
+   ],
+   "work_titles": [
+    "Imaginary Arcadia"
+   ],
+   "writers": [
+    "ARForest",
+    "nayuta"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9902,
+     "version": 5,
+     "title": "Imaginary Arcadia",
+     "isrc": "TCJPQ2142168"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9908",
+   "title_native": "未完成アンチテーゼ",
+   "language_code": null,
+   "artist_ids": [
+    1005
+   ],
+   "artists": [
+    "MaiR"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9908,
+     "version": 6,
+     "title": "未完成アンチテーゼ",
+     "isrc": "JPVI02204537"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9911",
+   "title_native": "MARCH!!",
+   "language_code": null,
+   "artist_ids": [
+    1005
+   ],
+   "artists": [
+    "MaiR"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9911,
+     "version": 6,
+     "title": "MARCH!!",
+     "isrc": "JPVI02300342"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9912",
+   "title_native": "餞",
+   "language_code": null,
+   "artist_ids": [
+    1005
+   ],
+   "artists": [
+    "MaiR"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9912,
+     "version": 6,
+     "title": "餞",
+     "isrc": "JPVI02204028"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9914",
+   "title_native": "ヒカリヘ",
+   "language_code": null,
+   "artist_ids": [
+    1005
+   ],
+   "artists": [
+    "MaiR"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9914,
+     "version": 6,
+     "title": "ヒカリヘ",
+     "isrc": "JPVI02203548"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9918",
+   "title_native": "ハルカゼ",
+   "language_code": null,
+   "artist_ids": [
+    1005
+   ],
+   "artists": [
+    "MaiR"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9918,
+     "version": 6,
+     "title": "ハルカゼ",
+     "isrc": "JPVI02301000"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9931",
+   "title_native": "Step up Super Star!!",
+   "language_code": null,
+   "artist_ids": [
+    1005
+   ],
+   "artists": [
+    "MaiR"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9931,
+     "version": 5,
+     "title": "Step up Super Star!!",
+     "isrc": "TCJPS2283645"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9932",
+   "title_native": "夢の扉",
+   "language_code": null,
+   "artist_ids": [
+    1005
+   ],
+   "artists": [
+    "MaiR"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9932,
+     "version": 5,
+     "title": "夢の扉",
+     "isrc": "TCJPS2283659"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9933",
+   "title_native": "星空のglitter",
+   "language_code": null,
+   "artist_ids": [
+    1005
+   ],
+   "artists": [
+    "MaiR"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9933,
+     "version": 5,
+     "title": "星空のglitter",
+     "isrc": "TCJPS2283664"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9934",
+   "title_native": "GROUND-ZERO",
+   "language_code": null,
+   "artist_ids": [
+    1005
+   ],
+   "artists": [
+    "MaiR"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9934,
+     "version": 5,
+     "title": "GROUND-ZERO",
+     "isrc": "TCJPS2283670"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9937",
+   "title_native": "Brave it out",
+   "language_code": null,
+   "artist_ids": [
+    1005
+   ],
+   "artists": [
+    "MaiR"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9937,
+     "version": 5,
+     "title": "Brave it out",
+     "isrc": "TCJPS2283681"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9939",
+   "title_native": "ドリームトリップ",
+   "language_code": null,
+   "artist_ids": [
+    1005
+   ],
+   "artists": [
+    "MaiR"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9939,
+     "version": 5,
+     "title": "ドリームトリップ",
+     "isrc": "TCJPS2283685"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9940",
+   "title_native": "彗星。",
+   "language_code": null,
+   "artist_ids": [
+    1005
+   ],
+   "artists": [
+    "MaiR"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 9940,
+     "version": 5,
+     "title": "彗星。",
+     "isrc": "TCJPS2283687"
+    }
+   ],
+   "flags": [
+    "same_title"
+   ]
+  },
+  {
+   "ref": "n9997",
+   "title_native": "君を掬う",
+   "language_code": "ja",
+   "artist_ids": [
+    993
+   ],
+   "artists": [
+    "nayuta"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "df37318b-85f2-47e1-ab59-34158cad9baa"
+    }
+   ],
+   "work_titles": [
+    "君を掬う"
+   ],
+   "writers": [
+    "nayuta",
+    "si-sounds"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9997,
+     "version": 5,
+     "title": "君を掬う",
+     "isrc": "TCJPO2166744"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n9999",
+   "title_native": "divergence ―ゆめみるふたり―",
+   "language_code": "ja",
+   "artist_ids": [
+    993
+   ],
+   "artists": [
+    "nayuta"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "12221e9b-9cf4-41ab-a337-550ea1b7ca40"
+    }
+   ],
+   "work_titles": [
+    "divergence ―ゆめみるふたり―"
+   ],
+   "writers": [
+    "RD-Sounds"
+   ],
+   "recordings": [
+    {
+     "recording_id": 9999,
+     "version": 5,
+     "title": "divergence ―ゆめみるふたり―",
+     "isrc": "TCJPM2086082"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n10005",
+   "title_native": "追想の先へ",
+   "language_code": null,
+   "artist_ids": [
+    993
+   ],
+   "artists": [
+    "nayuta"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "0b58fda8-fc5e-4f16-afc6-f0c6084fb510"
+    }
+   ],
+   "work_titles": [
+    "追想の先へ"
+   ],
+   "writers": [
+    "RD-Sounds"
+   ],
+   "recordings": [
+    {
+     "recording_id": 10005,
+     "version": 5,
+     "title": "追想の先へ",
+     "isrc": "TCJPM2059919"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n10009",
+   "title_native": "空に架かる君の声。",
+   "language_code": null,
+   "artist_ids": [
+    993
+   ],
+   "artists": [
+    "nayuta"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "cb79271c-36ec-4a98-ae5f-797078c0613f"
+    }
+   ],
+   "work_titles": [
+    "空に架かる君の声。"
+   ],
+   "writers": [
+    "dai",
+    "nayuta"
+   ],
+   "recordings": [
+    {
+     "recording_id": 10009,
+     "version": 5,
+     "title": "空に架かる君の声。 (feat. nameless, *菜乃, ろん, こばと, F9 & のぞむ)",
+     "isrc": "TCJPM2059927"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n10014",
+   "title_native": "サクラドライヴ",
+   "language_code": null,
+   "artist_ids": [
+    993
+   ],
+   "artists": [
+    "nayuta"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "3dc7d498-bcba-43ab-af27-b3e77600628d"
+    }
+   ],
+   "work_titles": [
+    "サクラドライヴ"
+   ],
+   "writers": [
+    "RD-Sounds"
+   ],
+   "recordings": [
+    {
+     "recording_id": 10014,
+     "version": 5,
+     "title": "サクラドライヴ (feat. めらみぽっぷ)",
+     "isrc": "TCJPM2059936"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n10044",
+   "title_native": "伝播、転生、オルタナティブ",
+   "language_code": null,
+   "artist_ids": [
+    1005
+   ],
+   "artists": [
+    "MaiR"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 10044,
+     "version": 5,
+     "title": "伝播、転生、オルタナティブ",
+     "isrc": "TCJPI2513120"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n10045",
+   "title_native": "せめて、青く",
+   "language_code": null,
+   "artist_ids": [
+    1005
+   ],
+   "artists": [
+    "MaiR"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 10045,
+     "version": 5,
+     "title": "せめて、青く",
+     "isrc": "TCJPA2477244"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n10047",
+   "title_native": "AIR",
+   "language_code": null,
+   "artist_ids": [
+    1005
+   ],
+   "artists": [
+    "MaiR"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 10047,
+     "version": 5,
+     "title": "AIR",
+     "isrc": "TCJPY2495097"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n10049",
+   "title_native": "「恋とカフェラテ」",
+   "language_code": null,
+   "artist_ids": [
+    1022
+   ],
+   "artists": [
+    "猫 The Sappiness"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 10049,
+     "version": 5,
+     "title": "「恋とカフェラテ」",
+     "isrc": "JPL802677001"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n10076",
+   "title_native": "too late",
+   "language_code": null,
+   "artist_ids": [
+    1028
+   ],
+   "artists": [
+    "月紫アリア"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 10076,
+     "version": 5,
+     "title": "too late",
+     "isrc": "TCJPA2455644"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n10077",
+   "title_native": "あたし争奪戦トーナメント",
+   "language_code": null,
+   "artist_ids": [
+    1028
+   ],
+   "artists": [
+    "月紫アリア"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 10077,
+     "version": 5,
+     "title": "あたし争奪戦トーナメント",
+     "isrc": "TCJPX2346766"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n10086",
+   "title_native": "フェーデ",
+   "language_code": null,
+   "artist_ids": [
+    1032
+   ],
+   "artists": [
+    "白音ゆき"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 10086,
+     "version": 5,
+     "title": "フェーデ",
+     "isrc": "TCJPN2022279"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n10088",
+   "title_native": "ルミナス",
+   "language_code": null,
+   "artist_ids": [
+    1041
+   ],
+   "artists": [
+    "音ノ瀬らこ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 10088,
+     "version": 5,
+     "title": "ルミナス",
+     "isrc": "JPR502602480"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n10107",
+   "title_native": "F2F",
+   "language_code": null,
+   "artist_ids": [
+    993
+   ],
+   "artists": [
+    "nayuta"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 10107,
+     "version": 5,
+     "title": "F2F",
+     "isrc": "JP92E2600302"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n10151",
+   "title_native": "Lightning",
+   "language_code": "ja",
+   "artist_ids": [
+    1005
+   ],
+   "artists": [
+    "MaiR"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "ce7c84cc-11d8-42bd-b575-35fa1c59c8b8"
+    }
+   ],
+   "work_titles": [
+    "Lightning"
+   ],
+   "writers": [
+    "Kainé"
+   ],
+   "recordings": [
+    {
+     "recording_id": 10151,
+     "version": 5,
+     "title": "Lightning",
+     "isrc": "TCJPU2394776"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n10158",
+   "title_native": "凶魅譚",
+   "language_code": null,
+   "artist_ids": [
+    999
+   ],
+   "artists": [
+    "彷徨鈴"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 10158,
+     "version": 5,
+     "title": "凶魅譚",
+     "isrc": "QT66J2564183"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n10160",
+   "title_native": "下書き",
+   "language_code": null,
+   "artist_ids": [
+    1003
+   ],
+   "artists": [
+    "炭酸水"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 10160,
+     "version": 5,
+     "title": "下書き",
+     "isrc": "TCJPI2525296"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n10164",
+   "title_native": "night whisper",
+   "language_code": null,
+   "artist_ids": [
+    1013
+   ],
+   "artists": [
+    "からくりんね"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 10164,
+     "version": 5,
+     "title": "night whisper",
+     "isrc": "QT66V2694959"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n10169",
+   "title_native": "白椿",
+   "language_code": "ja",
+   "artist_ids": [
+    1023
+   ],
+   "artists": [
+    "あかつき るき"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "18b0333c-f1ed-4fdc-bc00-f90c5fd8494a"
+    }
+   ],
+   "work_titles": [
+    "白椿"
+   ],
+   "writers": [
+    "にお"
+   ],
+   "recordings": [
+    {
+     "recording_id": 10169,
+     "version": 5,
+     "title": "白椿",
+     "isrc": "TCJPK2555965"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n10171",
+   "title_native": "それがいいよ",
+   "language_code": "ja",
+   "artist_ids": [
+    1023
+   ],
+   "artists": [
+    "あかつき るき"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "5007ad7a-380b-45a4-b11e-ad8186740b3e"
+    }
+   ],
+   "work_titles": [
+    "それがいいよ"
+   ],
+   "writers": [
+    "あかつき るき"
+   ],
+   "recordings": [
+    {
+     "recording_id": 10171,
+     "version": 5,
+     "title": "それがいいよ",
+     "isrc": "QT66J2556823"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n10172",
+   "title_native": "また、月の下で",
+   "language_code": "ja",
+   "artist_ids": [
+    1023
+   ],
+   "artists": [
+    "あかつき るき"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "66fb7b24-82ac-4428-abfb-d742daf161cb"
+    }
+   ],
+   "work_titles": [
+    "また、月の下で"
+   ],
+   "writers": [
+    "STUDIO YAONG",
+    "あかつき るき"
+   ],
+   "recordings": [
+    {
+     "recording_id": 10172,
+     "version": 5,
+     "title": "また、月の下で",
+     "isrc": "QT66J2556827"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n10174",
+   "title_native": "グレーアウト",
+   "language_code": "ja",
+   "artist_ids": [
+    1023
+   ],
+   "artists": [
+    "あかつき るき"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "ef497e81-30de-4dd7-84d9-15542adbb010"
+    }
+   ],
+   "work_titles": [
+    "グレーアウト"
+   ],
+   "writers": [
+    "ユラメ"
+   ],
+   "recordings": [
+    {
+     "recording_id": 10174,
+     "version": 5,
+     "title": "グレーアウト",
+     "isrc": "QT66J2556832"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n10182",
+   "title_native": "チリツモレーション",
+   "language_code": null,
+   "artist_ids": [
+    1023
+   ],
+   "artists": [
+    "あかつき るき"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 10182,
+     "version": 5,
+     "title": "チリツモレーション",
+     "isrc": "TCJPP2120210"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n10197",
+   "title_native": "to you.",
+   "language_code": null,
+   "artist_ids": [
+    1042
+   ],
+   "artists": [
+    "苺咲べりぃ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 10197,
+     "version": 6,
+     "title": "to you.",
+     "isrc": "TCJPR2243737"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n10199",
+   "title_native": "Happy, Likey",
+   "language_code": null,
+   "artist_ids": [
+    1042
+   ],
+   "artists": [
+    "苺咲べりぃ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 10199,
+     "version": 5,
+     "title": "Happy, Likey",
+     "isrc": "QT66K2578514"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n10200",
+   "title_native": "全肯定ハピハピキュートSTORY！",
+   "language_code": null,
+   "artist_ids": [
+    1042
+   ],
+   "artists": [
+    "苺咲べりぃ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 10200,
+     "version": 5,
+     "title": "全肯定ハピハピキュートSTORY！",
+     "isrc": "TCJPI2506417"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n10201",
+   "title_native": "TowaLove",
+   "language_code": null,
+   "artist_ids": [
+    1042
+   ],
+   "artists": [
+    "苺咲べりぃ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 10201,
+     "version": 5,
+     "title": "TowaLove",
+     "isrc": "QT66K2505742"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n10211",
+   "title_native": "幻日",
+   "language_code": null,
+   "artist_ids": [
+    1042
+   ],
+   "artists": [
+    "苺咲べりぃ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 10211,
+     "version": 5,
+     "title": "幻日",
+     "isrc": "TCJPK2549851"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n10212",
+   "title_native": "虹の向こう側",
+   "language_code": null,
+   "artist_ids": [
+    1042
+   ],
+   "artists": [
+    "苺咲べりぃ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 10212,
+     "version": 5,
+     "title": "虹の向こう側",
+     "isrc": "TCJPF2566068"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n10213",
+   "title_native": "いつも通りのI love you",
+   "language_code": null,
+   "artist_ids": [
+    1042
+   ],
+   "artists": [
+    "苺咲べりぃ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 10213,
+     "version": 5,
+     "title": "いつも通りのI love you",
+     "isrc": "QT66M2562584"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n10216",
+   "title_native": "emotion",
+   "language_code": null,
+   "artist_ids": [
+    1042
+   ],
+   "artists": [
+    "苺咲べりぃ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 10216,
+     "version": 5,
+     "title": "emotion",
+     "isrc": "TCJPZ2440071"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n10229",
+   "title_native": "Drop Note",
+   "language_code": null,
+   "artist_ids": [
+    1042
+   ],
+   "artists": [
+    "苺咲べりぃ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 10229,
+     "version": 5,
+     "title": "Drop Note",
+     "isrc": "TCJPJ2544523"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n10235",
+   "title_native": "季節の歩幅",
+   "language_code": null,
+   "artist_ids": [
+    1042
+   ],
+   "artists": [
+    "苺咲べりぃ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 10235,
+     "version": 5,
+     "title": "季節の歩幅",
+     "isrc": "QT66M2535971"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n10558",
+   "title_native": "CHERRY PICK",
+   "language_code": "ja",
+   "artist_ids": [
+    13
+   ],
+   "artists": [
+    "KMNZ"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "3a6926c7-3947-4af3-b9c4-559455c5ec6f"
+    }
+   ],
+   "work_titles": [
+    "CHERRY PICK"
+   ],
+   "writers": [
+    "レオタードブタ"
+   ],
+   "recordings": [
+    {
+     "recording_id": 10558,
+     "version": 5,
+     "title": "CHERRY PICK (feat. レオタードブタ)",
+     "isrc": "TCJPH1877957"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n10567",
+   "title_native": "クロニックヒロイン",
+   "language_code": null,
+   "artist_ids": [
+    1040
+   ],
+   "artists": [
+    "くろくも"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 10567,
+     "version": 2,
+     "title": "クロニックヒロイン",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n10568",
+   "title_native": "剪定、ゼラニウムの行く末",
+   "language_code": null,
+   "artist_ids": [
+    1040
+   ],
+   "artists": [
+    "くろくも"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 10568,
+     "version": 2,
+     "title": "剪定、ゼラニウムの行く末",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n10569",
+   "title_native": "リリオペ",
+   "language_code": null,
+   "artist_ids": [
+    1040
+   ],
+   "artists": [
+    "くろくも"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 10569,
+     "version": 2,
+     "title": "リリオペ",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n10570",
+   "title_native": "WELCOME TO THE WILD PACK",
+   "language_code": null,
+   "artist_ids": [
+    39
+   ],
+   "artists": [
+    "HONK THE HORN"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 10570,
+     "version": 2,
+     "title": "WELCOME TO THE WILD PACK",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n10571",
+   "title_native": "ほしをみるひと",
+   "language_code": null,
+   "artist_ids": [
+    49
+   ],
+   "artists": [
+    "ヰ世界情緒"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 10571,
+     "version": 2,
+     "title": "ほしをみるひと",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n10573",
+   "title_native": "ホシノ☆カケラ",
+   "language_code": null,
+   "artist_ids": [
+    1020
+   ],
+   "artists": [
+    "ノア・ポラリス"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 10573,
+     "version": 2,
+     "title": "ホシノ☆カケラ",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n10574",
+   "title_native": "Canopus",
+   "language_code": null,
+   "artist_ids": [
+    1020
+   ],
+   "artists": [
+    "ノア・ポラリス"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 10574,
+     "version": 2,
+     "title": "Canopus",
+     "isrc": null
+    }
+   ],
+   "flags": [
+    "same_title"
+   ]
+  },
+  {
+   "ref": "n10575",
+   "title_native": "しあわせのおくすり",
+   "language_code": null,
+   "artist_ids": [
+    1020
+   ],
+   "artists": [
+    "ノア・ポラリス"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 10575,
+     "version": 2,
+     "title": "しあわせのおくすり",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n10576",
+   "title_native": "【Original song】blink【翠雨しの】",
+   "language_code": null,
+   "artist_ids": [
+    1044
+   ],
+   "artists": [
+    "翠雨しの"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 10576,
+     "version": 2,
+     "title": "【Original song】blink【翠雨しの】",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n10577",
+   "title_native": "Horizon",
+   "language_code": "ja",
+   "artist_ids": [
+    1047
+   ],
+   "artists": [
+    "道明寺ここあ"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "97cb82fd-f88a-4e36-8592-7b620fd4b2af"
+    }
+   ],
+   "work_titles": [
+    "Horizon"
+   ],
+   "writers": [
+    "松崎啓介",
+    "都丸椋太"
+   ],
+   "recordings": [
+    {
+     "recording_id": 10577,
+     "version": 5,
+     "title": "Horizon",
+     "isrc": "JPR502204287"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n10579",
+   "title_native": "マジックアワー・ノーオーディエンス",
+   "language_code": "ja",
+   "artist_ids": [
+    846,
+    1047
+   ],
+   "artists": [
+    "柊マグネタイト",
+    "道明寺ここあ"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "8f88c514-5d07-48e7-a504-5a6fff501312"
+    }
+   ],
+   "work_titles": [
+    "マジックアワー・ノーオーディエンス"
+   ],
+   "writers": [
+    "松崎祐介",
+    "柊マグネタイト"
+   ],
+   "recordings": [
+    {
+     "recording_id": 10579,
+     "version": 5,
+     "title": "マジックアワー・ノーオーディエンス",
+     "isrc": "JPR502204283"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n10581",
+   "title_native": "Fall in Sunset",
+   "language_code": "ja",
+   "artist_ids": [
+    89,
+    1047
+   ],
+   "artists": [
+    "みきとP",
+    "道明寺ここあ"
+   ],
+   "external_ids": [
+    {
+     "provider": "musicbrainz_work",
+     "external_id": "8804e6cc-d288-4a22-a43e-38e1f729148a"
+    }
+   ],
+   "work_titles": [
+    "Fall in Sunset"
+   ],
+   "writers": [
+    "みきとP"
+   ],
+   "recordings": [
+    {
+     "recording_id": 10581,
+     "version": 5,
+     "title": "Fall in Sunset",
+     "isrc": "JPR502036145"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n10583",
+   "title_native": "スターチス",
+   "language_code": null,
+   "artist_ids": [
+    1047
+   ],
+   "artists": [
+    "道明寺ここあ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "writers": [],
+   "recordings": [
+    {
+     "recording_id": 10583,
+     "version": 2,
+     "title": "スターチス",
+     "isrc": null
+    }
+   ],
+   "flags": []
+  },
+  {
+   "ref": "n7498",
+   "title_native": "シャングリラ",
+   "language_code": null,
+   "artist_ids": [
+    50
+   ],
+   "artists": [
+    "幸祜"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "recordings": [
+    {
+     "recording_id": 7498,
+     "version": 9,
+     "title": "シャングリラ",
+     "isrc": "JPY392503403"
+    }
+   ],
+   "flags": [
+    "user_review"
+   ]
+  },
+  {
+   "ref": "n7671",
+   "title_native": "アンビバレント",
+   "language_code": null,
+   "artist_ids": [
+    49
+   ],
+   "artists": [
+    "ヰ世界情緒"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "recordings": [
+    {
+     "recording_id": 7671,
+     "version": 7,
+     "title": "アンビバレント",
+     "isrc": "JPY392402345"
+    }
+   ],
+   "flags": [
+    "user_review"
+   ]
+  },
+  {
+   "ref": "n7720",
+   "title_native": "HOME",
+   "language_code": null,
+   "artist_ids": [
+    52
+   ],
+   "artists": [
+    "明透"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "recordings": [
+    {
+     "recording_id": 7720,
+     "version": 8,
+     "title": "HOME",
+     "isrc": "JPY392503369"
+    }
+   ],
+   "flags": [
+    "user_review"
+   ]
+  },
+  {
+   "ref": "n7789",
+   "title_native": "アイ",
+   "language_code": null,
+   "artist_ids": [
+    57
+   ],
+   "artists": [
+    "硝子宮"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "recordings": [
+    {
+     "recording_id": 7789,
+     "version": 7,
+     "title": "アイ",
+     "isrc": "JPY392402504"
+    }
+   ],
+   "flags": [
+    "user_review"
+   ]
+  },
+  {
+   "ref": "n8117",
+   "title_native": "糸",
+   "language_code": null,
+   "artist_ids": [
+    46
+   ],
+   "artists": [
+    "花譜"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "recordings": [
+    {
+     "recording_id": 8117,
+     "version": 7,
+     "title": "糸",
+     "isrc": "JPZ921908129"
+    }
+   ],
+   "flags": [
+    "user_review"
+   ]
+  },
+  {
+   "ref": "n8144",
+   "title_native": "光",
+   "language_code": null,
+   "artist_ids": [
+    46
+   ],
+   "artists": [
+    "花譜"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "recordings": [
+    {
+     "recording_id": 8144,
+     "version": 5,
+     "title": "光",
+     "isrc": "JPY392503456"
+    }
+   ],
+   "flags": [
+    "user_review"
+   ]
+  },
+  {
+   "ref": "n8151",
+   "title_native": "秘密の言葉",
+   "language_code": null,
+   "artist_ids": [
+    46
+   ],
+   "artists": [
+    "花譜"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "recordings": [
+    {
+     "recording_id": 8151,
+     "version": 7,
+     "title": "秘密の言葉",
+     "isrc": "JPD732400955"
+    }
+   ],
+   "flags": [
+    "user_review"
+   ]
+  },
+  {
+   "ref": "n8460",
+   "title_native": "オレンジ",
+   "language_code": null,
+   "artist_ids": [
+    50
+   ],
+   "artists": [
+    "幸祜"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "recordings": [
+    {
+     "recording_id": 8460,
+     "version": 8,
+     "title": "オレンジ",
+     "isrc": "JPY392503288"
+    }
+   ],
+   "flags": [
+    "user_review"
+   ]
+  },
+  {
+   "ref": "n8535",
+   "title_native": "Memoria",
+   "language_code": null,
+   "artist_ids": [
+    54
+   ],
+   "artists": [
+    "VALIS"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "recordings": [
+    {
+     "recording_id": 8535,
+     "version": 8,
+     "title": "Memoria",
+     "isrc": "JPY392503250"
+    }
+   ],
+   "flags": [
+    "user_review"
+   ]
+  },
+  {
+   "ref": "n8860",
+   "title_native": "RAINBOW",
+   "language_code": null,
+   "artist_ids": [
+    994
+   ],
+   "artists": [
+    "角巻わため"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "recordings": [
+    {
+     "recording_id": 8860,
+     "version": 7,
+     "title": "RAINBOW",
+     "isrc": "JPV752105377"
+    }
+   ],
+   "flags": [
+    "user_review"
+   ]
+  },
+  {
+   "ref": "n9041",
+   "title_native": "狼煙",
+   "language_code": null,
+   "artist_ids": [
+    1016
+   ],
+   "artists": [
+    "大神ミオ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "recordings": [
+    {
+     "recording_id": 9041,
+     "version": 7,
+     "title": "狼煙",
+     "isrc": "JPV752511514"
+    }
+   ],
+   "flags": [
+    "user_review"
+   ]
+  },
+  {
+   "ref": "n9236",
+   "title_native": "境界線",
+   "language_code": null,
+   "artist_ids": [
+    1000
+   ],
+   "artists": [
+    "久遠たま"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "recordings": [
+    {
+     "recording_id": 9236,
+     "version": 7,
+     "title": "境界線",
+     "isrc": "JPQ332290519"
+    }
+   ],
+   "flags": [
+    "user_review"
+   ]
+  },
+  {
+   "ref": "n9238",
+   "title_native": "光",
+   "language_code": null,
+   "artist_ids": [
+    1000
+   ],
+   "artists": [
+    "久遠たま"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "recordings": [
+    {
+     "recording_id": 9238,
+     "version": 7,
+     "title": "光",
+     "isrc": "JPQ332290684"
+    }
+   ],
+   "flags": [
+    "user_review"
+   ]
+  },
+  {
+   "ref": "n9251",
+   "title_native": "プラネタリウム",
+   "language_code": null,
+   "artist_ids": [
+    114
+   ],
+   "artists": [
+    "星街すいせい"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "recordings": [
+    {
+     "recording_id": 9251,
+     "version": 7,
+     "title": "プラネタリウム",
+     "isrc": "JPTF02301808"
+    }
+   ],
+   "flags": [
+    "user_review"
+   ]
+  },
+  {
+   "ref": "n9360",
+   "title_native": "眠り姫",
+   "language_code": null,
+   "artist_ids": [
+    990
+   ],
+   "artists": [
+    "茨むあん"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "recordings": [
+    {
+     "recording_id": 9360,
+     "version": 7,
+     "title": "眠り姫",
+     "isrc": "TCJPC2415657"
+    }
+   ],
+   "flags": [
+    "user_review"
+   ]
+  },
+  {
+   "ref": "n9419",
+   "title_native": "初恋",
+   "language_code": null,
+   "artist_ids": [
+    992
+   ],
+   "artists": [
+    "戌亥とこ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "recordings": [
+    {
+     "recording_id": 9419,
+     "version": 7,
+     "title": "初恋",
+     "isrc": "JPY252100070"
+    }
+   ],
+   "flags": [
+    "user_review"
+   ]
+  },
+  {
+   "ref": "n9556",
+   "title_native": "ERROR",
+   "language_code": null,
+   "artist_ids": [
+    995
+   ],
+   "artists": [
+    "AZKi"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "recordings": [
+    {
+     "recording_id": 9556,
+     "version": 5,
+     "title": "ERROR",
+     "isrc": "TCJPJ1936037"
+    }
+   ],
+   "flags": [
+    "user_review"
+   ]
+  },
+  {
+   "ref": "n9590",
+   "title_native": "Star_Gazer",
+   "language_code": null,
+   "artist_ids": [
+    1022
+   ],
+   "artists": [
+    "猫 The Sappiness"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "recordings": [
+    {
+     "recording_id": 9590,
+     "version": 4,
+     "title": "Star_Gazer",
+     "isrc": null
+    }
+   ],
+   "flags": [
+    "user_review"
+   ]
+  },
+  {
+   "ref": "n9606",
+   "title_native": "WAVE",
+   "language_code": null,
+   "artist_ids": [
+    13
+   ],
+   "artists": [
+    "KMNZ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "recordings": [
+    {
+     "recording_id": 9606,
+     "version": 4,
+     "title": "WAVE",
+     "isrc": null
+    }
+   ],
+   "flags": [
+    "user_review"
+   ]
+  },
+  {
+   "ref": "n9613",
+   "title_native": "CALLING",
+   "language_code": null,
+   "artist_ids": [
+    13
+   ],
+   "artists": [
+    "KMNZ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "recordings": [
+    {
+     "recording_id": 9613,
+     "version": 4,
+     "title": "CALLING",
+     "isrc": null
+    }
+   ],
+   "flags": [
+    "user_review"
+   ]
+  },
+  {
+   "ref": "n9630",
+   "title_native": "Dear",
+   "language_code": null,
+   "artist_ids": [
+    18
+   ],
+   "artists": [
+    "ヨミ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "recordings": [
+    {
+     "recording_id": 9630,
+     "version": 2,
+     "title": "Dear",
+     "isrc": null
+    }
+   ],
+   "flags": [
+    "user_review"
+   ]
+  },
+  {
+   "ref": "n9653",
+   "title_native": "カーテン・コール",
+   "language_code": null,
+   "artist_ids": [
+    1045
+   ],
+   "artists": [
+    "鈍色聴"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "recordings": [
+    {
+     "recording_id": 9653,
+     "version": 4,
+     "title": "カーテン・コール",
+     "isrc": null
+    }
+   ],
+   "flags": [
+    "user_review"
+   ]
+  },
+  {
+   "ref": "n9909",
+   "title_native": "Survivor",
+   "language_code": null,
+   "artist_ids": [
+    1005
+   ],
+   "artists": [
+    "MaiR"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "recordings": [
+    {
+     "recording_id": 9909,
+     "version": 6,
+     "title": "Survivor",
+     "isrc": "JPVI02203208"
+    }
+   ],
+   "flags": [
+    "user_review"
+   ]
+  },
+  {
+   "ref": "n9938",
+   "title_native": "スピカ",
+   "language_code": null,
+   "artist_ids": [
+    1005
+   ],
+   "artists": [
+    "MaiR"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "recordings": [
+    {
+     "recording_id": 9938,
+     "version": 5,
+     "title": "スピカ",
+     "isrc": "TCJPS2283682"
+    }
+   ],
+   "flags": [
+    "user_review"
+   ]
+  },
+  {
+   "ref": "n10192",
+   "title_native": "New World!!",
+   "language_code": null,
+   "artist_ids": [
+    1042
+   ],
+   "artists": [
+    "苺咲べりぃ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "recordings": [
+    {
+     "recording_id": 10192,
+     "version": 6,
+     "title": "New World!!",
+     "isrc": "TCJPR2243729"
+    }
+   ],
+   "flags": [
+    "user_review"
+   ]
+  },
+  {
+   "ref": "n10215",
+   "title_native": "love letter",
+   "language_code": null,
+   "artist_ids": [
+    1042
+   ],
+   "artists": [
+    "苺咲べりぃ"
+   ],
+   "external_ids": [],
+   "work_titles": [],
+   "recordings": [
+    {
+     "recording_id": 10215,
+     "version": 5,
+     "title": "love letter",
+     "isrc": "TCJPG2589376"
+    }
+   ],
+   "flags": [
+    "user_review"
+   ]
+  }
+ ],
+ "review": [],
+ "skipped": [],
+ "exported_at": "2026-12-06T08:12:29Z",
+ "requests": 1,
+ "only_recordings": [
+  7349,
+  7498,
+  7671,
+  7720,
+  7789,
+  8117,
+  8144,
+  8151,
+  8460,
+  8535,
+  8809,
+  8810,
+  8811,
+  8814,
+  8818,
+  8820,
+  8833,
+  8834,
+  8835,
+  8836,
+  8844,
+  8846,
+  8847,
+  8848,
+  8849,
+  8850,
+  8852,
+  8853,
+  8854,
+  8855,
+  8856,
+  8857,
+  8858,
+  8859,
+  8860,
+  8861,
+  8862,
+  8864,
+  8865,
+  8866,
+  8869,
+  8870,
+  8905,
+  8906,
+  8908,
+  8909,
+  8912,
+  8915,
+  8917,
+  8918,
+  8919,
+  8922,
+  8925,
+  8926,
+  8933,
+  8934,
+  8935,
+  8939,
+  8940,
+  8942,
+  8943,
+  8946,
+  8947,
+  8950,
+  8951,
+  8962,
+  8973,
+  8975,
+  8979,
+  8984,
+  8987,
+  8988,
+  8996,
+  8998,
+  9002,
+  9004,
+  9006,
+  9010,
+  9011,
+  9012,
+  9016,
+  9018,
+  9019,
+  9020,
+  9021,
+  9030,
+  9032,
+  9033,
+  9036,
+  9040,
+  9041,
+  9043,
+  9055,
+  9060,
+  9066,
+  9074,
+  9094,
+  9096,
+  9101,
+  9102,
+  9107,
+  9140,
+  9142,
+  9157,
+  9161,
+  9162,
+  9163,
+  9166,
+  9168,
+  9171,
+  9172,
+  9183,
+  9184,
+  9188,
+  9189,
+  9192,
+  9193,
+  9196,
+  9198,
+  9199,
+  9235,
+  9236,
+  9238,
+  9251,
+  9259,
+  9262,
+  9286,
+  9297,
+  9337,
+  9338,
+  9339,
+  9340,
+  9341,
+  9355,
+  9358,
+  9359,
+  9360,
+  9362,
+  9378,
+  9380,
+  9384,
+  9397,
+  9399,
+  9400,
+  9401,
+  9408,
+  9411,
+  9412,
+  9413,
+  9414,
+  9418,
+  9419,
+  9427,
+  9428,
+  9430,
+  9436,
+  9443,
+  9444,
+  9455,
+  9456,
+  9462,
+  9463,
+  9476,
+  9485,
+  9488,
+  9501,
+  9502,
+  9507,
+  9509,
+  9510,
+  9512,
+  9514,
+  9516,
+  9518,
+  9520,
+  9556,
+  9557,
+  9560,
+  9563,
+  9565,
+  9567,
+  9569,
+  9581,
+  9582,
+  9583,
+  9584,
+  9585,
+  9586,
+  9587,
+  9590,
+  9591,
+  9592,
+  9593,
+  9594,
+  9595,
+  9596,
+  9597,
+  9598,
+  9599,
+  9600,
+  9601,
+  9602,
+  9603,
+  9604,
+  9605,
+  9606,
+  9607,
+  9608,
+  9609,
+  9610,
+  9611,
+  9612,
+  9613,
+  9614,
+  9615,
+  9616,
+  9617,
+  9618,
+  9619,
+  9620,
+  9621,
+  9622,
+  9623,
+  9624,
+  9625,
+  9626,
+  9627,
+  9628,
+  9629,
+  9630,
+  9631,
+  9632,
+  9634,
+  9635,
+  9636,
+  9637,
+  9638,
+  9639,
+  9640,
+  9641,
+  9642,
+  9643,
+  9644,
+  9645,
+  9646,
+  9647,
+  9648,
+  9649,
+  9650,
+  9651,
+  9652,
+  9653,
+  9654,
+  9655,
+  9656,
+  9657,
+  9663,
+  9664,
+  9665,
+  9666,
+  9667,
+  9668,
+  9669,
+  9670,
+  9671,
+  9672,
+  9674,
+  9682,
+  9683,
+  9684,
+  9685,
+  9686,
+  9687,
+  9688,
+  9689,
+  9690,
+  9691,
+  9694,
+  9696,
+  9697,
+  9698,
+  9699,
+  9700,
+  9701,
+  9702,
+  9703,
+  9704,
+  9705,
+  9706,
+  9707,
+  9708,
+  9709,
+  9710,
+  9714,
+  9715,
+  9716,
+  9718,
+  9741,
+  9743,
+  9768,
+  9769,
+  9770,
+  9771,
+  9797,
+  9799,
+  9814,
+  9816,
+  9818,
+  9821,
+  9823,
+  9824,
+  9830,
+  9832,
+  9836,
+  9838,
+  9852,
+  9853,
+  9856,
+  9858,
+  9861,
+  9865,
+  9867,
+  9869,
+  9871,
+  9876,
+  9883,
+  9893,
+  9902,
+  9908,
+  9909,
+  9911,
+  9912,
+  9914,
+  9918,
+  9931,
+  9932,
+  9933,
+  9934,
+  9937,
+  9938,
+  9939,
+  9940,
+  9997,
+  9999,
+  10005,
+  10009,
+  10014,
+  10044,
+  10045,
+  10047,
+  10049,
+  10076,
+  10077,
+  10086,
+  10088,
+  10107,
+  10151,
+  10158,
+  10160,
+  10164,
+  10169,
+  10171,
+  10172,
+  10174,
+  10182,
+  10192,
+  10197,
+  10199,
+  10200,
+  10201,
+  10211,
+  10212,
+  10213,
+  10215,
+  10216,
+  10229,
+  10235,
+  10558,
+  10567,
+  10568,
+  10569,
+  10570,
+  10571,
+  10573,
+  10574,
+  10575,
+  10576,
+  10577,
+  10579,
+  10581,
+  10583
+ ],
+ "user_review": [
+  {
+   "recording_id": 7498,
+   "change": "new",
+   "from": "review"
+  },
+  {
+   "recording_id": 7671,
+   "change": "new",
+   "from": "review"
+  },
+  {
+   "recording_id": 7720,
+   "change": "new",
+   "from": "review"
+  },
+  {
+   "recording_id": 7789,
+   "change": "new",
+   "from": "review"
+  },
+  {
+   "recording_id": 8117,
+   "change": "new",
+   "from": "review"
+  },
+  {
+   "recording_id": 8144,
+   "change": "new",
+   "from": "review"
+  },
+  {
+   "recording_id": 8151,
+   "change": "new",
+   "from": "review"
+  },
+  {
+   "recording_id": 8460,
+   "change": "new",
+   "from": "review"
+  },
+  {
+   "recording_id": 8535,
+   "change": "new",
+   "from": "review"
+  },
+  {
+   "recording_id": 8860,
+   "change": "new",
+   "from": "review"
+  },
+  {
+   "recording_id": 9041,
+   "change": "new",
+   "from": "review"
+  },
+  {
+   "recording_id": 9236,
+   "change": "new",
+   "from": "review"
+  },
+  {
+   "recording_id": 9238,
+   "change": "new",
+   "from": "review"
+  },
+  {
+   "recording_id": 9251,
+   "change": "new",
+   "from": "review"
+  },
+  {
+   "recording_id": 9360,
+   "change": "new",
+   "from": "review"
+  },
+  {
+   "recording_id": 9419,
+   "change": "new",
+   "from": "review"
+  },
+  {
+   "recording_id": 9556,
+   "change": "new",
+   "from": "review"
+  },
+  {
+   "recording_id": 9590,
+   "change": "new",
+   "from": "review"
+  },
+  {
+   "recording_id": 9606,
+   "change": "new",
+   "from": "review"
+  },
+  {
+   "recording_id": 9613,
+   "change": "new",
+   "from": "review"
+  },
+  {
+   "recording_id": 9630,
+   "change": "new",
+   "from": "review"
+  },
+  {
+   "recording_id": 9653,
+   "change": "new",
+   "from": "review"
+  },
+  {
+   "recording_id": 9909,
+   "change": "new",
+   "from": "review"
+  },
+  {
+   "recording_id": 9938,
+   "change": "new",
+   "from": "review"
+  },
+  {
+   "recording_id": 10192,
+   "change": "new",
+   "from": "review"
+  },
+  {
+   "recording_id": 10215,
+   "change": "new",
+   "from": "review"
+  }
+ ],
+ "reviewed": true
+}

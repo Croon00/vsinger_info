@@ -1,0 +1,48 @@
+{
+  "policy": "song-master-seed-manual-v1",
+  "note": "Round 3 (2026-12-06): top 500 pending keys after the 2026-12-06 key re-aggregation, pilot candidates-20261205T190615Z. User asked to register only certain matches.",
+  "existing_song_external": [],
+  "split_works": [
+    {
+      "provider": "musicbrainz_work",
+      "external_id": "b3919faf-7f88-40a5-aef6-006ef103e275",
+      "note": "僕が死のうと思ったのは: kept apart since round 2 (user)"
+    }
+  ],
+  "review_overrides": [],
+  "artist_overrides": [
+    {
+      "ref": "C033",
+      "existing_artist_id": 8,
+      "reason": "ryo = supercell's producer; round 2 kept ryo songs on supercell (8)"
+    },
+    {
+      "ref": "C060",
+      "name_ko": null,
+      "name_latin": null,
+      "reason": "小宮知子: reading unconfirmed (MusicBrainz gives Haruko and Tomoko); keep only the native name"
+    },
+    {
+      "ref": "C069",
+      "aliases": [],
+      "reason": "欅坂46: 櫻坂46 is the renamed successor group, not an alias; its songs must not resolve to 欅坂46"
+    },
+    {
+      "ref": "C089",
+      "name_ko": "요시다 야세",
+      "name_latin": "Yoshida Yase",
+      "reason": "吉田夜世 reads よしだやせ (Yoshida Yase)"
+    }
+  ],
+  "key_artists": [],
+  "merge_keys": [],
+  "keys": [
+    {
+      "key_id": 22452,
+      "song_id": 1677,
+      "note": "初めての恋が終わる時 / ryo: ryo(supercell)'s song, already song 1677 credited to supercell (round 2 decision: one supercell song)"
+    }
+  ],
+  "hold_keys": [],
+  "merge_works": []
+}

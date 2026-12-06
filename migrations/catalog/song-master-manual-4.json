@@ -1,0 +1,42 @@
+{
+ "policy": "song-master-seed-manual-v1",
+ "note": "Round 4 (2026-12-06): pending keys sung 10+ times (3,358 keys), pilot candidates-20261206T061429Z. User asked to register the auto matches; review keys stay pending.",
+ "existing_song_external": [],
+ "split_works": [
+  {
+   "provider": "musicbrainz_work",
+   "external_id": "b3919faf-7f88-40a5-aef6-006ef103e275",
+   "note": "僕が死のうと思ったのは: kept apart since round 2 (user)"
+  }
+ ],
+ "review_overrides": [],
+ "artist_overrides": [
+  {
+   "ref": "D096",
+   "existing_artist_id": 8,
+   "reason": "ryo = supercell's producer; rounds 2-3 kept ryo songs on supercell (8), as D201 ryo(supercell)"
+  }
+ ],
+ "key_artists": [],
+ "merge_keys": [
+  {
+   "keys": [
+    13030,
+    33156
+   ],
+   "artists_from_keys": [
+    13030,
+    33156
+   ],
+   "note": "Bad Apple!!: nomico's vocal arrangement (MusicBrainz) and ZUN/上海アリス幻樂団 (UtaiteDB) are the one song setlists sing; credited nomico first"
+  }
+ ],
+ "keys": [],
+ "hold_keys": [
+  {
+   "key_id": 40395,
+   "note": "Separation / angela: the only exact MusicBrainz work is 'Separation [pf]' (a piano arrangement entry); not registered as the song"
+  }
+ ],
+ "merge_works": []
+}

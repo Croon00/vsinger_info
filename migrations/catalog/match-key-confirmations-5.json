@@ -1,0 +1,5324 @@
+{
+ "policy": "match-key-song-confirm-v1",
+ "catalog_instance_id": "492225c1-03b5-4bc0-920b-71f20e29914d",
+ "summary": {
+  "pending_keys": 54232,
+  "confirm": 279,
+  "review": 0,
+  "confirm_by_basis": {
+   "exact": 237,
+   "split": 42
+  },
+  "songs": 195,
+  "would_link_performances": 760,
+  "candidate_songs": 3624
+ },
+ "confirm": [
+  {
+   "key_id": 36282,
+   "key_version": 1,
+   "title_key": "hello, again ~昔からある場所~",
+   "artist_key": "my little lover",
+   "raw_title": "Hello, Again ～昔からある場所～",
+   "raw_artist": "My Little Lover",
+   "occurrences": 19,
+   "basis": "exact",
+   "song_id": 3644,
+   "song": {
+    "song_id": 3644,
+    "title": "Hello, Again〜昔からある場所〜",
+    "artists": [
+     "My Little Lover"
+    ]
+   },
+   "would_link": 19
+  },
+  {
+   "key_id": 15846,
+   "key_version": 2,
+   "title_key": "time after time~花舞う街で~",
+   "artist_key": "倉木麻衣",
+   "raw_title": "Time after time～花舞う街で～",
+   "raw_artist": "倉木麻衣",
+   "occurrences": 18,
+   "basis": "exact",
+   "song_id": 4139,
+   "song": {
+    "song_id": 4139,
+    "title": "Time after time 〜花舞う街で〜",
+    "artists": [
+     "倉木麻衣"
+    ]
+   },
+   "would_link": 18
+  },
+  {
+   "key_id": 41602,
+   "key_version": 1,
+   "title_key": "time after time 〜花舞う街で〜/倉木麻衣",
+   "artist_key": "",
+   "raw_title": "Time after time 〜花舞う街で〜/倉木麻衣",
+   "raw_artist": null,
+   "occurrences": 15,
+   "basis": "split",
+   "song_id": 4139,
+   "song": {
+    "song_id": 4139,
+    "title": "Time after time 〜花舞う街で〜",
+    "artists": [
+     "倉木麻衣"
+    ]
+   },
+   "would_link": 15
+  },
+  {
+   "key_id": 66751,
+   "key_version": 1,
+   "title_key": "放課後オーバーフロウ",
+   "artist_key": "ランカ・リー(中島愛)",
+   "raw_title": "放課後オーバーフロウ",
+   "raw_artist": "ランカ・リー(中島愛)",
+   "occurrences": 14,
+   "basis": "exact",
+   "song_id": 3751,
+   "song": {
+    "song_id": 3751,
+    "title": "放課後オーバーフロウ",
+    "artists": [
+     "ランカ・リー（中島愛）"
+    ]
+   },
+   "would_link": 14
+  },
+  {
+   "key_id": 14265,
+   "key_version": 2,
+   "title_key": "inside identity",
+   "artist_key": "black raison d'etre",
+   "raw_title": "INSIDE IDENTITY",
+   "raw_artist": "Black Raison d'etre",
+   "occurrences": 12,
+   "basis": "exact",
+   "song_id": 3813,
+   "song": {
+    "song_id": 3813,
+    "title": "INSIDE IDENTITY",
+    "artists": [
+     "Black Raison d'être"
+    ]
+   },
+   "would_link": 12
+  },
+  {
+   "key_id": 32745,
+   "key_version": 1,
+   "title_key": "alive~祈りの唄~",
+   "artist_key": "ワルキューレ",
+   "raw_title": "ALIVE～祈りの唄～",
+   "raw_artist": "ワルキューレ",
+   "occurrences": 12,
+   "basis": "exact",
+   "song_id": 3727,
+   "song": {
+    "song_id": 3727,
+    "title": "ALIVE〜祈りの唄〜",
+    "artists": [
+     "ワルキューレ"
+    ]
+   },
+   "would_link": 12
+  },
+  {
+   "key_id": 44027,
+   "key_version": 1,
+   "title_key": "あなたに逢いたくて ~missing you~/松田聖子",
+   "artist_key": "",
+   "raw_title": "あなたに逢いたくて ～Missing You～/松田聖子",
+   "raw_artist": null,
+   "occurrences": 12,
+   "basis": "split",
+   "song_id": 3355,
+   "song": {
+    "song_id": 3355,
+    "title": "あなたに逢いたくて〜Missing You〜",
+    "artists": [
+     "松田 聖子"
+    ]
+   },
+   "would_link": 12
+  },
+  {
+   "key_id": 24809,
+   "key_version": 2,
+   "title_key": "月陽 - ツキアカリ -",
+   "artist_key": "みきとp",
+   "raw_title": "月陽 - ツキアカリ -",
+   "raw_artist": "みきとP",
+   "occurrences": 9,
+   "basis": "exact",
+   "song_id": 3512,
+   "song": {
+    "song_id": 3512,
+    "title": "月陽-ツキアカリ-",
+    "artists": [
+     "みきとP"
+    ]
+   },
+   "would_link": 9
+  },
+  {
+   "key_id": 32941,
+   "key_version": 1,
+   "title_key": "anything goes!",
+   "artist_key": "大黒 摩季",
+   "raw_title": "Anything Goes!",
+   "raw_artist": "大黒 摩季",
+   "occurrences": 9,
+   "basis": "exact",
+   "song_id": 3353,
+   "song": {
+    "song_id": 3353,
+    "title": "Anything Goes!",
+    "artists": [
+     "大黒摩季"
+    ]
+   },
+   "would_link": 9
+  },
+  {
+   "key_id": 54178,
+   "key_version": 1,
+   "title_key": "トンデモワンダーズ",
+   "artist_key": "sasakure.uk",
+   "raw_title": "トンデモワンダーズ",
+   "raw_artist": "sasakure.UK",
+   "occurrences": 9,
+   "basis": "exact",
+   "song_id": 3777,
+   "song": {
+    "song_id": 3777,
+    "title": "トンデモワンダーズ",
+    "artists": [
+     "sasakure.UK"
+    ]
+   },
+   "would_link": 9
+  },
+  {
+   "key_id": 13398,
+   "key_version": 2,
+   "title_key": "danzen! ふたりはプリキュア",
+   "artist_key": "五條真由美",
+   "raw_title": "DANZEN! ふたりはプリキュア",
+   "raw_artist": "五條真由美",
+   "occurrences": 8,
+   "basis": "exact",
+   "song_id": 3287,
+   "song": {
+    "song_id": 3287,
+    "title": "DANZEN! ふたりはプリキュア",
+    "artists": [
+     "五條真由美"
+    ]
+   },
+   "would_link": 8
+  },
+  {
+   "key_id": 16293,
+   "key_version": 1,
+   "title_key": "あなたに出会わなければ~夏雪冬花~",
+   "artist_key": "aimer",
+   "raw_title": "あなたに出会わなければ～夏雪冬花～",
+   "raw_artist": "Aimer",
+   "occurrences": 8,
+   "basis": "exact",
+   "song_id": 4029,
+   "song": {
+    "song_id": 4029,
+    "title": "あなたに出会わなければ〜夏雪冬花〜",
+    "artists": [
+     "Aimer"
+    ]
+   },
+   "would_link": 8
+  },
+  {
+   "key_id": 17727,
+   "key_version": 1,
+   "title_key": "またねがあれば",
+   "artist_key": "澤田空海理",
+   "raw_title": "またねがあれば",
+   "raw_artist": "澤田空海理",
+   "occurrences": 8,
+   "basis": "exact",
+   "song_id": 3593,
+   "song": {
+    "song_id": 3593,
+    "title": "またねがあれば",
+    "artists": [
+     "澤田空海理"
+    ]
+   },
+   "would_link": 8
+  },
+  {
+   "key_id": 17910,
+   "key_version": 2,
+   "title_key": "ゆずれない願い",
+   "artist_key": "田村 直美",
+   "raw_title": "ゆずれない願い",
+   "raw_artist": "田村 直美",
+   "occurrences": 8,
+   "basis": "exact",
+   "song_id": 3258,
+   "song": {
+    "song_id": 3258,
+    "title": "ゆずれない願い",
+    "artists": [
+     "田村直美"
+    ]
+   },
+   "would_link": 8
+  },
+  {
+   "key_id": 24055,
+   "key_version": 2,
+   "title_key": "恋空予報",
+   "artist_key": "電ポルp",
+   "raw_title": "恋空予報",
+   "raw_artist": "電ポルP",
+   "occurrences": 8,
+   "basis": "exact",
+   "song_id": 4339,
+   "song": {
+    "song_id": 4339,
+    "title": "恋空予報",
+    "artists": [
+     "koyori"
+    ]
+   },
+   "would_link": 8
+  },
+  {
+   "key_id": 14811,
+   "key_version": 2,
+   "title_key": "mrs. pumpkinの滑稽な夢",
+   "artist_key": "ハチ",
+   "raw_title": "Mrs. Pumpkinの滑稽な夢",
+   "raw_artist": "ハチ",
+   "occurrences": 7,
+   "basis": "exact",
+   "song_id": 3204,
+   "song": {
+    "song_id": 3204,
+    "title": "Mrs.Pumpkinの滑稽な夢",
+    "artists": [
+     "ハチ"
+    ]
+   },
+   "would_link": 7
+  },
+  {
+   "key_id": 24115,
+   "key_version": 2,
+   "title_key": "愛♡スクリ〜ム!",
+   "artist_key": "aiscream",
+   "raw_title": "愛♡スクリ〜ム！",
+   "raw_artist": "AiScReam",
+   "occurrences": 7,
+   "basis": "exact",
+   "song_id": 3467,
+   "song": {
+    "song_id": 3467,
+    "title": "愛♡スクリ〜ム!",
+    "artists": [
+     "AiScReam"
+    ]
+   },
+   "would_link": 7
+  },
+  {
+   "key_id": 24410,
+   "key_version": 2,
+   "title_key": "旅路",
+   "artist_key": "藤井 風",
+   "raw_title": "旅路",
+   "raw_artist": "藤井 風",
+   "occurrences": 7,
+   "basis": "exact",
+   "song_id": 3667,
+   "song": {
+    "song_id": 3667,
+    "title": "旅路",
+    "artists": [
+     "藤井風"
+    ]
+   },
+   "would_link": 7
+  },
+  {
+   "key_id": 35055,
+   "key_version": 1,
+   "title_key": "excite",
+   "artist_key": "三浦 大知",
+   "raw_title": "EXCITE",
+   "raw_artist": "三浦 大知",
+   "occurrences": 7,
+   "basis": "exact",
+   "song_id": 3408,
+   "song": {
+    "song_id": 3408,
+    "title": "EXCITE",
+    "artists": [
+     "三浦大知"
+    ]
+   },
+   "would_link": 7
+  },
+  {
+   "key_id": 41599,
+   "key_version": 1,
+   "title_key": "time after time 〜花舞う街で〜",
+   "artist_key": "倉木麻衣",
+   "raw_title": "Time after time 〜花舞う街で〜",
+   "raw_artist": "倉木麻衣",
+   "occurrences": 7,
+   "basis": "exact",
+   "song_id": 4139,
+   "song": {
+    "song_id": 4139,
+    "title": "Time after time 〜花舞う街で〜",
+    "artists": [
+     "倉木麻衣"
+    ]
+   },
+   "would_link": 7
+  },
+  {
+   "key_id": 42154,
+   "key_version": 1,
+   "title_key": "vitalization",
+   "artist_key": "水樹 奈々",
+   "raw_title": "Vitalization",
+   "raw_artist": "水樹 奈々",
+   "occurrences": 7,
+   "basis": "exact",
+   "song_id": 4092,
+   "song": {
+    "song_id": 4092,
+    "title": "Vitalization",
+    "artists": [
+     "水樹奈々"
+    ]
+   },
+   "would_link": 7
+  },
+  {
+   "key_id": 44025,
+   "key_version": 1,
+   "title_key": "あなたに逢いたくて ~missing you~",
+   "artist_key": "松田聖子",
+   "raw_title": "あなたに逢いたくて ～Missing You～",
+   "raw_artist": "松田聖子",
+   "occurrences": 7,
+   "basis": "exact",
+   "song_id": 3355,
+   "song": {
+    "song_id": 3355,
+    "title": "あなたに逢いたくて〜Missing You〜",
+    "artists": [
+     "松田 聖子"
+    ]
+   },
+   "would_link": 7
+  },
+  {
+   "key_id": 59679,
+   "key_version": 1,
+   "title_key": "世界でいちばん熱い夏",
+   "artist_key": "プリンセス プリンセス",
+   "raw_title": "世界でいちばん熱い夏",
+   "raw_artist": "プリンセス プリンセス",
+   "occurrences": 7,
+   "basis": "exact",
+   "song_id": 4224,
+   "song": {
+    "song_id": 4224,
+    "title": "世界でいちばん熱い夏",
+    "artists": [
+     "PRINCESS PRINCESS"
+    ]
+   },
+   "would_link": 7
+  },
+  {
+   "key_id": 14604,
+   "key_version": 2,
+   "title_key": "m",
+   "artist_key": "ayumi hamasaki",
+   "raw_title": "M",
+   "raw_artist": "Ayumi Hamasaki",
+   "occurrences": 6,
+   "basis": "exact",
+   "song_id": 3380,
+   "song": {
+    "song_id": 3380,
+    "title": "ℳ",
+    "artists": [
+     "浜崎あゆみ"
+    ]
+   },
+   "would_link": 6
+  },
+  {
+   "key_id": 14895,
+   "key_version": 2,
+   "title_key": "no title",
+   "artist_key": "れをる",
+   "raw_title": "No title",
+   "raw_artist": "れをる",
+   "occurrences": 6,
+   "basis": "exact",
+   "song_id": 3313,
+   "song": {
+    "song_id": 3313,
+    "title": "No title",
+    "artists": [
+     "Reol"
+    ]
+   },
+   "would_link": 6
+  },
+  {
+   "key_id": 15459,
+   "key_version": 2,
+   "title_key": "shake it!",
+   "artist_key": "emon",
+   "raw_title": "shake it！",
+   "raw_artist": "emon",
+   "occurrences": 6,
+   "basis": "exact",
+   "song_id": 3497,
+   "song": {
+    "song_id": 3497,
+    "title": "shake it！",
+    "artists": [
+     "emon(Tes.)"
+    ]
+   },
+   "would_link": 6
+  },
+  {
+   "key_id": 15895,
+   "key_version": 2,
+   "title_key": "trust you",
+   "artist_key": "伊藤 由奈",
+   "raw_title": "trust you",
+   "raw_artist": "伊藤 由奈",
+   "occurrences": 6,
+   "basis": "exact",
+   "song_id": 3304,
+   "song": {
+    "song_id": 3304,
+    "title": "trust you",
+    "artists": [
+     "伊藤由奈"
+    ]
+   },
+   "would_link": 6
+  },
+  {
+   "key_id": 16016,
+   "key_version": 1,
+   "title_key": "voracity",
+   "artist_key": "myth&roid",
+   "raw_title": "VORACITY",
+   "raw_artist": "MYTH&ROID",
+   "occurrences": 6,
+   "basis": "exact",
+   "song_id": 3337,
+   "song": {
+    "song_id": 3337,
+    "title": "VORACITY",
+    "artists": [
+     "MYTH & ROID"
+    ]
+   },
+   "would_link": 6
+  },
+  {
+   "key_id": 17114,
+   "key_version": 2,
+   "title_key": "すてきなホリデイ",
+   "artist_key": "竹内 まりや",
+   "raw_title": "すてきなホリデイ",
+   "raw_artist": "竹内 まりや",
+   "occurrences": 6,
+   "basis": "exact",
+   "song_id": 3654,
+   "song": {
+    "song_id": 3654,
+    "title": "すてきなホリデイ",
+    "artists": [
+     "竹内まりや"
+    ]
+   },
+   "would_link": 6
+  },
+  {
+   "key_id": 21285,
+   "key_version": 2,
+   "title_key": "ユーフォリア",
+   "artist_key": "牧野 由依",
+   "raw_title": "ユーフォリア",
+   "raw_artist": "牧野 由依",
+   "occurrences": 6,
+   "basis": "exact",
+   "song_id": 3636,
+   "song": {
+    "song_id": 3636,
+    "title": "ユーフォリア",
+    "artists": [
+     "牧野由依"
+    ]
+   },
+   "would_link": 6
+  },
+  {
+   "key_id": 23375,
+   "key_version": 2,
+   "title_key": "奇跡の海",
+   "artist_key": "坂本真綾",
+   "raw_title": "奇跡の海",
+   "raw_artist": "坂本真綾",
+   "occurrences": 6,
+   "basis": "exact",
+   "song_id": 4283,
+   "song": {
+    "song_id": 4283,
+    "title": "奇跡の海",
+    "artists": [
+     "坂本真綾"
+    ]
+   },
+   "would_link": 6
+  },
+  {
+   "key_id": 67757,
+   "key_version": 1,
+   "title_key": "最後の花弁 (the meaning of love)/egoist",
+   "artist_key": "",
+   "raw_title": "最後の花弁 (The meaning of love)/EGOIST",
+   "raw_artist": null,
+   "occurrences": 6,
+   "basis": "split",
+   "song_id": 3834,
+   "song": {
+    "song_id": 3834,
+    "title": "最後の花弁 (The meaning of love)",
+    "artists": [
+     "EGOIST"
+    ]
+   },
+   "would_link": 6
+  },
+  {
+   "key_id": 13676,
+   "key_version": 2,
+   "title_key": "exterminate",
+   "artist_key": "水樹 奈々",
+   "raw_title": "Exterminate",
+   "raw_artist": "水樹 奈々",
+   "occurrences": 5,
+   "basis": "exact",
+   "song_id": 4241,
+   "song": {
+    "song_id": 4241,
+    "title": "Exterminate",
+    "artists": [
+     "水樹奈々"
+    ]
+   },
+   "would_link": 5
+  },
+  {
+   "key_id": 17725,
+   "key_version": 2,
+   "title_key": "またねがあれば",
+   "artist_key": "ちんまりp",
+   "raw_title": "またねがあれば",
+   "raw_artist": "ちんまりP",
+   "occurrences": 5,
+   "basis": "exact",
+   "song_id": 3593,
+   "song": {
+    "song_id": 3593,
+    "title": "またねがあれば",
+    "artists": [
+     "澤田空海理"
+    ]
+   },
+   "would_link": 5
+  },
+  {
+   "key_id": 22408,
+   "key_version": 2,
+   "title_key": "冒険でしょでしょ?",
+   "artist_key": "平野 綾",
+   "raw_title": "冒険でしょでしょ？",
+   "raw_artist": "平野 綾",
+   "occurrences": 5,
+   "basis": "exact",
+   "song_id": 3321,
+   "song": {
+    "song_id": 3321,
+    "title": "冒険でしょでしょ？",
+    "artists": [
+     "平野綾"
+    ]
+   },
+   "would_link": 5
+  },
+  {
+   "key_id": 22842,
+   "key_version": 2,
+   "title_key": "吹雪",
+   "artist_key": "西沢 幸奏",
+   "raw_title": "吹雪",
+   "raw_artist": "西沢 幸奏",
+   "occurrences": 5,
+   "basis": "exact",
+   "song_id": 3227,
+   "song": {
+    "song_id": 3227,
+    "title": "吹雪",
+    "artists": [
+     "西沢幸奏"
+    ]
+   },
+   "would_link": 5
+  },
+  {
+   "key_id": 23661,
+   "key_version": 1,
+   "title_key": "嵐の中で輝いて",
+   "artist_key": "米倉 千尋",
+   "raw_title": "嵐の中で輝いて",
+   "raw_artist": "米倉 千尋",
+   "occurrences": 5,
+   "basis": "exact",
+   "song_id": 3284,
+   "song": {
+    "song_id": 3284,
+    "title": "嵐の中で輝いて",
+    "artists": [
+     "米倉千尋"
+    ]
+   },
+   "would_link": 5
+  },
+  {
+   "key_id": 25199,
+   "key_version": 2,
+   "title_key": "水の星へ愛をこめて",
+   "artist_key": "森口 博子",
+   "raw_title": "水の星へ愛をこめて",
+   "raw_artist": "森口 博子",
+   "occurrences": 5,
+   "basis": "exact",
+   "song_id": 3436,
+   "song": {
+    "song_id": 3436,
+    "title": "水の星へ愛をこめて",
+    "artists": [
+     "森口博子"
+    ]
+   },
+   "would_link": 5
+  },
+  {
+   "key_id": 25761,
+   "key_version": 2,
+   "title_key": "白い恋人達",
+   "artist_key": "桑田 佳祐",
+   "raw_title": "白い恋人達",
+   "raw_artist": "桑田 佳祐",
+   "occurrences": 5,
+   "basis": "exact",
+   "song_id": 3377,
+   "song": {
+    "song_id": 3377,
+    "title": "白い恋人達",
+    "artists": [
+     "桑田佳祐"
+    ]
+   },
+   "would_link": 5
+  },
+  {
+   "key_id": 27952,
+   "key_version": 1,
+   "title_key": "# あくあ色ぱれっと / 湊あくあ",
+   "artist_key": "",
+   "raw_title": "# あくあ色ぱれっと / 湊あくあ",
+   "raw_artist": null,
+   "occurrences": 5,
+   "basis": "split",
+   "song_id": 3515,
+   "song": {
+    "song_id": 3515,
+    "title": "#あくあ色ぱれっと",
+    "artists": [
+     "湊あくあ"
+    ]
+   },
+   "would_link": 5
+  },
+  {
+   "key_id": 34181,
+   "key_version": 1,
+   "title_key": "crazy party night 〜ぱんぷきんの逆襲〜",
+   "artist_key": "きゃりーぱみゅぱみゅ",
+   "raw_title": "Crazy Party Night 〜ぱんぷきんの逆襲〜",
+   "raw_artist": "きゃりーぱみゅぱみゅ",
+   "occurrences": 5,
+   "basis": "exact",
+   "song_id": 4300,
+   "song": {
+    "song_id": 4300,
+    "title": "Crazy Party Night ～ぱんぷきんの逆襲～",
+    "artists": [
+     "きゃりーぱみゅぱみゅ"
+    ]
+   },
+   "would_link": 5
+  },
+  {
+   "key_id": 35141,
+   "key_version": 1,
+   "title_key": "falco -ファルコ-",
+   "artist_key": "島谷ひとみ",
+   "raw_title": "Falco -ファルコ-",
+   "raw_artist": "島谷ひとみ",
+   "occurrences": 5,
+   "basis": "exact",
+   "song_id": 3194,
+   "song": {
+    "song_id": 3194,
+    "title": "Falco -ファルコ-",
+    "artists": [
+     "島谷ひとみ"
+    ]
+   },
+   "would_link": 5
+  },
+  {
+   "key_id": 35567,
+   "key_version": 1,
+   "title_key": "garnet moon",
+   "artist_key": "hitomi shimatani",
+   "raw_title": "Garnet Moon",
+   "raw_artist": "Hitomi Shimatani",
+   "occurrences": 5,
+   "basis": "exact",
+   "song_id": 3845,
+   "song": {
+    "song_id": 3845,
+    "title": "Garnet Moon",
+    "artists": [
+     "島谷ひとみ"
+    ]
+   },
+   "would_link": 5
+  },
+  {
+   "key_id": 39548,
+   "key_version": 1,
+   "title_key": "prisoner of love",
+   "artist_key": "utada hikaru",
+   "raw_title": "Prisoner of Love",
+   "raw_artist": "Utada Hikaru",
+   "occurrences": 5,
+   "basis": "exact",
+   "song_id": 3496,
+   "song": {
+    "song_id": 3496,
+    "title": "Prisoner Of Love",
+    "artists": [
+     "宇多田ヒカル"
+    ]
+   },
+   "would_link": 5
+  },
+  {
+   "key_id": 47713,
+   "key_version": 1,
+   "title_key": "ふでペン~ボールペン~",
+   "artist_key": "放課後ティータイム",
+   "raw_title": "ふでペン～ボールペン～",
+   "raw_artist": "放課後ティータイム",
+   "occurrences": 5,
+   "basis": "exact",
+   "song_id": 3572,
+   "song": {
+    "song_id": 3572,
+    "title": "ふでペン～ボールペン～",
+    "artists": [
+     "放課後ティータイム"
+    ]
+   },
+   "would_link": 5
+  },
+  {
+   "key_id": 54195,
+   "key_version": 1,
+   "title_key": "トンデモワンダーズ/sasakure.uk",
+   "artist_key": "",
+   "raw_title": "トンデモワンダーズ／sasakure.UK",
+   "raw_artist": null,
+   "occurrences": 5,
+   "basis": "split",
+   "song_id": 3777,
+   "song": {
+    "song_id": 3777,
+    "title": "トンデモワンダーズ",
+    "artists": [
+     "sasakure.UK"
+    ]
+   },
+   "would_link": 5
+  },
+  {
+   "key_id": 55407,
+   "key_version": 1,
+   "title_key": "バレンタイン・キッス/渡り廊下走り隊7",
+   "artist_key": "",
+   "raw_title": "バレンタイン・キッス/渡り廊下走り隊7",
+   "raw_artist": null,
+   "occurrences": 5,
+   "basis": "split",
+   "song_id": 3372,
+   "song": {
+    "song_id": 3372,
+    "title": "バレンタイン・キッス",
+    "artists": [
+     "国生さゆり",
+     "渡り廊下走り隊"
+    ]
+   },
+   "would_link": 5
+  },
+  {
+   "key_id": 63457,
+   "key_version": 1,
+   "title_key": "夢町コントラスト",
+   "artist_key": "電ポルp",
+   "raw_title": "夢町コントラスト",
+   "raw_artist": "電ポルP",
+   "occurrences": 5,
+   "basis": "exact",
+   "song_id": 3252,
+   "song": {
+    "song_id": 3252,
+    "title": "夢町コントラスト",
+    "artists": [
+     "koyori"
+    ]
+   },
+   "would_link": 5
+  },
+  {
+   "key_id": 67134,
+   "key_version": 1,
+   "title_key": "星が降るユメ",
+   "artist_key": "藍井 エイル",
+   "raw_title": "星が降るユメ",
+   "raw_artist": "藍井 エイル",
+   "occurrences": 5,
+   "basis": "exact",
+   "song_id": 4341,
+   "song": {
+    "song_id": 4341,
+    "title": "星が降るユメ",
+    "artists": [
+     "藍井エイル"
+    ]
+   },
+   "would_link": 5
+  },
+  {
+   "key_id": 74321,
+   "key_version": 1,
+   "title_key": "青空 jumping heart",
+   "artist_key": "aqours",
+   "raw_title": "青空 Jumping Heart",
+   "raw_artist": "Aqours",
+   "occurrences": 5,
+   "basis": "exact",
+   "song_id": 3979,
+   "song": {
+    "song_id": 3979,
+    "title": "青空Jumping Heart",
+    "artists": [
+     "Aqours"
+    ]
+   },
+   "would_link": 5
+  },
+  {
+   "key_id": 13086,
+   "key_version": 2,
+   "title_key": "best friend",
+   "artist_key": "西野 カナ",
+   "raw_title": "Best Friend",
+   "raw_artist": "西野 カナ",
+   "occurrences": 4,
+   "basis": "exact",
+   "song_id": 3388,
+   "song": {
+    "song_id": 3388,
+    "title": "Best Friend",
+    "artists": [
+     "西野カナ"
+    ]
+   },
+   "would_link": 4
+  },
+  {
+   "key_id": 14023,
+   "key_version": 2,
+   "title_key": "hanaji",
+   "artist_key": "小林 ゆう",
+   "raw_title": "HANAJI",
+   "raw_artist": "小林 ゆう",
+   "occurrences": 4,
+   "basis": "exact",
+   "song_id": 3535,
+   "song": {
+    "song_id": 3535,
+    "title": "HANAJI",
+    "artists": [
+     "小林ゆう"
+    ]
+   },
+   "would_link": 4
+  },
+  {
+   "key_id": 14712,
+   "key_version": 2,
+   "title_key": "meteor",
+   "artist_key": "t.m.revolution",
+   "raw_title": "Meteor",
+   "raw_artist": "T.M.Revolution",
+   "occurrences": 4,
+   "basis": "exact",
+   "song_id": 4246,
+   "song": {
+    "song_id": 4246,
+    "title": "Meteor",
+    "artists": [
+     "T.M.Revolution"
+    ]
+   },
+   "would_link": 4
+  },
+  {
+   "key_id": 16294,
+   "key_version": 2,
+   "title_key": "あなたに出会わなければ〜夏雪冬花〜",
+   "artist_key": "aimer",
+   "raw_title": "あなたに出会わなければ〜夏雪冬花〜",
+   "raw_artist": "Aimer",
+   "occurrences": 4,
+   "basis": "exact",
+   "song_id": 4029,
+   "song": {
+    "song_id": 4029,
+    "title": "あなたに出会わなければ〜夏雪冬花〜",
+    "artists": [
+     "Aimer"
+    ]
+   },
+   "would_link": 4
+  },
+  {
+   "key_id": 20676,
+   "key_version": 2,
+   "title_key": "ブルーウォーター",
+   "artist_key": "森川 美穂",
+   "raw_title": "ブルーウォーター",
+   "raw_artist": "森川 美穂",
+   "occurrences": 4,
+   "basis": "exact",
+   "song_id": 4039,
+   "song": {
+    "song_id": 4039,
+    "title": "ブルーウォーター",
+    "artists": [
+     "森川美穂"
+    ]
+   },
+   "would_link": 4
+  },
+  {
+   "key_id": 20749,
+   "key_version": 2,
+   "title_key": "プリキュア5、スマイルgo go!",
+   "artist_key": "工藤真由",
+   "raw_title": "プリキュア5、スマイルgo go!",
+   "raw_artist": "工藤真由",
+   "occurrences": 4,
+   "basis": "exact",
+   "song_id": 3709,
+   "song": {
+    "song_id": 3709,
+    "title": "プリキュア5、スマイル go go!",
+    "artists": [
+     "工藤真由"
+    ]
+   },
+   "would_link": 4
+  },
+  {
+   "key_id": 20801,
+   "key_version": 2,
+   "title_key": "ヘミソフィア",
+   "artist_key": "坂本 真綾",
+   "raw_title": "ヘミソフィア",
+   "raw_artist": "坂本 真綾",
+   "occurrences": 4,
+   "basis": "exact",
+   "song_id": 3780,
+   "song": {
+    "song_id": 3780,
+    "title": "ヘミソフィア",
+    "artists": [
+     "坂本真綾"
+    ]
+   },
+   "would_link": 4
+  },
+  {
+   "key_id": 24811,
+   "key_version": 1,
+   "title_key": "月陽- ツキアカリ -",
+   "artist_key": "みきとp",
+   "raw_title": "月陽- ツキアカリ -",
+   "raw_artist": "みきとP",
+   "occurrences": 4,
+   "basis": "exact",
+   "song_id": 3512,
+   "song": {
+    "song_id": 3512,
+    "title": "月陽-ツキアカリ-",
+    "artists": [
+     "みきとP"
+    ]
+   },
+   "would_link": 4
+  },
+  {
+   "key_id": 25879,
+   "key_version": 2,
+   "title_key": "眩暈",
+   "artist_key": "鬼束 ちひろ",
+   "raw_title": "眩暈",
+   "raw_artist": "鬼束 ちひろ",
+   "occurrences": 4,
+   "basis": "exact",
+   "song_id": 3272,
+   "song": {
+    "song_id": 3272,
+    "title": "眩暈",
+    "artists": [
+     "鬼束ちひろ"
+    ]
+   },
+   "would_link": 4
+  },
+  {
+   "key_id": 27951,
+   "key_version": 1,
+   "title_key": "# あくあ色ぱれっと",
+   "artist_key": "湊あくあ",
+   "raw_title": "# あくあ色ぱれっと",
+   "raw_artist": "湊あくあ",
+   "occurrences": 4,
+   "basis": "exact",
+   "song_id": 3515,
+   "song": {
+    "song_id": 3515,
+    "title": "#あくあ色ぱれっと",
+    "artists": [
+     "湊あくあ"
+    ]
+   },
+   "would_link": 4
+  },
+  {
+   "key_id": 34339,
+   "key_version": 1,
+   "title_key": "danzen! ふたりはプリキュア/五條真由美",
+   "artist_key": "",
+   "raw_title": "DANZEN! ふたりはプリキュア/五條真由美",
+   "raw_artist": null,
+   "occurrences": 4,
+   "basis": "split",
+   "song_id": 3287,
+   "song": {
+    "song_id": 3287,
+    "title": "DANZEN! ふたりはプリキュア",
+    "artists": [
+     "五條真由美"
+    ]
+   },
+   "would_link": 4
+  },
+  {
+   "key_id": 37668,
+   "key_version": 1,
+   "title_key": "listen",
+   "artist_key": "beyonce",
+   "raw_title": "Listen",
+   "raw_artist": "Beyonce",
+   "occurrences": 4,
+   "basis": "exact",
+   "song_id": 3622,
+   "song": {
+    "song_id": 3622,
+    "title": "Listen",
+    "artists": [
+     "Beyoncé"
+    ]
+   },
+   "would_link": 4
+  },
+  {
+   "key_id": 38927,
+   "key_version": 1,
+   "title_key": "odds&ends",
+   "artist_key": "supercell",
+   "raw_title": "ODDS&ENDS",
+   "raw_artist": "supercell",
+   "occurrences": 4,
+   "basis": "exact",
+   "song_id": 3761,
+   "song": {
+    "song_id": 3761,
+    "title": "ODDS&ENDS",
+    "artists": [
+     "supercell"
+    ]
+   },
+   "would_link": 4
+  },
+  {
+   "key_id": 42449,
+   "key_version": 1,
+   "title_key": "why",
+   "artist_key": "ayaka",
+   "raw_title": "Why",
+   "raw_artist": "Ayaka",
+   "occurrences": 4,
+   "basis": "exact",
+   "song_id": 3740,
+   "song": {
+    "song_id": 3740,
+    "title": "Why",
+    "artists": [
+     "絢香"
+    ]
+   },
+   "would_link": 4
+  },
+  {
+   "key_id": 54654,
+   "key_version": 1,
+   "title_key": "ノマド",
+   "artist_key": "須田景凪",
+   "raw_title": "ノマド",
+   "raw_artist": "須田景凪",
+   "occurrences": 4,
+   "basis": "exact",
+   "song_id": 3358,
+   "song": {
+    "song_id": 3358,
+    "title": "ノマド",
+    "artists": [
+     "須田景凪"
+    ]
+   },
+   "would_link": 4
+  },
+  {
+   "key_id": 54759,
+   "key_version": 1,
+   "title_key": "ハイタッチ☆メモリー",
+   "artist_key": "小倉唯",
+   "raw_title": "ハイタッチ☆メモリー",
+   "raw_artist": "小倉唯",
+   "occurrences": 4,
+   "basis": "exact",
+   "song_id": 4152,
+   "song": {
+    "song_id": 4152,
+    "title": "ハイタッチ☆メモリー",
+    "artists": [
+     "小倉唯"
+    ]
+   },
+   "would_link": 4
+  },
+  {
+   "key_id": 66141,
+   "key_version": 1,
+   "title_key": "愛に奇術師 / koyori",
+   "artist_key": "",
+   "raw_title": "愛に奇術師 / koyori",
+   "raw_artist": null,
+   "occurrences": 4,
+   "basis": "split",
+   "song_id": 3665,
+   "song": {
+    "song_id": 3665,
+    "title": "愛に奇術師",
+    "artists": [
+     "koyori"
+    ]
+   },
+   "would_link": 4
+  },
+  {
+   "key_id": 67527,
+   "key_version": 1,
+   "title_key": "時代",
+   "artist_key": "中島 みゆき",
+   "raw_title": "時代",
+   "raw_artist": "中島 みゆき",
+   "occurrences": 4,
+   "basis": "exact",
+   "song_id": 3718,
+   "song": {
+    "song_id": 3718,
+    "title": "時代",
+    "artists": [
+     "中島みゆき"
+    ]
+   },
+   "would_link": 4
+  },
+  {
+   "key_id": 74970,
+   "key_version": 1,
+   "title_key": "黒猫 〜adult black cat〜",
+   "artist_key": "acid black cherry",
+   "raw_title": "黒猫 〜Adult Black Cat〜",
+   "raw_artist": "Acid Black Cherry",
+   "occurrences": 4,
+   "basis": "exact",
+   "song_id": 4183,
+   "song": {
+    "song_id": 4183,
+    "title": "黒猫 〜Adult Black Cat〜",
+    "artists": [
+     "Acid Black Cherry"
+    ]
+   },
+   "would_link": 4
+  },
+  {
+   "key_id": 14258,
+   "key_version": 2,
+   "title_key": "in my dream",
+   "artist_key": "真行寺 恵里",
+   "raw_title": "IN MY DREAM",
+   "raw_artist": "真行寺 恵里",
+   "occurrences": 3,
+   "basis": "exact",
+   "song_id": 3673,
+   "song": {
+    "song_id": 3673,
+    "title": "IN MY DREAM",
+    "artists": [
+     "真行寺恵里"
+    ]
+   },
+   "would_link": 3
+  },
+  {
+   "key_id": 15730,
+   "key_version": 2,
+   "title_key": "sweet memories",
+   "artist_key": "松田 聖子",
+   "raw_title": "SWEET MEMORIES",
+   "raw_artist": "松田 聖子",
+   "occurrences": 3,
+   "basis": "exact",
+   "song_id": 3289,
+   "song": {
+    "song_id": 3289,
+    "title": "SWEET MEMORIES",
+    "artists": [
+     "松田 聖子"
+    ]
+   },
+   "would_link": 3
+  },
+  {
+   "key_id": 17926,
+   "key_version": 2,
+   "title_key": "ようこそジャパリパークへ",
+   "artist_key": "オーイシマサヨシ",
+   "raw_title": "ようこそジャパリパークへ",
+   "raw_artist": "オーイシマサヨシ",
+   "occurrences": 3,
+   "basis": "exact",
+   "song_id": 4216,
+   "song": {
+    "song_id": 4216,
+    "title": "ようこそジャパリパークへ",
+    "artists": [
+     "大石昌良"
+    ]
+   },
+   "would_link": 3
+  },
+  {
+   "key_id": 19453,
+   "key_version": 2,
+   "title_key": "スピラーレ",
+   "artist_key": "牧野 由依",
+   "raw_title": "スピラーレ",
+   "raw_artist": "牧野 由依",
+   "occurrences": 3,
+   "basis": "exact",
+   "song_id": 3683,
+   "song": {
+    "song_id": 3683,
+    "title": "スピラーレ",
+    "artists": [
+     "牧野由依"
+    ]
+   },
+   "would_link": 3
+  },
+  {
+   "key_id": 19925,
+   "key_version": 2,
+   "title_key": "トンデモワンダーズ",
+   "artist_key": "sasakure . uk",
+   "raw_title": "トンデモワンダーズ",
+   "raw_artist": "sasakure . UK",
+   "occurrences": 3,
+   "basis": "exact",
+   "song_id": 3777,
+   "song": {
+    "song_id": 3777,
+    "title": "トンデモワンダーズ",
+    "artists": [
+     "sasakure.UK"
+    ]
+   },
+   "would_link": 3
+  },
+  {
+   "key_id": 24207,
+   "key_version": 2,
+   "title_key": "愛燦燦",
+   "artist_key": "美空 ひばり",
+   "raw_title": "愛燦燦",
+   "raw_artist": "美空 ひばり",
+   "occurrences": 3,
+   "basis": "exact",
+   "song_id": 4057,
+   "song": {
+    "song_id": 4057,
+    "title": "愛燦燦",
+    "artists": [
+     "美空ひばり"
+    ]
+   },
+   "would_link": 3
+  },
+  {
+   "key_id": 24838,
+   "key_version": 2,
+   "title_key": "朝を呑む",
+   "artist_key": "須田景凪",
+   "raw_title": "朝を呑む",
+   "raw_artist": "須田景凪",
+   "occurrences": 3,
+   "basis": "exact",
+   "song_id": 3668,
+   "song": {
+    "song_id": 3668,
+    "title": "朝を呑む",
+    "artists": [
+     "須田景凪"
+    ]
+   },
+   "would_link": 3
+  },
+  {
+   "key_id": 25458,
+   "key_version": 2,
+   "title_key": "渡良瀬橋",
+   "artist_key": "森高 千里",
+   "raw_title": "渡良瀬橋",
+   "raw_artist": "森高 千里",
+   "occurrences": 3,
+   "basis": "exact",
+   "song_id": 3878,
+   "song": {
+    "song_id": 3878,
+    "title": "渡良瀬橋",
+    "artists": [
+     "森高千里"
+    ]
+   },
+   "would_link": 3
+  },
+  {
+   "key_id": 27374,
+   "key_version": 2,
+   "title_key": "願い事ひとつだけ",
+   "artist_key": "小松 未歩",
+   "raw_title": "願い事ひとつだけ",
+   "raw_artist": "小松 未歩",
+   "occurrences": 3,
+   "basis": "exact",
+   "song_id": 3247,
+   "song": {
+    "song_id": 3247,
+    "title": "願い事ひとつだけ",
+    "artists": [
+     "小松未歩"
+    ]
+   },
+   "would_link": 3
+  },
+  {
+   "key_id": 32791,
+   "key_version": 1,
+   "title_key": "alright! ハートキャッチプリキュア!",
+   "artist_key": "池田彩",
+   "raw_title": "Alright! ハートキャッチプリキュア!",
+   "raw_artist": "池田彩",
+   "occurrences": 3,
+   "basis": "exact",
+   "song_id": 3806,
+   "song": {
+    "song_id": 3806,
+    "title": "Alright! ハートキャッチプリキュア!",
+    "artists": [
+     "池田彩"
+    ]
+   },
+   "would_link": 3
+  },
+  {
+   "key_id": 34586,
+   "key_version": 1,
+   "title_key": "desire - 情熱 -",
+   "artist_key": "中森 明菜",
+   "raw_title": "Desire - 情熱 -",
+   "raw_artist": "中森 明菜",
+   "occurrences": 3,
+   "basis": "exact",
+   "song_id": 3580,
+   "song": {
+    "song_id": 3580,
+    "title": "DESIRE –情熱–",
+    "artists": [
+     "中森明菜"
+    ]
+   },
+   "would_link": 3
+  },
+  {
+   "key_id": 35042,
+   "key_version": 1,
+   "title_key": "evolution",
+   "artist_key": "ayumi hamasaki",
+   "raw_title": "evolution",
+   "raw_artist": "Ayumi Hamasaki",
+   "occurrences": 3,
+   "basis": "exact",
+   "song_id": 3986,
+   "song": {
+    "song_id": 3986,
+    "title": "evolution",
+    "artists": [
+     "浜崎あゆみ"
+    ]
+   },
+   "would_link": 3
+  },
+  {
+   "key_id": 36819,
+   "key_version": 1,
+   "title_key": "innocent starter",
+   "artist_key": "水樹 奈々",
+   "raw_title": "innocent starter",
+   "raw_artist": "水樹 奈々",
+   "occurrences": 3,
+   "basis": "exact",
+   "song_id": 3564,
+   "song": {
+    "song_id": 3564,
+    "title": "innocent starter",
+    "artists": [
+     "水樹奈々"
+    ]
+   },
+   "would_link": 3
+  },
+  {
+   "key_id": 38747,
+   "key_version": 1,
+   "title_key": "ng",
+   "artist_key": "chanmina",
+   "raw_title": "NG",
+   "raw_artist": "CHANMINA",
+   "occurrences": 3,
+   "basis": "exact",
+   "song_id": 4247,
+   "song": {
+    "song_id": 4247,
+    "title": "NG",
+    "artists": [
+     "ちゃんみな"
+    ]
+   },
+   "would_link": 3
+  },
+  {
+   "key_id": 39021,
+   "key_version": 1,
+   "title_key": "one night carnival",
+   "artist_key": "kishidan",
+   "raw_title": "One Night Carnival",
+   "raw_artist": "Kishidan",
+   "occurrences": 3,
+   "basis": "exact",
+   "song_id": 3649,
+   "song": {
+    "song_id": 3649,
+    "title": "ONE NIGHT CARNIVAL",
+    "artists": [
+     "氣志團"
+    ]
+   },
+   "would_link": 3
+  },
+  {
+   "key_id": 39268,
+   "key_version": 1,
+   "title_key": "paranoia",
+   "artist_key": "tsunamaru",
+   "raw_title": "paranoia",
+   "raw_artist": "Tsunamaru",
+   "occurrences": 3,
+   "basis": "exact",
+   "song_id": 3537,
+   "song": {
+    "song_id": 3537,
+    "title": "paranoia",
+    "artists": [
+     "つなまる"
+    ]
+   },
+   "would_link": 3
+  },
+  {
+   "key_id": 40288,
+   "key_version": 1,
+   "title_key": "seasons - ayumi hamasaki",
+   "artist_key": "",
+   "raw_title": "SEASONS - Ayumi Hamasaki",
+   "raw_artist": null,
+   "occurrences": 3,
+   "basis": "split",
+   "song_id": 3737,
+   "song": {
+    "song_id": 3737,
+    "title": "SEASONS",
+    "artists": [
+     "浜崎あゆみ"
+    ]
+   },
+   "would_link": 3
+  },
+  {
+   "key_id": 41879,
+   "key_version": 1,
+   "title_key": "tune the rainbow",
+   "artist_key": "坂本 真綾",
+   "raw_title": "tune the rainbow",
+   "raw_artist": "坂本 真綾",
+   "occurrences": 3,
+   "basis": "exact",
+   "song_id": 3290,
+   "song": {
+    "song_id": 3290,
+    "title": "tune the rainbow",
+    "artists": [
+     "坂本真綾"
+    ]
+   },
+   "would_link": 3
+  },
+  {
+   "key_id": 42514,
+   "key_version": 1,
+   "title_key": "wishing",
+   "artist_key": "inori minase",
+   "raw_title": "Wishing",
+   "raw_artist": "Inori Minase",
+   "occurrences": 3,
+   "basis": "exact",
+   "song_id": 3198,
+   "song": {
+    "song_id": 3198,
+    "title": "Wishing",
+    "artists": [
+     "水瀬いのり"
+    ]
+   },
+   "would_link": 3
+  },
+  {
+   "key_id": 47544,
+   "key_version": 1,
+   "title_key": "ひぐらしのなく頃に",
+   "artist_key": "島みや えい子",
+   "raw_title": "ひぐらしのなく頃に",
+   "raw_artist": "島みや えい子",
+   "occurrences": 3,
+   "basis": "exact",
+   "song_id": 3370,
+   "song": {
+    "song_id": 3370,
+    "title": "ひぐらしのなく頃に",
+    "artists": [
+     "島みやえい子"
+    ]
+   },
+   "would_link": 3
+  },
+  {
+   "key_id": 48054,
+   "key_version": 1,
+   "title_key": "まもりたい ~white wishes~",
+   "artist_key": "boa",
+   "raw_title": "まもりたい ～White Wishes～",
+   "raw_artist": "BoA",
+   "occurrences": 3,
+   "basis": "exact",
+   "song_id": 4097,
+   "song": {
+    "song_id": 4097,
+    "title": "まもりたい ～White Wishes～",
+    "artists": [
+     "BoA"
+    ]
+   },
+   "would_link": 3
+  },
+  {
+   "key_id": 53160,
+   "key_version": 1,
+   "title_key": "タイプ:ワイルド",
+   "artist_key": "松本 梨香",
+   "raw_title": "タイプ：ワイルド",
+   "raw_artist": "松本 梨香",
+   "occurrences": 3,
+   "basis": "exact",
+   "song_id": 3226,
+   "song": {
+    "song_id": 3226,
+    "title": "タイプ:ワイルド",
+    "artists": [
+     "松本梨香"
+    ]
+   },
+   "would_link": 3
+  },
+  {
+   "key_id": 55367,
+   "key_version": 1,
+   "title_key": "バリバリ最強no. 1",
+   "artist_key": "feel so bad",
+   "raw_title": "バリバリ最強No. 1",
+   "raw_artist": "FEEL SO BAD",
+   "occurrences": 3,
+   "basis": "exact",
+   "song_id": 3953,
+   "song": {
+    "song_id": 3953,
+    "title": "バリバリ最強NO.1",
+    "artists": [
+     "FEEL SO BAD"
+    ]
+   },
+   "would_link": 3
+  },
+  {
+   "key_id": 55393,
+   "key_version": 1,
+   "title_key": "バレンタイン・キッス",
+   "artist_key": "渡り廊下走り隊7",
+   "raw_title": "バレンタイン・キッス",
+   "raw_artist": "渡り廊下走り隊7",
+   "occurrences": 3,
+   "basis": "exact",
+   "song_id": 3372,
+   "song": {
+    "song_id": 3372,
+    "title": "バレンタイン・キッス",
+    "artists": [
+     "国生さゆり",
+     "渡り廊下走り隊"
+    ]
+   },
+   "would_link": 3
+  },
+  {
+   "key_id": 68007,
+   "key_version": 1,
+   "title_key": "月陽 -ツキアカリ-",
+   "artist_key": "みきとp",
+   "raw_title": "月陽 -ツキアカリ-",
+   "raw_artist": "みきとP",
+   "occurrences": 3,
+   "basis": "exact",
+   "song_id": 3512,
+   "song": {
+    "song_id": 3512,
+    "title": "月陽-ツキアカリ-",
+    "artists": [
+     "みきとP"
+    ]
+   },
+   "would_link": 3
+  },
+  {
+   "key_id": 73137,
+   "key_version": 1,
+   "title_key": "貴方解剖純愛歌 ~死ね~",
+   "artist_key": "あいみょん",
+   "raw_title": "貴方解剖純愛歌 ～死ね～",
+   "raw_artist": "あいみょん",
+   "occurrences": 3,
+   "basis": "exact",
+   "song_id": 4179,
+   "song": {
+    "song_id": 4179,
+    "title": "貴方解剖純愛歌〜死ね〜",
+    "artists": [
+     "あいみょん"
+    ]
+   },
+   "would_link": 3
+  },
+  {
+   "key_id": 13341,
+   "key_version": 2,
+   "title_key": "courage",
+   "artist_key": "戸松 遥",
+   "raw_title": "Courage",
+   "raw_artist": "戸松 遥",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 3672,
+   "song": {
+    "song_id": 3672,
+    "title": "COURAGE",
+    "artists": [
+     "戸松遥"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 14709,
+   "key_version": 2,
+   "title_key": "metanoia",
+   "artist_key": "水樹 奈々",
+   "raw_title": "METANOIA",
+   "raw_artist": "水樹 奈々",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 3760,
+   "song": {
+    "song_id": 3760,
+    "title": "METANOIA",
+    "artists": [
+     "水樹奈々"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 15660,
+   "key_version": 2,
+   "title_key": "stone cold",
+   "artist_key": "fiction junction",
+   "raw_title": "stone cold",
+   "raw_artist": "Fiction Junction",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 3498,
+   "song": {
+    "song_id": 3498,
+    "title": "stone cold",
+    "artists": [
+     "FictionJunction"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 15825,
+   "key_version": 2,
+   "title_key": "the winner",
+   "artist_key": "松原 みき",
+   "raw_title": "THE WINNER",
+   "raw_artist": "松原 みき",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 4206,
+   "song": {
+    "song_id": 4206,
+    "title": "THE WINNER",
+    "artists": [
+     "松原みき"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 15844,
+   "key_version": 1,
+   "title_key": "time after time ~花舞う街で~",
+   "artist_key": "倉木 麻衣",
+   "raw_title": "Time after time ~花舞う街で~",
+   "raw_artist": "倉木 麻衣",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 4139,
+   "song": {
+    "song_id": 4139,
+    "title": "Time after time 〜花舞う街で〜",
+    "artists": [
+     "倉木麻衣"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 16443,
+   "key_version": 2,
+   "title_key": "いつか空に届いて",
+   "artist_key": "椎名 恵",
+   "raw_title": "いつか空に届いて",
+   "raw_artist": "椎名 恵",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 3681,
+   "song": {
+    "song_id": 3681,
+    "title": "いつか空に届いて",
+    "artists": [
+     "椎名恵"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 20751,
+   "key_version": 2,
+   "title_key": "プリキュア5、スマイルgogo!",
+   "artist_key": "工藤真由",
+   "raw_title": "プリキュア5、スマイルgogo!",
+   "raw_artist": "工藤真由",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 3709,
+   "song": {
+    "song_id": 3709,
+    "title": "プリキュア5、スマイル go go!",
+    "artists": [
+     "工藤真由"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 22289,
+   "key_version": 2,
+   "title_key": "元気を出して",
+   "artist_key": "竹内 まりや",
+   "raw_title": "元気を出して",
+   "raw_artist": "竹内 まりや",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 3873,
+   "song": {
+    "song_id": 3873,
+    "title": "元気を出して",
+    "artists": [
+     "竹内まりや"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 24768,
+   "key_version": 2,
+   "title_key": "月の繭",
+   "artist_key": "奥井 亜紀",
+   "raw_title": "月の繭",
+   "raw_artist": "奥井 亜紀",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 4286,
+   "song": {
+    "song_id": 4286,
+    "title": "月の繭",
+    "artists": [
+     "奥井亜紀"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 25198,
+   "key_version": 1,
+   "title_key": "水の星へ愛をこめて",
+   "artist_key": "hiroko moriguchi",
+   "raw_title": "水の星へ愛をこめて",
+   "raw_artist": "Hiroko Moriguchi",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 3436,
+   "song": {
+    "song_id": 3436,
+    "title": "水の星へ愛をこめて",
+    "artists": [
+     "森口博子"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 25424,
+   "key_version": 2,
+   "title_key": "深海の孤独",
+   "artist_key": "桑島 法子",
+   "raw_title": "深海の孤独",
+   "raw_artist": "桑島 法子",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 3242,
+   "song": {
+    "song_id": 3242,
+    "title": "深海の孤独",
+    "artists": [
+     "桑島法子"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 25463,
+   "key_version": 1,
+   "title_key": "満ちてゆく",
+   "artist_key": "藤井 風",
+   "raw_title": "満ちてゆく",
+   "raw_artist": "藤井 風",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 3270,
+   "song": {
+    "song_id": 3270,
+    "title": "満ちてゆく",
+    "artists": [
+     "藤井風"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 26024,
+   "key_version": 2,
+   "title_key": "私以外私じゃないの",
+   "artist_key": "ゲスの極み乙女。",
+   "raw_title": "私以外私じゃないの",
+   "raw_artist": "ゲスの極み乙女。",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 3609,
+   "song": {
+    "song_id": 3609,
+    "title": "私以外私じゃないの",
+    "artists": [
+     "ゲスの極み乙女。"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 26047,
+   "key_version": 2,
+   "title_key": "秘密の扉から会いにきて",
+   "artist_key": "田村 ゆかり",
+   "raw_title": "秘密の扉から会いにきて",
+   "raw_artist": "田村 ゆかり",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 4068,
+   "song": {
+    "song_id": 4068,
+    "title": "秘密の扉から会いにきて",
+    "artists": [
+     "田村ゆかり"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 26081,
+   "key_version": 2,
+   "title_key": "空は高く風は歌う",
+   "artist_key": "春奈 るな",
+   "raw_title": "空は高く風は歌う",
+   "raw_artist": "春奈 るな",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 3273,
+   "song": {
+    "song_id": 3273,
+    "title": "空は高く風は歌う",
+    "artists": [
+     "春奈るな"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 26732,
+   "key_version": 1,
+   "title_key": "見上げてごらん夜の星を",
+   "artist_key": "坂本 九",
+   "raw_title": "見上げてごらん夜の星を",
+   "raw_artist": "坂本 九",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 4294,
+   "song": {
+    "song_id": 4294,
+    "title": "見上げてごらん夜の星を",
+    "artists": [
+     "坂本九"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 26849,
+   "key_version": 2,
+   "title_key": "貴方解剖純愛歌〜死ね〜",
+   "artist_key": "あいみょん",
+   "raw_title": "貴方解剖純愛歌〜死ね〜",
+   "raw_artist": "あいみょん",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 4179,
+   "song": {
+    "song_id": 4179,
+    "title": "貴方解剖純愛歌〜死ね〜",
+    "artists": [
+     "あいみょん"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 29718,
+   "key_version": 1,
+   "title_key": "10 years after",
+   "artist_key": "米倉 千尋",
+   "raw_title": "10 YEARS AFTER",
+   "raw_artist": "米倉 千尋",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 3297,
+   "song": {
+    "song_id": 3297,
+    "title": "10 YEARS AFTER",
+    "artists": [
+     "米倉千尋"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 33523,
+   "key_version": 1,
+   "title_key": "body&soul",
+   "artist_key": "speed",
+   "raw_title": "BODY＆SOUL",
+   "raw_artist": "SPEED",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 4185,
+   "song": {
+    "song_id": 4185,
+    "title": "Body & Soul",
+    "artists": [
+     "SPEED"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 34334,
+   "key_version": 1,
+   "title_key": "danzen! ふたりはプリキュア",
+   "artist_key": "五條 真由美",
+   "raw_title": "DANZEN! ふたりはプリキュア",
+   "raw_artist": "五條 真由美",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 3287,
+   "song": {
+    "song_id": 3287,
+    "title": "DANZEN! ふたりはプリキュア",
+    "artists": [
+     "五條真由美"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 34366,
+   "key_version": 1,
+   "title_key": "darling",
+   "artist_key": "西野 カナ",
+   "raw_title": "Darling",
+   "raw_artist": "西野 カナ",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 3532,
+   "song": {
+    "song_id": 3532,
+    "title": "Darling",
+    "artists": [
+     "西野カナ"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 34595,
+   "key_version": 1,
+   "title_key": "desire-情熱-/中森明菜",
+   "artist_key": "",
+   "raw_title": "DESIRE-情熱-/中森明菜",
+   "raw_artist": null,
+   "occurrences": 2,
+   "basis": "split",
+   "song_id": 3580,
+   "song": {
+    "song_id": 3580,
+    "title": "DESIRE –情熱–",
+    "artists": [
+     "中森明菜"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 34962,
+   "key_version": 1,
+   "title_key": "esperanza",
+   "artist_key": "kana nishino",
+   "raw_title": "Esperanza",
+   "raw_artist": "Kana Nishino",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 4015,
+   "song": {
+    "song_id": 4015,
+    "title": "Esperanza",
+    "artists": [
+     "西野カナ"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 35097,
+   "key_version": 1,
+   "title_key": "fact",
+   "artist_key": "tokoyami towa",
+   "raw_title": "FACT",
+   "raw_artist": "Tokoyami Towa",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 4080,
+   "song": {
+    "song_id": 4080,
+    "title": "FACT",
+    "artists": [
+     "常闇トワ"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 35144,
+   "key_version": 1,
+   "title_key": "falco- ファルコ -",
+   "artist_key": "島谷ひとみ",
+   "raw_title": "Falco- ファルコ -",
+   "raw_artist": "島谷ひとみ",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 3194,
+   "song": {
+    "song_id": 3194,
+    "title": "Falco -ファルコ-",
+    "artists": [
+     "島谷ひとみ"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 35570,
+   "key_version": 1,
+   "title_key": "garnet moon - hitomi shimatani",
+   "artist_key": "",
+   "raw_title": "Garnet Moon - Hitomi Shimatani",
+   "raw_artist": null,
+   "occurrences": 2,
+   "basis": "split",
+   "song_id": 3845,
+   "song": {
+    "song_id": 3845,
+    "title": "Garnet Moon",
+    "artists": [
+     "島谷ひとみ"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 36283,
+   "key_version": 1,
+   "title_key": "hello, again ~昔からある場所~ - my little lover",
+   "artist_key": "",
+   "raw_title": "Hello, Again ~昔からある場所~ - My Little Lover",
+   "raw_artist": null,
+   "occurrences": 2,
+   "basis": "split",
+   "song_id": 3644,
+   "song": {
+    "song_id": 3644,
+    "title": "Hello, Again〜昔からある場所〜",
+    "artists": [
+     "My Little Lover"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 36303,
+   "key_version": 1,
+   "title_key": "hello,again~昔からある場所~",
+   "artist_key": "my little lover",
+   "raw_title": "Hello,Again～昔からある場所～",
+   "raw_artist": "MY LITTLE LOVER",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 3644,
+   "song": {
+    "song_id": 3644,
+    "title": "Hello, Again〜昔からある場所〜",
+    "artists": [
+     "My Little Lover"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 37671,
+   "key_version": 1,
+   "title_key": "listen - beyonce",
+   "artist_key": "",
+   "raw_title": "Listen - Beyonce",
+   "raw_artist": null,
+   "occurrences": 2,
+   "basis": "split",
+   "song_id": 3622,
+   "song": {
+    "song_id": 3622,
+    "title": "Listen",
+    "artists": [
+     "Beyoncé"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 38319,
+   "key_version": 1,
+   "title_key": "missing",
+   "artist_key": "toshinobu kubota",
+   "raw_title": "Missing",
+   "raw_artist": "Toshinobu Kubota",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 3675,
+   "song": {
+    "song_id": 3675,
+    "title": "Missing",
+    "artists": [
+     "久保田利伸"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 38378,
+   "key_version": 1,
+   "title_key": "moon crying",
+   "artist_key": "koda kumi",
+   "raw_title": "Moon Crying",
+   "raw_artist": "Koda Kumi",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 3312,
+   "song": {
+    "song_id": 3312,
+    "title": "Moon Crying",
+    "artists": [
+     "倖田來未"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 40747,
+   "key_version": 1,
+   "title_key": "someday - koda kumi",
+   "artist_key": "",
+   "raw_title": "Someday - Koda Kumi",
+   "raw_artist": null,
+   "occurrences": 2,
+   "basis": "split",
+   "song_id": 3850,
+   "song": {
+    "song_id": 3850,
+    "title": "Someday",
+    "artists": [
+     "倖田來未"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 41572,
+   "key_version": 1,
+   "title_key": "thrill,risk,heartless",
+   "artist_key": "lisa",
+   "raw_title": "Thrill,risk,heartless",
+   "raw_artist": "LiSA",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 3999,
+   "song": {
+    "song_id": 3999,
+    "title": "Thrill, Risk, Heartless",
+    "artists": [
+     "LiSA"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 41597,
+   "key_version": 1,
+   "title_key": "time after time ~花舞う街で~",
+   "artist_key": "mai kuraki",
+   "raw_title": "Time After Time ~花舞う街で~",
+   "raw_artist": "Mai Kuraki",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 4139,
+   "song": {
+    "song_id": 4139,
+    "title": "Time after time 〜花舞う街で〜",
+    "artists": [
+     "倉木麻衣"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 41607,
+   "key_version": 1,
+   "title_key": "time after time〜花舞う街で〜",
+   "artist_key": "倉木麻衣",
+   "raw_title": "Time after time〜花舞う街で〜",
+   "raw_artist": "倉木麻衣",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 4139,
+   "song": {
+    "song_id": 4139,
+    "title": "Time after time 〜花舞う街で〜",
+    "artists": [
+     "倉木麻衣"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 41952,
+   "key_version": 1,
+   "title_key": "ufo",
+   "artist_key": "pink lady",
+   "raw_title": "UFO",
+   "raw_artist": "Pink Lady",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 3739,
+   "song": {
+    "song_id": 3739,
+    "title": "UFO",
+    "artists": [
+     "ピンク・レディー"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 42510,
+   "key_version": 1,
+   "title_key": "wish",
+   "artist_key": "arashi",
+   "raw_title": "WISH",
+   "raw_artist": "Arashi",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 4207,
+   "song": {
+    "song_id": 4207,
+    "title": "WISH",
+    "artists": [
+     "嵐"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 42718,
+   "key_version": 1,
+   "title_key": "you",
+   "artist_key": "koda kumi",
+   "raw_title": "You",
+   "raw_artist": "Koda Kumi",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 3852,
+   "song": {
+    "song_id": 3852,
+    "title": "you",
+    "artists": [
+     "倖田來未"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 48055,
+   "key_version": 1,
+   "title_key": "まもりたい 〜white wishes〜",
+   "artist_key": "boa",
+   "raw_title": "まもりたい 〜White Wishes〜",
+   "raw_artist": "BoA",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 4097,
+   "song": {
+    "song_id": 4097,
+    "title": "まもりたい ～White Wishes～",
+    "artists": [
+     "BoA"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 48689,
+   "key_version": 1,
+   "title_key": "わが﨟たし悪の華",
+   "artist_key": "ali project",
+   "raw_title": "わが﨟たし悪の華",
+   "raw_artist": "ALI PROJECT",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 3821,
+   "song": {
+    "song_id": 3821,
+    "title": "わが﨟たし悪の華",
+    "artists": [
+     "ALI PROJECT"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 57943,
+   "key_version": 1,
+   "title_key": "ユーフォリア / 牧野 由依",
+   "artist_key": "",
+   "raw_title": "ユーフォリア / 牧野 由依",
+   "raw_artist": null,
+   "occurrences": 2,
+   "basis": "split",
+   "song_id": 3636,
+   "song": {
+    "song_id": 3636,
+    "title": "ユーフォリア",
+    "artists": [
+     "牧野由依"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 59684,
+   "key_version": 1,
+   "title_key": "世界でいちばん熱い夏/プリンセス プリンセス",
+   "artist_key": "",
+   "raw_title": "世界でいちばん熱い夏/プリンセス プリンセス",
+   "raw_artist": null,
+   "occurrences": 2,
+   "basis": "split",
+   "song_id": 4224,
+   "song": {
+    "song_id": 4224,
+    "title": "世界でいちばん熱い夏",
+    "artists": [
+     "PRINCESS PRINCESS"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 62354,
+   "key_version": 1,
+   "title_key": "喜劇",
+   "artist_key": "星野 源",
+   "raw_title": "喜劇",
+   "raw_artist": "星野 源",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 3214,
+   "song": {
+    "song_id": 3214,
+    "title": "喜劇",
+    "artists": [
+     "星野源"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 62906,
+   "key_version": 1,
+   "title_key": "夏祭り",
+   "artist_key": "jitterin' jinn",
+   "raw_title": "夏祭り",
+   "raw_artist": "JITTERIN' JINN",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 3241,
+   "song": {
+    "song_id": 3241,
+    "title": "夏祭り",
+    "artists": [
+     "JITTERIN'JINN"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 63890,
+   "key_version": 1,
+   "title_key": "奇跡の海 / 坂本真綾",
+   "artist_key": "",
+   "raw_title": "奇跡の海 / 坂本真綾",
+   "raw_artist": null,
+   "occurrences": 2,
+   "basis": "split",
+   "song_id": 4283,
+   "song": {
+    "song_id": 4283,
+    "title": "奇跡の海",
+    "artists": [
+     "坂本真綾"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 64805,
+   "key_version": 1,
+   "title_key": "幸福論",
+   "artist_key": "椎名 林檎",
+   "raw_title": "幸福論",
+   "raw_artist": "椎名 林檎",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 3432,
+   "song": {
+    "song_id": 3432,
+    "title": "幸福論",
+    "artists": [
+     "椎名林檎"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 65825,
+   "key_version": 1,
+   "title_key": "恋空予報 / 電ポルp",
+   "artist_key": "",
+   "raw_title": "恋空予報 / 電ポルP",
+   "raw_artist": null,
+   "occurrences": 2,
+   "basis": "split",
+   "song_id": 4339,
+   "song": {
+    "song_id": 4339,
+    "title": "恋空予報",
+    "artists": [
+     "koyori"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 66065,
+   "key_version": 1,
+   "title_key": "愛しい人へ",
+   "artist_key": "タイナカ サチ",
+   "raw_title": "愛しい人へ",
+   "raw_artist": "タイナカ サチ",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 3253,
+   "song": {
+    "song_id": 3253,
+    "title": "愛しい人へ",
+    "artists": [
+     "タイナカ彩智"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 69180,
+   "key_version": 1,
+   "title_key": "波乗りジョニー",
+   "artist_key": "桑田 佳祐",
+   "raw_title": "波乗りジョニー",
+   "raw_artist": "桑田 佳祐",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 3514,
+   "song": {
+    "song_id": 3514,
+    "title": "波乗りジョニー",
+    "artists": [
+     "桑田佳祐"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 70292,
+   "key_version": 1,
+   "title_key": "痛いよ",
+   "artist_key": "清 竜人",
+   "raw_title": "痛いよ",
+   "raw_artist": "清 竜人",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 3800,
+   "song": {
+    "song_id": 3800,
+    "title": "痛いよ",
+    "artists": [
+     "清竜人"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 70895,
+   "key_version": 1,
+   "title_key": "禁じられた遊び / aliproject",
+   "artist_key": "",
+   "raw_title": "禁じられた遊び / ALIPROJECT",
+   "raw_artist": null,
+   "occurrences": 2,
+   "basis": "split",
+   "song_id": 3801,
+   "song": {
+    "song_id": 3801,
+    "title": "禁じられた遊び",
+    "artists": [
+     "ALI PROJECT"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 71946,
+   "key_version": 1,
+   "title_key": "翼はpleasure line",
+   "artist_key": "栗林 みな実",
+   "raw_title": "翼はPleasure Line",
+   "raw_artist": "栗林 みな実",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 4231,
+   "song": {
+    "song_id": 4231,
+    "title": "翼はPleasure Line",
+    "artists": [
+     "栗林みな実"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 72023,
+   "key_version": 1,
+   "title_key": "聲",
+   "artist_key": "天野月",
+   "raw_title": "聲",
+   "raw_artist": "天野月",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 3470,
+   "song": {
+    "song_id": 3470,
+    "title": "聲",
+    "artists": [
+     "天野月子"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 13163,
+   "key_version": 1,
+   "title_key": "brave phoenix",
+   "artist_key": "水樹 奈々",
+   "raw_title": "BRAVE PHOENIX",
+   "raw_artist": "水樹 奈々",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3232,
+   "song": {
+    "song_id": 3232,
+    "title": "BRAVE PHOENIX",
+    "artists": [
+     "水樹奈々"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 14109,
+   "key_version": 1,
+   "title_key": "hello,again ~昔からある場所〜",
+   "artist_key": "my little lover",
+   "raw_title": "Hello,Again ～昔からある場所〜",
+   "raw_artist": "My Little Lover",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3644,
+   "song": {
+    "song_id": 3644,
+    "title": "Hello, Again〜昔からある場所〜",
+    "artists": [
+     "My Little Lover"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 14609,
+   "key_version": 1,
+   "title_key": "m",
+   "artist_key": "浜崎 あゆみ",
+   "raw_title": "M",
+   "raw_artist": "浜崎 あゆみ",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3380,
+   "song": {
+    "song_id": 3380,
+    "title": "ℳ",
+    "artists": [
+     "浜崎あゆみ"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 14610,
+   "key_version": 1,
+   "title_key": "m - ayumi hamasaki",
+   "artist_key": "",
+   "raw_title": "M - Ayumi Hamasaki",
+   "raw_artist": null,
+   "occurrences": 1,
+   "basis": "split",
+   "song_id": 3380,
+   "song": {
+    "song_id": 3380,
+    "title": "ℳ",
+    "artists": [
+     "浜崎あゆみ"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 14801,
+   "key_version": 1,
+   "title_key": "motto☆派手にね!",
+   "artist_key": "戸松 遥",
+   "raw_title": "motto☆派手にね！",
+   "raw_artist": "戸松 遥",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3481,
+   "song": {
+    "song_id": 3481,
+    "title": "motto☆派手にね!",
+    "artists": [
+     "戸松遥"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 15139,
+   "key_version": 1,
+   "title_key": "pride",
+   "artist_key": "今井 美樹",
+   "raw_title": "PRIDE",
+   "raw_artist": "今井 美樹",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4249,
+   "song": {
+    "song_id": 4249,
+    "title": "PRIDE",
+    "artists": [
+     "今井美樹"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 15257,
+   "key_version": 1,
+   "title_key": "re: re:",
+   "artist_key": "asian kung-fu generation",
+   "raw_title": "Re: Re:",
+   "raw_artist": "ASIAN KUNG-FU GENERATION",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4138,
+   "song": {
+    "song_id": 4138,
+    "title": "Re:Re:",
+    "artists": [
+     "ASIAN KUNG-FU GENERATION"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 15571,
+   "key_version": 1,
+   "title_key": "soul soup",
+   "artist_key": "official髭男dism",
+   "raw_title": "SOUL SOUP",
+   "raw_artist": "Official髭男dism",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4250,
+   "song": {
+    "song_id": 4250,
+    "title": "SOULSOUP",
+    "artists": [
+     "Official髭男dism"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 16291,
+   "key_version": 1,
+   "title_key": "あなたに出会わなければ 〜夏雪冬花〜",
+   "artist_key": "aimer",
+   "raw_title": "あなたに出会わなければ 〜夏雪冬花〜",
+   "raw_artist": "Aimer",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4029,
+   "song": {
+    "song_id": 4029,
+    "title": "あなたに出会わなければ〜夏雪冬花〜",
+    "artists": [
+     "Aimer"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 17327,
+   "key_version": 1,
+   "title_key": "とくべチュ、して",
+   "artist_key": "= love",
+   "raw_title": "とくべチュ、して",
+   "raw_artist": "= LOVE",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3369,
+   "song": {
+    "song_id": 3369,
+    "title": "とくべチュ、して",
+    "artists": [
+     "=LOVE"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 17882,
+   "key_version": 1,
+   "title_key": "やさしい希望",
+   "artist_key": "早見 沙織",
+   "raw_title": "やさしい希望",
+   "raw_artist": "早見 沙織",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3944,
+   "song": {
+    "song_id": 3944,
+    "title": "やさしい希望",
+    "artists": [
+     "早見沙織"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 18728,
+   "key_version": 1,
+   "title_key": "ガランド",
+   "artist_key": "picon",
+   "raw_title": "ガランド",
+   "raw_artist": "Picon",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3233,
+   "song": {
+    "song_id": 3233,
+    "title": "ガランド",
+    "artists": [
+     "ピコン"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 19452,
+   "key_version": 1,
+   "title_key": "スピラーレ",
+   "artist_key": "yui makino",
+   "raw_title": "スピラーレ",
+   "raw_artist": "Yui Makino",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3683,
+   "song": {
+    "song_id": 3683,
+    "title": "スピラーレ",
+    "artists": [
+     "牧野由依"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 19929,
+   "key_version": 1,
+   "title_key": "トンデモワンダーズ",
+   "artist_key": "ささくれp",
+   "raw_title": "トンデモワンダーズ",
+   "raw_artist": "ささくれP",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3777,
+   "song": {
+    "song_id": 3777,
+    "title": "トンデモワンダーズ",
+    "artists": [
+     "sasakure.UK"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 20437,
+   "key_version": 1,
+   "title_key": "ヒビカセ",
+   "artist_key": "reol",
+   "raw_title": "ヒビカセ",
+   "raw_artist": "REOL",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3866,
+   "song": {
+    "song_id": 3866,
+    "title": "ヒビカセ",
+    "artists": [
+     "Reol"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 20750,
+   "key_version": 1,
+   "title_key": "プリキュア5、スマイルgogo!",
+   "artist_key": "工藤 真由",
+   "raw_title": "プリキュア5、スマイルgogo!",
+   "raw_artist": "工藤 真由",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3709,
+   "song": {
+    "song_id": 3709,
+    "title": "プリキュア5、スマイル go go!",
+    "artists": [
+     "工藤真由"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 21375,
+   "key_version": 1,
+   "title_key": "ライムライト",
+   "artist_key": "栗山夕璃",
+   "raw_title": "ライムライト",
+   "raw_artist": "栗山夕璃",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3957,
+   "song": {
+    "song_id": 3957,
+    "title": "ライムライト",
+    "artists": [
+     "栗山夕璃"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 21717,
+   "key_version": 1,
+   "title_key": "ロメオ",
+   "artist_key": "lip × lip",
+   "raw_title": "ロメオ",
+   "raw_artist": "LIP × LIP",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3465,
+   "song": {
+    "song_id": 3465,
+    "title": "ロメオ",
+    "artists": [
+     "LIP×LIP"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 21735,
+   "key_version": 1,
+   "title_key": "ワガママmirror heart",
+   "artist_key": "大橋 彩香",
+   "raw_title": "ワガママMIRROR HEART",
+   "raw_artist": "大橋 彩香",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4106,
+   "song": {
+    "song_id": 4106,
+    "title": "ワガママMIRROR HEART",
+    "artists": [
+     "大橋彩香"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 23063,
+   "key_version": 1,
+   "title_key": "夏夕空",
+   "artist_key": "中孝介",
+   "raw_title": "夏夕空",
+   "raw_artist": "中孝介",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3200,
+   "song": {
+    "song_id": 3200,
+    "title": "夏夕空",
+    "artists": [
+     "中孝介"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 24691,
+   "key_version": 1,
+   "title_key": "最上級にかわいいの!",
+   "artist_key": "cho tokimeki sendenbu",
+   "raw_title": "最上級にかわいいの！",
+   "raw_artist": "CHO TOKIMEKI SENDENBU",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3403,
+   "song": {
+    "song_id": 3403,
+    "title": "最上級にかわいいの！",
+    "artists": [
+     "超ときめき♡宣伝部"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 25023,
+   "key_version": 1,
+   "title_key": "楽園ベイベー",
+   "artist_key": "ripslyme",
+   "raw_title": "楽園ベイベー",
+   "raw_artist": "RIPSLYME",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4169,
+   "song": {
+    "song_id": 4169,
+    "title": "楽園ベイベー",
+    "artists": [
+     "RIP SLYME"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 25438,
+   "key_version": 1,
+   "title_key": "混沌ブギ",
+   "artist_key": "jon - yakitory",
+   "raw_title": "混沌ブギ",
+   "raw_artist": "jon - YAKITORY",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3556,
+   "song": {
+    "song_id": 3556,
+    "title": "混沌ブギ",
+    "artists": [
+     "jon-YAKITORY"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 26791,
+   "key_version": 1,
+   "title_key": "誇り高きアイドル",
+   "artist_key": "honey works",
+   "raw_title": "誇り高きアイドル",
+   "raw_artist": "Honey Works",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3296,
+   "song": {
+    "song_id": 3296,
+    "title": "誇り高きアイドル",
+    "artists": [
+     "HoneyWorks"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 26932,
+   "key_version": 1,
+   "title_key": "輪舞 - revolution",
+   "artist_key": "奥井 雅美",
+   "raw_title": "輪舞 - revolution",
+   "raw_artist": "奥井 雅美",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3640,
+   "song": {
+    "song_id": 3640,
+    "title": "輪舞-revolution",
+    "artists": [
+     "奥井雅美"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 29693,
+   "key_version": 1,
+   "title_key": "1/2",
+   "artist_key": "川本 真琴",
+   "raw_title": "1/2",
+   "raw_artist": "川本 真琴",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3248,
+   "song": {
+    "song_id": 3248,
+    "title": "1/2",
+    "artists": [
+     "川本真琴"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 32575,
+   "key_version": 1,
+   "title_key": "ace / emon (tes.)",
+   "artist_key": "",
+   "raw_title": "ACE / emon (Tes.)",
+   "raw_artist": null,
+   "occurrences": 1,
+   "basis": "split",
+   "song_id": 3616,
+   "song": {
+    "song_id": 3616,
+    "title": "ACE",
+    "artists": [
+     "emon(Tes.)"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 32790,
+   "key_version": 1,
+   "title_key": "alright! ハートキャッチプリキュア!",
+   "artist_key": "池田 彩",
+   "raw_title": "Alright! ハートキャッチプリキュア！",
+   "raw_artist": "池田 彩",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3806,
+   "song": {
+    "song_id": 3806,
+    "title": "Alright! ハートキャッチプリキュア!",
+    "artists": [
+     "池田彩"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 32797,
+   "key_version": 1,
+   "title_key": "alright!ハートキャッチプリキュア!",
+   "artist_key": "池田 彩",
+   "raw_title": "Alright!ハートキャッチプリキュア!",
+   "raw_artist": "池田 彩",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3806,
+   "song": {
+    "song_id": 3806,
+    "title": "Alright! ハートキャッチプリキュア!",
+    "artists": [
+     "池田彩"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 32869,
+   "key_version": 1,
+   "title_key": "andromeda",
+   "artist_key": "hoshimachi suisei",
+   "raw_title": "Andromeda",
+   "raw_artist": "Hoshimachi Suisei",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3617,
+   "song": {
+    "song_id": 3617,
+    "title": "Andromeda",
+    "artists": [
+     "星街すいせい"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 32886,
+   "key_version": 1,
+   "title_key": "angelic angel",
+   "artist_key": "μ's (muse)",
+   "raw_title": "Angelic Angel",
+   "raw_artist": "μ's (Muse)",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3882,
+   "song": {
+    "song_id": 3882,
+    "title": "Angelic Angel",
+    "artists": [
+     "μ's"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 33345,
+   "key_version": 1,
+   "title_key": "best friend",
+   "artist_key": "kana nishino",
+   "raw_title": "Best Friend",
+   "raw_artist": "Kana Nishino",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3388,
+   "song": {
+    "song_id": 3388,
+    "title": "Best Friend",
+    "artists": [
+     "西野カナ"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 33491,
+   "key_version": 1,
+   "title_key": "blue bird",
+   "artist_key": "浜崎 あゆみ",
+   "raw_title": "BLUE BIRD",
+   "raw_artist": "浜崎 あゆみ",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3405,
+   "song": {
+    "song_id": 3405,
+    "title": "BLUE BIRD",
+    "artists": [
+     "浜崎あゆみ"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 33595,
+   "key_version": 1,
+   "title_key": "boys & girls",
+   "artist_key": "ayumi hamasaki",
+   "raw_title": "Boys & Girls",
+   "raw_artist": "Ayumi Hamasaki",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4186,
+   "song": {
+    "song_id": 4186,
+    "title": "Boys & Girls",
+    "artists": [
+     "浜崎あゆみ"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 33597,
+   "key_version": 1,
+   "title_key": "boys & girls",
+   "artist_key": "浜崎 あゆみ",
+   "raw_title": "Boys ＆ Girls",
+   "raw_artist": "浜崎 あゆみ",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4186,
+   "song": {
+    "song_id": 4186,
+    "title": "Boys & Girls",
+    "artists": [
+     "浜崎あゆみ"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 33655,
+   "key_version": 1,
+   "title_key": "bright stream",
+   "artist_key": "水樹 奈々",
+   "raw_title": "BRIGHT STREAM",
+   "raw_artist": "水樹 奈々",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3697,
+   "song": {
+    "song_id": 3697,
+    "title": "BRIGHT STREAM",
+    "artists": [
+     "水樹奈々"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 33719,
+   "key_version": 1,
+   "title_key": "butterfly",
+   "artist_key": "倖田 來未",
+   "raw_title": "Butterfly",
+   "raw_artist": "倖田 來未",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3389,
+   "song": {
+    "song_id": 3389,
+    "title": "Butterfly",
+    "artists": [
+     "倖田來未"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 34172,
+   "key_version": 1,
+   "title_key": "crazy party night ~ぱんぷきんの逆襲~",
+   "artist_key": "kyary pamyu pamyu",
+   "raw_title": "Crazy Party Night ～ぱんぷきんの逆襲～",
+   "raw_artist": "Kyary Pamyu Pamyu",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4300,
+   "song": {
+    "song_id": 4300,
+    "title": "Crazy Party Night ～ぱんぷきんの逆襲～",
+    "artists": [
+     "きゃりーぱみゅぱみゅ"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 34183,
+   "key_version": 1,
+   "title_key": "crazy party night 〜ぱんぷきんの逆襲〜/きゃりーぱみゅぱみゅ",
+   "artist_key": "",
+   "raw_title": "Crazy Party Night 〜ぱんぷきんの逆襲〜/きゃりーぱみゅぱみゅ",
+   "raw_artist": null,
+   "occurrences": 1,
+   "basis": "split",
+   "song_id": 4300,
+   "song": {
+    "song_id": 4300,
+    "title": "Crazy Party Night ～ぱんぷきんの逆襲～",
+    "artists": [
+     "きゃりーぱみゅぱみゅ"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 34296,
+   "key_version": 1,
+   "title_key": "damn",
+   "artist_key": "藤井 風",
+   "raw_title": "damn",
+   "raw_artist": "藤井 風",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3362,
+   "song": {
+    "song_id": 3362,
+    "title": "damn",
+    "artists": [
+     "藤井風"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 34594,
+   "key_version": 1,
+   "title_key": "desire-情熱-",
+   "artist_key": "中森明菜",
+   "raw_title": "DESIRE-情熱-",
+   "raw_artist": "中森明菜",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3580,
+   "song": {
+    "song_id": 3580,
+    "title": "DESIRE –情熱–",
+    "artists": [
+     "中森明菜"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 34636,
+   "key_version": 1,
+   "title_key": "ditto",
+   "artist_key": "new jeans",
+   "raw_title": "Ditto",
+   "raw_artist": "New jeans",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4303,
+   "song": {
+    "song_id": 4303,
+    "title": "Ditto",
+    "artists": [
+     "NewJeans"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 34924,
+   "key_version": 1,
+   "title_key": "endless embrace",
+   "artist_key": "myth&roid",
+   "raw_title": "Endless Embrace",
+   "raw_artist": "MYTH&ROID",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4124,
+   "song": {
+    "song_id": 4124,
+    "title": "Endless Embrace",
+    "artists": [
+     "MYTH & ROID"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 34963,
+   "key_version": 1,
+   "title_key": "esperanza",
+   "artist_key": "西野 カナ",
+   "raw_title": "Esperanza",
+   "raw_artist": "西野 カナ",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4015,
+   "song": {
+    "song_id": 4015,
+    "title": "Esperanza",
+    "artists": [
+     "西野カナ"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 35140,
+   "key_version": 1,
+   "title_key": "falco -ファルコ-",
+   "artist_key": "島谷 ひとみ",
+   "raw_title": "Falco -ファルコ-",
+   "raw_artist": "島谷 ひとみ",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3194,
+   "song": {
+    "song_id": 3194,
+    "title": "Falco -ファルコ-",
+    "artists": [
+     "島谷ひとみ"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 35568,
+   "key_version": 1,
+   "title_key": "garnet moon",
+   "artist_key": "島谷 ひとみ",
+   "raw_title": "Garnet Moon",
+   "raw_artist": "島谷 ひとみ",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3845,
+   "song": {
+    "song_id": 3845,
+    "title": "Garnet Moon",
+    "artists": [
+     "島谷ひとみ"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 36212,
+   "key_version": 1,
+   "title_key": "heart of sword",
+   "artist_key": "t.m.revolution",
+   "raw_title": "HEART OF SWORD",
+   "raw_artist": "T.M.Revolution",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4192,
+   "song": {
+    "song_id": 4192,
+    "title": "HEART OF SWORD",
+    "artists": [
+     "T.M.Revolution"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 36255,
+   "key_version": 1,
+   "title_key": "hello",
+   "artist_key": "official higedan dism",
+   "raw_title": "HELLO",
+   "raw_artist": "Official Higedan dism",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3886,
+   "song": {
+    "song_id": 3886,
+    "title": "HELLO",
+    "artists": [
+     "Official髭男dism"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 36299,
+   "key_version": 1,
+   "title_key": "hello,again ~昔からある場所~",
+   "artist_key": "my little lover",
+   "raw_title": "Hello,Again ～昔からある場所～",
+   "raw_artist": "My Little Lover",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3644,
+   "song": {
+    "song_id": 3644,
+    "title": "Hello, Again〜昔からある場所〜",
+    "artists": [
+     "My Little Lover"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 36300,
+   "key_version": 1,
+   "title_key": "hello,again ~昔からある場所~/my little lover",
+   "artist_key": "",
+   "raw_title": "Hello,Again ~昔からある場所~/My Little Lover",
+   "raw_artist": null,
+   "occurrences": 1,
+   "basis": "split",
+   "song_id": 3644,
+   "song": {
+    "song_id": 3644,
+    "title": "Hello, Again〜昔からある場所〜",
+    "artists": [
+     "My Little Lover"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 36301,
+   "key_version": 1,
+   "title_key": "hello,again 〜昔からある場所〜",
+   "artist_key": "my little lover",
+   "raw_title": "Hello,Again 〜昔からある場所〜",
+   "raw_artist": "My Little Lover",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3644,
+   "song": {
+    "song_id": 3644,
+    "title": "Hello, Again〜昔からある場所〜",
+    "artists": [
+     "My Little Lover"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 36305,
+   "key_version": 1,
+   "title_key": "hello,again~昔からある場所~ / my little lover",
+   "artist_key": "",
+   "raw_title": "Hello,Again～昔からある場所～ / My Little Lover",
+   "raw_artist": null,
+   "occurrences": 1,
+   "basis": "split",
+   "song_id": 3644,
+   "song": {
+    "song_id": 3644,
+    "title": "Hello, Again〜昔からある場所〜",
+    "artists": [
+     "My Little Lover"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 36325,
+   "key_version": 1,
+   "title_key": "help ! !",
+   "artist_key": "kobo kanaeru",
+   "raw_title": "HELP ! !",
+   "raw_artist": "Kobo Kanaeru",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4016,
+   "song": {
+    "song_id": 4016,
+    "title": "HELP!!",
+    "artists": [
+     "Kobo Kanaeru"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 36666,
+   "key_version": 1,
+   "title_key": "i ♥ u",
+   "artist_key": "the★scanty",
+   "raw_title": "I ♥ U",
+   "raw_artist": "THE★SCANTY",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3409,
+   "song": {
+    "song_id": 3409,
+    "title": "I♥U",
+    "artists": [
+     "THE★SCANTY"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 36792,
+   "key_version": 1,
+   "title_key": "in to the sky",
+   "artist_key": "sawanohiroyuki[nzk]",
+   "raw_title": "In to the Sky",
+   "raw_artist": "SawanoHiroyuki[nZk]",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3479,
+   "song": {
+    "song_id": 3479,
+    "title": "Into the Sky",
+    "artists": [
+     "SawanoHiroyuki[nZk]"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 36840,
+   "key_version": 1,
+   "title_key": "inside identity / black raison d'etre",
+   "artist_key": "",
+   "raw_title": "INSIDE IDENTITY / Black Raison d'etre",
+   "raw_artist": null,
+   "occurrences": 1,
+   "basis": "split",
+   "song_id": 3813,
+   "song": {
+    "song_id": 3813,
+    "title": "INSIDE IDENTITY",
+    "artists": [
+     "Black Raison d'être"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 36939,
+   "key_version": 1,
+   "title_key": "iwonder",
+   "artist_key": "da-ice",
+   "raw_title": "IWonder",
+   "raw_artist": "Da-iCE",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3478,
+   "song": {
+    "song_id": 3478,
+    "title": "I wonder",
+    "artists": [
+     "Da-iCE"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 37610,
+   "key_version": 1,
+   "title_key": "life",
+   "artist_key": "中島 美嘉",
+   "raw_title": "LIFE",
+   "raw_artist": "中島 美嘉",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3480,
+   "song": {
+    "song_id": 3480,
+    "title": "LIFE",
+    "artists": [
+     "中島美嘉"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 37803,
+   "key_version": 1,
+   "title_key": "love is...",
+   "artist_key": "miliyah kato",
+   "raw_title": "Love is…",
+   "raw_artist": "Miliyah Kato",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3623,
+   "song": {
+    "song_id": 3623,
+    "title": "Love is…",
+    "artists": [
+     "加藤ミリヤ"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 37860,
+   "key_version": 1,
+   "title_key": "love your self",
+   "artist_key": "justin bieber",
+   "raw_title": "Love your self",
+   "raw_artist": "Justin Bieber",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3624,
+   "song": {
+    "song_id": 3624,
+    "title": "Love Yourself",
+    "artists": [
+     "Justin Bieber"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 38355,
+   "key_version": 1,
+   "title_key": "moments",
+   "artist_key": "ayumi hamasaki",
+   "raw_title": "Moments",
+   "raw_artist": "Ayumi Hamasaki",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4086,
+   "song": {
+    "song_id": 4086,
+    "title": "Moments",
+    "artists": [
+     "浜崎あゆみ"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 38380,
+   "key_version": 1,
+   "title_key": "moon crying",
+   "artist_key": "倖田 來未",
+   "raw_title": "Moon crying",
+   "raw_artist": "倖田 來未",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3312,
+   "song": {
+    "song_id": 3312,
+    "title": "Moon Crying",
+    "artists": [
+     "倖田來未"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 38476,
+   "key_version": 1,
+   "title_key": "mrs.pumpkin の滑稽な夢",
+   "artist_key": "ハチ",
+   "raw_title": "Mrs.Pumpkin の滑稽な夢",
+   "raw_artist": "ハチ",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3204,
+   "song": {
+    "song_id": 3204,
+    "title": "Mrs.Pumpkinの滑稽な夢",
+    "artists": [
+     "ハチ"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 38921,
+   "key_version": 1,
+   "title_key": "odds & ends",
+   "artist_key": "supercell",
+   "raw_title": "ODDS & ENDS",
+   "raw_artist": "Supercell",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3761,
+   "song": {
+    "song_id": 3761,
+    "title": "ODDS&ENDS",
+    "artists": [
+     "supercell"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 38964,
+   "key_version": 1,
+   "title_key": "ola!!",
+   "artist_key": "yuzu",
+   "raw_title": "Ola!!",
+   "raw_artist": "Yuzu",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4199,
+   "song": {
+    "song_id": 4199,
+    "title": "OLA!!",
+    "artists": [
+     "ゆず"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 39081,
+   "key_version": 1,
+   "title_key": "orchestral fantasia",
+   "artist_key": "水樹 奈々",
+   "raw_title": "Orchestral Fantasia",
+   "raw_artist": "水樹 奈々",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3521,
+   "song": {
+    "song_id": 3521,
+    "title": "Orchestral Fantasia",
+    "artists": [
+     "水樹奈々"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 39123,
+   "key_version": 1,
+   "title_key": "ours",
+   "artist_key": "shirogane noel",
+   "raw_title": "OURS",
+   "raw_artist": "Shirogane Noel",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4313,
+   "song": {
+    "song_id": 4313,
+    "title": "ours",
+    "artists": [
+     "白銀ノエル"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 39233,
+   "key_version": 1,
+   "title_key": "palette",
+   "artist_key": "tokoyami towa",
+   "raw_title": "Palette",
+   "raw_artist": "Tokoyami Towa",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3314,
+   "song": {
+    "song_id": 3314,
+    "title": "Palette",
+    "artists": [
+     "常闇トワ"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 39523,
+   "key_version": 1,
+   "title_key": "pride",
+   "artist_key": "imai miki",
+   "raw_title": "PRIDE",
+   "raw_artist": "Imai Miki",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4249,
+   "song": {
+    "song_id": 4249,
+    "title": "PRIDE",
+    "artists": [
+     "今井美樹"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 39551,
+   "key_version": 1,
+   "title_key": "prisoner of love - utada hikaru",
+   "artist_key": "",
+   "raw_title": "Prisoner of Love - Utada Hikaru",
+   "raw_artist": null,
+   "occurrences": 1,
+   "basis": "split",
+   "song_id": 3496,
+   "song": {
+    "song_id": 3496,
+    "title": "Prisoner Of Love",
+    "artists": [
+     "宇多田ヒカル"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 40285,
+   "key_version": 1,
+   "title_key": "seasons",
+   "artist_key": "ayumi hamasaki",
+   "raw_title": "SEASONS",
+   "raw_artist": "Ayumi Hamasaki",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3737,
+   "song": {
+    "song_id": 3737,
+    "title": "SEASONS",
+    "artists": [
+     "浜崎あゆみ"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 40429,
+   "key_version": 1,
+   "title_key": "shake it! / emon",
+   "artist_key": "",
+   "raw_title": "shake it! / emon",
+   "raw_artist": null,
+   "occurrences": 1,
+   "basis": "split",
+   "song_id": 3497,
+   "song": {
+    "song_id": 3497,
+    "title": "shake it！",
+    "artists": [
+     "emon(Tes.)"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 40723,
+   "key_version": 1,
+   "title_key": "snowjam",
+   "artist_key": "rin音",
+   "raw_title": "Snowjam",
+   "raw_artist": "Rin音",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3587,
+   "song": {
+    "song_id": 3587,
+    "title": "snow jam",
+    "artists": [
+     "Rin音"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 40906,
+   "key_version": 1,
+   "title_key": "stand up to the victory〜トゥ・ザ・ヴィクトリー〜",
+   "artist_key": "川添智久",
+   "raw_title": "STAND UP TO THE VICTORY〜トゥ・ザ・ヴィクトリー〜",
+   "raw_artist": "川添智久",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3626,
+   "song": {
+    "song_id": 3626,
+    "title": "STAND UP TO THE VICTORY〜トゥ・ザ・ヴィクトリー〜",
+    "artists": [
+     "川添智久"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 41122,
+   "key_version": 1,
+   "title_key": "styx helix",
+   "artist_key": "myth&roid",
+   "raw_title": "STYX HELIX",
+   "raw_artist": "MYTH&ROID",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3738,
+   "song": {
+    "song_id": 3738,
+    "title": "STYX HELIX",
+    "artists": [
+     "MYTH & ROID"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 41464,
+   "key_version": 1,
+   "title_key": "the biggest dreamer",
+   "artist_key": "koji wada",
+   "raw_title": "The Biggest Dreamer",
+   "raw_artist": "Koji Wada",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3197,
+   "song": {
+    "song_id": 3197,
+    "title": "The Biggest Dreamer",
+    "artists": [
+     "和田光司"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 41594,
+   "key_version": 1,
+   "title_key": "time after time ~ 花舞う街で~",
+   "artist_key": "倉木 麻衣",
+   "raw_title": "Time after time ~ 花舞う街で~",
+   "raw_artist": "倉木 麻衣",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4139,
+   "song": {
+    "song_id": 4139,
+    "title": "Time after time 〜花舞う街で〜",
+    "artists": [
+     "倉木麻衣"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 41606,
+   "key_version": 1,
+   "title_key": "time after time~花舞う街で~/倉木麻衣",
+   "artist_key": "",
+   "raw_title": "Time after time～花舞う街で～/倉木麻衣",
+   "raw_artist": null,
+   "occurrences": 1,
+   "basis": "split",
+   "song_id": 4139,
+   "song": {
+    "song_id": 4139,
+    "title": "Time after time 〜花舞う街で〜",
+    "artists": [
+     "倉木麻衣"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 42174,
+   "key_version": 1,
+   "title_key": "voracity/myth&roid",
+   "artist_key": "",
+   "raw_title": "VORACITY／MYTH＆ROID",
+   "raw_artist": null,
+   "occurrences": 1,
+   "basis": "split",
+   "song_id": 3337,
+   "song": {
+    "song_id": 3337,
+    "title": "VORACITY",
+    "artists": [
+     "MYTH & ROID"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 42571,
+   "key_version": 1,
+   "title_key": "world on color",
+   "artist_key": "電ポルp",
+   "raw_title": "World on Color",
+   "raw_artist": "電ポルP",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3899,
+   "song": {
+    "song_id": 3899,
+    "title": "World on Color",
+    "artists": [
+     "koyori"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 42754,
+   "key_version": 1,
+   "title_key": "you get to burning",
+   "artist_key": "松澤 由美",
+   "raw_title": "YOU GET TO BURNING",
+   "raw_artist": "松澤 由美",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3680,
+   "song": {
+    "song_id": 3680,
+    "title": "YOU GET TO BURNING",
+    "artists": [
+     "松澤由実"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 42756,
+   "key_version": 1,
+   "title_key": "you get to burning",
+   "artist_key": "松澤由美",
+   "raw_title": "YOU GET TO BURNING",
+   "raw_artist": "松澤由美",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3680,
+   "song": {
+    "song_id": 3680,
+    "title": "YOU GET TO BURNING",
+    "artists": [
+     "松澤由実"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 43061,
+   "key_version": 1,
+   "title_key": "♡桃色片想い♡ / 松浦 亜弥",
+   "artist_key": "",
+   "raw_title": "♡桃色片想い♡ / 松浦 亜弥",
+   "raw_artist": null,
+   "occurrences": 1,
+   "basis": "split",
+   "song_id": 3938,
+   "song": {
+    "song_id": 3938,
+    "title": "♡桃色片想い♡",
+    "artists": [
+     "松浦亜弥"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 43123,
+   "key_version": 1,
+   "title_key": "「ひとりで生きられそう」ってそれってねえ、褒めているの?",
+   "artist_key": "juice=juice",
+   "raw_title": "「ひとりで生きられそう」ってそれってねえ、褒めているの？",
+   "raw_artist": "Juice=Juice",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4028,
+   "song": {
+    "song_id": 4028,
+    "title": "「ひとりで生きられそう」って それってねえ、褒めているの?",
+    "artists": [
+     "Juice=Juice"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 44766,
+   "key_version": 1,
+   "title_key": "おしえて",
+   "artist_key": "伊集加代",
+   "raw_title": "おしえて",
+   "raw_artist": "伊集加代",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3741,
+   "song": {
+    "song_id": 3741,
+    "title": "おしえて",
+    "artists": [
+     "伊集加代子"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 45269,
+   "key_version": 1,
+   "title_key": "かたち あるもの",
+   "artist_key": "柴咲コウ",
+   "raw_title": "かたち あるもの",
+   "raw_artist": "柴咲コウ",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3338,
+   "song": {
+    "song_id": 3338,
+    "title": "かたちあるもの",
+    "artists": [
+     "RUI"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 45862,
+   "key_version": 1,
+   "title_key": "さくら",
+   "artist_key": "森山 直太朗",
+   "raw_title": "さくら",
+   "raw_artist": "森山 直太朗",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4254,
+   "song": {
+    "song_id": 4254,
+    "title": "さくら",
+    "artists": [
+     "森山直太朗"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 46929,
+   "key_version": 1,
+   "title_key": "とくべチュ、して",
+   "artist_key": "イコールラブ",
+   "raw_title": "とくべチュ、して",
+   "raw_artist": "イコールラブ",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3369,
+   "song": {
+    "song_id": 3369,
+    "title": "とくべチュ、して",
+    "artists": [
+     "=LOVE"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 47490,
+   "key_version": 1,
+   "title_key": "はなまるぴっぴはよいこだけ",
+   "artist_key": "aop",
+   "raw_title": "はなまるぴっぴはよいこだけ",
+   "raw_artist": "AOP",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3571,
+   "song": {
+    "song_id": 3571,
+    "title": "はなまるぴっぴはよいこだけ",
+    "artists": [
+     "A応P"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 47711,
+   "key_version": 1,
+   "title_key": "ふでペン 〜ボールペン〜",
+   "artist_key": "放課後ティータイム",
+   "raw_title": "ふでペン 〜ボールペン〜",
+   "raw_artist": "放課後ティータイム",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3572,
+   "song": {
+    "song_id": 3572,
+    "title": "ふでペン～ボールペン～",
+    "artists": [
+     "放課後ティータイム"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 47968,
+   "key_version": 1,
+   "title_key": "またねがあれば",
+   "artist_key": "sori sawada",
+   "raw_title": "またねがあれば",
+   "raw_artist": "Sori Sawada",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3593,
+   "song": {
+    "song_id": 3593,
+    "title": "またねがあれば",
+    "artists": [
+     "澤田空海理"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 51880,
+   "key_version": 1,
+   "title_key": "サザエさん",
+   "artist_key": "宇野 ゆう子",
+   "raw_title": "サザエさん",
+   "raw_artist": "宇野 ゆう子",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3330,
+   "song": {
+    "song_id": 3330,
+    "title": "サザエさん",
+    "artists": [
+     "宇野ゆう子"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 52025,
+   "key_version": 1,
+   "title_key": "サンキュー。",
+   "artist_key": "大原 櫻子",
+   "raw_title": "サンキュー。",
+   "raw_artist": "大原 櫻子",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4262,
+   "song": {
+    "song_id": 4262,
+    "title": "サンキュー。",
+    "artists": [
+     "大原櫻子"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 52913,
+   "key_version": 1,
+   "title_key": "スピラーレ / 牧野 由依",
+   "artist_key": "",
+   "raw_title": "スピラーレ / 牧野 由依",
+   "raw_artist": null,
+   "occurrences": 1,
+   "basis": "split",
+   "song_id": 3683,
+   "song": {
+    "song_id": 3683,
+    "title": "スピラーレ",
+    "artists": [
+     "牧野由依"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 53162,
+   "key_version": 1,
+   "title_key": "タイプ:ワイルド / 松本 梨香",
+   "artist_key": "",
+   "raw_title": "タイプ:ワイルド / 松本 梨香",
+   "raw_artist": null,
+   "occurrences": 1,
+   "basis": "split",
+   "song_id": 3226,
+   "song": {
+    "song_id": 3226,
+    "title": "タイプ:ワイルド",
+    "artists": [
+     "松本梨香"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 54196,
+   "key_version": 1,
+   "title_key": "トンデモワンダーズ/ささくれp",
+   "artist_key": "",
+   "raw_title": "トンデモワンダーズ/ささくれP",
+   "raw_artist": null,
+   "occurrences": 1,
+   "basis": "split",
+   "song_id": 3777,
+   "song": {
+    "song_id": 3777,
+    "title": "トンデモワンダーズ",
+    "artists": [
+     "sasakure.UK"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 54784,
+   "key_version": 1,
+   "title_key": "ハイド・アンド・ シーク",
+   "artist_key": "nomelon nolemon",
+   "raw_title": "ハイド・アンド・ シーク",
+   "raw_artist": "NOMELON NOLEMON",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4153,
+   "song": {
+    "song_id": 4153,
+    "title": "ハイド・アンド・シーク",
+    "artists": [
+     "NOMELON NOLEMON"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 54907,
+   "key_version": 1,
+   "title_key": "ハッピーラッキーチャッピー",
+   "artist_key": "あの",
+   "raw_title": "ハッピーラッキーチャッピー",
+   "raw_artist": "あの",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3342,
+   "song": {
+    "song_id": 3342,
+    "title": "ハッピーラッキーチャッピー",
+    "artists": [
+     "ano"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 56572,
+   "key_version": 1,
+   "title_key": "プリキュア5、スマイルgo go! / 工藤真由",
+   "artist_key": "",
+   "raw_title": "プリキュア5、スマイルgo go! / 工藤真由",
+   "raw_artist": null,
+   "occurrences": 1,
+   "basis": "split",
+   "song_id": 3709,
+   "song": {
+    "song_id": 3709,
+    "title": "プリキュア5、スマイル go go!",
+    "artists": [
+     "工藤真由"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 57907,
+   "key_version": 1,
+   "title_key": "ユメセ カイ",
+   "artist_key": "戸松遥",
+   "raw_title": "ユメセ\tカイ",
+   "raw_artist": "戸松遥",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3746,
+   "song": {
+    "song_id": 3746,
+    "title": "ユメセカイ",
+    "artists": [
+     "戸松遥"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 58717,
+   "key_version": 1,
+   "title_key": "レクイヱム",
+   "artist_key": "虹原ぺぺろん",
+   "raw_title": "レクイヱム",
+   "raw_artist": "虹原ぺぺろん",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4005,
+   "song": {
+    "song_id": 4005,
+    "title": "レクイヱム",
+    "artists": [
+     "虹原ぺぺろん"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 59037,
+   "key_version": 1,
+   "title_key": "ワガママ mirror heart",
+   "artist_key": "大橋彩香",
+   "raw_title": "ワガママ MIRROR HEART",
+   "raw_artist": "大橋彩香",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4106,
+   "song": {
+    "song_id": 4106,
+    "title": "ワガママMIRROR HEART",
+    "artists": [
+     "大橋彩香"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 59680,
+   "key_version": 1,
+   "title_key": "世界でいちばん熱い夏",
+   "artist_key": "プリンセスプリンセス",
+   "raw_title": "世界でいちばん熱い夏",
+   "raw_artist": "プリンセスプリンセス",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4224,
+   "song": {
+    "song_id": 4224,
+    "title": "世界でいちばん熱い夏",
+    "artists": [
+     "PRINCESS PRINCESS"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 60676,
+   "key_version": 1,
+   "title_key": "僕達は天使だった",
+   "artist_key": "影山 ヒロノブ",
+   "raw_title": "僕達は天使だった",
+   "raw_artist": "影山 ヒロノブ",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4332,
+   "song": {
+    "song_id": 4332,
+    "title": "僕達は天使だった",
+    "artists": [
+     "影山ヒロノブ"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 60977,
+   "key_version": 1,
+   "title_key": "冒険でしょでしょ? / 平野 綾",
+   "artist_key": "",
+   "raw_title": "冒険でしょでしょ? / 平野 綾",
+   "raw_artist": null,
+   "occurrences": 1,
+   "basis": "split",
+   "song_id": 3321,
+   "song": {
+    "song_id": 3321,
+    "title": "冒険でしょでしょ？",
+    "artists": [
+     "平野綾"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 61182,
+   "key_version": 1,
+   "title_key": "初音ミクの消失",
+   "artist_key": "cosmo",
+   "raw_title": "初音ミクの消失",
+   "raw_artist": "CosMo",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3347,
+   "song": {
+    "song_id": 3347,
+    "title": "初音ミクの消失",
+    "artists": [
+     "cosMo@暴走P"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 62504,
+   "key_version": 1,
+   "title_key": "回レ! 雪月花",
+   "artist_key": "歌組雪月花",
+   "raw_title": "回レ! 雪月花",
+   "raw_artist": "歌組雪月花",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3510,
+   "song": {
+    "song_id": 3510,
+    "title": "回レ！雪月花",
+    "artists": [
+     "歌組雪月花"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 62873,
+   "key_version": 1,
+   "title_key": "夏を待つセイル (帆)のように",
+   "artist_key": "zard",
+   "raw_title": "夏を待つセイル (帆)のように",
+   "raw_artist": "ZARD",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3688,
+   "song": {
+    "song_id": 3688,
+    "title": "夏を待つセイル(帆)のように",
+    "artists": [
+     "ZARD"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 65033,
+   "key_version": 1,
+   "title_key": "従属ふりったー / koyori",
+   "artist_key": "",
+   "raw_title": "従属ふりったー / koyori",
+   "raw_artist": null,
+   "occurrences": 1,
+   "basis": "split",
+   "song_id": 3433,
+   "song": {
+    "song_id": 3433,
+    "title": "従属ふりったー",
+    "artists": [
+     "koyori"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 66706,
+   "key_version": 1,
+   "title_key": "携帯恋話",
+   "artist_key": "mafumafu",
+   "raw_title": "携帯恋話",
+   "raw_artist": "Mafumafu",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3468,
+   "song": {
+    "song_id": 3468,
+    "title": "携帯恋話",
+    "artists": [
+     "まふまふ"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 66748,
+   "key_version": 1,
+   "title_key": "放課後オーバーフロウ",
+   "artist_key": "ランカ・リー (中島愛)",
+   "raw_title": "放課後オーバーフロウ",
+   "raw_artist": "ランカ・リー (中島愛)",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3751,
+   "song": {
+    "song_id": 3751,
+    "title": "放課後オーバーフロウ",
+    "artists": [
+     "ランカ・リー（中島愛）"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 66933,
+   "key_version": 1,
+   "title_key": "旅路 / 藤井 風",
+   "artist_key": "",
+   "raw_title": "旅路 / 藤井 風",
+   "raw_artist": null,
+   "occurrences": 1,
+   "basis": "split",
+   "song_id": 3667,
+   "song": {
+    "song_id": 3667,
+    "title": "旅路",
+    "artists": [
+     "藤井風"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 67089,
+   "key_version": 1,
+   "title_key": "明日も",
+   "artist_key": "mush & co.",
+   "raw_title": "明日も",
+   "raw_artist": "MUSH & Co.",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3603,
+   "song": {
+    "song_id": 3603,
+    "title": "明日も",
+    "artists": [
+     "MUSH&Co."
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 67488,
+   "key_version": 1,
+   "title_key": "時の流れに身をまかせ",
+   "artist_key": "鄧麗君",
+   "raw_title": "時の流れに身をまかせ",
+   "raw_artist": "鄧麗君",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3511,
+   "song": {
+    "song_id": 3511,
+    "title": "時の流れに身をまかせ",
+    "artists": [
+     "テレサ・テン"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 67755,
+   "key_version": 1,
+   "title_key": "最後の花弁 ( the meaning of love )",
+   "artist_key": "egoist",
+   "raw_title": "最後の花弁 ( The meaning of love )",
+   "raw_artist": "EGOIST",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3834,
+   "song": {
+    "song_id": 3834,
+    "title": "最後の花弁 (The meaning of love)",
+    "artists": [
+     "EGOIST"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 69558,
+   "key_version": 1,
+   "title_key": "満ちてゆく / 藤井 風",
+   "artist_key": "",
+   "raw_title": "満ちてゆく / 藤井 風",
+   "raw_artist": null,
+   "occurrences": 1,
+   "basis": "split",
+   "song_id": 3270,
+   "song": {
+    "song_id": 3270,
+    "title": "満ちてゆく",
+    "artists": [
+     "藤井風"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 70655,
+   "key_version": 1,
+   "title_key": "瞳",
+   "artist_key": "大原 櫻子",
+   "raw_title": "瞳",
+   "raw_artist": "大原 櫻子",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4290,
+   "song": {
+    "song_id": 4290,
+    "title": "瞳",
+    "artists": [
+     "大原櫻子"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 70736,
+   "key_version": 1,
+   "title_key": "碧いうさぎ",
+   "artist_key": "酒井 法子",
+   "raw_title": "碧いうさぎ",
+   "raw_artist": "酒井 法子",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4347,
+   "song": {
+    "song_id": 4347,
+    "title": "碧いうさぎ",
+    "artists": [
+     "酒井法子"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 71088,
+   "key_version": 1,
+   "title_key": "秘密の扉から会いにきて/田村 ゆかり",
+   "artist_key": "",
+   "raw_title": "秘密の扉から会いにきて/田村 ゆかり",
+   "raw_artist": null,
+   "occurrences": 1,
+   "basis": "split",
+   "song_id": 4068,
+   "song": {
+    "song_id": 4068,
+    "title": "秘密の扉から会いにきて",
+    "artists": [
+     "田村ゆかり"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 72109,
+   "key_version": 1,
+   "title_key": "腐れ外道とチョコレゐト",
+   "artist_key": "ピノキオp",
+   "raw_title": "腐れ外道とチョコレゐト",
+   "raw_artist": "ピノキオP",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3724,
+   "song": {
+    "song_id": 3724,
+    "title": "腐れ外道とチョコレゐト",
+    "artists": [
+     "ピノキオピー"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 72232,
+   "key_version": 1,
+   "title_key": "花",
+   "artist_key": "orangerange",
+   "raw_title": "花",
+   "raw_artist": "ORANGERANGE",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4349,
+   "song": {
+    "song_id": 4349,
+    "title": "花",
+    "artists": [
+     "ORANGE RANGE"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 72389,
+   "key_version": 1,
+   "title_key": "花束",
+   "artist_key": "backnumber",
+   "raw_title": "花束",
+   "raw_artist": "backnumber",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3613,
+   "song": {
+    "song_id": 3613,
+    "title": "花束",
+    "artists": [
+     "back number"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 73138,
+   "key_version": 1,
+   "title_key": "貴方解剖純愛歌 ~死ね~ /あいみょん",
+   "artist_key": "",
+   "raw_title": "貴方解剖純愛歌 ～死ね～ /あいみょん",
+   "raw_artist": null,
+   "occurrences": 1,
+   "basis": "split",
+   "song_id": 4179,
+   "song": {
+    "song_id": 4179,
+    "title": "貴方解剖純愛歌〜死ね〜",
+    "artists": [
+     "あいみょん"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 73139,
+   "key_version": 1,
+   "title_key": "貴方解剖純愛歌 ~死ね~/あいみょん",
+   "artist_key": "",
+   "raw_title": "貴方解剖純愛歌 ～死ね～/あいみょん",
+   "raw_artist": null,
+   "occurrences": 1,
+   "basis": "split",
+   "song_id": 4179,
+   "song": {
+    "song_id": 4179,
+    "title": "貴方解剖純愛歌〜死ね〜",
+    "artists": [
+     "あいみょん"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 73141,
+   "key_version": 1,
+   "title_key": "貴方解剖純愛歌 〜死ね〜",
+   "artist_key": "あいみょん",
+   "raw_title": "貴方解剖純愛歌 〜死ね〜",
+   "raw_artist": "あいみょん",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4179,
+   "song": {
+    "song_id": 4179,
+    "title": "貴方解剖純愛歌〜死ね〜",
+    "artists": [
+     "あいみょん"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 73982,
+   "key_version": 1,
+   "title_key": "集結の園へ",
+   "artist_key": "林原 めぐみ",
+   "raw_title": "集結の園へ",
+   "raw_artist": "林原 めぐみ",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3361,
+   "song": {
+    "song_id": 3361,
+    "title": "集結の園へ",
+    "artists": [
+     "林原めぐみ"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 74325,
+   "key_version": 1,
+   "title_key": "青空jumpingheart",
+   "artist_key": "aqours",
+   "raw_title": "青空Jumpingheart",
+   "raw_artist": "Aqours",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3979,
+   "song": {
+    "song_id": 3979,
+    "title": "青空Jumping Heart",
+    "artists": [
+     "Aqours"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 74515,
+   "key_version": 1,
+   "title_key": "風といっしょに",
+   "artist_key": "小林 幸子",
+   "raw_title": "風といっしょに",
+   "raw_artist": "小林 幸子",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3309,
+   "song": {
+    "song_id": 3309,
+    "title": "風といっしょに",
+    "artists": [
+     "小林幸子"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 74585,
+   "key_version": 1,
+   "title_key": "風の谷のナウシカ",
+   "artist_key": "安田 成美",
+   "raw_title": "風の谷のナウシカ",
+   "raw_artist": "安田 成美",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 3276,
+   "song": {
+    "song_id": 3276,
+    "title": "風の谷のナウシカ",
+    "artists": [
+     "安田成美"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 74972,
+   "key_version": 1,
+   "title_key": "黒猫~adult black cat~",
+   "artist_key": "acid black cherry",
+   "raw_title": "黒猫~Adult Black Cat~",
+   "raw_artist": "Acid Black Cherry",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4183,
+   "song": {
+    "song_id": 4183,
+    "title": "黒猫 〜Adult Black Cat〜",
+    "artists": [
+     "Acid Black Cherry"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 74973,
+   "key_version": 1,
+   "title_key": "黒猫~adult black cat~ / acid black cherry",
+   "artist_key": "",
+   "raw_title": "黒猫~Adult Black Cat~ / Acid Black Cherry",
+   "raw_artist": null,
+   "occurrences": 1,
+   "basis": "split",
+   "song_id": 4183,
+   "song": {
+    "song_id": 4183,
+    "title": "黒猫 〜Adult Black Cat〜",
+    "artists": [
+     "Acid Black Cherry"
+    ]
+   },
+   "would_link": 1
+  }
+ ],
+ "review": [],
+ "import_id": null,
+ "exported_at": "2026-12-06T07:10:16Z"
+}

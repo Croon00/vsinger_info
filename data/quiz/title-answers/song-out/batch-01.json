@@ -1,0 +1,864 @@
+[
+ {
+  "song_id": 1111,
+  "title": "ワンルーム・オール・ザット・ジャズ",
+  "clean_title": "ワンルーム・オール・ザット・ジャズ",
+  "ko_translation": "원룸 올 댓 재즈",
+  "ko_reading": "완루무 오루 잣토 자즈",
+  "aliases": [
+   "One Room All That Jazz",
+   "완루므 오르 자토 자즈"
+  ],
+  "note": null
+ },
+ {
+  "song_id": 1140,
+  "title": "S・K・Y",
+  "clean_title": "S・K・Y",
+  "ko_translation": "하늘",
+  "ko_reading": "에스 케이 와이",
+  "aliases": [
+   "SKY",
+   "스카이"
+  ],
+  "note": null
+ },
+ {
+  "song_id": 1802,
+  "title": "LA・LA・LA LOVE SONG",
+  "clean_title": "LA・LA・LA LOVE SONG",
+  "ko_translation": "라라라 사랑 노래",
+  "ko_reading": "라 라 라 러브 송",
+  "aliases": [
+   "LALALA LOVE SONG",
+   "라라라 러브 송구"
+  ],
+  "note": null
+ },
+ {
+  "song_id": 1819,
+  "title": "ガチャガチャきゅ～と・ふぃぎゅ@メイト",
+  "clean_title": "ガチャガチャきゅ～と・ふぃぎゅ@メイト",
+  "ko_translation": "가챠가챠 큐트 피규어 메이트",
+  "ko_reading": "가챠가챠 큐토 피규 앳 메이토",
+  "aliases": [
+   "가챠가챠 큐트 피규메이트",
+   "가챠가챠 큐토"
+  ],
+  "note": "@는 '앳'으로 읽는다고 보고 작성, ふぃぎゅ는 피규어 줄임말"
+ },
+ {
+  "song_id": 2001,
+  "title": "透命",
+  "clean_title": "透命",
+  "ko_translation": "투명한 생명",
+  "ko_reading": "토메이",
+  "aliases": [
+   "토우메이",
+   "투명"
+  ],
+  "note": "透明(투명)과 같은 발음의 말장난 제목"
+ },
+ {
+  "song_id": 2003,
+  "title": "おもいびと",
+  "clean_title": "おもいびと",
+  "ko_translation": "그리운 사람",
+  "ko_reading": "오모이비토",
+  "aliases": [
+   "想い人"
+  ],
+  "note": null
+ },
+ {
+  "song_id": 2007,
+  "title": "花束",
+  "clean_title": "花束",
+  "ko_translation": "꽃다발",
+  "ko_reading": "하나타바",
+  "aliases": [],
+  "note": null
+ },
+ {
+  "song_id": 2062,
+  "title": "フラッグライン",
+  "clean_title": "フラッグライン",
+  "ko_translation": "플래그 라인",
+  "ko_reading": "후랏구 라인",
+  "aliases": [
+   "Flag Line",
+   "깃발 라인"
+  ],
+  "note": null
+ },
+ {
+  "song_id": 2101,
+  "title": "泡沫",
+  "clean_title": "泡沫",
+  "ko_translation": "물거품",
+  "ko_reading": "우타카타",
+  "aliases": [
+   "호마츠",
+   "호우마츠"
+  ],
+  "note": "泡沫는 うたかた/ほうまつ 두 읽기가 있음, うたかた로 판단"
+ },
+ {
+  "song_id": 2105,
+  "title": "ラヴソング",
+  "clean_title": "ラヴソング",
+  "ko_translation": "러브송",
+  "ko_reading": "라부 송구",
+  "aliases": [
+   "Love Song",
+   "사랑 노래"
+  ],
+  "note": null
+ },
+ {
+  "song_id": 2116,
+  "title": "キャンディーゲリラ",
+  "clean_title": "キャンディーゲリラ",
+  "ko_translation": "캔디 게릴라",
+  "ko_reading": "캰디 게리라",
+  "aliases": [
+   "Candy Guerrilla",
+   "캰디이 게리라"
+  ],
+  "note": null
+ },
+ {
+  "song_id": 2117,
+  "title": "ノマネ",
+  "clean_title": "ノマネ",
+  "ko_translation": "노마네",
+  "ko_reading": "노마네",
+  "aliases": [],
+  "note": "의미 불명 조어로 보여 번역은 음역으로 둠"
+ },
+ {
+  "song_id": 2125,
+  "title": "法螺話",
+  "clean_title": "法螺話",
+  "ko_translation": "허풍",
+  "ko_reading": "호라바나시",
+  "aliases": [
+   "허풍 이야기"
+  ],
+  "note": null
+ },
+ {
+  "song_id": 2127,
+  "title": "アイスクリーム",
+  "clean_title": "アイスクリーム",
+  "ko_translation": "아이스크림",
+  "ko_reading": "아이스쿠리무",
+  "aliases": [],
+  "note": null
+ },
+ {
+  "song_id": 2140,
+  "title": "終点",
+  "clean_title": "終点",
+  "ko_translation": "종점",
+  "ko_reading": "슈텐",
+  "aliases": [
+   "슈우텐"
+  ],
+  "note": null
+ },
+ {
+  "song_id": 2198,
+  "title": "花女",
+  "clean_title": "花女",
+  "ko_translation": "꽃 여자",
+  "ko_reading": "하나온나",
+  "aliases": [
+   "카조",
+   "하나메"
+  ],
+  "note": "読み 확신 없음(はなおんな/かじょ)"
+ },
+ {
+  "song_id": 2204,
+  "title": "ハネムーン",
+  "clean_title": "ハネムーン",
+  "ko_translation": "허니문",
+  "ko_reading": "하네문",
+  "aliases": [
+   "하네무운",
+   "Honeymoon"
+  ],
+  "note": null
+ },
+ {
+  "song_id": 2249,
+  "title": "感情",
+  "clean_title": "感情",
+  "ko_translation": "감정",
+  "ko_reading": "칸조",
+  "aliases": [
+   "칸죠",
+   "칸조우"
+  ],
+  "note": null
+ },
+ {
+  "song_id": 2306,
+  "title": "双生コンフリクト",
+  "clean_title": "双生コンフリクト",
+  "ko_translation": "쌍생 컨플릭트",
+  "ko_reading": "소세이 콘후리쿠토",
+  "aliases": [
+   "소우세이 콘후리쿠토",
+   "쌍둥이 충돌"
+  ],
+  "note": null
+ },
+ {
+  "song_id": 2332,
+  "title": "カノン",
+  "clean_title": "カノン",
+  "ko_translation": "카논",
+  "ko_reading": "카논",
+  "aliases": [
+   "Canon",
+   "캐논"
+  ],
+  "note": null
+ },
+ {
+  "song_id": 2333,
+  "title": "花となれ",
+  "clean_title": "花となれ",
+  "ko_translation": "꽃이 되어라",
+  "ko_reading": "하나토 나레",
+  "aliases": [],
+  "note": null
+ },
+ {
+  "song_id": 2335,
+  "title": "ココロガール",
+  "clean_title": "ココロガール",
+  "ko_translation": "마음 걸",
+  "ko_reading": "코코로 가루",
+  "aliases": [
+   "코코로 걸",
+   "Kokoro Girl"
+  ],
+  "note": null
+ },
+ {
+  "song_id": 2372,
+  "title": "死んでしまったのだろうか",
+  "clean_title": "死んでしまったのだろうか",
+  "ko_translation": "죽어 버린 걸까",
+  "ko_reading": "신데 시맛타노 다로카",
+  "aliases": [
+   "신데시맛타노다로우카"
+  ],
+  "note": null
+ },
+ {
+  "song_id": 2387,
+  "title": "セントエルモの火",
+  "clean_title": "セントエルモの火",
+  "ko_translation": "세인트 엘모의 불",
+  "ko_reading": "센토 에루모노 히",
+  "aliases": [
+   "세인트 엘모스 파이어"
+  ],
+  "note": null
+ },
+ {
+  "song_id": 2407,
+  "title": "アプリコットブロッサムマジック",
+  "clean_title": "アプリコットブロッサムマジック",
+  "ko_translation": "살구꽃 마법",
+  "ko_reading": "아푸리콧토 부롯사무 마짓쿠",
+  "aliases": [
+   "Apricot Blossom Magic",
+   "애프리콧 블라썸 매직"
+  ],
+  "note": null
+ },
+ {
+  "song_id": 2408,
+  "title": "永遠の場所",
+  "clean_title": "永遠の場所",
+  "ko_translation": "영원한 장소",
+  "ko_reading": "에이엔노 바쇼",
+  "aliases": [
+   "영원의 장소"
+  ],
+  "note": null
+ },
+ {
+  "song_id": 2445,
+  "title": "無色夏",
+  "clean_title": "無色夏",
+  "ko_translation": "무색의 여름",
+  "ko_reading": "무쇼쿠나츠",
+  "aliases": [
+   "무쇼쿠카",
+   "무색여름"
+  ],
+  "note": "읽기 확신 없음(むしょくなつ로 판단)"
+ },
+ {
+  "song_id": 2483,
+  "title": "スイマー",
+  "clean_title": "スイマー",
+  "ko_translation": "스위머",
+  "ko_reading": "스이마",
+  "aliases": [
+   "Swimmer",
+   "수영하는 사람"
+  ],
+  "note": null
+ },
+ {
+  "song_id": 2484,
+  "title": "ホワイトブーケ",
+  "clean_title": "ホワイトブーケ",
+  "ko_translation": "화이트 부케",
+  "ko_reading": "호와이토 부케",
+  "aliases": [
+   "White Bouquet",
+   "하얀 부케"
+  ],
+  "note": null
+ },
+ {
+  "song_id": 2516,
+  "title": "不可解",
+  "clean_title": "不可解",
+  "ko_translation": "불가해",
+  "ko_reading": "후카카이",
+  "aliases": [],
+  "note": null
+ },
+ {
+  "song_id": 2590,
+  "title": "朝活",
+  "clean_title": "朝活",
+  "ko_translation": "아침 활동",
+  "ko_reading": "아사카츠",
+  "aliases": [
+   "아사카쓰"
+  ],
+  "note": null
+ },
+ {
+  "song_id": 2639,
+  "title": "ポップソング",
+  "clean_title": "ポップソング",
+  "ko_translation": "팝송",
+  "ko_reading": "폿푸 송구",
+  "aliases": [
+   "Pop Song"
+  ],
+  "note": null
+ },
+ {
+  "song_id": 2643,
+  "title": "セカイ",
+  "clean_title": "セカイ",
+  "ko_translation": "세계",
+  "ko_reading": "세카이",
+  "aliases": [],
+  "note": null
+ },
+ {
+  "song_id": 2676,
+  "title": "知りたい",
+  "clean_title": "知りたい",
+  "ko_translation": "알고 싶어",
+  "ko_reading": "시리타이",
+  "aliases": [],
+  "note": null
+ },
+ {
+  "song_id": 2728,
+  "title": "月輪迷宮",
+  "clean_title": "月輪迷宮",
+  "ko_translation": "월륜 미궁",
+  "ko_reading": "게츠린 메이큐",
+  "aliases": [
+   "게츠린 메이큐우",
+   "츠키와 메이큐"
+  ],
+  "note": "月輪 읽기 확신 없음(げつりん으로 판단)"
+ },
+ {
+  "song_id": 2744,
+  "title": "残響ヴァンデラー",
+  "clean_title": "残響ヴァンデラー",
+  "ko_translation": "잔향 방랑자",
+  "ko_reading": "잔쿄 반데라",
+  "aliases": [
+   "잔향 반데러",
+   "잔쿄우 반데라"
+  ],
+  "note": null
+ },
+ {
+  "song_id": 2745,
+  "title": "真夜中コンツェルト",
+  "clean_title": "真夜中コンツェルト",
+  "ko_translation": "한밤중 콘체르토",
+  "ko_reading": "마요나카 콘체루토",
+  "aliases": [
+   "한밤중 협주곡"
+  ],
+  "note": null
+ },
+ {
+  "song_id": 2746,
+  "title": "道化師ブランケット",
+  "clean_title": "道化師ブランケット",
+  "ko_translation": "광대 블랭킷",
+  "ko_reading": "도케시 부랑켓토",
+  "aliases": [
+   "도우케시 부랑켓토",
+   "광대 담요"
+  ],
+  "note": null
+ },
+ {
+  "song_id": 2747,
+  "title": "開幕ゼノパレード",
+  "clean_title": "開幕ゼノパレード",
+  "ko_translation": "개막 제노 퍼레이드",
+  "ko_reading": "카이마쿠 제노 파레도",
+  "aliases": [
+   "카이마쿠 제노 파레에도"
+  ],
+  "note": null
+ },
+ {
+  "song_id": 2748,
+  "title": "激情インプロビゼーション",
+  "clean_title": "激情インプロビゼーション",
+  "ko_translation": "격정 즉흥 연주",
+  "ko_reading": "게키조 인푸로비제숀",
+  "aliases": [
+   "격정 임프로비제이션",
+   "게키조우 인푸로비제에숀"
+  ],
+  "note": null
+ },
+ {
+  "song_id": 2762,
+  "title": "ときめきパステル",
+  "clean_title": "ときめきパステル",
+  "ko_translation": "두근두근 파스텔",
+  "ko_reading": "토키메키 파스테루",
+  "aliases": [],
+  "note": null
+ },
+ {
+  "song_id": 2809,
+  "title": "我儘コンフリクト",
+  "clean_title": "我儘コンフリクト",
+  "ko_translation": "제멋대로 컨플릭트",
+  "ko_reading": "와가마마 콘후리쿠토",
+  "aliases": [
+   "제멋대로 충돌"
+  ],
+  "note": null
+ },
+ {
+  "song_id": 2810,
+  "title": "カクテルライツ",
+  "clean_title": "カクテルライツ",
+  "ko_translation": "칵테일 라이츠",
+  "ko_reading": "카쿠테루 라이츠",
+  "aliases": [
+   "Cocktail Lights",
+   "칵테일 조명"
+  ],
+  "note": null
+ },
+ {
+  "song_id": 2812,
+  "title": "彼は誰時の走り方",
+  "clean_title": "彼は誰時の走り方",
+  "ko_translation": "새벽녘의 달리는 법",
+  "ko_reading": "카와타레도키노 하시리카타",
+  "aliases": [],
+  "note": "彼は誰時(かわたれどき)는 새벽 어스름을 뜻하는 말"
+ },
+ {
+  "song_id": 2813,
+  "title": "プリズムシェイク",
+  "clean_title": "プリズムシェイク",
+  "ko_translation": "프리즘 셰이크",
+  "ko_reading": "푸리즈무 셰이쿠",
+  "aliases": [
+   "Prism Shake"
+  ],
+  "note": null
+ },
+ {
+  "song_id": 2818,
+  "title": "ロイやぅ♡ポッピン☆ぽっぷこーん！",
+  "clean_title": "ロイやぅ♡ポッピン☆ぽっぷこーん！",
+  "ko_translation": "로이야우 포핑 팝콘",
+  "ko_reading": "로이야우 폿핀 폿푸콘",
+  "aliases": [
+   "로이야우 팝핀 팝콘",
+   "로이야우"
+  ],
+  "note": "ロイやぅ는 의미 불명 조어, 음역 유지"
+ },
+ {
+  "song_id": 2820,
+  "title": "イラティクオシー",
+  "clean_title": "イラティクオシー",
+  "ko_translation": "이라티쿠오시",
+  "ko_reading": "이라티쿠오시",
+  "aliases": [],
+  "note": "의미 불명 조어로 보여 번역은 음역으로 둠"
+ },
+ {
+  "song_id": 2824,
+  "title": "心の残響",
+  "clean_title": "心の残響",
+  "ko_translation": "마음의 잔향",
+  "ko_reading": "코코로노 잔쿄",
+  "aliases": [
+   "코코로노 잔쿄우"
+  ],
+  "note": null
+ },
+ {
+  "song_id": 2825,
+  "title": "結晶",
+  "clean_title": "結晶",
+  "ko_translation": "결정",
+  "ko_reading": "켓쇼",
+  "aliases": [
+   "켓쇼우"
+  ],
+  "note": null
+ },
+ {
+  "song_id": 2830,
+  "title": "誰も知らない",
+  "clean_title": "誰も知らない",
+  "ko_translation": "아무도 모른다",
+  "ko_reading": "다레모 시라나이",
+  "aliases": [
+   "아무도 몰라"
+  ],
+  "note": null
+ },
+ {
+  "song_id": 2834,
+  "title": "雨うつつ",
+  "clean_title": "雨うつつ",
+  "ko_translation": "비 꿈결",
+  "ko_reading": "아메 우츠츠",
+  "aliases": [
+   "아메 우쓰쓰"
+  ],
+  "note": "うつつ(생시·꿈결) 뜻이 애매해 번역 확신 없음"
+ },
+ {
+  "song_id": 2837,
+  "title": "星を待つ",
+  "clean_title": "星を待つ",
+  "ko_translation": "별을 기다려",
+  "ko_reading": "호시오 마츠",
+  "aliases": [
+   "별을 기다린다"
+  ],
+  "note": null
+ },
+ {
+  "song_id": 2841,
+  "title": "スウィングバイ",
+  "clean_title": "スウィングバイ",
+  "ko_translation": "스윙바이",
+  "ko_reading": "스윙구 바이",
+  "aliases": [
+   "Swing-by",
+   "Swing by"
+  ],
+  "note": null
+ },
+ {
+  "song_id": 2853,
+  "title": "さよならfrequency",
+  "clean_title": "さよならfrequency",
+  "ko_translation": "안녕 주파수",
+  "ko_reading": "사요나라 프리퀀시",
+  "aliases": [
+   "안녕 프리퀀시"
+  ],
+  "note": null
+ },
+ {
+  "song_id": 2860,
+  "title": "いつまでも",
+  "clean_title": "いつまでも",
+  "ko_translation": "언제까지나",
+  "ko_reading": "이츠마데모",
+  "aliases": [
+   "이쓰마데모"
+  ],
+  "note": null
+ },
+ {
+  "song_id": 2862,
+  "title": "空が待ってる",
+  "clean_title": "空が待ってる",
+  "ko_translation": "하늘이 기다려",
+  "ko_reading": "소라가 맛테루",
+  "aliases": [],
+  "note": null
+ },
+ {
+  "song_id": 2869,
+  "title": "夜迷い言",
+  "clean_title": "夜迷い言",
+  "ko_translation": "밤의 헛소리",
+  "ko_reading": "요마이고토",
+  "aliases": [],
+  "note": "世迷言(헛소리)에 夜(밤)를 넣은 말장난"
+ },
+ {
+  "song_id": 2882,
+  "title": "世界の約束",
+  "clean_title": "世界の約束",
+  "ko_translation": "세계의 약속",
+  "ko_reading": "세카이노 야쿠소쿠",
+  "aliases": [],
+  "note": "하울의 움직이는 성 주제가"
+ },
+ {
+  "song_id": 2883,
+  "title": "月光花",
+  "clean_title": "月光花",
+  "ko_translation": "월광화",
+  "ko_reading": "겟코카",
+  "aliases": [
+   "겟코우카"
+  ],
+  "note": null
+ },
+ {
+  "song_id": 2885,
+  "title": "YUME日和",
+  "clean_title": "YUME日和",
+  "ko_translation": "꿈 날씨",
+  "ko_reading": "유메비요리",
+  "aliases": [
+   "꿈꾸기 좋은 날"
+  ],
+  "note": null
+ },
+ {
+  "song_id": 2886,
+  "title": "虹",
+  "clean_title": "虹",
+  "ko_translation": "무지개",
+  "ko_reading": "니지",
+  "aliases": [],
+  "note": null
+ },
+ {
+  "song_id": 2887,
+  "title": "天使にふれたよ！",
+  "clean_title": "天使にふれたよ！",
+  "ko_translation": "천사에게 닿았어!",
+  "ko_reading": "텐시니 후레타요",
+  "aliases": [
+   "천사를 만났어"
+  ],
+  "note": null
+ },
+ {
+  "song_id": 2892,
+  "title": "イエスタデイ",
+  "clean_title": "イエスタデイ",
+  "ko_translation": "예스터데이",
+  "ko_reading": "이에스타데이",
+  "aliases": [
+   "Yesterday",
+   "어제"
+  ],
+  "note": null
+ },
+ {
+  "song_id": 2893,
+  "title": "深愛",
+  "clean_title": "深愛",
+  "ko_translation": "깊은 사랑",
+  "ko_reading": "신아이",
+  "aliases": [
+   "심애"
+  ],
+  "note": null
+ },
+ {
+  "song_id": 2894,
+  "title": "逢いたくていま",
+  "clean_title": "逢いたくていま",
+  "ko_translation": "보고 싶어서 지금",
+  "ko_reading": "아이타쿠테 이마",
+  "aliases": [],
+  "note": null
+ },
+ {
+  "song_id": 2895,
+  "title": "約束の絆",
+  "clean_title": "約束の絆",
+  "ko_translation": "약속의 인연",
+  "ko_reading": "야쿠소쿠노 키즈나",
+  "aliases": [
+   "약속의 유대"
+  ],
+  "note": null
+ },
+ {
+  "song_id": 2898,
+  "title": "終わりへ向かう始まりの歌",
+  "clean_title": "終わりへ向かう始まりの歌",
+  "ko_translation": "끝을 향해 가는 시작의 노래",
+  "ko_reading": "오와리에 무카우 하지마리노 우타",
+  "aliases": [],
+  "note": null
+ },
+ {
+  "song_id": 2899,
+  "title": "美少女無罪♡パイレーツ",
+  "clean_title": "美少女無罪♡パイレーツ",
+  "ko_translation": "미소녀 무죄 파이리츠",
+  "ko_reading": "비쇼조 무자이 파이레츠",
+  "aliases": [
+   "비쇼우죠 무자이 파이레에츠",
+   "미소녀 무죄 해적"
+  ],
+  "note": null
+ },
+ {
+  "song_id": 2902,
+  "title": "アムリタ",
+  "clean_title": "アムリタ",
+  "ko_translation": "암리타",
+  "ko_reading": "아무리타",
+  "aliases": [
+   "Amrita"
+  ],
+  "note": null
+ },
+ {
+  "song_id": 2903,
+  "title": "初恋サイダー",
+  "clean_title": "初恋サイダー",
+  "ko_translation": "첫사랑 사이다",
+  "ko_reading": "하츠코이 사이다",
+  "aliases": [
+   "하쓰코이 사이다"
+  ],
+  "note": null
+ },
+ {
+  "song_id": 2904,
+  "title": "ループ",
+  "clean_title": "ループ",
+  "ko_translation": "루프",
+  "ko_reading": "루푸",
+  "aliases": [
+   "Loop"
+  ],
+  "note": null
+ },
+ {
+  "song_id": 2906,
+  "title": "デビルマンのうた",
+  "clean_title": "デビルマンのうた",
+  "ko_translation": "데빌맨의 노래",
+  "ko_reading": "데비루만노 우타",
+  "aliases": [],
+  "note": null
+ },
+ {
+  "song_id": 2907,
+  "title": "宇宙戦艦ヤマト",
+  "clean_title": "宇宙戦艦ヤマト",
+  "ko_translation": "우주전함 야마토",
+  "ko_reading": "우추 센칸 야마토",
+  "aliases": [
+   "우츄 센칸 야마토"
+  ],
+  "note": null
+ },
+ {
+  "song_id": 2908,
+  "title": "さようなら、花泥棒さん",
+  "clean_title": "さようなら、花泥棒さん",
+  "ko_translation": "안녕, 꽃도둑 씨",
+  "ko_reading": "사요나라 하나도로보 산",
+  "aliases": [
+   "사요우나라 하나도로보우산"
+  ],
+  "note": null
+ },
+ {
+  "song_id": 2909,
+  "title": "冬眠",
+  "clean_title": "冬眠",
+  "ko_translation": "동면",
+  "ko_reading": "토민",
+  "aliases": [
+   "토우민",
+   "겨울잠"
+  ],
+  "note": null
+ },
+ {
+  "song_id": 2914,
+  "title": "カサブタ",
+  "clean_title": "カサブタ",
+  "ko_translation": "딱지",
+  "ko_reading": "카사부타",
+  "aliases": [],
+  "note": null
+ },
+ {
+  "song_id": 2915,
+  "title": "ニア",
+  "clean_title": "ニア",
+  "ko_translation": "니어",
+  "ko_reading": "니아",
+  "aliases": [
+   "Near"
+  ],
+  "note": "ニア를 영어 near로 보고 음역, 다른 뜻일 수 있음"
+ },
+ {
+  "song_id": 2916,
+  "title": "ドラマツルギー",
+  "clean_title": "ドラマツルギー",
+  "ko_translation": "드라마투르기",
+  "ko_reading": "도라마츠루기",
+  "aliases": [
+   "Dramaturgie"
+  ],
+  "note": null
+ },
+ {
+  "song_id": 2918,
+  "title": "第一夜",
+  "clean_title": "第一夜",
+  "ko_translation": "첫째 밤",
+  "ko_reading": "다이이치야",
+  "aliases": [
+   "제1야"
+  ],
+  "note": null
+ }
+]

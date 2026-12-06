@@ -1,0 +1,502 @@
+[
+ {
+  "song_id": 3655,
+  "title": "アイラビューアイニジュー",
+  "artist": "KEI"
+ },
+ {
+  "song_id": 3656,
+  "title": "ゼロ",
+  "artist": "BUMP OF CHICKEN"
+ },
+ {
+  "song_id": 3657,
+  "title": "テレキャスター・ストライプ",
+  "artist": "ポルカドットスティングレイ"
+ },
+ {
+  "song_id": 3658,
+  "title": "デーモンロード",
+  "artist": "Kanaria"
+ },
+ {
+  "song_id": 3659,
+  "title": "ネトゲ廃人シュプレヒコール",
+  "artist": "さつき が てんこもり"
+ },
+ {
+  "song_id": 3660,
+  "title": "ロンリーユニバース",
+  "artist": "Aqu3ra"
+ },
+ {
+  "song_id": 3661,
+  "title": "例えば、今此処に置かれた花に",
+  "artist": "164"
+ },
+ {
+  "song_id": 3662,
+  "title": "「僕は...」",
+  "artist": "あたらよ"
+ },
+ {
+  "song_id": 3663,
+  "title": "取扱注意",
+  "artist": "syudou"
+ },
+ {
+  "song_id": 3664,
+  "title": "心とかいう名前の未発見の臓器の機能についての考察",
+  "artist": "adstlaxy"
+ },
+ {
+  "song_id": 3665,
+  "title": "愛に奇術師",
+  "artist": "koyori"
+ },
+ {
+  "song_id": 3666,
+  "title": "撫でんな",
+  "artist": "柊マグネタイト"
+ },
+ {
+  "song_id": 3667,
+  "title": "旅路",
+  "artist": "藤井風"
+ },
+ {
+  "song_id": 3668,
+  "title": "朝を呑む",
+  "artist": "須田景凪"
+ },
+ {
+  "song_id": 3669,
+  "title": "瞳はダイアモンド",
+  "artist": "松田 聖子"
+ },
+ {
+  "song_id": 3670,
+  "title": "裏切りの夕焼け",
+  "artist": "THEATRE BROOK"
+ },
+ {
+  "song_id": 3681,
+  "title": "いつか空に届いて",
+  "artist": "椎名恵"
+ },
+ {
+  "song_id": 3682,
+  "title": "キミに100パーセント",
+  "artist": "きゃりーぱみゅぱみゅ"
+ },
+ {
+  "song_id": 3683,
+  "title": "スピラーレ",
+  "artist": "牧野由依"
+ },
+ {
+  "song_id": 3684,
+  "title": "バクチ・ダンサー",
+  "artist": "DOES"
+ },
+ {
+  "song_id": 3685,
+  "title": "レクイエム",
+  "artist": "Kanaria"
+ },
+ {
+  "song_id": 3686,
+  "title": "ワルキューレは裏切らない",
+  "artist": "ワルキューレ"
+ },
+ {
+  "song_id": 3687,
+  "title": "今日までそして明日から",
+  "artist": "吉田拓郎"
+ },
+ {
+  "song_id": 3688,
+  "title": "夏を待つセイル(帆)のように",
+  "artist": "ZARD"
+ },
+ {
+  "song_id": 3689,
+  "title": "幻影",
+  "artist": "はるまきごはん"
+ },
+ {
+  "song_id": 3690,
+  "title": "涙目爆発音",
+  "artist": "ワルキューレ"
+ },
+ {
+  "song_id": 3691,
+  "title": "画面の中の君が好き",
+  "artist": "AZKi"
+ },
+ {
+  "song_id": 3692,
+  "title": "罠",
+  "artist": "THE BACK HORN"
+ },
+ {
+  "song_id": 3693,
+  "title": "舞風",
+  "artist": "吉岡亜衣加"
+ },
+ {
+  "song_id": 3694,
+  "title": "走れ正直者",
+  "artist": "西城秀樹"
+ },
+ {
+  "song_id": 3695,
+  "title": "遊園市街",
+  "artist": "ハチ"
+ },
+ {
+  "song_id": 3696,
+  "title": "365日の紙飛行機",
+  "artist": "AKB48"
+ },
+ {
+  "song_id": 3702,
+  "title": "このピアノでお前を8759632145回ぶん殴る",
+  "artist": "SLAVE.V-V-R"
+ },
+ {
+  "song_id": 3703,
+  "title": "だれかの心臓になれたなら",
+  "artist": "ユリイ・カノン"
+ },
+ {
+  "song_id": 3704,
+  "title": "よるをおよぐ",
+  "artist": "西島尊大"
+ },
+ {
+  "song_id": 3705,
+  "title": "イドラのサーカス",
+  "artist": "Neru"
+ },
+ {
+  "song_id": 3706,
+  "title": "エイミー",
+  "artist": "茅原実里"
+ },
+ {
+  "song_id": 3707,
+  "title": "ケッペキショウ",
+  "artist": "すこっぷ"
+ },
+ {
+  "song_id": 3708,
+  "title": "フロントメモリー",
+  "artist": "神聖かまってちゃん"
+ },
+ {
+  "song_id": 3709,
+  "title": "プリキュア5、スマイル go go!",
+  "artist": "工藤真由"
+ },
+ {
+  "song_id": 3710,
+  "title": "ミュージックミュージック",
+  "artist": "とあ"
+ },
+ {
+  "song_id": 3711,
+  "title": "メズマライザー",
+  "artist": "サツキ"
+ },
+ {
+  "song_id": 3712,
+  "title": "メテオ",
+  "artist": "じょん"
+ },
+ {
+  "song_id": 3713,
+  "title": "ラビットホール",
+  "artist": "DECO*27"
+ },
+ {
+  "song_id": 3714,
+  "title": "三日月ステップ",
+  "artist": "r-906"
+ },
+ {
+  "song_id": 3715,
+  "title": "天空のカナリア",
+  "artist": "水樹奈々"
+ },
+ {
+  "song_id": 3716,
+  "title": "妄想疾患■ガール",
+  "artist": "れるりり"
+ },
+ {
+  "song_id": 3717,
+  "title": "年下の男の子",
+  "artist": "キャンディーズ"
+ },
+ {
+  "song_id": 3718,
+  "title": "時代",
+  "artist": "中島みゆき"
+ },
+ {
+  "song_id": 3719,
+  "title": "気まぐれメルシィ",
+  "artist": "八王子P"
+ },
+ {
+  "song_id": 3720,
+  "title": "熱情のスペクトラム",
+  "artist": "いきものがかり"
+ },
+ {
+  "song_id": 3721,
+  "title": "百花繚乱",
+  "artist": "幾田りら"
+ },
+ {
+  "song_id": 3722,
+  "title": "真生活",
+  "artist": "案山子"
+ },
+ {
+  "song_id": 3723,
+  "title": "絶体絶命",
+  "artist": "Cö shu Nie"
+ },
+ {
+  "song_id": 3724,
+  "title": "腐れ外道とチョコレゐト",
+  "artist": "ピノキオピー"
+ },
+ {
+  "song_id": 3725,
+  "title": "足りない",
+  "artist": "DUSTCELL"
+ },
+ {
+  "song_id": 3726,
+  "title": "輪廻転生",
+  "artist": "まふまふ"
+ },
+ {
+  "song_id": 3727,
+  "title": "ALIVE〜祈りの唄〜",
+  "artist": "ワルキューレ"
+ },
+ {
+  "song_id": 3741,
+  "title": "おしえて",
+  "artist": "伊集加代子"
+ },
+ {
+  "song_id": 3742,
+  "title": "カザキリ",
+  "artist": "やなぎなぎ"
+ },
+ {
+  "song_id": 3743,
+  "title": "ゼロの調律",
+  "artist": "天野月子"
+ },
+ {
+  "song_id": 3745,
+  "title": "ミス・パラレルワールド",
+  "artist": "相対性理論"
+ },
+ {
+  "song_id": 3746,
+  "title": "ユメセカイ",
+  "artist": "戸松遥"
+ },
+ {
+  "song_id": 3747,
+  "title": "亡國覚醒カタルシス",
+  "artist": "ALI PROJECT"
+ },
+ {
+  "song_id": 3748,
+  "title": "唇からロマンチカ",
+  "artist": "AAA"
+ },
+ {
+  "song_id": 3749,
+  "title": "小さな祈り",
+  "artist": "岡崎律子"
+ },
+ {
+  "song_id": 3750,
+  "title": "恋のヘキサゴン",
+  "artist": "Pabo"
+ },
+ {
+  "song_id": 3751,
+  "title": "放課後オーバーフロウ",
+  "artist": "ランカ・リー（中島愛）"
+ },
+ {
+  "song_id": 3752,
+  "title": "明日へのbrilliant road",
+  "artist": "angela"
+ },
+ {
+  "song_id": 3753,
+  "title": "花冠",
+  "artist": "天野月子"
+ },
+ {
+  "song_id": 3754,
+  "title": "雨傘",
+  "artist": "TOKIO"
+ },
+ {
+  "song_id": 3768,
+  "title": "かさぶたぶたぶ",
+  "artist": "BUMP OF CHICKEN"
+ },
+ {
+  "song_id": 3769,
+  "title": "ひとりごと",
+  "artist": "BUMP OF CHICKEN"
+ },
+ {
+  "song_id": 3770,
+  "title": "アウトサイダー",
+  "artist": "Eve"
+ },
+ {
+  "song_id": 3771,
+  "title": "カトレア",
+  "artist": "ヨルシカ"
+ },
+ {
+  "song_id": 3772,
+  "title": "ココロオドル",
+  "artist": "nobodyknows+"
+ },
+ {
+  "song_id": 3773,
+  "title": "サラマンダー",
+  "artist": "DECO*27"
+ },
+ {
+  "song_id": 3774,
+  "title": "スローモーション",
+  "artist": "中森明菜"
+ },
+ {
+  "song_id": 3775,
+  "title": "センチメンタルな愛慕心",
+  "artist": "なつめ千秋"
+ },
+ {
+  "song_id": 3776,
+  "title": "チェリボム",
+  "artist": "SILENT SIREN"
+ },
+ {
+  "song_id": 3777,
+  "title": "トンデモワンダーズ",
+  "artist": "sasakure.UK"
+ },
+ {
+  "song_id": 3778,
+  "title": "バラライカ",
+  "artist": "月島きらり"
+ },
+ {
+  "song_id": 3779,
+  "title": "ファイトソング",
+  "artist": "Eve"
+ },
+ {
+  "song_id": 3780,
+  "title": "ヘミソフィア",
+  "artist": "坂本真綾"
+ },
+ {
+  "song_id": 3781,
+  "title": "ミラクル",
+  "artist": "miwa"
+ },
+ {
+  "song_id": 3782,
+  "title": "㋰責任集合体",
+  "artist": "マサラダ"
+ },
+ {
+  "song_id": 3783,
+  "title": "ラブ・ストーリーは突然に",
+  "artist": "小田和正"
+ },
+ {
+  "song_id": 3784,
+  "title": "一斉ノ喝采",
+  "artist": "LiSA"
+ },
+ {
+  "song_id": 3785,
+  "title": "今、僕、アンダーグラウンドから",
+  "artist": "結束バンド"
+ },
+ {
+  "song_id": 3786,
+  "title": "冬がはじまるよ",
+  "artist": "槇原敬之"
+ },
+ {
+  "song_id": 3787,
+  "title": "嗤うマネキン",
+  "artist": "MI8k"
+ },
+ {
+  "song_id": 3788,
+  "title": "地球をあげる",
+  "artist": "はるまきごはん"
+ },
+ {
+  "song_id": 3789,
+  "title": "堕天",
+  "artist": "Creepy Nuts"
+ },
+ {
+  "song_id": 3790,
+  "title": "好き！雪！本気マジック",
+  "artist": "Mitchie M"
+ },
+ {
+  "song_id": 3791,
+  "title": "小学館",
+  "artist": "相対性理論"
+ },
+ {
+  "song_id": 3792,
+  "title": "愛のかたまり",
+  "artist": "KinKi Kids"
+ },
+ {
+  "song_id": 3793,
+  "title": "手をつなごう",
+  "artist": "絢香"
+ },
+ {
+  "song_id": 3794,
+  "title": "晴天を穿つ",
+  "artist": "傘村トータ"
+ },
+ {
+  "song_id": 3795,
+  "title": "最大公約数",
+  "artist": "RADWIMPS"
+ },
+ {
+  "song_id": 3796,
+  "title": "正義",
+  "artist": "ずっと真夜中でいいのに。"
+ }
+]

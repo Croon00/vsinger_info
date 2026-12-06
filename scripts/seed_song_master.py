@@ -441,7 +441,9 @@ def plan(state: dict, inputs: dict) -> dict:
     manual_keys = {m["key_id"]: m for m in manual.get("keys", [])}
     # User/parent decision: credit these keys' new songs to several artists (joint names like A×B).
     key_credits = {m["key_id"]: m["artists"] for m in manual.get("key_artists", [])}
-    for item in (i for i in items if i["kind"] == "key" and i["ref"] not in manual_keys):
+    # Held keys (user/parent decision) stay pending, auto matches included.
+    held = {m["key_id"] for m in manual.get("hold_keys", [])}
+    for item in (i for i in items if i["kind"] == "key" and i["ref"] not in manual_keys and i["ref"] not in held):
         if item["status"] not in ("auto", "review"):
             continue
         key = key_row(item["ref"])

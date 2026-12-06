@@ -1,0 +1,3428 @@
+{
+ "policy": "match-key-song-confirm-v1",
+ "catalog_instance_id": "492225c1-03b5-4bc0-920b-71f20e29914d",
+ "summary": {
+  "pending_keys": 53953,
+  "confirm": 178,
+  "review": 0,
+  "confirm_by_basis": {
+   "exact": 146,
+   "split": 32
+  },
+  "songs": 145,
+  "would_link_performances": 626,
+  "candidate_songs": 3983
+ },
+ "confirm": [
+  {
+   "key_id": 68172,
+   "key_version": 1,
+   "title_key": "未来証明",
+   "artist_key": "白玖ウタノ",
+   "raw_title": "未来証明",
+   "raw_artist": "白玖ウタノ",
+   "occurrences": 37,
+   "basis": "exact",
+   "song_id": 4556,
+   "song": {
+    "song_id": 4556,
+    "title": "未来証明",
+    "artists": [
+     "白玖ウタノ"
+    ]
+   },
+   "would_link": 37
+  },
+  {
+   "key_id": 33638,
+   "key_version": 1,
+   "title_key": "break out dreamer",
+   "artist_key": "白玖ウタノ",
+   "raw_title": "BREAK OUT DREAMER",
+   "raw_artist": "白玖ウタノ",
+   "occurrences": 35,
+   "basis": "exact",
+   "song_id": 4604,
+   "song": {
+    "song_id": 4604,
+    "title": "BREAK OUT DREAMER",
+    "artists": [
+     "白玖ウタノ"
+    ]
+   },
+   "would_link": 35
+  },
+  {
+   "key_id": 34750,
+   "key_version": 1,
+   "title_key": "door→",
+   "artist_key": "白玖ウタノ",
+   "raw_title": "Door→",
+   "raw_artist": "白玖ウタノ",
+   "occurrences": 27,
+   "basis": "exact",
+   "song_id": 4606,
+   "song": {
+    "song_id": 4606,
+    "title": "Door→",
+    "artists": [
+     "白玖ウタノ"
+    ]
+   },
+   "would_link": 27
+  },
+  {
+   "key_id": 47836,
+   "key_version": 1,
+   "title_key": "ほしをみるひと",
+   "artist_key": "ヰ世界情緒",
+   "raw_title": "ほしをみるひと",
+   "raw_artist": "ヰ世界情緒",
+   "occurrences": 20,
+   "basis": "exact",
+   "song_id": 4676,
+   "song": {
+    "song_id": 4676,
+    "title": "ほしをみるひと",
+    "artists": [
+     "ヰ世界情緒"
+    ]
+   },
+   "would_link": 20
+  },
+  {
+   "key_id": 59833,
+   "key_version": 1,
+   "title_key": "主人公になれるはずのストーリー",
+   "artist_key": "白玖ウタノ",
+   "raw_title": "主人公になれるはずのストーリー",
+   "raw_artist": "白玖ウタノ",
+   "occurrences": 19,
+   "basis": "exact",
+   "song_id": 4603,
+   "song": {
+    "song_id": 4603,
+    "title": "主人公になれるはずのストーリー",
+    "artists": [
+     "白玖ウタノ"
+    ]
+   },
+   "would_link": 19
+  },
+  {
+   "key_id": 34625,
+   "key_version": 1,
+   "title_key": "disappear/yayamugi",
+   "artist_key": "",
+   "raw_title": "disappear/yayamugi",
+   "raw_artist": null,
+   "occurrences": 17,
+   "basis": "split",
+   "song_id": 4553,
+   "song": {
+    "song_id": 4553,
+    "title": "disappear",
+    "artists": [
+     "稍麦"
+    ]
+   },
+   "would_link": 17
+  },
+  {
+   "key_id": 33839,
+   "key_version": 1,
+   "title_key": "canopus",
+   "artist_key": "ノア・ポラリス",
+   "raw_title": "Canopus",
+   "raw_artist": "ノア・ポラリス",
+   "occurrences": 13,
+   "basis": "exact",
+   "song_id": 4678,
+   "song": {
+    "song_id": 4678,
+    "title": "Canopus",
+    "artists": [
+     "ノア・ポラリス"
+    ]
+   },
+   "would_link": 13
+  },
+  {
+   "key_id": 41661,
+   "key_version": 1,
+   "title_key": "to you.",
+   "artist_key": "苺咲べりぃ",
+   "raw_title": "to you.",
+   "raw_artist": "苺咲べりぃ",
+   "occurrences": 12,
+   "basis": "exact",
+   "song_id": 4661,
+   "song": {
+    "song_id": 4661,
+    "title": "to you.",
+    "artists": [
+     "苺咲べりぃ"
+    ]
+   },
+   "would_link": 12
+  },
+  {
+   "key_id": 33440,
+   "key_version": 1,
+   "title_key": "blessed rain",
+   "artist_key": "白玖ウタノ",
+   "raw_title": "Blessed Rain",
+   "raw_artist": "白玖ウタノ",
+   "occurrences": 9,
+   "basis": "exact",
+   "song_id": 4605,
+   "song": {
+    "song_id": 4605,
+    "title": "Blessed Rain",
+    "artists": [
+     "白玖ウタノ"
+    ]
+   },
+   "would_link": 9
+  },
+  {
+   "key_id": 33515,
+   "key_version": 1,
+   "title_key": "bluerose",
+   "artist_key": "星街すいせい",
+   "raw_title": "Bluerose",
+   "raw_artist": "星街すいせい",
+   "occurrences": 9,
+   "basis": "exact",
+   "song_id": 4431,
+   "song": {
+    "song_id": 4431,
+    "title": "Bluerose",
+    "artists": [
+     "夏代孝明",
+     "星街すいせい"
+    ]
+   },
+   "would_link": 9
+  },
+  {
+   "key_id": 34948,
+   "key_version": 1,
+   "title_key": "equal",
+   "artist_key": "azki",
+   "raw_title": "equal",
+   "raw_artist": "AZKi",
+   "occurrences": 9,
+   "basis": "exact",
+   "song_id": 4476,
+   "song": {
+    "song_id": 4476,
+    "title": "equal",
+    "artists": [
+     "AZKi"
+    ]
+   },
+   "would_link": 9
+  },
+  {
+   "key_id": 38881,
+   "key_version": 1,
+   "title_key": "now on step",
+   "artist_key": "角巻わため",
+   "raw_title": "Now on step",
+   "raw_artist": "角巻わため",
+   "occurrences": 9,
+   "basis": "exact",
+   "song_id": 4355,
+   "song": {
+    "song_id": 4355,
+    "title": "Now on step",
+    "artists": [
+     "角巻わため"
+    ]
+   },
+   "would_link": 9
+  },
+  {
+   "key_id": 61215,
+   "key_version": 1,
+   "title_key": "刹那ノ華",
+   "artist_key": "久遠たま",
+   "raw_title": "刹那ノ華",
+   "raw_artist": "久遠たま",
+   "occurrences": 9,
+   "basis": "exact",
+   "song_id": 4418,
+   "song": {
+    "song_id": 4418,
+    "title": "刹那ノ華",
+    "artists": [
+     "久遠たま"
+    ]
+   },
+   "would_link": 9
+  },
+  {
+   "key_id": 65337,
+   "key_version": 1,
+   "title_key": "思い出とペトリコール",
+   "artist_key": "稀羽すう",
+   "raw_title": "思い出とペトリコール",
+   "raw_artist": "稀羽すう",
+   "occurrences": 9,
+   "basis": "exact",
+   "song_id": 4353,
+   "song": {
+    "song_id": 4353,
+    "title": "思い出とペトリコール",
+    "artists": [
+     "稀羽すう"
+    ]
+   },
+   "would_link": 9
+  },
+  {
+   "key_id": 15418,
+   "key_version": 2,
+   "title_key": "seaglass",
+   "artist_key": "稀羽すう",
+   "raw_title": "seaglass",
+   "raw_artist": "稀羽すう",
+   "occurrences": 8,
+   "basis": "exact",
+   "song_id": 4354,
+   "song": {
+    "song_id": 4354,
+    "title": "seaglass",
+    "artists": [
+     "春野",
+     "稀羽すう"
+    ]
+   },
+   "would_link": 8
+  },
+  {
+   "key_id": 46116,
+   "key_version": 1,
+   "title_key": "しあわせのおくすり",
+   "artist_key": "ノア・ポラリス",
+   "raw_title": "しあわせのおくすり",
+   "raw_artist": "ノア・ポラリス",
+   "occurrences": 8,
+   "basis": "exact",
+   "song_id": 4679,
+   "song": {
+    "song_id": 4679,
+    "title": "しあわせのおくすり",
+    "artists": [
+     "ノア・ポラリス"
+    ]
+   },
+   "would_link": 8
+  },
+  {
+   "key_id": 46448,
+   "key_version": 1,
+   "title_key": "それがいいよ",
+   "artist_key": "あかつき るき",
+   "raw_title": "それがいいよ",
+   "raw_artist": "あかつき るき",
+   "occurrences": 8,
+   "basis": "exact",
+   "song_id": 4657,
+   "song": {
+    "song_id": 4657,
+    "title": "それがいいよ",
+    "artists": [
+     "あかつき るき"
+    ]
+   },
+   "would_link": 8
+  },
+  {
+   "key_id": 56838,
+   "key_version": 1,
+   "title_key": "ホシノ☆カケラ",
+   "artist_key": "ノア・ポラリス",
+   "raw_title": "ホシノ☆カケラ",
+   "raw_artist": "ノア・ポラリス",
+   "occurrences": 8,
+   "basis": "exact",
+   "song_id": 4677,
+   "song": {
+    "song_id": 4677,
+    "title": "ホシノ☆カケラ",
+    "artists": [
+     "ノア・ポラリス"
+    ]
+   },
+   "would_link": 8
+  },
+  {
+   "key_id": 35018,
+   "key_version": 1,
+   "title_key": "everlasting soul",
+   "artist_key": "角巻わため",
+   "raw_title": "Everlasting Soul",
+   "raw_artist": "角巻わため",
+   "occurrences": 7,
+   "basis": "exact",
+   "song_id": 4364,
+   "song": {
+    "song_id": 4364,
+    "title": "Everlasting Soul",
+    "artists": [
+     "角巻わため"
+    ]
+   },
+   "would_link": 7
+  },
+  {
+   "key_id": 38141,
+   "key_version": 1,
+   "title_key": "mayday, mayday",
+   "artist_key": "角巻わため",
+   "raw_title": "mayday, mayday",
+   "raw_artist": "角巻わため",
+   "occurrences": 7,
+   "basis": "exact",
+   "song_id": 4360,
+   "song": {
+    "song_id": 4360,
+    "title": "mayday,mayday",
+    "artists": [
+     "Junky",
+     "角巻わため"
+    ]
+   },
+   "would_link": 7
+  },
+  {
+   "key_id": 38764,
+   "key_version": 1,
+   "title_key": "night whisper",
+   "artist_key": "からくりんね",
+   "raw_title": "night whisper",
+   "raw_artist": "からくりんね",
+   "occurrences": 7,
+   "basis": "exact",
+   "song_id": 4655,
+   "song": {
+    "song_id": 4655,
+    "title": "night whisper",
+    "artists": [
+     "からくりんね"
+    ]
+   },
+   "would_link": 7
+  },
+  {
+   "key_id": 39080,
+   "key_version": 1,
+   "title_key": "orbital period",
+   "artist_key": "星街すいせい",
+   "raw_title": "Orbital Period",
+   "raw_artist": "星街すいせい",
+   "occurrences": 7,
+   "basis": "exact",
+   "song_id": 4399,
+   "song": {
+    "song_id": 4399,
+    "title": "Orbital Period",
+    "artists": [
+     "古川本舗",
+     "星街すいせい"
+    ]
+   },
+   "would_link": 7
+  },
+  {
+   "key_id": 39888,
+   "key_version": 1,
+   "title_key": "reboot of mine",
+   "artist_key": "shin",
+   "raw_title": "Reboot of Mine",
+   "raw_artist": "shin",
+   "occurrences": 7,
+   "basis": "exact",
+   "song_id": 4589,
+   "song": {
+    "song_id": 4589,
+    "title": "Reboot of Mine",
+    "artists": [
+     "shin"
+    ]
+   },
+   "would_link": 7
+  },
+  {
+   "key_id": 46120,
+   "key_version": 1,
+   "title_key": "しあわせのおくすり/ノア・ポラリス",
+   "artist_key": "",
+   "raw_title": "しあわせのおくすり/ノア・ポラリス",
+   "raw_artist": null,
+   "occurrences": 7,
+   "basis": "split",
+   "song_id": 4679,
+   "song": {
+    "song_id": 4679,
+    "title": "しあわせのおくすり",
+    "artists": [
+     "ノア・ポラリス"
+    ]
+   },
+   "would_link": 7
+  },
+  {
+   "key_id": 59584,
+   "key_version": 1,
+   "title_key": "下書き",
+   "artist_key": "炭酸水",
+   "raw_title": "下書き",
+   "raw_artist": "炭酸水",
+   "occurrences": 7,
+   "basis": "exact",
+   "song_id": 4654,
+   "song": {
+    "song_id": 4654,
+    "title": "下書き",
+    "artists": [
+     "炭酸水"
+    ]
+   },
+   "would_link": 7
+  },
+  {
+   "key_id": 60846,
+   "key_version": 1,
+   "title_key": "全肯定ハピハピキュートstory!",
+   "artist_key": "苺咲べりぃ",
+   "raw_title": "全肯定ハピハピキュートSTORY！",
+   "raw_artist": "苺咲べりぃ",
+   "occurrences": 7,
+   "basis": "exact",
+   "song_id": 4663,
+   "song": {
+    "song_id": 4663,
+    "title": "全肯定ハピハピキュートSTORY！",
+    "artists": [
+     "苺咲べりぃ"
+    ]
+   },
+   "would_link": 7
+  },
+  {
+   "key_id": 63169,
+   "key_version": 1,
+   "title_key": "夜光通信",
+   "artist_key": "大神ミオ",
+   "raw_title": "夜光通信",
+   "raw_artist": "大神ミオ",
+   "occurrences": 7,
+   "basis": "exact",
+   "song_id": 4377,
+   "song": {
+    "song_id": 4377,
+    "title": "夜光通信",
+    "artists": [
+     "大神ミオ"
+    ]
+   },
+   "would_link": 7
+  },
+  {
+   "key_id": 32659,
+   "key_version": 1,
+   "title_key": "air",
+   "artist_key": "mair",
+   "raw_title": "AIR",
+   "raw_artist": "MaiR",
+   "occurrences": 6,
+   "basis": "exact",
+   "song_id": 4645,
+   "song": {
+    "song_id": 4645,
+    "title": "AIR",
+    "artists": [
+     "MaiR"
+    ]
+   },
+   "would_link": 6
+  },
+  {
+   "key_id": 47374,
+   "key_version": 1,
+   "title_key": "ののの音々ネ!",
+   "artist_key": "音ノ乃のの",
+   "raw_title": "ののの音々ネ！",
+   "raw_artist": "音ノ乃のの",
+   "occurrences": 6,
+   "basis": "exact",
+   "song_id": 4411,
+   "song": {
+    "song_id": 4411,
+    "title": "ののの音々ネ！",
+    "artists": [
+     "音ノ乃のの"
+    ]
+   },
+   "would_link": 6
+  },
+  {
+   "key_id": 60538,
+   "key_version": 1,
+   "title_key": "傷と瘡蓋",
+   "artist_key": "meda",
+   "raw_title": "傷と瘡蓋",
+   "raw_artist": "MEDA",
+   "occurrences": 6,
+   "basis": "exact",
+   "song_id": 4591,
+   "song": {
+    "song_id": 4591,
+    "title": "傷と瘡蓋",
+    "artists": [
+     "MEDA"
+    ]
+   },
+   "would_link": 6
+  },
+  {
+   "key_id": 62631,
+   "key_version": 1,
+   "title_key": "境界線",
+   "artist_key": "久遠たま",
+   "raw_title": "境界線",
+   "raw_artist": "久遠たま",
+   "occurrences": 6,
+   "basis": "exact",
+   "song_id": 4696,
+   "song": {
+    "song_id": 4696,
+    "title": "境界線",
+    "artists": [
+     "久遠たま"
+    ]
+   },
+   "would_link": 6
+  },
+  {
+   "key_id": 70397,
+   "key_version": 1,
+   "title_key": "白椿",
+   "artist_key": "あかつき るき",
+   "raw_title": "白椿",
+   "raw_artist": "あかつき るき",
+   "occurrences": 6,
+   "basis": "exact",
+   "song_id": 4656,
+   "song": {
+    "song_id": 4656,
+    "title": "白椿",
+    "artists": [
+     "あかつき るき"
+    ]
+   },
+   "would_link": 6
+  },
+  {
+   "key_id": 14612,
+   "key_version": 2,
+   "title_key": "mach",
+   "artist_key": "vesperbell",
+   "raw_title": "MACH",
+   "raw_artist": "VESPERBELL",
+   "occurrences": 5,
+   "basis": "exact",
+   "song_id": 4524,
+   "song": {
+    "song_id": 4524,
+    "title": "MACH",
+    "artists": [
+     "VESPERBELL"
+    ]
+   },
+   "would_link": 5
+  },
+  {
+   "key_id": 33841,
+   "key_version": 1,
+   "title_key": "canopus/ノア・ポラリス",
+   "artist_key": "",
+   "raw_title": "Canopus/ノア・ポラリス",
+   "raw_artist": null,
+   "occurrences": 5,
+   "basis": "split",
+   "song_id": 4678,
+   "song": {
+    "song_id": 4678,
+    "title": "Canopus",
+    "artists": [
+     "ノア・ポラリス"
+    ]
+   },
+   "would_link": 5
+  },
+  {
+   "key_id": 45577,
+   "key_version": 1,
+   "title_key": "くもりのうた",
+   "artist_key": "杏夜くもり",
+   "raw_title": "くもりのうた",
+   "raw_artist": "杏夜くもり",
+   "occurrences": 5,
+   "basis": "exact",
+   "song_id": 4434,
+   "song": {
+    "song_id": 4434,
+    "title": "くもりのうた",
+    "artists": [
+     "buzzG",
+     "杏夜くもり"
+    ]
+   },
+   "would_link": 5
+  },
+  {
+   "key_id": 51539,
+   "key_version": 1,
+   "title_key": "コイネガウ",
+   "artist_key": "久遠たま",
+   "raw_title": "コイネガウ",
+   "raw_artist": "久遠たま",
+   "occurrences": 5,
+   "basis": "exact",
+   "song_id": 4395,
+   "song": {
+    "song_id": 4395,
+    "title": "コイネガウ",
+    "artists": [
+     "ZAQ",
+     "久遠たま"
+    ]
+   },
+   "would_link": 5
+  },
+  {
+   "key_id": 52406,
+   "key_version": 1,
+   "title_key": "シルク",
+   "artist_key": "茨むあん",
+   "raw_title": "シルク",
+   "raw_artist": "茨むあん",
+   "occurrences": 5,
+   "basis": "exact",
+   "song_id": 4442,
+   "song": {
+    "song_id": 4442,
+    "title": "シルク",
+    "artists": [
+     "内緒のピアス",
+     "茨むあん"
+    ]
+   },
+   "would_link": 5
+  },
+  {
+   "key_id": 60754,
+   "key_version": 1,
+   "title_key": "光",
+   "artist_key": "久遠たま",
+   "raw_title": "光",
+   "raw_artist": "久遠たま",
+   "occurrences": 5,
+   "basis": "exact",
+   "song_id": 4697,
+   "song": {
+    "song_id": 4697,
+    "title": "光",
+    "artists": [
+     "久遠たま"
+    ]
+   },
+   "would_link": 5
+  },
+  {
+   "key_id": 69328,
+   "key_version": 1,
+   "title_key": "海月の骨",
+   "artist_key": "鈍色聴",
+   "raw_title": "海月の骨",
+   "raw_artist": "鈍色聴",
+   "occurrences": 5,
+   "basis": "exact",
+   "song_id": 4548,
+   "song": {
+    "song_id": 4548,
+    "title": "海月の骨",
+    "artists": [
+     "鈍色聴"
+    ]
+   },
+   "would_link": 5
+  },
+  {
+   "key_id": 15339,
+   "key_version": 1,
+   "title_key": "ride on",
+   "artist_key": "kmnz",
+   "raw_title": "Ride On",
+   "raw_artist": "KMNZ",
+   "occurrences": 4,
+   "basis": "exact",
+   "song_id": 4505,
+   "song": {
+    "song_id": 4505,
+    "title": "Ride On",
+    "artists": [
+     "KMNZ"
+    ]
+   },
+   "would_link": 4
+  },
+  {
+   "key_id": 32604,
+   "key_version": 1,
+   "title_key": "afterglow",
+   "artist_key": "azki",
+   "raw_title": "afterglow",
+   "raw_artist": "AZKi",
+   "occurrences": 4,
+   "basis": "exact",
+   "song_id": 4479,
+   "song": {
+    "song_id": 4479,
+    "title": "afterglow",
+    "artists": [
+     "AZKi"
+    ]
+   },
+   "would_link": 4
+  },
+  {
+   "key_id": 34913,
+   "key_version": 1,
+   "title_key": "emotion",
+   "artist_key": "苺咲べりぃ",
+   "raw_title": "Emotion",
+   "raw_artist": "苺咲べりぃ",
+   "occurrences": 4,
+   "basis": "exact",
+   "song_id": 4668,
+   "song": {
+    "song_id": 4668,
+    "title": "emotion",
+    "artists": [
+     "苺咲べりぃ"
+    ]
+   },
+   "would_link": 4
+  },
+  {
+   "key_id": 35651,
+   "key_version": 1,
+   "title_key": "gift",
+   "artist_key": "茨むあん",
+   "raw_title": "gift",
+   "raw_artist": "茨むあん",
+   "occurrences": 4,
+   "basis": "exact",
+   "song_id": 4443,
+   "song": {
+    "song_id": 4443,
+    "title": "gift",
+    "artists": [
+     "茨むあん"
+    ]
+   },
+   "would_link": 4
+  },
+  {
+   "key_id": 36866,
+   "key_version": 1,
+   "title_key": "intersection",
+   "artist_key": "azki",
+   "raw_title": "Intersection",
+   "raw_artist": "AZKi",
+   "occurrences": 4,
+   "basis": "exact",
+   "song_id": 4465,
+   "song": {
+    "song_id": 4465,
+    "title": "Intersection",
+    "artists": [
+     "AZKi"
+    ]
+   },
+   "would_link": 4
+  },
+  {
+   "key_id": 42277,
+   "key_version": 1,
+   "title_key": "wataame pop",
+   "artist_key": "角巻わため",
+   "raw_title": "WataAme Pop",
+   "raw_artist": "角巻わため",
+   "occurrences": 4,
+   "basis": "exact",
+   "song_id": 4406,
+   "song": {
+    "song_id": 4406,
+    "title": "WataAme Pop",
+    "artists": [
+     "角巻わため"
+    ]
+   },
+   "would_link": 4
+  },
+  {
+   "key_id": 48559,
+   "key_version": 1,
+   "title_key": "ゆーえふおー",
+   "artist_key": "稀羽すう",
+   "raw_title": "ゆーえふおー",
+   "raw_artist": "稀羽すう",
+   "occurrences": 4,
+   "basis": "exact",
+   "song_id": 4425,
+   "song": {
+    "song_id": 4425,
+    "title": "ゆーえふおー",
+    "artists": [
+     "稀羽すう"
+    ]
+   },
+   "would_link": 4
+  },
+  {
+   "key_id": 56586,
+   "key_version": 1,
+   "title_key": "プリマドンナ",
+   "artist_key": "星街すいせい",
+   "raw_title": "プリマドンナ",
+   "raw_artist": "星街すいせい",
+   "occurrences": 4,
+   "basis": "exact",
+   "song_id": 4397,
+   "song": {
+    "song_id": 4397,
+    "title": "プリマドンナ",
+    "artists": [
+     "星街すいせい"
+    ]
+   },
+   "would_link": 4
+  },
+  {
+   "key_id": 56841,
+   "key_version": 1,
+   "title_key": "ホシノ☆カケラ/ノア・ポラリス",
+   "artist_key": "",
+   "raw_title": "ホシノ☆カケラ/ノア・ポラリス",
+   "raw_artist": null,
+   "occurrences": 4,
+   "basis": "split",
+   "song_id": 4677,
+   "song": {
+    "song_id": 4677,
+    "title": "ホシノ☆カケラ",
+    "artists": [
+     "ノア・ポラリス"
+    ]
+   },
+   "would_link": 4
+  },
+  {
+   "key_id": 63485,
+   "key_version": 1,
+   "title_key": "夢見る羊",
+   "artist_key": "角巻わため",
+   "raw_title": "夢見る羊",
+   "raw_artist": "角巻わため",
+   "occurrences": 4,
+   "basis": "exact",
+   "song_id": 4358,
+   "song": {
+    "song_id": 4358,
+    "title": "夢見る羊",
+    "artists": [
+     "角巻わため"
+    ]
+   },
+   "would_link": 4
+  },
+  {
+   "key_id": 13579,
+   "key_version": 1,
+   "title_key": "drop in",
+   "artist_key": "kmnz",
+   "raw_title": "DROP IN",
+   "raw_artist": "KMNZ",
+   "occurrences": 3,
+   "basis": "exact",
+   "song_id": 4509,
+   "song": {
+    "song_id": 4509,
+    "title": "DROP IN",
+    "artists": [
+     "KMNZ"
+    ]
+   },
+   "would_link": 3
+  },
+  {
+   "key_id": 15240,
+   "key_version": 1,
+   "title_key": "rampage",
+   "artist_key": "vesperbell",
+   "raw_title": "RAMPAGE",
+   "raw_artist": "VESPERBELL",
+   "occurrences": 3,
+   "basis": "exact",
+   "song_id": 4530,
+   "song": {
+    "song_id": 4530,
+    "title": "RAMPAGE",
+    "artists": [
+     "VESPERBELL"
+    ]
+   },
+   "would_link": 3
+  },
+  {
+   "key_id": 32293,
+   "key_version": 1,
+   "title_key": "6月のプレリュード",
+   "artist_key": "町田ちま",
+   "raw_title": "6月のプレリュード",
+   "raw_artist": "町田ちま",
+   "occurrences": 3,
+   "basis": "exact",
+   "song_id": 4460,
+   "song": {
+    "song_id": 4460,
+    "title": "6月のプレリュード",
+    "artists": [
+     "町田ちま"
+    ]
+   },
+   "would_link": 3
+  },
+  {
+   "key_id": 34623,
+   "key_version": 1,
+   "title_key": "disappear",
+   "artist_key": "yayamugi",
+   "raw_title": "disappear",
+   "raw_artist": "yayamugi",
+   "occurrences": 3,
+   "basis": "exact",
+   "song_id": 4553,
+   "song": {
+    "song_id": 4553,
+    "title": "disappear",
+    "artists": [
+     "稍麦"
+    ]
+   },
+   "would_link": 3
+  },
+  {
+   "key_id": 35136,
+   "key_version": 1,
+   "title_key": "fake.fake.fake",
+   "artist_key": "azki",
+   "raw_title": "Fake.Fake.Fake",
+   "raw_artist": "AZKi",
+   "occurrences": 3,
+   "basis": "exact",
+   "song_id": 4481,
+   "song": {
+    "song_id": 4481,
+    "title": "Fake.Fake.Fake",
+    "artists": [
+     "AZKi"
+    ]
+   },
+   "would_link": 3
+  },
+  {
+   "key_id": 37608,
+   "key_version": 1,
+   "title_key": "lie",
+   "artist_key": "雨良",
+   "raw_title": "Lie",
+   "raw_artist": "雨良",
+   "occurrences": 3,
+   "basis": "exact",
+   "song_id": 4441,
+   "song": {
+    "song_id": 4441,
+    "title": "Lie",
+    "artists": [
+     "雨良",
+     "茨むあん"
+    ]
+   },
+   "would_link": 3
+  },
+  {
+   "key_id": 38739,
+   "key_version": 1,
+   "title_key": "newworld !!",
+   "artist_key": "苺咲べりぃ",
+   "raw_title": "NewWorld !!",
+   "raw_artist": "苺咲べりぃ",
+   "occurrences": 3,
+   "basis": "exact",
+   "song_id": 4709,
+   "song": {
+    "song_id": 4709,
+    "title": "New World!!",
+    "artists": [
+     "苺咲べりぃ"
+    ]
+   },
+   "would_link": 3
+  },
+  {
+   "key_id": 39422,
+   "key_version": 1,
+   "title_key": "polaris/yayamugi",
+   "artist_key": "",
+   "raw_title": "Polaris/yayamugi",
+   "raw_artist": null,
+   "occurrences": 3,
+   "basis": "split",
+   "song_id": 4552,
+   "song": {
+    "song_id": 4552,
+    "title": "Polaris",
+    "artists": [
+     "稍麦"
+    ]
+   },
+   "would_link": 3
+  },
+  {
+   "key_id": 40925,
+   "key_version": 1,
+   "title_key": "star shine",
+   "artist_key": "稀羽すう",
+   "raw_title": "star shine",
+   "raw_artist": "稀羽すう",
+   "occurrences": 3,
+   "basis": "exact",
+   "song_id": 4426,
+   "song": {
+    "song_id": 4426,
+    "title": "star shine",
+    "artists": [
+     "稀羽すう"
+    ]
+   },
+   "would_link": 3
+  },
+  {
+   "key_id": 42170,
+   "key_version": 1,
+   "title_key": "voice",
+   "artist_key": "宙月ティラ",
+   "raw_title": "VOiCE",
+   "raw_artist": "宙月ティラ",
+   "occurrences": 3,
+   "basis": "exact",
+   "song_id": 4433,
+   "song": {
+    "song_id": 4433,
+    "title": "VOiCE",
+    "artists": [
+     "宙月ティラ"
+    ]
+   },
+   "would_link": 3
+  },
+  {
+   "key_id": 49374,
+   "key_version": 1,
+   "title_key": "アルテマ",
+   "artist_key": "音ノ乃のの",
+   "raw_title": "アルテマ",
+   "raw_artist": "音ノ乃のの",
+   "occurrences": 3,
+   "basis": "exact",
+   "song_id": 4412,
+   "song": {
+    "song_id": 4412,
+    "title": "アルテマ",
+    "artists": [
+     "音ノ乃のの"
+    ]
+   },
+   "would_link": 3
+  },
+  {
+   "key_id": 50895,
+   "key_version": 1,
+   "title_key": "キミだけのメロディ",
+   "artist_key": "角巻わため",
+   "raw_title": "キミだけのメロディ",
+   "raw_artist": "角巻わため",
+   "occurrences": 3,
+   "basis": "exact",
+   "song_id": 4361,
+   "song": {
+    "song_id": 4361,
+    "title": "キミだけのメロディ",
+    "artists": [
+     "角巻わため"
+    ]
+   },
+   "would_link": 3
+  },
+  {
+   "key_id": 54485,
+   "key_version": 1,
+   "title_key": "ナラタージュ",
+   "artist_key": "稀羽すう",
+   "raw_title": "ナラタージュ",
+   "raw_artist": "稀羽すう",
+   "occurrences": 3,
+   "basis": "exact",
+   "song_id": 4352,
+   "song": {
+    "song_id": 4352,
+    "title": "ナラタージュ",
+    "artists": [
+     "稀羽すう"
+    ]
+   },
+   "would_link": 3
+  },
+  {
+   "key_id": 55786,
+   "key_version": 1,
+   "title_key": "ビリ",
+   "artist_key": "角巻わため",
+   "raw_title": "ビリ",
+   "raw_artist": "角巻わため",
+   "occurrences": 3,
+   "basis": "exact",
+   "song_id": 4403,
+   "song": {
+    "song_id": 4403,
+    "title": "ビリ",
+    "artists": [
+     "DECO*27",
+     "角巻わため"
+    ]
+   },
+   "would_link": 3
+  },
+  {
+   "key_id": 58842,
+   "key_version": 1,
+   "title_key": "ロクデナシテンシ",
+   "artist_key": "音ノ乃のの",
+   "raw_title": "ロクデナシテンシ",
+   "raw_artist": "音ノ乃のの",
+   "occurrences": 3,
+   "basis": "exact",
+   "song_id": 4410,
+   "song": {
+    "song_id": 4410,
+    "title": "ロクデナシテンシ",
+    "artists": [
+     "音ノ乃のの"
+    ]
+   },
+   "would_link": 3
+  },
+  {
+   "key_id": 64820,
+   "key_version": 1,
+   "title_key": "幻日",
+   "artist_key": "苺咲べりぃ",
+   "raw_title": "幻日",
+   "raw_artist": "苺咲べりぃ",
+   "occurrences": 3,
+   "basis": "exact",
+   "song_id": 4665,
+   "song": {
+    "song_id": 4665,
+    "title": "幻日",
+    "artists": [
+     "苺咲べりぃ"
+    ]
+   },
+   "would_link": 3
+  },
+  {
+   "key_id": 68144,
+   "key_version": 1,
+   "title_key": "未来カンパネラ",
+   "artist_key": "azki",
+   "raw_title": "未来カンパネラ",
+   "raw_artist": "AZKi",
+   "occurrences": 3,
+   "basis": "exact",
+   "song_id": 4468,
+   "song": {
+    "song_id": 4468,
+    "title": "未来カンパネラ",
+    "artists": [
+     "AZKi"
+    ]
+   },
+   "would_link": 3
+  },
+  {
+   "key_id": 13081,
+   "key_version": 1,
+   "title_key": "bell ringer",
+   "artist_key": "vesperbell",
+   "raw_title": "Bell Ringer",
+   "raw_artist": "VESPERBELL",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 4528,
+   "song": {
+    "song_id": 4528,
+    "title": "Bell Ringer",
+    "artists": [
+     "VESPERBELL"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 14252,
+   "key_version": 1,
+   "title_key": "ignition",
+   "artist_key": "vesperbell",
+   "raw_title": "ignition",
+   "raw_artist": "VESPERBELL",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 4536,
+   "song": {
+    "song_id": 4536,
+    "title": "ignition",
+    "artists": [
+     "VESPERBELL"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 15111,
+   "key_version": 1,
+   "title_key": "posse",
+   "artist_key": "kmnz",
+   "raw_title": "POSSE",
+   "raw_artist": "KMNZ",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 4506,
+   "song": {
+    "song_id": 4506,
+    "title": "POSSE",
+    "artists": [
+     "KMNZ"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 16807,
+   "key_version": 2,
+   "title_key": "きみのためのアマイせかい",
+   "artist_key": "獅子神レオナ",
+   "raw_title": "きみのためのアマイせかい",
+   "raw_artist": "獅子神レオナ",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 4388,
+   "song": {
+    "song_id": 4388,
+    "title": "きみのためのアマイせかい",
+    "artists": [
+     "獅子神レオナ"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 26159,
+   "key_version": 1,
+   "title_key": "糸",
+   "artist_key": "花譜",
+   "raw_title": "糸",
+   "raw_artist": "花譜",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 4689,
+   "song": {
+    "song_id": 4689,
+    "title": "糸",
+    "artists": [
+     "花譜"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 33886,
+   "key_version": 1,
+   "title_key": "catch-22",
+   "artist_key": "茨むあん",
+   "raw_title": "catch-22",
+   "raw_artist": "茨むあん",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 4429,
+   "song": {
+    "song_id": 4429,
+    "title": "catch-22",
+    "artists": [
+     "茨むあん"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 34286,
+   "key_version": 1,
+   "title_key": "daisukiパレード",
+   "artist_key": "巫てんり",
+   "raw_title": "DAISUKIパレード",
+   "raw_artist": "巫てんり",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 4415,
+   "song": {
+    "song_id": 4415,
+    "title": "DAISUKIパレード",
+    "artists": [
+     "巫てんり"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 34633,
+   "key_version": 1,
+   "title_key": "distant letter",
+   "artist_key": "茨むあん",
+   "raw_title": "Distant Letter",
+   "raw_artist": "茨むあん",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 4428,
+   "song": {
+    "song_id": 4428,
+    "title": "Distant Letter",
+    "artists": [
+     "茨むあん"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 37809,
+   "key_version": 1,
+   "title_key": "love letter",
+   "artist_key": "苺咲べりぃ",
+   "raw_title": "Love Letter",
+   "raw_artist": "苺咲べりぃ",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 4710,
+   "song": {
+    "song_id": 4710,
+    "title": "love letter",
+    "artists": [
+     "苺咲べりぃ"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 38143,
+   "key_version": 1,
+   "title_key": "mayday,mayday",
+   "artist_key": "角巻わため",
+   "raw_title": "mayday,mayday",
+   "raw_artist": "角巻わため",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 4360,
+   "song": {
+    "song_id": 4360,
+    "title": "mayday,mayday",
+    "artists": [
+     "Junky",
+     "角巻わため"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 39265,
+   "key_version": 1,
+   "title_key": "parallax",
+   "artist_key": "稀羽すう",
+   "raw_title": "Parallax",
+   "raw_artist": "稀羽すう",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 4427,
+   "song": {
+    "song_id": 4427,
+    "title": "Parallax",
+    "artists": [
+     "稀羽すう"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 39340,
+   "key_version": 1,
+   "title_key": "petrichor",
+   "artist_key": "azki",
+   "raw_title": "petrichor",
+   "raw_artist": "AZKi",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 4478,
+   "song": {
+    "song_id": 4478,
+    "title": "petrichor",
+    "artists": [
+     "AZKi"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 39421,
+   "key_version": 1,
+   "title_key": "polaris",
+   "artist_key": "yayamugi",
+   "raw_title": "Polaris",
+   "raw_artist": "yayamugi",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 4552,
+   "song": {
+    "song_id": 4552,
+    "title": "Polaris",
+    "artists": [
+     "稍麦"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 39967,
+   "key_version": 1,
+   "title_key": "revival",
+   "artist_key": "角巻わため",
+   "raw_title": "Revival",
+   "raw_artist": "角巻わため",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 4405,
+   "song": {
+    "song_id": 4405,
+    "title": "Revival",
+    "artists": [
+     "Junky",
+     "角巻わため"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 41288,
+   "key_version": 1,
+   "title_key": "sweet night, sweet time...",
+   "artist_key": "角巻わため",
+   "raw_title": "sweet night, sweet time...",
+   "raw_artist": "角巻わため",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 4362,
+   "song": {
+    "song_id": 4362,
+    "title": "sweet night, sweet time…",
+    "artists": [
+     "角巻わため"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 46119,
+   "key_version": 1,
+   "title_key": "しあわせのおくすり /ノア・ポラリス",
+   "artist_key": "",
+   "raw_title": "しあわせのおくすり /ノア・ポラリス",
+   "raw_artist": null,
+   "occurrences": 2,
+   "basis": "split",
+   "song_id": 4679,
+   "song": {
+    "song_id": 4679,
+    "title": "しあわせのおくすり",
+    "artists": [
+     "ノア・ポラリス"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 46333,
+   "key_version": 1,
+   "title_key": "せめて、青く",
+   "artist_key": "mair",
+   "raw_title": "せめて、青く",
+   "raw_artist": "MaiR",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 4644,
+   "song": {
+    "song_id": 4644,
+    "title": "せめて、青く",
+    "artists": [
+     "MaiR"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 50109,
+   "key_version": 1,
+   "title_key": "エンドロールは終わらない",
+   "artist_key": "azki",
+   "raw_title": "エンドロールは終わらない",
+   "raw_artist": "AZKi",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 4472,
+   "song": {
+    "song_id": 4472,
+    "title": "エンドロールは終わらない",
+    "artists": [
+     "瀬名航",
+     "AZKi"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 51441,
+   "key_version": 1,
+   "title_key": "グレーアウト",
+   "artist_key": "あかつき るき",
+   "raw_title": "グレーアウト",
+   "raw_artist": "あかつき るき",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 4659,
+   "song": {
+    "song_id": 4659,
+    "title": "グレーアウト",
+    "artists": [
+     "あかつき るき"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 53101,
+   "key_version": 1,
+   "title_key": "ゼロの足跡",
+   "artist_key": "角巻わため",
+   "raw_title": "ゼロの足跡",
+   "raw_artist": "角巻わため",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 4363,
+   "song": {
+    "song_id": 4363,
+    "title": "ゼロの足跡",
+    "artists": [
+     "角巻わため"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 53666,
+   "key_version": 1,
+   "title_key": "チリツモレーション",
+   "artist_key": "あかつきるき",
+   "raw_title": "チリツモレーション",
+   "raw_artist": "あかつきるき",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 4660,
+   "song": {
+    "song_id": 4660,
+    "title": "チリツモレーション",
+    "artists": [
+     "あかつき るき"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 56082,
+   "key_version": 1,
+   "title_key": "フェーデ",
+   "artist_key": "白音ゆき",
+   "raw_title": "フェーデ",
+   "raw_artist": "白音ゆき",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 4649,
+   "song": {
+    "song_id": 4649,
+    "title": "フェーデ",
+    "artists": [
+     "白音ゆき"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 62164,
+   "key_version": 1,
+   "title_key": "君色ハナミズキ",
+   "artist_key": "角巻わため",
+   "raw_title": "君色ハナミズキ",
+   "raw_artist": "角巻わため",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 4357,
+   "song": {
+    "song_id": 4357,
+    "title": "君色ハナミズキ",
+    "artists": [
+     "角巻わため"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 64952,
+   "key_version": 1,
+   "title_key": "彗星。",
+   "artist_key": "mair",
+   "raw_title": "彗星。",
+   "raw_artist": "MaiR",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 4637,
+   "song": {
+    "song_id": 4637,
+    "title": "彗星。",
+    "artists": [
+     "MaiR"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 67827,
+   "key_version": 1,
+   "title_key": "最高の僕へ",
+   "artist_key": "白玖ウタノ",
+   "raw_title": "最高の僕へ",
+   "raw_artist": "白玖ウタノ",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 4607,
+   "song": {
+    "song_id": 4607,
+    "title": "最高の僕へ",
+    "artists": [
+     "白玖ウタノ"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 70400,
+   "key_version": 1,
+   "title_key": "白椿 / あかつき るき",
+   "artist_key": "",
+   "raw_title": "白椿 / あかつき るき",
+   "raw_artist": null,
+   "occurrences": 2,
+   "basis": "split",
+   "song_id": 4656,
+   "song": {
+    "song_id": 4656,
+    "title": "白椿",
+    "artists": [
+     "あかつき るき"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 70500,
+   "key_version": 1,
+   "title_key": "相対性インソムニア",
+   "artist_key": "神凪アンナ",
+   "raw_title": "相対性インソムニア",
+   "raw_artist": "神凪アンナ",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 4432,
+   "song": {
+    "song_id": 4432,
+    "title": "相対性インソムニア",
+    "artists": [
+     "神凪アンナ"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 70501,
+   "key_version": 1,
+   "title_key": "相対性インソムニア / 神凪アンナ",
+   "artist_key": "",
+   "raw_title": "相対性インソムニア / 神凪アンナ",
+   "raw_artist": null,
+   "occurrences": 2,
+   "basis": "split",
+   "song_id": 4432,
+   "song": {
+    "song_id": 4432,
+    "title": "相対性インソムニア",
+    "artists": [
+     "神凪アンナ"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 70593,
+   "key_version": 1,
+   "title_key": "眠り姫",
+   "artist_key": "茨むあん",
+   "raw_title": "眠り姫",
+   "raw_artist": "茨むあん",
+   "occurrences": 2,
+   "basis": "exact",
+   "song_id": 4699,
+   "song": {
+    "song_id": 4699,
+    "title": "眠り姫",
+    "artists": [
+     "茨むあん"
+    ]
+   },
+   "would_link": 2
+  },
+  {
+   "key_id": 13048,
+   "key_version": 1,
+   "title_key": "be noisy!",
+   "artist_key": "kmnz",
+   "raw_title": "BE NOISY!",
+   "raw_artist": "KMNZ",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4512,
+   "song": {
+    "song_id": 4512,
+    "title": "BE NOISY!",
+    "artists": [
+     "KMNZ"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 13232,
+   "key_version": 1,
+   "title_key": "calling",
+   "artist_key": "kmnz",
+   "raw_title": "Calling",
+   "raw_artist": "KMNZ",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4704,
+   "song": {
+    "song_id": 4704,
+    "title": "CALLING",
+    "artists": [
+     "KMNZ"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 13274,
+   "key_version": 1,
+   "title_key": "chase the sun",
+   "artist_key": "nurojunk",
+   "raw_title": "Chase the Sun",
+   "raw_artist": "NUROJUNK",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4543,
+   "song": {
+    "song_id": 4543,
+    "title": "Chase the Sun",
+    "artists": [
+     "NUROJUNK"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 13471,
+   "key_version": 1,
+   "title_key": "demolisher",
+   "artist_key": "nurojunk",
+   "raw_title": "DEMOLISHER",
+   "raw_artist": "NUROJUNK",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4545,
+   "song": {
+    "song_id": 4545,
+    "title": "DEMOLISHER",
+    "artists": [
+     "NUROJUNK"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 14004,
+   "key_version": 1,
+   "title_key": "growl",
+   "artist_key": "kmnz",
+   "raw_title": "GROWL",
+   "raw_artist": "KMNZ",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4508,
+   "song": {
+    "song_id": 4508,
+    "title": "GROWL",
+    "artists": [
+     "KMNZ"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 14706,
+   "key_version": 1,
+   "title_key": "meta fiction",
+   "artist_key": "kmnz",
+   "raw_title": "META FICTION",
+   "raw_artist": "KMNZ",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4510,
+   "song": {
+    "song_id": 4510,
+    "title": "META FICTION",
+    "artists": [
+     "KMNZ"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 14772,
+   "key_version": 1,
+   "title_key": "moon engine",
+   "artist_key": "kmnz",
+   "raw_title": "Moon Engine",
+   "raw_artist": "KMNZ",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4500,
+   "song": {
+    "song_id": 4500,
+    "title": "Moon Engine",
+    "artists": [
+     "KMNZ"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 14884,
+   "key_version": 1,
+   "title_key": "no leash",
+   "artist_key": "honk the horn",
+   "raw_title": "NO LEASH",
+   "raw_artist": "HONK THE HORN",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4542,
+   "song": {
+    "song_id": 4542,
+    "title": "NO LEASH",
+    "artists": [
+     "HONK THE HORN"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 14889,
+   "key_version": 1,
+   "title_key": "no more!!",
+   "artist_key": "vesperbell",
+   "raw_title": "NO MORE!!",
+   "raw_artist": "VESPERBELL",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4526,
+   "song": {
+    "song_id": 4526,
+    "title": "NO MORE!!",
+    "artists": [
+     "VESPERBELL"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 15008,
+   "key_version": 1,
+   "title_key": "overnight",
+   "artist_key": "kmnz",
+   "raw_title": "OVERNIGHT",
+   "raw_artist": "KMNZ",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4518,
+   "song": {
+    "song_id": 4518,
+    "title": "OVERNIGHT",
+    "artists": [
+     "KMNZ"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 15109,
+   "key_version": 1,
+   "title_key": "popsta",
+   "artist_key": "kmnz",
+   "raw_title": "POPSTA",
+   "raw_artist": "KMNZ",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4498,
+   "song": {
+    "song_id": 4498,
+    "title": "POPSTA",
+    "artists": [
+     "KMNZ"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 15330,
+   "key_version": 1,
+   "title_key": "revelation",
+   "artist_key": "vesperbell",
+   "raw_title": "Revelation",
+   "raw_artist": "VESPERBELL",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4533,
+   "song": {
+    "song_id": 4533,
+    "title": "Revelation",
+    "artists": [
+     "VESPERBELL"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 15345,
+   "key_version": 1,
+   "title_key": "rising a tide",
+   "artist_key": "nurojunk",
+   "raw_title": "Rising a Tide",
+   "raw_artist": "NUROJUNK",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4544,
+   "song": {
+    "song_id": 4544,
+    "title": "Rising a Tide",
+    "artists": [
+     "NUROJUNK"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 15523,
+   "key_version": 1,
+   "title_key": "slow flame",
+   "artist_key": "honk the horn",
+   "raw_title": "SLOW FLAME",
+   "raw_artist": "HONK THE HORN",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4541,
+   "song": {
+    "song_id": 4541,
+    "title": "SLOW FLAME",
+    "artists": [
+     "HONK THE HORN"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 15618,
+   "key_version": 1,
+   "title_key": "star-light",
+   "artist_key": "kmnz",
+   "raw_title": "STAR-LIGHT",
+   "raw_artist": "KMNZ",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4515,
+   "song": {
+    "song_id": 4515,
+    "title": "STAR-LIGHT",
+    "artists": [
+     "KMNZ"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 16042,
+   "key_version": 1,
+   "title_key": "wave",
+   "artist_key": "kmnz",
+   "raw_title": "wave",
+   "raw_artist": "KMNZ\n",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4703,
+   "song": {
+    "song_id": 4703,
+    "title": "WAVE",
+    "artists": [
+     "KMNZ"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 24351,
+   "key_version": 1,
+   "title_key": "放- hanate -",
+   "artist_key": "vesperbell",
+   "raw_title": "放- HANATE -",
+   "raw_artist": "VESPERBELL",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4523,
+   "song": {
+    "song_id": 4523,
+    "title": "放-HANATE-",
+    "artists": [
+     "VESPERBELL"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 26317,
+   "key_version": 1,
+   "title_key": "羽化",
+   "artist_key": "vesperbell",
+   "raw_title": "羽化",
+   "raw_artist": "VESPERBELL",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4529,
+   "song": {
+    "song_id": 4529,
+    "title": "羽化",
+    "artists": [
+     "VESPERBELL"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 31648,
+   "key_version": 1,
+   "title_key": "1r vacation / 猫 the sappiness",
+   "artist_key": "",
+   "raw_title": "1R Vacation / 猫 The Sappiness",
+   "raw_artist": null,
+   "occurrences": 1,
+   "basis": "split",
+   "song_id": 4491,
+   "song": {
+    "song_id": 4491,
+    "title": "1R Vacation",
+    "artists": [
+     "猫 The Sappiness"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 33513,
+   "key_version": 1,
+   "title_key": "bluerose",
+   "artist_key": "hoshimachi suisei",
+   "raw_title": "Bluerose",
+   "raw_artist": "Hoshimachi Suisei",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4431,
+   "song": {
+    "song_id": 4431,
+    "title": "Bluerose",
+    "artists": [
+     "夏代孝明",
+     "星街すいせい"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 33516,
+   "key_version": 1,
+   "title_key": "bluerose / 星街すいせい",
+   "artist_key": "",
+   "raw_title": "Bluerose / 星街すいせい",
+   "raw_artist": null,
+   "occurrences": 1,
+   "basis": "split",
+   "song_id": 4431,
+   "song": {
+    "song_id": 4431,
+    "title": "Bluerose",
+    "artists": [
+     "夏代孝明",
+     "星街すいせい"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 33652,
+   "key_version": 1,
+   "title_key": "breezy magic / 猫 the sappiness",
+   "artist_key": "",
+   "raw_title": "Breezy Magic / 猫 The Sappiness",
+   "raw_artist": null,
+   "occurrences": 1,
+   "basis": "split",
+   "song_id": 4489,
+   "song": {
+    "song_id": 4489,
+    "title": "Breezy Magic",
+    "artists": [
+     "猫 The Sappiness"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 33658,
+   "key_version": 1,
+   "title_key": "brightenin'hope",
+   "artist_key": "獅子神レオナ",
+   "raw_title": "Brightenin'Hope",
+   "raw_artist": "獅子神レオナ",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4392,
+   "song": {
+    "song_id": 4392,
+    "title": "Brightenin'Hope",
+    "artists": [
+     "獅子神レオナ"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 33887,
+   "key_version": 1,
+   "title_key": "catch-22 / 茨むあん",
+   "artist_key": "",
+   "raw_title": "catch-22 / 茨むあん",
+   "raw_artist": null,
+   "occurrences": 1,
+   "basis": "split",
+   "song_id": 4429,
+   "song": {
+    "song_id": 4429,
+    "title": "catch-22",
+    "artists": [
+     "茨むあん"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 34191,
+   "key_version": 1,
+   "title_key": "creating world",
+   "artist_key": "azki",
+   "raw_title": "Creating world",
+   "raw_artist": "AZKi",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4484,
+   "song": {
+    "song_id": 4484,
+    "title": "Creating world",
+    "artists": [
+     "AZKi"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 34287,
+   "key_version": 1,
+   "title_key": "daisukiパレード / 巫てんり",
+   "artist_key": "",
+   "raw_title": "DAISUKIパレード / 巫てんり",
+   "raw_artist": null,
+   "occurrences": 1,
+   "basis": "split",
+   "song_id": 4415,
+   "song": {
+    "song_id": 4415,
+    "title": "DAISUKIパレード",
+    "artists": [
+     "巫てんり"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 34918,
+   "key_version": 1,
+   "title_key": "empty vessel/鈍色聴",
+   "artist_key": "",
+   "raw_title": "Empty Vessel/鈍色聴",
+   "raw_artist": null,
+   "occurrences": 1,
+   "basis": "split",
+   "song_id": 4549,
+   "song": {
+    "song_id": 4549,
+    "title": "Empty Vessel",
+    "artists": [
+     "鈍色聴"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 35017,
+   "key_version": 1,
+   "title_key": "everlasting soul",
+   "artist_key": "角巻 わため",
+   "raw_title": "Everlasting Soul",
+   "raw_artist": "角巻 わため",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4364,
+   "song": {
+    "song_id": 4364,
+    "title": "Everlasting Soul",
+    "artists": [
+     "角巻わため"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 35158,
+   "key_version": 1,
+   "title_key": "fall in sunset",
+   "artist_key": "道明寺ここあ",
+   "raw_title": "Fall in Sunset",
+   "raw_artist": "道明寺ここあ",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4683,
+   "song": {
+    "song_id": 4683,
+    "title": "Fall in Sunset",
+    "artists": [
+     "みきとP",
+     "道明寺ここあ"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 35470,
+   "key_version": 1,
+   "title_key": "freegeo",
+   "artist_key": "azki",
+   "raw_title": "FreeGeo",
+   "raw_artist": "AZKi",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4473,
+   "song": {
+    "song_id": 4473,
+    "title": "FreeGeo",
+    "artists": [
+     "AZKi"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 35486,
+   "key_version": 1,
+   "title_key": "from a to z",
+   "artist_key": "azki",
+   "raw_title": "from A to Z",
+   "raw_artist": "AZKi",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4480,
+   "song": {
+    "song_id": 4480,
+    "title": "from A to Z",
+    "artists": [
+     "AZKi"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 36141,
+   "key_version": 1,
+   "title_key": "happy, likey",
+   "artist_key": "苺咲べりぃ",
+   "raw_title": "Happy, Likey",
+   "raw_artist": "苺咲べりぃ",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4662,
+   "song": {
+    "song_id": 4662,
+    "title": "Happy, Likey",
+    "artists": [
+     "苺咲べりぃ"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 36425,
+   "key_version": 1,
+   "title_key": "holidays!",
+   "artist_key": "角巻わため",
+   "raw_title": "Holidays!",
+   "raw_artist": "角巻わため",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4365,
+   "song": {
+    "song_id": 4365,
+    "title": "Holidays!",
+    "artists": [
+     "角巻わため",
+     "ナノウ"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 36558,
+   "key_version": 1,
+   "title_key": "i can't control myself",
+   "artist_key": "azki",
+   "raw_title": "I can't control myself",
+   "raw_artist": "AZKi",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4483,
+   "song": {
+    "song_id": 4483,
+    "title": "I can't control myself",
+    "artists": [
+     "AZKi"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 37607,
+   "key_version": 1,
+   "title_key": "lie",
+   "artist_key": "茨むあん",
+   "raw_title": "Lie",
+   "raw_artist": "茨むあん",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4441,
+   "song": {
+    "song_id": 4441,
+    "title": "Lie",
+    "artists": [
+     "雨良",
+     "茨むあん"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 37762,
+   "key_version": 1,
+   "title_key": "lost ego",
+   "artist_key": "diα",
+   "raw_title": "Lost Ego",
+   "raw_artist": "Diα",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4593,
+   "song": {
+    "song_id": 4593,
+    "title": "Lost Ego",
+    "artists": [
+     "Diα"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 38094,
+   "key_version": 1,
+   "title_key": "map in the cup",
+   "artist_key": "azki",
+   "raw_title": "map in the cup",
+   "raw_artist": "AZKi",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4462,
+   "song": {
+    "song_id": 4462,
+    "title": "map in the cup",
+    "artists": [
+     "やなぎなぎ",
+     "AZKi"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 38765,
+   "key_version": 1,
+   "title_key": "night whisper / からくりんね",
+   "artist_key": "",
+   "raw_title": "night whisper / からくりんね",
+   "raw_artist": null,
+   "occurrences": 1,
+   "basis": "split",
+   "song_id": 4655,
+   "song": {
+    "song_id": 4655,
+    "title": "night whisper",
+    "artists": [
+     "からくりんね"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 38814,
+   "key_version": 1,
+   "title_key": "no more!! / vesperbell",
+   "artist_key": "",
+   "raw_title": "NO MORE!! / VESPERBELL",
+   "raw_artist": null,
+   "occurrences": 1,
+   "basis": "split",
+   "song_id": 4526,
+   "song": {
+    "song_id": 4526,
+    "title": "NO MORE!!",
+    "artists": [
+     "VESPERBELL"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 39188,
+   "key_version": 1,
+   "title_key": "oyasumi",
+   "artist_key": "巫てんり",
+   "raw_title": "oyasumi",
+   "raw_artist": "巫てんり",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4414,
+   "song": {
+    "song_id": 4414,
+    "title": "oyasumi",
+    "artists": [
+     "巫てんり"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 39189,
+   "key_version": 1,
+   "title_key": "oyasumi / 巫てんり",
+   "artist_key": "",
+   "raw_title": "oyasumi / 巫てんり",
+   "raw_artist": null,
+   "occurrences": 1,
+   "basis": "split",
+   "song_id": 4414,
+   "song": {
+    "song_id": 4414,
+    "title": "oyasumi",
+    "artists": [
+     "巫てんり"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 39745,
+   "key_version": 1,
+   "title_key": "rainbow",
+   "artist_key": "角巻わため",
+   "raw_title": "RAINBOW",
+   "raw_artist": "角巻わため",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4694,
+   "song": {
+    "song_id": 4694,
+    "title": "RAINBOW",
+    "artists": [
+     "角巻わため"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 39768,
+   "key_version": 1,
+   "title_key": "rampage / vesperbell",
+   "artist_key": "",
+   "raw_title": "RAMPAGE / VESPERBELL",
+   "raw_artist": null,
+   "occurrences": 1,
+   "basis": "split",
+   "song_id": 4530,
+   "song": {
+    "song_id": 4530,
+    "title": "RAMPAGE",
+    "artists": [
+     "VESPERBELL"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 39963,
+   "key_version": 1,
+   "title_key": "revelation / vesperbell",
+   "artist_key": "",
+   "raw_title": "Revelation / VESPERBELL",
+   "raw_artist": null,
+   "occurrences": 1,
+   "basis": "split",
+   "song_id": 4533,
+   "song": {
+    "song_id": 4533,
+    "title": "Revelation",
+    "artists": [
+     "VESPERBELL"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 39988,
+   "key_version": 1,
+   "title_key": "right or not",
+   "artist_key": "龍ヶ崎リン",
+   "raw_title": "Right or Not",
+   "raw_artist": "龍ヶ崎リン",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4446,
+   "song": {
+    "song_id": 4446,
+    "title": "Right or Not",
+    "artists": [
+     "龍ヶ崎リン"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 41072,
+   "key_version": 1,
+   "title_key": "step up super star!!",
+   "artist_key": "mair",
+   "raw_title": "Step up Super Star!!",
+   "raw_artist": "MaiR",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4631,
+   "song": {
+    "song_id": 4631,
+    "title": "Step up Super Star!!",
+    "artists": [
+     "MaiR"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 41251,
+   "key_version": 1,
+   "title_key": "survivor",
+   "artist_key": "mair",
+   "raw_title": "Survivor",
+   "raw_artist": "MaiR",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4707,
+   "song": {
+    "song_id": 4707,
+    "title": "Survivor",
+    "artists": [
+     "MaiR"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 41723,
+   "key_version": 1,
+   "title_key": "too late",
+   "artist_key": "月紫アリア",
+   "raw_title": "too late",
+   "raw_artist": "月紫アリア",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4647,
+   "song": {
+    "song_id": 4647,
+    "title": "too late",
+    "artists": [
+     "月紫アリア"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 42276,
+   "key_version": 1,
+   "title_key": "wata ame pop",
+   "artist_key": "角巻わため",
+   "raw_title": "Wata Ame Pop",
+   "raw_artist": "角巻わため",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4406,
+   "song": {
+    "song_id": 4406,
+    "title": "WataAme Pop",
+    "artists": [
+     "角巻わため"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 42278,
+   "key_version": 1,
+   "title_key": "wataame pop / 角巻わため",
+   "artist_key": "",
+   "raw_title": "WataAme Pop / 角巻わため",
+   "raw_artist": null,
+   "occurrences": 1,
+   "basis": "split",
+   "song_id": 4406,
+   "song": {
+    "song_id": 4406,
+    "title": "WataAme Pop",
+    "artists": [
+     "角巻わため"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 42281,
+   "key_version": 1,
+   "title_key": "watameister / 角巻わため",
+   "artist_key": "",
+   "raw_title": "WataMeister / 角巻わため",
+   "raw_artist": null,
+   "occurrences": 1,
+   "basis": "split",
+   "song_id": 4356,
+   "song": {
+    "song_id": 4356,
+    "title": "WataMeister",
+    "artists": [
+     "角巻わため"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 42969,
+   "key_version": 1,
+   "title_key": "ω猫",
+   "artist_key": "azki",
+   "raw_title": "ω猫",
+   "raw_artist": "AZKi",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4474,
+   "song": {
+    "song_id": 4474,
+    "title": "ω猫",
+    "artists": [
+     "ナユタン星人",
+     "AZKi"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 44427,
+   "key_version": 1,
+   "title_key": "いつも通りのi love you",
+   "artist_key": "苺咲べりぃ",
+   "raw_title": "いつも通りのI love you",
+   "raw_artist": "苺咲べりぃ",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4667,
+   "song": {
+    "song_id": 4667,
+    "title": "いつも通りのI love you",
+    "artists": [
+     "苺咲べりぃ"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 45578,
+   "key_version": 1,
+   "title_key": "くもりのうた/杏夜くもり",
+   "artist_key": "",
+   "raw_title": "くもりのうた/杏夜くもり",
+   "raw_artist": null,
+   "occurrences": 1,
+   "basis": "split",
+   "song_id": 4434,
+   "song": {
+    "song_id": 4434,
+    "title": "くもりのうた",
+    "artists": [
+     "buzzG",
+     "杏夜くもり"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 46334,
+   "key_version": 1,
+   "title_key": "せめて、青く / mair",
+   "artist_key": "",
+   "raw_title": "せめて、青く / MaiR",
+   "raw_artist": null,
+   "occurrences": 1,
+   "basis": "split",
+   "song_id": 4644,
+   "song": {
+    "song_id": 4644,
+    "title": "せめて、青く",
+    "artists": [
+     "MaiR"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 46451,
+   "key_version": 1,
+   "title_key": "それがいいよ",
+   "artist_key": "あかつきるき",
+   "raw_title": "それがいいよ",
+   "raw_artist": "あかつきるき",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4657,
+   "song": {
+    "song_id": 4657,
+    "title": "それがいいよ",
+    "artists": [
+     "あかつき るき"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 46452,
+   "key_version": 1,
+   "title_key": "それがいいよ / あかつき るき",
+   "artist_key": "",
+   "raw_title": "それがいいよ / あかつき るき",
+   "raw_artist": null,
+   "occurrences": 1,
+   "basis": "split",
+   "song_id": 4657,
+   "song": {
+    "song_id": 4657,
+    "title": "それがいいよ",
+    "artists": [
+     "あかつき るき"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 47482,
+   "key_version": 1,
+   "title_key": "はっぴーでいず!",
+   "artist_key": "獅子神レオナ",
+   "raw_title": "はっぴーでいず！",
+   "raw_artist": "獅子神レオナ",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4394,
+   "song": {
+    "song_id": 4394,
+    "title": "はっぴーでいず！",
+    "artists": [
+     "獅子神レオナ"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 47680,
+   "key_version": 1,
+   "title_key": "ふかいです!",
+   "artist_key": "rim",
+   "raw_title": "ふかいです！",
+   "raw_artist": "RIM",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4597,
+   "song": {
+    "song_id": 4597,
+    "title": "ふかいです！",
+    "artists": [
+     "理芽"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 47894,
+   "key_version": 1,
+   "title_key": "ぼくらのなぞなぞ",
+   "artist_key": "角巻わため",
+   "raw_title": "ぼくらのなぞなぞ",
+   "raw_artist": "角巻わため",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4402,
+   "song": {
+    "song_id": 4402,
+    "title": "ぼくらのなぞなぞ",
+    "artists": [
+     "角巻わため"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 47933,
+   "key_version": 1,
+   "title_key": "まいすとらてじー!",
+   "artist_key": "azki",
+   "raw_title": "まいすとらてじー！",
+   "raw_artist": "AZKi",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4461,
+   "song": {
+    "song_id": 4461,
+    "title": "まいすとらてじー！",
+    "artists": [
+     "AZKi"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 47950,
+   "key_version": 1,
+   "title_key": "また、月の下で",
+   "artist_key": "あかつき るき",
+   "raw_title": "また、月の下で",
+   "raw_artist": "あかつき るき",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4658,
+   "song": {
+    "song_id": 4658,
+    "title": "また、月の下で",
+    "artists": [
+     "あかつき るき"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 49375,
+   "key_version": 1,
+   "title_key": "アルテマ / 音ノ乃のの",
+   "artist_key": "",
+   "raw_title": "アルテマ / 音ノ乃のの",
+   "raw_artist": null,
+   "occurrences": 1,
+   "basis": "split",
+   "song_id": 4412,
+   "song": {
+    "song_id": 4412,
+    "title": "アルテマ",
+    "artists": [
+     "音ノ乃のの"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 51267,
+   "key_version": 1,
+   "title_key": "クラルテ",
+   "artist_key": "陽月るるふ",
+   "raw_title": "クラルテ",
+   "raw_artist": "陽月るるふ",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4438,
+   "song": {
+    "song_id": 4438,
+    "title": "クラルテ",
+    "artists": [
+     "陽月るるふ"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 52790,
+   "key_version": 1,
+   "title_key": "スターチス",
+   "artist_key": "道明寺 ここあ",
+   "raw_title": "スターチス",
+   "raw_artist": "道明寺 ここあ",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4684,
+   "song": {
+    "song_id": 4684,
+    "title": "スターチス",
+    "artists": [
+     "道明寺ここあ"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 52791,
+   "key_version": 1,
+   "title_key": "スターチス",
+   "artist_key": "道明寺ここあ",
+   "raw_title": "スターチス",
+   "raw_artist": "道明寺ここあ",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4684,
+   "song": {
+    "song_id": 4684,
+    "title": "スターチス",
+    "artists": [
+     "道明寺ここあ"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 54456,
+   "key_version": 1,
+   "title_key": "ナイトループ",
+   "artist_key": "大神ミオ",
+   "raw_title": "ナイトループ",
+   "raw_artist": "大神ミオ",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4378,
+   "song": {
+    "song_id": 4378,
+    "title": "ナイトループ",
+    "artists": [
+     "DECO*27",
+     "大神ミオ"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 54486,
+   "key_version": 1,
+   "title_key": "ナラタージュ / 稀羽すう",
+   "artist_key": "",
+   "raw_title": "ナラタージュ / 稀羽すう",
+   "raw_artist": null,
+   "occurrences": 1,
+   "basis": "split",
+   "song_id": 4352,
+   "song": {
+    "song_id": 4352,
+    "title": "ナラタージュ",
+    "artists": [
+     "稀羽すう"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 57105,
+   "key_version": 1,
+   "title_key": "マジックアワー・ノーオーディエンス",
+   "artist_key": "道明寺 ここあ",
+   "raw_title": "マジックアワー・ノーオーディエンス",
+   "raw_artist": "道明寺 ここあ",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4682,
+   "song": {
+    "song_id": 4682,
+    "title": "マジックアワー・ノーオーディエンス",
+    "artists": [
+     "柊マグネタイト",
+     "道明寺ここあ"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 59834,
+   "key_version": 1,
+   "title_key": "主人公になれるはずのストーリー / 白玖ウタノ",
+   "artist_key": "",
+   "raw_title": "主人公になれるはずのストーリー / 白玖ウタノ",
+   "raw_artist": null,
+   "occurrences": 1,
+   "basis": "split",
+   "song_id": 4603,
+   "song": {
+    "song_id": 4603,
+    "title": "主人公になれるはずのストーリー",
+    "artists": [
+     "白玖ウタノ"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 60352,
+   "key_version": 1,
+   "title_key": "伝播、転生、オルタナティブ",
+   "artist_key": "mair",
+   "raw_title": "伝播、転生、オルタナティブ",
+   "raw_artist": "MaiR",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4643,
+   "song": {
+    "song_id": 4643,
+    "title": "伝播、転生、オルタナティブ",
+    "artists": [
+     "MaiR"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 60769,
+   "key_version": 1,
+   "title_key": "光が満ちる / 巫てんり",
+   "artist_key": "",
+   "raw_title": "光が満ちる / 巫てんり",
+   "raw_artist": null,
+   "occurrences": 1,
+   "basis": "split",
+   "song_id": 4416,
+   "song": {
+    "song_id": 4416,
+    "title": "光が満ちる",
+    "artists": [
+     "水野あつ",
+     "巫てんり"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 64949,
+   "key_version": 1,
+   "title_key": "彗星",
+   "artist_key": "星街すいせい",
+   "raw_title": "彗星",
+   "raw_artist": "星街すいせい",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4398,
+   "song": {
+    "song_id": 4398,
+    "title": "彗星",
+    "artists": [
+     "tuki.",
+     "星街すいせい"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 64950,
+   "key_version": 1,
+   "title_key": "彗星 / 星街すいせい",
+   "artist_key": "",
+   "raw_title": "彗星 / 星街すいせい",
+   "raw_artist": null,
+   "occurrences": 1,
+   "basis": "split",
+   "song_id": 4398,
+   "song": {
+    "song_id": 4398,
+    "title": "彗星",
+    "artists": [
+     "tuki.",
+     "星街すいせい"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 64961,
+   "key_version": 1,
+   "title_key": "彗星の夜明け",
+   "artist_key": "figaro",
+   "raw_title": "彗星の夜明け",
+   "raw_artist": "Figaro",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4590,
+   "song": {
+    "song_id": 4590,
+    "title": "彗星の夜明け",
+    "artists": [
+     "Figaro"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 66801,
+   "key_version": 1,
+   "title_key": "散歩 / 猫 the sappiness",
+   "artist_key": "",
+   "raw_title": "散歩 / 猫 The Sappiness",
+   "raw_artist": null,
+   "occurrences": 1,
+   "basis": "split",
+   "song_id": 4492,
+   "song": {
+    "song_id": 4492,
+    "title": "散歩",
+    "artists": [
+     "猫 The Sappiness"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 67011,
+   "key_version": 1,
+   "title_key": "明日と君とソラ / 巫てんり",
+   "artist_key": "",
+   "raw_title": "明日と君とソラ / 巫てんり",
+   "raw_artist": null,
+   "occurrences": 1,
+   "basis": "split",
+   "song_id": 4413,
+   "song": {
+    "song_id": 4413,
+    "title": "明日と君とソラ",
+    "artists": [
+     "巫てんり"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 69552,
+   "key_version": 1,
+   "title_key": "湖畔のサンクチュアリ",
+   "artist_key": "鈍色聴",
+   "raw_title": "湖畔のサンクチュアリ",
+   "raw_artist": "鈍色聴",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4550,
+   "song": {
+    "song_id": 4550,
+    "title": "湖畔のサンクチュアリ",
+    "artists": [
+     "鈍色聴"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 69672,
+   "key_version": 1,
+   "title_key": "灰色の証明",
+   "artist_key": "角巻わため",
+   "raw_title": "灰色の証明",
+   "raw_artist": "角巻わため",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4401,
+   "song": {
+    "song_id": 4401,
+    "title": "灰色の証明",
+    "artists": [
+     "角巻わため"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 70399,
+   "key_version": 1,
+   "title_key": "白椿",
+   "artist_key": "あかつきるき",
+   "raw_title": "白椿",
+   "raw_artist": "あかつきるき",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4656,
+   "song": {
+    "song_id": 4656,
+    "title": "白椿",
+    "artists": [
+     "あかつき るき"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 71420,
+   "key_version": 1,
+   "title_key": "糸 / 花譜",
+   "artist_key": "",
+   "raw_title": "糸 / 花譜",
+   "raw_artist": null,
+   "occurrences": 1,
+   "basis": "split",
+   "song_id": 4689,
+   "song": {
+    "song_id": 4689,
+    "title": "糸",
+    "artists": [
+     "花譜"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 73443,
+   "key_version": 1,
+   "title_key": "送華",
+   "artist_key": "羽緒",
+   "raw_title": "送華",
+   "raw_artist": "羽緒",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4594,
+   "song": {
+    "song_id": 4594,
+    "title": "送華",
+    "artists": [
+     "羽緒"
+    ]
+   },
+   "would_link": 1
+  },
+  {
+   "key_id": 74601,
+   "key_version": 1,
+   "title_key": "風まかせ",
+   "artist_key": "龍ヶ崎リン",
+   "raw_title": "風まかせ",
+   "raw_artist": "龍ヶ崎リン",
+   "occurrences": 1,
+   "basis": "exact",
+   "song_id": 4447,
+   "song": {
+    "song_id": 4447,
+    "title": "風まかせ",
+    "artists": [
+     "龍ヶ崎リン"
+    ]
+   },
+   "would_link": 1
+  }
+ ],
+ "review": [],
+ "import_id": null,
+ "exported_at": "2026-12-06T08:13:08Z"
+}

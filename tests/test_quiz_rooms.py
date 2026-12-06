@@ -707,3 +707,18 @@ def test_original_source_ignores_genres(monkeypatch):
         assert len(room.questions) == 10
         room.timer.cancel()
     run(scenario())
+
+
+def test_song_keyed_answers_cover_songs_without_recording_answers(monkeypatch):
+    monkeypatch.setattr(pool, 'song_title_answers', lambda: {
+        42: dict(clean_title='世界の約束', ko_translation='세계의 약속', ko_reading='세카이노 야쿠소쿠', aliases=[])})
+    sung = pool.Song(video_id='s', recording_id=None, song_id=42, title='世界の約束', title_ko=None, artist='A',
+                     artist_ids=frozenset({1}), agencies=frozenset(), duration=60)
+    entry = pool.answer_entry(sung, {})
+    assert entry is not None and pool.is_correct('세계의 약속', entry['answers'])
+    # Recording answers win over the song file.
+    recorded = dataclasses.replace(sung, recording_id=7)
+    entry = pool.answer_entry(recorded, {7: dict(clean_title='世界の約束', ko_translation='약속', ko_reading='야쿠소쿠',
+                                                 aliases=[])})
+    assert pool.is_correct('약속', entry['answers']) and not pool.is_correct('세계의 약속', entry['answers'])
+    assert pool.answer_entry(dataclasses.replace(sung, song_id=43), {}) is None

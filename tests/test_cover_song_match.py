@@ -55,3 +55,18 @@ def test_singer_name_containing_a_song_title_is_ignored():
     singer = ['セレナーデ・オックスブラッド']
     assert match_title('【歌ってみた】1000年生きてる / いよわ - セレナーデ・オックスブラッド(cover)', index, singer) is None
     assert match_title('【歌ってみた】セレナーデ / なとり - セレナーデ・オックスブラッド(cover)', index, singer) == 6
+
+
+def test_titles_with_inner_separators_match():
+    index = build_title_index(SONGS + [
+        dict(id=7, title_native='LA・LA・LA LOVE SONG', title_latin=None, artists=['久保田利伸']),
+        dict(id=8, title_native='渡月橋 〜君 想ふ〜', title_latin=None, artists=['倉木麻衣']),
+        dict(id=9, title_native='Butter-Fly', title_latin=None, artists=['和田光司']),
+        dict(id=10, title_native='秘密', title_latin=None, artists=['Aki']),
+    ])
+    assert match_title('【歌ってみた】「LA・LA・LA LOVE SONG / 久保田利伸」 covered by 春猿火', index, ['春猿火']) == 7
+    assert match_title('渡月橋〜君想ふ〜 / 久遠たま (Cover)', index, ['久遠たま']) == 8
+    assert match_title('【歌ってみた】Butter-Fly / 和田光司【水瓶ミア/VTuber】', index, ['水瓶ミア']) == 9
+    # The retry is only for titles that contain ・ ~ -; a shorter title inside a longer one still does not match.
+    assert match_title('【歌ってみた】鼓動の秘密 covered by 花譜', index, ['花譜']) is None
+    assert match_title('きゅんっ！ヴァンパイアガール covered by 夢川かなう', index) is None

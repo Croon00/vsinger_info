@@ -883,9 +883,21 @@ def cover_lookups(decisions: dict, found: dict[int, dict], lookups: Lookups) -> 
     return covers
 
 
-def export(conn, lookups: Lookups) -> dict:
+def export(conn, lookups: Lookups, only: set[int] | None = None) -> dict:
+    """``only``: recording IDs to plan (others are left out of the round, linked or not).
+
+    The listed recordings were chosen as our artists' originals (2026-12-06: the quiz
+    originals without a song), so their credited artists count as catalog-visible here even
+    when a group is hidden from the catalog (KMNZ, VESPERBELL); nothing is written to artists.
+    """
     state = load_state(conn)
     conn.rollback()
+    if only is not None:
+        state["recordings"] = {k: v for k, v in state["recordings"].items() if k in only}
+        for rec in state["recordings"].values():
+            for artist_id in rec["artists"]:
+                if artist_id in state["artists"]:
+                    state["artists"][artist_id]["show_in_catalog"] = True
     found = lookup_all(state, lookups)
     splits = split_works()
     covers = cover_lookups(plan(state, found, splits), found, lookups)
@@ -904,7 +916,9 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--round", type=int, default=1)
     sub = parser.add_subparsers(dest="command", required=True)
-    sub.add_parser("export", help="Look up MusicBrainz and write the decision + review files (read-only DB access)")
+    exp = sub.add_parser("export", help="Look up MusicBrainz and write the decision + review files (read-only DB access)")
+    exp.add_argument("--recordings", type=Path,
+                     help="JSON list of recording IDs: plan only these (e.g. the quiz originals without a song)")
     sub.add_parser("review-import", help="Fold the edited review file into the decision file (no DB access)")
     run = sub.add_parser("apply", help="Dry-run the decision file; --apply writes it")
     run.add_argument("--apply", action="store_true")
@@ -925,7 +939,10 @@ def main() -> int:
         if args.command == "export":
             lookups = Lookups(REPORTS / "musicbrainz.json")
             try:
-                decisions = export(conn, lookups)
+                only = set(json.loads(args.recordings.read_text(encoding="utf-8"))) if args.recordings else None
+                decisions = export(conn, lookups, only)
+                if args.recordings:
+                    decisions["only_recordings"] = sorted(only)
             finally:
                 lookups.close()
             path.write_text(json.dumps(decisions, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

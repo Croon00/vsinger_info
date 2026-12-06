@@ -45,6 +45,9 @@ MIN_SONGS = 4
 INTRO_SECONDS = 15
 OUTRO_SECONDS = 10
 ANSWERS_FILE = Path(__file__).resolve().parents[1] / 'resources/quiz/original_title_answers.json'
+# Same fields keyed by song_id, for covers and utawaku songs that have no recording to hang answers on
+# (songs seeded from setlists, 2026-12-06). Used only when the song's recording has no answers.
+SONG_ANSWERS_FILE = Path(__file__).resolve().parents[1] / 'resources/quiz/song_title_answers.json'
 # Clips the embedded player cannot play (not embeddable, KR-blocked, age-restricted), checked with
 # scripts/check_quiz_room_playback.py; they are never asked.
 UNPLAYABLE_FILE = Path(__file__).resolve().parents[1] / 'resources/quiz/unplayable_videos.json'
@@ -77,6 +80,7 @@ class Song:
     groups: frozenset[str] = frozenset()  # GROUPS the singers belong to (OTHER for unknown singers)
     avatar_url: str | None = None  # covers and utawaku: the singer's profile image (singer options)
     genres: frozenset[str] = frozenset()  # covers and utawaku: quiz_service.SINGER_GENRES of the song
+    song_id: int | None = None  # covers and utawaku: song master id (song-keyed answers)
 
     @property
     def key(self) -> str:
@@ -157,7 +161,7 @@ def _sung(song: dict, artist: dict, artist_id: int, **fields) -> Song:
                 agencies=frozenset({artist['agency']} - {None}), artist_names=artist['names'],
                 groups=frozenset({group_of(artist['agency'])}), avatar_url=artist.get('avatar_url'),
                 aliases=song['aliases'], original_artist=song['original_artist'],
-                genres=song.get('genres', frozenset()), **fields)
+                genres=song.get('genres', frozenset()), song_id=song.get('id'), **fields)
 
 
 def _load_cover(session) -> list[Song]:
@@ -349,7 +353,7 @@ def is_correct(typed: str, answers: list[str]) -> bool:
                for answer in answers)
 
 
-@lru_cache(maxsize=2)
+@lru_cache(maxsize=4)
 def _load_answers(path: str, mtime: int) -> dict[int, dict]:
     data = json.loads(Path(path).read_text(encoding='utf-8'))
     return {int(key): value for key, value in data['items'].items()}
@@ -360,6 +364,14 @@ def file_title_answers() -> dict[int, dict]:
         return _load_answers(str(ANSWERS_FILE), ANSWERS_FILE.stat().st_mtime_ns)
     except FileNotFoundError:
         logger.error('Quiz title answers are missing from the application resources')
+        return {}
+
+
+def song_title_answers() -> dict[int, dict]:
+    """song_id -> answers for songs without recording answers; empty when the file is absent."""
+    try:
+        return _load_answers(str(SONG_ANSWERS_FILE), SONG_ANSWERS_FILE.stat().st_mtime_ns)
+    except FileNotFoundError:
         return {}
 
 
@@ -381,6 +393,8 @@ _BRACKETED = re.compile(r'\s*[(（\[［【〖「『][^)）\]］】〗」』]*[)�
 def answer_entry(song: Song, answers: dict[int, dict]) -> dict | None:
     """Display fields and normalized accepted answers for a song, or None when it cannot be asked."""
     data = answers.get(song.recording_id) if song.recording_id is not None else None
+    if data is None and song.song_id is not None:
+        data = song_title_answers().get(song.song_id)
     typeable = [v for v in (song.title, song.title_ko, *song.aliases) if v and not _UNTYPEABLE.search(v)]
     if data is None and not typeable:
         return None
