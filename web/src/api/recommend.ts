@@ -7,6 +7,7 @@ export type UtawakuTag =
   | 'vocaloid'
   | 'western'
   | 'other'
+  | 'vsinger-original'
   | 'band'
   | 'piano'
   | 'acoustic'
@@ -60,7 +61,7 @@ export interface RecommendSong {
 }
 export type RecommendMode = 'specialist' | 'versatile'
 // utawaku: live karaoke performances; cover: official cover videos matched to songs by title.
-export type RecommendSource = 'utawaku' | 'cover'
+export type RecommendSource = 'utawaku' | 'cover' | 'original'
 export interface FeatureTag {
   value: UtawakuTag
   label: string

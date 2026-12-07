@@ -190,7 +190,7 @@ def recommend_index(session, source='utawaku'):
     try:
         return utawaku_recommend.load_index(session, source)
     except utawaku_recommend.TagCatalogUnavailable:
-        raise HTTPException(503, '우타와꾸 곡 장르 자료를 사용할 수 없습니다.') from None
+        raise HTTPException(503, '추천 곡 분류 자료를 사용할 수 없습니다.') from None
 
 
 @router.get('/recommend/utawaku/options', response_model=RecommendOptions)

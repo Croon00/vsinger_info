@@ -58,7 +58,7 @@ def original_song_ids(session, song_ids):
     """), ORIGINAL_RECORDING_PARAMS | {'ids': song_ids}).scalars())
 
 
-def explore(session, *, kind, agency, q, order, offset, limit, repository=None, style='all', artist_ids=None, agency_names=None, start=None, end=None, genres=None, moods=None, music_tags=None, published_only=False, mv_only=False, song_keys=None, recording_ids=None, only_keys=None):
+def explore(session, *, kind, agency, q, order, offset, limit, repository=None, style='all', artist_ids=None, agency_names=None, start=None, end=None, genres=None, moods=None, music_tags=None, published_only=False, mv_only=False, song_keys=None, recording_ids=None, only_keys=None, include_original_credits=False):
     """``song_keys``: extra entry keys that match ``q`` through their matched song (cover tab).
     ``recording_ids``: recordings whose Korean title answers match ``q`` (original tab).
     ``only_keys``: restrict to these entry keys (single-artist songs, resolved by the service).
@@ -172,6 +172,7 @@ def explore(session, *, kind, agency, q, order, offset, limit, repository=None, 
               string_agg(DISTINCT a.name_native,' · ' ORDER BY a.name_native) artist_name,{common},
               min(r.id) recording_id,min(r.id) FILTER (WHERE EXISTS(SELECT 1 FROM recording_lyrics rl
                 WHERE rl.recording_id=r.id AND rl.archived_at IS NULL)) lyrics_recording_id,
+              {'array_agg(DISTINCT a.id ORDER BY a.id) AS credited_artist_ids,' if include_original_credits else ''}
               string_agg(DISTINCT concat_ws(' ',r.title_native,r.title_ko,a.name_native,a.name_ko,a.name_latin,credited.name_native,credited.name_ko,credited.name_latin,
                 (SELECT string_agg(al.alias,' ') FROM artist_aliases al WHERE al.artist_id=a.id),
                 (SELECT string_agg(concat_ws(' ',member.name_native,member.name_ko,member.name_latin),' ')

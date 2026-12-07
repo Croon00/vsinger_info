@@ -90,3 +90,21 @@ def cover_rows(session):
 
 def song_names(session):
     return [dict(row) for row in session.execute(text(SONG_NAMES_SQL)).mappings()]
+
+
+def original_releases(session, music_tags):
+    from app.repositories.song_explore import explore
+
+    release_rows = []
+    while True:
+        page = explore(session, kind='original', agency='all', q='', order='latest',
+                       offset=len(release_rows), limit=5000, published_only=True,
+                       music_tags=music_tags, include_original_credits=True)
+        release_rows.extend(page['items'])
+        if not page['items'] or len(release_rows) >= page['total']:
+            break
+    artist_ids = {artist_id for row in release_rows for artist_id in row['credited_artist_ids']}
+    artists = session.execute(text("""SELECT a.id artist_id,a.name_native name,a.name_ko,
+        g.name_native agency FROM artists a LEFT JOIN agencies g ON g.id=a.agency_id AND g.archived_at IS NULL
+        WHERE a.id=ANY(CAST(:ids AS integer[]))"""), {'ids': sorted(artist_ids)}).mappings()
+    return release_rows, {row['artist_id']: dict(row) for row in artists}

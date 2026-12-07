@@ -23,6 +23,45 @@ def index():
     return {**svc.build_index(rows(), SONGS, TAGS), 'tag_source': 'test'}
 
 
+def test_original_audio_style_and_instrument_candidates_are_independent():
+    from scripts.original_audio.export_recommend import classify
+
+    styles = [{'style': style} for style in ('Pop---J-pop', 'Rock---Pop Rock', 'Electronic---Synth-pop',
+                                             'Electronic---Dance-pop')]
+    assert classify(styles, {}) == ['rock', 'synth-pop', 'electronic']
+    evidence = {'instrument': {'electricguitar': .35, 'drums': .40, 'bass': .25},
+                'moodtheme': {'upbeat': .35, 'calm': .25, 'melancholic': .20}}
+    assert classify([], evidence) == ['band', 'upbeat', 'melancholic']
+
+
+def test_original_recommend_uses_video_tags_and_credited_artists(monkeypatch, tmp_path):
+    path = tmp_path / 'original.json'
+    path.write_text('''{"source":"audio estimates","items":{
+        "Original001":["rock","band"],"Original002":["dance-pop"]}}''', encoding='utf-8')
+    monkeypatch.setattr(svc, 'ORIGINAL_TAGS_FILE', path)
+    monkeypatch.setattr(svc, 'tag_rows', lambda: [])
+    monkeypatch.setattr(svc, '_cache', {})
+    releases = [
+        dict(recording_id=10, youtube_video_id='Original001', title='Rock song', title_ko=None,
+             artist_name='A and B', credited_artist_ids=[1, 2], genres=['synth-pop'], moods=[]),
+        dict(recording_id=11, youtube_video_id='Original002', title='Dance song', title_ko=None,
+             artist_name='C', credited_artist_ids=[3], genres=[], moods=[]),
+    ]
+    artists = {i: dict(artist_id=i, name=f'Artist {i}', name_ko=None, agency=None) for i in (1, 2, 3)}
+    monkeypatch.setattr(svc.repository, 'original_releases', lambda session, reviewed: (releases, artists))
+
+    original = svc.load_index(None, 'original')
+    tags = {row['value']: row['song_count'] for row in svc.options(original)['tags']}
+    assert tags['vsinger-original'] == 2 and tags['band'] == 1
+    assert tags['rock'] == 0 and tags['synth-pop'] == 1
+    assert 'hikigatari' not in tags and 'anime' not in tags
+    chosen = svc.recommend(original, tags=['vsinger-original', 'band'])['items']
+    assert [row['artist_id'] for row in chosen] == [1, 2]
+    assert all(row['top_songs'][0]['video_id'] == 'Original001' for row in chosen)
+    assert svc.song_page(original, tags=['dance-pop'])['total'] == 1
+    assert svc.recommend(original, song_ids=[11])['items'][0]['artist_id'] == 3
+
+
 def test_tags_require_matching_title_and_counts_are_summed():
     idx = index()
     assert idx['songs'][12]['tags'] == []  # stored title changed: tag not applied

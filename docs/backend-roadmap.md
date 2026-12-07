@@ -32,7 +32,7 @@
   - 월드컵 소속사 복수 선택: 새 백엔드에 반복 `agency_names` 필터를 먼저 반영한 뒤 웹을 배포한다. [복수 선택 검증](records/backend/worldcup-agencies-2026-11-26.md)
   - 퀴즈(취향 유형 테스트·누가 불렀게?): 로컬 검증만 완료. 추천 곡 태그 검수(019와 공동), 답하는 동안 플레이어를 가리는 방식의 YouTube 약관 확인 후 배포한다. 배포 환경에서 초반·중반·후반 듣기 구간의 실제 재생을 확인한다. [퀴즈](quiz.md)
   - 같이 맞추기(베타, 2026-12-01 로컬 검증, 같은 날 채팅 정답 방식으로 전환): 배포 후 운영 프록시를 거친 WebSocket·휴대폰 자동 재생 확인. 정답 자료(번역·독음) 전체 검수, 곡 기준 정답 자료(2026-12-06 993곡, [기록](records/data/match-key-relink-2026-12-06.md))의 검수와 정답 편집 화면 지원, 여러 API 인스턴스용 공유 저장소는 후속. 정답 편집(FR-015, 2026-12-02): 운영 DB에 migration 010 적용 완료. 배포 사이트에서 실제 편집·출제 반영 확인 남음. [020](../specs/020-quiz-rooms/tasks.md)
-  - 아티스트 추천은 태그 검수와 배포 범위 결정을 기능 작업 목록에서 추적한다. 비오리지널 미분류 1,467곡의 LLM 태깅 입력 8묶음을 준비했다. [019](../specs/019-utawaku-recommend/tasks.md) T007·T010·T022
+  - 아티스트 추천은 태그 검수와 배포 범위 결정을 기능 작업 목록에서 추적한다. 비오리지널 미분류 1,467곡의 LLM 태깅 입력 8묶음을 준비했다. 오리지널곡 추천의 추정 태그는 청취 표본에서 검수한다. [019](../specs/019-utawaku-recommend/tasks.md) T007·T010·T022·T023 · [오리지널곡 추천](records/backend/original-recommend-2026-12-07.md)
   - 오리지널 곡 목록의 발매 커버 제외(실데이터 2,471→2,141). [017](../specs/017-released-cover-exclusion/tasks.md)
   - 오리지널 곡 가사 등록·수정. FastAPI에 `LYRICS_EDITOR_KEY`를 설정하고 새 웹·API를 배포한 뒤 저장 경로를 확인한다. [가사 등록](original-lyrics.md#웹에서-등록수정), [016](../specs/016-original-lyrics-review/tasks.md)
   - 아티스트 상세 Spotify 장르(실데이터 저장 완료, 화면 검수 포함). [015](../specs/015-artist-spotify-genres/tasks.md)
@@ -53,6 +53,7 @@
 - [ ] 오염된 곡·중복 영상·미확정 가창자 연결 검수와 남은 음악 데이터 반영. 덤프 집계와 조회 최적화가 데이터를 정제한 것은 아니다. [이관 결과](records/backend/setlist-migration-report.md)
 - [ ] 발매 음원의 오리지널/커버 여부 검수 확대, source 계정이 없는 발매 영상의 업로더 근거·소유권 검수. [009](../specs/009-song-exploration/tasks.md) T004
 - [ ] 오리지널 음악 분류: 미분류 음원 조사, 공식 영상 연결 보완, 분위기 근거 확대, 신스팝·댄스팝 시범 적용 후 검증 표본과 적용 곡 확대. [010](../specs/010-original-music-tags/tasks.md) T003, T005 · [시범 기록](records/backend/original-pop-styles-2026-12-07.md)
+- [ ] 오리지널 30곡 장르 후보의 청취·근거를 검수한다. [작업일지](records/data/original-audio-2026-12-07.md), [010](../specs/010-original-music-tags/tasks.md) T010
 - [ ] 오리지널 곡 가사: 일괄 등록한 후보 608개 원문 검수, 직접 입력 파일 작성, 공개 권리 확인. 기존 가사 594개(녹음 647건)에 한글 독음·한국어 번역을 반영했고, 보류 원문 14개(녹음 15건)의 출처 확인과 음원 대조 검수가 남았다. [가사 반영 기록](records/data/original-lyrics-annotations-2026-11-26.md), [016](../specs/016-original-lyrics-review/tasks.md)
 - [ ] Spotify 아티스트 장르가 빈 계정(표시 대상 75개 중 67개) 보완 방법 결정. [015](../specs/015-artist-spotify-genres/tasks.md) T007
 - [ ] YouTube 오리지널: 미확정 발매 버전 및 미등록 외부 게시 채널 확인. 2026-11-29 등록 채널 144개 조사 후 기존 음원 95건에 영상을 연결하고 새 녹음 6곡을 등록했다. [전 범위 검증 기록](records/data/youtube-original-catalog-audit-2026-11-29.md). 같은 날 Topic 배급 음원 1,071건을 연결했고, 미연결 곡이 적은 Topic 채널 열거와 佳鏡院 등 약 16명의 Topic 채널 검색이 남았다(`search.list` 한도 필요). [Topic 연결 기록](records/data/youtube-original-topic-2026-11-29.md), [012](../specs/012-youtube-original-daily/tasks.md)

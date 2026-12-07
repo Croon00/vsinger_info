@@ -100,3 +100,7 @@ Re:AcT 신규 16개 채널의 과거 영상 수집 범위·진행 조회·재개
 # 오리지널 음악 태그 조사
 
 `collect_original_music_tags.py`는 기존 오리지널 목록 JSON을 입력받아 공식 YouTube 설명을 보고서로 수집한다. DB 변경 없이 이어받기를 지원하며 `--review`는 LLM 제안만 만든다. 실행·출처 검수·현재 수집 범위는 [음악 분류](../docs/original-music-tags.md)를 따른다.
+
+`original_audio/analyze.py`는 영상 ID와 사용 허가된 로컬 오디오를 연결해 Essentia 장르 후보와 처리 통계를 작성한다. [Docker 설치·실행 및 검수](../docs/original-music-tags.md#오디오-장르-후보-배치)
+
+`original_audio/analyze_full.py`는 URL 한 곡 또는 내보낸 영상 배치를 받아 오디오 확보부터 검수 보고서까지 실행한다. [URL 단일·전체 배치](../docs/original-music-tags.md#url-한-곡과-전체-배치)

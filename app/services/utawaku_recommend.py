@@ -24,13 +24,18 @@ from threading import Lock
 
 from app.repositories import utawaku_recommend as repository
 from app.services.cover_song_match import build_title_index, match_title, norm
+from app.services.music_tags import MusicTagCatalogUnavailable, tag_rows
 from app.repositories.utawaku_recommend import HIKIGATARI_PATTERN
 from app.schemas.utawaku_recommend import (ALL_TAGS, CoverTitleTagCatalog, GROUP_LABELS, PERFORM_TAGS, TAGS,
-                                           UtawakuSongTagCatalog)
+                                           OriginalRecommendTagCatalog, UtawakuSongTagCatalog)
 
 TAGS_FILE = Path(__file__).resolve().parents[1] / 'resources/classification/utawaku_song_tags.json'
 # Optional: covers of songs missing from the song master, identified and tagged from their titles.
 COVER_TAGS_FILE = TAGS_FILE.with_name('cover_title_tags.json')
+ORIGINAL_TAGS_FILE = TAGS_FILE.with_name('original_recommend_tags.json')
+ORIGINAL_GENRE = 'vsinger-original'
+ORIGINAL_REVIEWED_TAGS = {'metal': 'rock', 'alternative-rock': 'rock', 'hard-rock': 'rock',
+                          'jazz': 'funk', 'disco': 'funk'}
 TTL_SECONDS = 600
 MIN_SINGER_PERFORMANCES = 30  # fewer identified songs than this is too little history to rank
 MIN_COVERS = 8  # cover videos matched to tagged songs; covers are far fewer than live performances
@@ -79,6 +84,46 @@ def tag_catalog():
     except FileNotFoundError as exc:
         logger.error('Utawaku song tag list is missing from the application resources')
         raise TagCatalogUnavailable from exc
+
+
+@lru_cache(maxsize=2)
+def _load_original_tags(path, modified):
+    return OriginalRecommendTagCatalog.model_validate_json(Path(path).read_text(encoding='utf-8'))
+
+
+def load_original_index(session, now):
+    try:
+        estimates = _load_original_tags(str(ORIGINAL_TAGS_FILE), ORIGINAL_TAGS_FILE.stat().st_mtime_ns)
+        reviewed = tag_rows()
+    except (FileNotFoundError, MusicTagCatalogUnavailable) as exc:
+        raise TagCatalogUnavailable from exc
+
+    with _lock:
+        cached = _cache.get('original')
+        if (cached and now - cached[0] < TTL_SECONDS and cached[1]['tag_items'] is estimates
+                and cached[1]['reviewed'] is reviewed):
+            return cached[1]
+
+    releases, artists = repository.original_releases(session, reviewed)
+    songs, counts, tags_by_song = [], [], {}
+    for release in releases:
+        song_id, video_id = release['recording_id'], release['youtube_video_id']
+        song = {k: release[k] for k in ('title', 'title_ko', 'artist_name')}
+        songs.append(dict(song, song_id=song_id))
+        reviewed_tags = [ORIGINAL_REVIEWED_TAGS.get(tag, tag) for tag in release['genres'] + release['moods']]
+        supported = [tag for tag in reviewed_tags if tag in TAGS]
+        reviewed_groups = {TAGS[tag][0] for tag in supported}
+        inferred = [tag for tag in estimates.items.get(video_id, [])
+                    if TAGS[tag][0] not in reviewed_groups | {'genre'}]
+        tags_by_song[song_id] = (song['title'], list(dict.fromkeys([ORIGINAL_GENRE, *supported, *inferred])))
+        counts.extend(dict(artists[artist_id], song_id=song_id, n=1, video_id=video_id)
+                      for artist_id in release['credited_artist_ids'])
+
+    index = build_index(counts, songs, tags_by_song, min_count=1, source='original')
+    index.update(tag_items=estimates, reviewed=reviewed, tag_source=estimates.source)
+    with _lock:
+        _cache['original'] = (now, index)
+    return index
 
 
 def build_index(count_rows, song_rows, tag_items, min_count=MIN_SINGER_PERFORMANCES, source='utawaku'):
@@ -234,6 +279,8 @@ def cover_count_rows(cover_rows, song_names, title_tags=None, song_tags=None):
 def load_index(session, source='utawaku', now=None):
     """``source``: 'utawaku' (live karaoke performances) or 'cover' (official cover videos)."""
     now = time.monotonic() if now is None else now
+    if source == 'original':
+        return load_original_index(session, now)
     tag_source, tag_items = tag_catalog()
     with _lock:
         cached = _cache.get(source)
@@ -275,12 +322,17 @@ def options(index):
     tag_counts = Counter(tag for song in index['songs'].values() for tag in song['tags'])
     agencies = sorted({s['agency'] for s in index['singers'].values()
                        if s['agency'] and s['total'] >= index['min_count']})
+    original = index['source'] == 'original'
+    tags = [dict(value=value, label=label, group=group, song_count=tag_counts[value])
+            for value, (group, label) in TAGS.items()
+            if group != 'genre' or (value == ORIGINAL_GENRE) == original]
+    if not original:
+        tags.append(dict(value='hikigatari', label=PERFORM_TAGS['hikigatari'][1], group='perform',
+                         song_count=sum(1 for song in index['songs'].values() if song.get('hikigatari_count'))))
     return dict(
-        groups=[dict(value=value, label=label) for value, label in GROUP_LABELS.items()],
-        tags=[dict(value=value, label=label, group=group, song_count=tag_counts[value])
-              for value, (group, label) in TAGS.items()]
-        + [dict(value='hikigatari', label=PERFORM_TAGS['hikigatari'][1], group='perform',
-                song_count=sum(1 for song in index['songs'].values() if song.get('hikigatari_count')))],
+        groups=[dict(value=value, label=label) for value, label in GROUP_LABELS.items()
+                if not original or any(tag['group'] == value and tag['song_count'] for tag in tags)],
+        tags=tags,
         tag_source=index['tag_source'],
         tagged_song_count=sum(1 for song in index['songs'].values() if song['tags']),
         agencies=agencies,
@@ -370,6 +422,8 @@ def _versatility_scores(singers, profiles, standalone):
 def recommend(index, *, song_ids=(), tags=(), agency='all', limit=12, mode='specialist'):
     """``mode='versatile'`` mixes in how evenly a singer's whole repertoire spreads over tags."""
     songs = index['songs']
+    if index['source'] == 'original' and len(tags) > 1:
+        tags = [tag for tag in tags if tag != ORIGINAL_GENRE]
     singers = [s for s in index['singers'].values() if s['total'] >= index['min_count']
                and (agency == 'all' or (agency == 'independent' and not s['agency']) or s['agency'] == agency)]
     parts = [part for part in (_song_scores(singers, songs, song_ids), _tag_scores(singers, songs, tags)) if part[0]]

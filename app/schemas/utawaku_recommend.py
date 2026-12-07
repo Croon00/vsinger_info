@@ -1,11 +1,11 @@
 """Contracts for the test-stage utawaku artist recommendation (read-only)."""
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-RecommendSource = Literal['utawaku', 'cover']
+RecommendSource = Literal['utawaku', 'cover', 'original']
 TagGroup = Literal['genre', 'sound', 'style', 'energy', 'emotion', 'vocal', 'perform']
-UtawakuTag = Literal['anime', 'jpop', 'vocaloid', 'western', 'other',
+UtawakuTag = Literal['anime', 'jpop', 'vocaloid', 'western', 'other', 'vsinger-original',
                      'band', 'piano', 'acoustic', 'orchestral', 'electronic',
                      'rock', 'ballad', 'funk', 'synth-pop', 'dance-pop',
                      'calm', 'upbeat', 'powerful', 'grand',
@@ -23,6 +23,7 @@ TAGS: dict[str, tuple[str, str]] = {
     'anime': ('genre', '애니송'), 'jpop': ('genre', 'J-POP'), 'vocaloid': ('genre', '보카로'),
     # 해외 팝: Western pop; 그 외: K-POP, enka, children's songs and anything else (too few to split).
     'western': ('genre', '해외 팝'), 'other': ('genre', '그 외'),
+    'vsinger-original': ('genre', 'VSinger 오리지널'),
     'band': ('sound', '밴드'), 'piano': ('sound', '피아노'), 'acoustic': ('sound', '어쿠스틱'),
     'orchestral': ('sound', '오케스트라'), 'electronic': ('sound', '전자음'),
     # Metal was folded into rock and jazz into funk (재즈·시티팝) on 2026-11-30: too few songs alone.
@@ -71,6 +72,12 @@ class CoverTitleTagCatalog(BaseModel):
     source: str = Field(min_length=1, max_length=300)
     generated_on: str
     items: list[CoverTitleTagItem]
+
+
+class OriginalRecommendTagCatalog(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    source: str = Field(min_length=1, max_length=300)
+    items: dict[Annotated[str, Field(pattern=r'^[A-Za-z0-9_-]{11}$')], list[UtawakuTag]]
 
 
 class RecommendTagOption(BaseModel):

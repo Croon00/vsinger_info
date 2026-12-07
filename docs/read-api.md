@@ -161,6 +161,12 @@ API는 기본 8000, 프론트는 http://localhost:5174 이다. `web/.env.local`�
 - 여러 출연자의 공연은 artist_ids를 함께 반환한다. 해당 아티스트별 조회에서는 그 아티스트를 대표로 표시하고, 캘린더 즐겨찾기 필터는 전체 참여 ID를 확인한다.
 - 여러 티켓 창은 상세 UI가 하나만 지원해 opens_at·ID 순 첫 창의 URL/가격을 보여준다. 전체 티켓 차수 UI, 공식 커버·노래방 번호·곡 상세 화면은 후속 범위다.
 
+## 오리지널곡 추천
+
+- `GET /api/recommend/utawaku/options`, `/songs`, `/artists`는 `source=original`을 지원한다. 공개 시각이 지난 YouTube 오리지널곡을 영상별로 한 번 집계하고 공동 크레딧은 각 아티스트에 해당 음원을 센다. 후보 기준은 아티스트별 1곡이다.
+- 오리지널곡의 `/songs` 응답과 `/artists?song_ids=`의 `song_id`는 오리지널 탐색의 대표 녹음 ID다. `/artists`의 `top_songs[].video_id`는 해당 발매 음원의 YouTube 영상이다. 장르 `vsinger-original`은 다른 태그와 함께 고르면 추천 점수에서 공통 조건으로 취급한다.
+- 사운드·스타일·에너지·감정은 오프라인 추정 태그와 검수 근거를 읽는다. 분류와 수집은 요청 중 실행하지 않는다. [작업 기록](records/backend/original-recommend-2026-12-07.md)
+
 ## 프로필 이미지
 
 artists 응답에 `avatar_variants`(128/256/512 URL 객체)를 제공한다. 대표 이미지 필드 `spotify_image_url`은 호환성 때문에 이름을 유지하지만 값은 새 DB의 `avatar_url`이며 Spotify 조회를 뜻하지 않는다. 관리 이미지에만 변형 URL을 제공하고 외부 이미지에는 빈 객체를 반환한다. 요청 중 이미지 다운로드·변환은 하지 않는다. 저장소와 교체 절차는 [프로필 이미지 저장](avatar-storage.md)을 따른다.

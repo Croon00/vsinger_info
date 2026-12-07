@@ -40,6 +40,51 @@ DB 마이그레이션 없이 검수 파일을 SQL `jsonb_to_recordset`으로 읽
 
 남은 작업: 미분류 항목의 공식 곡별 자료 보완, 영상 미연결 음원 조사, 음원 직접 분석이 필요한 분위기의 별도 검수 방법. 자동 정기 분류 worker와 곡별 편집 기능은 구현 범위가 아니다.
 
+## 오디오 장르 후보 배치
+
+`scripts/original_audio/analyze.py`는 `youtube_video_id`가 있는 배치 JSON과 같은 ID로 이름 붙인 사용 허가된 로컬 음원 파일을 읽는다. `title`, `artist_name`은 검수 보고서에만 사용한다. FFmpeg가 첫 오디오 스트림을 16 kHz 모노로 디코딩하며 모델에는 오디오 신호만 전달한다. Discogs400 구간별 점수를 곡 단위로 평균 내어 상위 5개 스타일 후보를 기록한다. 신스팝·댄스팝은 상위 5개 밖에 있어도 각각의 순위와 점수를 `focus_styles`에 기록한다. 점수는 모델의 순위 근거다. [Essentia 모델 문서](https://essentia.upf.edu/models.html)
+
+Windows에서는 Docker의 전용 Linux Python 환경에서 실행한다. 모델 가중치는 아래 공식 배포 경로에서 받고 로컬에 보관한다. 이 파일럿에는 Essentia 가중치의 비상업 조건이 적용된다. [Essentia 모델 라이선스](https://essentia.upf.edu/models.html)
+
+```powershell
+docker build -t utamowa-original-audio:1 scripts/original_audio
+$modelDir = '.tmp/original-audio-models'
+New-Item -ItemType Directory -Force $modelDir | Out-Null
+$base = 'https://essentia.upf.edu/models'
+curl.exe -fSL "$base/feature-extractors/discogs-effnet/discogs-effnet-bs64-1.pb" -o "$modelDir/discogs-effnet-bs64-1.pb"
+$head = 'genre_discogs400-discogs-effnet-1'
+foreach ($ext in 'pb', 'json') {
+    curl.exe -fSL "$base/classification-heads/genre_discogs400/$head.$ext" -o "$modelDir/$head.$ext"
+}
+
+$batch = (Resolve-Path 'db-migration/reports/original-audio-2026-12-07').Path
+$models = (Resolve-Path $modelDir).Path
+$code = (Resolve-Path 'scripts/original_audio').Path
+docker run --rm --network none `
+    --mount "type=bind,source=$code,target=/code,readonly" `
+    --mount "type=bind,source=$models,target=/models,readonly" `
+    --mount "type=bind,source=$batch,target=/work" `
+    utamowa-original-audio:1 python /code/analyze.py --batch /work/batch.json `
+    --audio-dir /work/audio --models /models --output /work/results
+```
+
+`batch.json`은 영상 ID가 중복되지 않는 곡 객체 배열이다. `audio/`에는 해당 버전의 파일을 `<youtube_video_id>.wav` 또는 `.mp3`, `.m4a`, `.flac`, `.webm` 등으로 둔다. 같은 ID와 모델의 성공 결과는 `results/checkpoint.sqlite3`에 보존되므로 같은 출력 디렉터리로 재실행하면 건너뛴다. 입력 누락은 `waiting_for_audio`, 복수 파일을 발견하거나 분석할 수 없는 입력은 `failed`로 기록하며 다음 실행에서 다시 확인한다. 파일을 다른 버전으로 교체해 다시 분석할 때는 새 출력 디렉터리를 사용한다.
+
+검수자는 `results/review-*.json`에서 곡별 영상 링크, 후보·점수, 분석 시간, 실행 전체 시간, 성공·건너뜀·실패·대기 건수를 확인한다. 건너뛴 곡에는 이전 분석 결과와 시간이 표시된다. 같은 영상의 동일 편곡을 확인하고 위 [태그 근거 계약](#근거와-저장)을 충족한 항목을 공개 목록에 수동 반영한다. 신스팝·댄스팝 세부 스타일은 검수 후보로 제공한다. 이 도구의 출력에는 공개 태그 확정 상태나 쓰기 경로가 없다.
+
+[2026-12-07 파일럿 작업일지](records/data/original-audio-2026-12-07.md)
+
+### URL 한 곡과 전체 배치
+
+`analyze_full.py`는 YouTube URL 하나 또는 조회 카탈로그에서 내보낸 JSON을 입력받는다. 체크포인트를 먼저 확인한 다음 분석에 필요한 오디오만 `yt-dlp`로 확보하고, 분리는 오디오 트랙에 한해 수행한다. Windows 호스트에는 `yt-dlp`, Node.js, Docker Desktop이 필요하다. `--yt-dlp-dir`은 별도로 설치한 `yt_dlp` 패키지 디렉터리를 지정한다.
+
+```powershell
+.venv\Scripts\python.exe scripts/original_audio/analyze_full.py 'https://www.youtube.com/watch?v=NPdgPZ0u3zQ'
+.venv\Scripts\python.exe scripts/original_audio/analyze_full.py --batch db-migration/reports/original-audio-2026-12-07/all-originals.json --jobs 3
+```
+
+같은 명령으로 재실행하면 이전 성공곡은 다운로드와 추론을 건너뛴다. 곡별 JSON은 `results/by-video/`에 쌓이며 `results/full-review.json`에서 전체 진행·실패·후보 집계를 확인한다. 수집 단계의 시도별 시간과 결과는 `results/url-run-*/acquisition.json`에 있다. 공급자가 요청 제한 또는 확인을 반환하면 작업은 상태를 기록하고 대기곡을 남긴다. 공개 태그 반영은 [근거와 저장](#근거와-저장) 절차를 따른다.
+
 ## 변경 이력
 
 2026-11-15 최초 조사: 카탈로그 2,421항목 중 연결된 공식 YouTube 영상 686개의 공개 설명을 수집했다. 나머지 1,735항목은 연결된 영상이 없었다. 설명의 음악 관련 키워드 후보는 175개였으나 대부분 가사·크레딧·다른 작품 홍보로 확인됐다. OpenAI 자동 검토 시도는 첫 호출에서 RateLimitError로 중단되어 자동 분류 결과를 게시하지 않았다. 공식 사이트·유통사 트랙 목록을 직접 검토해 **40개 음원/편곡 버전**을 공개 목록에 반영했다. 음성을 내려받거나 청취·오디오 분석을 완료한 조사가 아니다. 분위기 분류도 명확한 설명이 있는 곡에만 제한적으로 적용했다. 수집 원문과 카탈로그 스냅샷은 Git 제외 경로 `db-migration/reports/original-music-tags-2026-11-15/`에 있다.

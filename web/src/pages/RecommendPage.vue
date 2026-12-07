@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, useTemplateRef, watch } from 'vue'
+import { computed, onScopeDispose, ref, useTemplateRef, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { refDebounced } from '@vueuse/core'
 import {
@@ -50,7 +50,6 @@ function changeView(value: string | number) {
   router.replace({ query: { ...route.query, view: value === 'songs' ? 'songs' : undefined } })
 }
 
-// Which history ranks singers: live karaoke (우타와꾸) or official cover videos. Kept in the URL.
 const SOURCES: { value: RecommendSource; label: string; unit: string }[] = [
   {
     value: 'utawaku',
@@ -62,14 +61,21 @@ const SOURCES: { value: RecommendSource; label: string; unit: string }[] = [
     label: '커버곡',
     unit: '커버',
   },
+  {
+    value: 'original',
+    label: '오리지널곡',
+    unit: '오리지널곡',
+  },
 ]
 const source = computed<RecommendSource>(() =>
-  route.query.source === 'cover' ? 'cover' : 'utawaku',
+  route.query.source === 'cover' || route.query.source === 'original'
+    ? route.query.source
+    : 'utawaku',
 )
 const sourceInfo = computed(() => SOURCES.find((item) => item.value === source.value)!)
 function changeSource(value: unknown) {
-  if (!value) return
-  router.replace({ query: { ...route.query, source: value === 'cover' ? 'cover' : undefined } })
+  if (value !== 'cover' && value !== 'original' && value !== 'utawaku') return
+  router.replace({ query: { ...route.query, source: value === 'utawaku' ? undefined : value } })
 }
 const {
   data: options,
@@ -84,7 +90,7 @@ const tagLabel = computed(
 )
 
 const agency = ref('all')
-const tags = ref<RecommendTag[]>([])
+const tags = ref<RecommendTag[]>(source.value === 'original' ? ['vsinger-original'] : [])
 const picked = ref<RecommendSong[]>([])
 const pickedIds = computed(() => new Set(picked.value.map((song) => song.song_id)))
 
@@ -96,7 +102,12 @@ const songItems = ref<RecommendSong[]>([])
 const songTotal = ref(0)
 const songsLoading = ref(false)
 const songsError = ref('')
+let songsRequest: AbortController | undefined
+onScopeDispose(() => songsRequest?.abort())
 async function loadSongs(reset: boolean) {
+  songsRequest?.abort()
+  const request = new AbortController()
+  songsRequest = request
   songsLoading.value = true
   songsError.value = ''
   try {
@@ -106,16 +117,29 @@ async function loadSongs(reset: boolean) {
       pickerTags.value,
       reset ? 0 : songItems.value.length,
       PAGE,
+      request.signal,
     )
     songItems.value = reset ? page.items : [...songItems.value, ...page.items]
     songTotal.value = page.total
   } catch (e) {
-    songsError.value = e instanceof Error ? e.message : '곡을 불러오지 못했어요.'
+    if (!request.signal.aborted)
+      songsError.value = e instanceof Error ? e.message : '곡을 불러오지 못했어요.'
   } finally {
-    songsLoading.value = false
+    if (songsRequest === request) songsLoading.value = false
   }
 }
 watch([debouncedQ, pickerTags, source], () => loadSongs(true), { immediate: true })
+watch(
+  source,
+  () => {
+    agency.value = 'all'
+    tags.value = source.value === 'original' ? ['vsinger-original'] : []
+    picked.value = []
+    pickerTags.value = []
+    songItems.value = []
+  },
+  { flush: 'sync' },
+)
 function toggleSong(song: RecommendSong) {
   if (pickedIds.value.has(song.song_id))
     picked.value = picked.value.filter((item) => item.song_id !== song.song_id)
@@ -161,7 +185,7 @@ const {
   [() => JSON.stringify(activeInput.value)],
 )
 const percent = (value: number) => `${Math.round(value * 100)}%`
-const countUnit = computed(() => (source.value === 'cover' ? '개' : '회'))
+const countUnit = computed(() => ({ utawaku: '회', cover: '개', original: '곡' })[source.value])
 // Matched songs: utawaku links to the setlist search; a cover with a video plays in a dialog.
 type SongUse = RecommendedArtist['top_songs'][number]
 const coverClip = ref<QuizClipTarget | null>(null)
@@ -180,7 +204,7 @@ function songUseProps(song: SongUse, item: RecommendedArtist) {
   const utawaku = source.value === 'utawaku'
   return {
     type: 'button',
-    'aria-label': `${displayName(item.name, item.name_ko)}의 ${song.title} ${utawaku ? '최근 우타와꾸' : '커버'} 재생`,
+    'aria-label': `${displayName(item.name, item.name_ko)}의 ${song.title} ${sourceInfo.value.label} 재생`,
     onClick: () => {
       coverClip.value = {
         title: displayName(song.title, song.title_ko),
@@ -388,8 +412,11 @@ function songSearchTarget(songId: number, title: string, artistId: number) {
                           {{ displayName(song.title, song.title_ko) }}
                         </span>
                         <span class="recommend-song-meta">
-                          {{ song.artist_name || '원곡 가수 미상' }} · {{ sourceInfo.unit }}
-                          {{ song.performance_count }}{{ countUnit }} · {{ song.singer_count }}명
+                          {{ song.artist_name || '원곡 가수 미상' }}
+                          <template v-if="source !== 'original'">
+                            · {{ sourceInfo.unit }} {{ song.performance_count }}{{ countUnit }} ·
+                            {{ song.singer_count }}명
+                          </template>
                         </span>
                         <span v-if="pickerTags.length" class="recommend-song-tags">
                           <Badge
@@ -435,24 +462,39 @@ function songSearchTarget(songId: number, title: string, artistId: number) {
                 <ChevronDown />
               </summary>
               <div class="recommend-explanation">
-                <p>
+                <p v-if="source === 'original'">
+                  공개 YouTube 오리지널곡이 {{ options.min_count }}곡 이상인 아티스트
+                  {{ options.candidate_count }}명을 대상으로 해요.
+                </p>
+                <p v-else>
                   곡을 찾은 {{ sourceInfo.unit }} {{ options.min_count }}{{ countUnit }} 이상인
                   아티스트 {{ options.candidate_count }}명을 대상으로 해요.
                 </p>
+                <p v-if="source === 'original'">{{ options.tag_source }}</p>
                 <p v-if="source === 'cover' && options.covers">
                   공식 커버 {{ options.covers }}개 중 {{ options.matched_covers }}개의 곡을 제목으로
                   찾았어요.
                 </p>
                 <template v-if="view === 'tags'">
-                  <p>
+                  <p v-if="source === 'original'">
+                    스타일이나 분위기를 고르면 해당 특징이 있는 곡을 기준으로 추천해요.
+                  </p>
+                  <p v-else>
                     같은 그룹에서는 하나만 맞아도 돼요. 여러 그룹을 고르면 더 많은 그룹에 맞는 곡이
                     크게 반영돼요.
                   </p>
                   <p>
-                    {{ MODES.find((option) => option.value === mode)?.hint }}를 추천해요.
+                    {{
+                      source === 'original'
+                        ? mode === 'specialist'
+                          ? '고른 태그에 해당하는 오리지널곡을 많이 발표한 아티스트'
+                          : '다양한 스타일의 오리지널곡을 발표한 아티스트'
+                        : MODES.find((option) => option.value === mode)?.hint
+                    }}를 추천해요.
                     <template v-if="mode === 'versatile'">태그 없이도 볼 수 있어요.</template>
                   </p>
                 </template>
+                <p v-else-if="source === 'original'">최대 {{ MAX_SONGS }}곡을 고를 수 있어요.</p>
                 <p v-else>
                   최대 {{ MAX_SONGS }}곡을 고를 수 있어요. 드물게 불리는 곡일수록 일치 점수에 더
                   크게 반영돼요.
@@ -525,6 +567,7 @@ function songSearchTarget(songId: number, title: string, artistId: number) {
                     :balanced="item.balanced"
                     :hikigatari="item.hikigatari"
                     :hikigatari-share="item.hikigatari_share"
+                    :original="source === 'original'"
                     hide-label
                   />
                   <Separator />
@@ -532,8 +575,8 @@ function songSearchTarget(songId: number, title: string, artistId: number) {
                     {{
                       versatilityOnly
                         ? '대표곡'
-                        : source === 'cover'
-                          ? '일치한 커버곡'
+                        : source !== 'utawaku'
+                          ? `일치한 ${sourceInfo.label}`
                           : '자주 부른 일치 곡'
                     }}
                   </p>
@@ -553,7 +596,7 @@ function songSearchTarget(songId: number, title: string, artistId: number) {
                         <Play v-if="song.video_id" aria-hidden="true" />
                         <ArrowUpRight v-else-if="source === 'utawaku'" aria-hidden="true" />
                       </component>
-                      <span v-if="source !== 'cover'" class="recommend-count">
+                      <span v-if="source === 'utawaku'" class="recommend-count">
                         {{ song.count }}{{ countUnit }}
                       </span>
                       <RouterLink
@@ -573,7 +616,8 @@ function songSearchTarget(songId: number, title: string, artistId: number) {
                       <ChevronDown />
                     </summary>
                     <p class="recommend-note">
-                      곡을 찾은 {{ sourceInfo.unit }} {{ item.total_performances }}{{ countUnit }}
+                      <template v-if="source !== 'original'">곡을 찾은</template>
+                      {{ sourceInfo.unit }} {{ item.total_performances }}{{ countUnit }}
                       <template v-if="!versatilityOnly">
                         중 {{ item.matched_performances }}{{ countUnit }} 일치 ({{
                           percent(item.match_share)
@@ -596,7 +640,7 @@ function songSearchTarget(songId: number, title: string, artistId: number) {
                           <Play v-if="song.video_id" aria-hidden="true" />
                           <ArrowUpRight v-else-if="source === 'utawaku'" aria-hidden="true" />
                         </component>
-                        <span v-if="source !== 'cover'" class="recommend-count">
+                        <span v-if="source === 'utawaku'" class="recommend-count">
                           {{ song.count }}{{ countUnit }}
                         </span>
                         <RouterLink
@@ -637,13 +681,18 @@ function songSearchTarget(songId: number, title: string, artistId: number) {
   min-width: 0;
 }
 .recommend-controls {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  display: flex;
+  flex-flow: row wrap;
   align-items: start;
   gap: 12px;
 }
 .recommend-controls :deep([data-slot='field']) {
+  width: auto;
+  min-width: 0;
   gap: 6px;
+}
+.recommend-controls :deep([data-slot='field']:nth-child(2)) {
+  flex: 1 1 7rem;
 }
 .recommend-note,
 .recommend-explanation {

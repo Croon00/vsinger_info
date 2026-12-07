@@ -22,12 +22,17 @@ AGENTS.md와 [프로젝트 원칙](../../.specify/memory/constitution.md)을 따
 - `app/schemas/music_tags.py`
 - `app/repositories/song_explore.py`
 - `scripts/collect_original_music_tags.py`
+- `scripts/original_audio/`의 Docker 환경과 오프라인 분석 명령
 - `app/resources/classification/original_music_tags.json`
 - `web/src/components/SongExplore.vue`
 
 ## 조사와 설계
 
 Pydantic으로 검수 파일을 검증하고 변경 시각별 캐시를 사용한다. jsonb_to_recordset으로 오리지널 집계에 연결하며 /api/explore/music-tags와 곡 응답에 선택지·태그·출처를 제공한다. 배포에 app/resources/classification을 포함한다. --review 제안은 공개 검수 목록 반영 전에 검토한다.
+
+FR-005·FR-006은 별도 오프라인 명령에서 처리한다. Essentia의 Discogs-EffNet 임베딩과 Discogs400 장르 모델로 오디오를 분석한다. SQLite에 모델과 영상 ID별 성공 결과를 보존하고 실행별 JSON에 후보와 통계를 기록한다. SC-005는 합성 오디오의 정상·손상·누락·재실행 사례와 승인된 실음원 30개 배치를 각각 확인한다. [오디오 분석 계약](../../docs/original-music-tags.md#오디오-장르-후보-배치)
+
+FR-007은 `analyze_full.py`에서 URL의 영상 ID를 정규화하거나 통합 카탈로그의 읽기 전용 내보내기를 읽는다. `yt-dlp` 수집 뒤 작은 묶음씩 Docker 오프라인 분석을 사용하고 SC-006 검증에 필요한 곡별 JSON과 전체 진행 상태를 갱신한다.
 
 원본 계약과 근거는 다음 문서를 따른다.
 
