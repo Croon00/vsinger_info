@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "policy": "original-music-explicit-sources-v1",
+  "policy": "original-music-explicit-sources-and-reviewed-audio-v1",
   "reviewed_on": "2026-11-15",
   "items": [
     {
@@ -8,13 +8,8 @@
       "recording_key": null,
       "recording_title": null,
       "recording_artist": null,
-      "genres": [
-        "rock",
-        "hard-rock"
-      ],
-      "moods": [
-        "upbeat"
-      ],
+      "genres": ["rock", "hard-rock"],
+      "moods": ["upbeat"],
       "sources": [
         {
           "dimension": "genre",
@@ -41,9 +36,7 @@
       "recording_key": null,
       "recording_title": null,
       "recording_artist": null,
-      "genres": [
-        "ballad"
-      ],
+      "genres": ["ballad"],
       "moods": [],
       "sources": [
         {
@@ -59,9 +52,7 @@
       "recording_key": "recording:9528",
       "recording_title": "nanawari enemy",
       "recording_artist": "AZKi",
-      "genres": [
-        "rock"
-      ],
+      "genres": ["rock"],
       "moods": [],
       "sources": [
         {
@@ -77,10 +68,7 @@
       "recording_key": "recording:9526",
       "recording_title": "Gamen no nakano kimi ga suki",
       "recording_artist": "AZKi",
-      "genres": [
-        "pop",
-        "rock"
-      ],
+      "genres": ["pop", "rock"],
       "moods": [],
       "sources": [
         {
@@ -102,13 +90,8 @@
       "recording_key": "recording:9562",
       "recording_title": "hikari no machi",
       "recording_artist": "AZKi",
-      "genres": [
-        "rock",
-        "hard-rock"
-      ],
-      "moods": [
-        "upbeat"
-      ],
+      "genres": ["rock", "hard-rock"],
+      "moods": ["upbeat"],
       "sources": [
         {
           "dimension": "genre",
@@ -135,12 +118,8 @@
       "recording_key": "recording:9464",
       "recording_title": "neko naraba ikeru",
       "recording_artist": "AZKi",
-      "genres": [
-        "rock"
-      ],
-      "moods": [
-        "upbeat"
-      ],
+      "genres": ["rock"],
+      "moods": ["upbeat"],
       "sources": [
         {
           "dimension": "genre",
@@ -161,12 +140,8 @@
       "recording_key": "recording:9545",
       "recording_title": "neko naraba ikeru",
       "recording_artist": "AZKi",
-      "genres": [
-        "rock"
-      ],
-      "moods": [
-        "upbeat"
-      ],
+      "genres": ["rock"],
+      "moods": ["upbeat"],
       "sources": [
         {
           "dimension": "genre",
@@ -187,13 +162,8 @@
       "recording_key": "recording:9554",
       "recording_title": "kurogane no moribito",
       "recording_artist": "AZKi",
-      "genres": [
-        "piano",
-        "ballad"
-      ],
-      "moods": [
-        "warm"
-      ],
+      "genres": ["piano", "ballad"],
+      "moods": ["warm"],
       "sources": [
         {
           "dimension": "genre",
@@ -220,13 +190,8 @@
       "recording_key": "recording:9561",
       "recording_title": "inochi",
       "recording_artist": "AZKi",
-      "genres": [
-        "pop",
-        "piano"
-      ],
-      "moods": [
-        "melancholic"
-      ],
+      "genres": ["pop", "piano"],
+      "moods": ["melancholic"],
       "sources": [
         {
           "dimension": "genre",
@@ -253,9 +218,7 @@
       "recording_key": null,
       "recording_title": null,
       "recording_artist": null,
-      "genres": [
-        "electronic"
-      ],
+      "genres": ["electronic"],
       "moods": [],
       "sources": [
         {
@@ -271,9 +234,7 @@
       "recording_key": "recording:9468",
       "recording_title": "コトノハ",
       "recording_artist": "AZKi",
-      "genres": [
-        "rock"
-      ],
+      "genres": ["rock"],
       "moods": [],
       "sources": [
         {
@@ -289,12 +250,8 @@
       "recording_key": "recording:9471",
       "recording_title": "虹を駆け抜けて",
       "recording_artist": "AZKi",
-      "genres": [
-        "rock"
-      ],
-      "moods": [
-        "upbeat"
-      ],
+      "genres": ["rock"],
+      "moods": ["upbeat"],
       "sources": [
         {
           "dimension": "genre",
@@ -315,9 +272,7 @@
       "recording_key": "recording:9457",
       "recording_title": "Rotate repeated",
       "recording_artist": "AZKi",
-      "genres": [
-        "jazz"
-      ],
+      "genres": ["jazz"],
       "moods": [],
       "sources": [
         {
@@ -333,9 +288,7 @@
       "recording_key": "recording:9458",
       "recording_title": "yamanai ame",
       "recording_artist": "AZKi",
-      "genres": [
-        "ballad"
-      ],
+      "genres": ["ballad"],
       "moods": [],
       "sources": [
         {
@@ -351,9 +304,7 @@
       "recording_key": null,
       "recording_title": null,
       "recording_artist": null,
-      "genres": [
-        "rock"
-      ],
+      "genres": ["rock"],
       "moods": [],
       "sources": [
         {
@@ -369,9 +320,7 @@
       "recording_key": null,
       "recording_title": null,
       "recording_artist": null,
-      "genres": [
-        "rock"
-      ],
+      "genres": ["rock"],
       "moods": [],
       "sources": [
         {
@@ -387,9 +336,7 @@
       "recording_key": null,
       "recording_title": null,
       "recording_artist": null,
-      "genres": [
-        "rock"
-      ],
+      "genres": ["rock"],
       "moods": [],
       "sources": [
         {
@@ -406,9 +353,7 @@
       "recording_title": null,
       "recording_artist": null,
       "genres": [],
-      "moods": [
-        "calm"
-      ],
+      "moods": ["calm"],
       "sources": [
         {
           "dimension": "mood",
@@ -423,10 +368,7 @@
       "recording_key": null,
       "recording_title": null,
       "recording_artist": null,
-      "genres": [
-        "electronic",
-        "jazz"
-      ],
+      "genres": ["electronic", "jazz"],
       "moods": [],
       "sources": [
         {
@@ -448,12 +390,8 @@
       "recording_key": null,
       "recording_title": null,
       "recording_artist": null,
-      "genres": [
-        "electronic"
-      ],
-      "moods": [
-        "calm"
-      ],
+      "genres": ["electronic"],
+      "moods": ["calm"],
       "sources": [
         {
           "dimension": "genre",
@@ -474,12 +412,8 @@
       "recording_key": null,
       "recording_title": null,
       "recording_artist": null,
-      "genres": [
-        "pop"
-      ],
-      "moods": [
-        "calm"
-      ],
+      "genres": ["pop"],
+      "moods": ["calm"],
       "sources": [
         {
           "dimension": "genre",
@@ -500,9 +434,7 @@
       "recording_key": "recording:8842",
       "recording_title": "Beautiful Circle",
       "recording_artist": "角巻わため",
-      "genres": [
-        "pop"
-      ],
+      "genres": ["pop"],
       "moods": [],
       "sources": [
         {
@@ -518,9 +450,7 @@
       "recording_key": null,
       "recording_title": null,
       "recording_artist": null,
-      "genres": [
-        "pop"
-      ],
+      "genres": ["pop"],
       "moods": [],
       "sources": [
         {
@@ -536,9 +466,7 @@
       "recording_key": null,
       "recording_title": null,
       "recording_artist": null,
-      "genres": [
-        "rock"
-      ],
+      "genres": ["rock"],
       "moods": [],
       "sources": [
         {
@@ -554,9 +482,7 @@
       "recording_key": "recording:8732",
       "recording_title": "fragment",
       "recording_artist": "HACHI",
-      "genres": [
-        "band"
-      ],
+      "genres": ["band"],
       "moods": [],
       "sources": [
         {
@@ -572,10 +498,7 @@
       "recording_key": "recording:8723",
       "recording_title": "Brand New Episode",
       "recording_artist": "HACHI",
-      "genres": [
-        "electronic",
-        "pop"
-      ],
+      "genres": ["electronic", "pop"],
       "moods": [],
       "sources": [
         {
@@ -597,10 +520,7 @@
       "recording_key": "recording:8729",
       "recording_title": "√64",
       "recording_artist": "HACHI",
-      "genres": [
-        "rnb",
-        "pop"
-      ],
+      "genres": ["rnb", "pop"],
       "moods": [],
       "sources": [
         {
@@ -622,12 +542,8 @@
       "recording_key": "recording:8717",
       "recording_title": "Empty Town",
       "recording_artist": "HACHI",
-      "genres": [
-        "ballad"
-      ],
-      "moods": [
-        "calm"
-      ],
+      "genres": ["ballad"],
+      "moods": ["calm"],
       "sources": [
         {
           "dimension": "genre",
@@ -648,9 +564,7 @@
       "recording_key": "recording:8737",
       "recording_title": "Rainy proof - Acoustic Live",
       "recording_artist": "HACHI",
-      "genres": [
-        "acoustic"
-      ],
+      "genres": ["acoustic"],
       "moods": [],
       "sources": [
         {
@@ -666,9 +580,7 @@
       "recording_key": "recording:8738",
       "recording_title": "さよならfrequency - Acoustic Live",
       "recording_artist": "HACHI",
-      "genres": [
-        "acoustic"
-      ],
+      "genres": ["acoustic"],
       "moods": [],
       "sources": [
         {
@@ -684,9 +596,7 @@
       "recording_key": "recording:8739",
       "recording_title": "ばいばい、テディベア - Acoustic Live",
       "recording_artist": "HACHI",
-      "genres": [
-        "acoustic"
-      ],
+      "genres": ["acoustic"],
       "moods": [],
       "sources": [
         {
@@ -702,9 +612,7 @@
       "recording_key": "recording:8740",
       "recording_title": "まなざし - Acoustic Live",
       "recording_artist": "HACHI",
-      "genres": [
-        "acoustic"
-      ],
+      "genres": ["acoustic"],
       "moods": [],
       "sources": [
         {
@@ -720,9 +628,7 @@
       "recording_key": "recording:8741",
       "recording_title": "Greyword - Acoustic Live",
       "recording_artist": "HACHI",
-      "genres": [
-        "acoustic"
-      ],
+      "genres": ["acoustic"],
       "moods": [],
       "sources": [
         {
@@ -738,9 +644,7 @@
       "recording_key": "recording:8742",
       "recording_title": "Twilight Line - Acoustic Live",
       "recording_artist": "HACHI",
-      "genres": [
-        "acoustic"
-      ],
+      "genres": ["acoustic"],
       "moods": [],
       "sources": [
         {
@@ -756,9 +660,7 @@
       "recording_key": "recording:8743",
       "recording_title": "HONEY BEES - Acoustic Live",
       "recording_artist": "HACHI",
-      "genres": [
-        "acoustic"
-      ],
+      "genres": ["acoustic"],
       "moods": [],
       "sources": [
         {
@@ -774,9 +676,7 @@
       "recording_key": "recording:8744",
       "recording_title": "光の向こうへ - Acoustic Live",
       "recording_artist": "HACHI",
-      "genres": [
-        "acoustic"
-      ],
+      "genres": ["acoustic"],
       "moods": [],
       "sources": [
         {
@@ -792,9 +692,7 @@
       "recording_key": "recording:8789",
       "recording_title": "光の向こうへ - Piano ver.",
       "recording_artist": "HACHI",
-      "genres": [
-        "piano"
-      ],
+      "genres": ["piano"],
       "moods": [],
       "sources": [
         {
@@ -810,9 +708,7 @@
       "recording_key": "recording:7716",
       "recording_title": "ソラゴト - Piano arr.",
       "recording_artist": "明透",
-      "genres": [
-        "piano"
-      ],
+      "genres": ["piano"],
       "moods": [],
       "sources": [
         {
@@ -828,9 +724,7 @@
       "recording_key": "recording:7229",
       "recording_title": "Fly By - Acoustic Rearrange",
       "recording_artist": "水瀬凪",
-      "genres": [
-        "acoustic"
-      ],
+      "genres": ["acoustic"],
       "moods": [],
       "sources": [
         {
@@ -846,9 +740,7 @@
       "recording_key": "recording:7230",
       "recording_title": "ノスタルジー・ステップ - Acoustic Rearrange",
       "recording_artist": "水瀬凪",
-      "genres": [
-        "acoustic"
-      ],
+      "genres": ["acoustic"],
       "moods": [],
       "sources": [
         {
@@ -856,6 +748,32 @@
           "tag": "acoustic",
           "source_url": "https://rkmusic.jp/release/page/2/?release_cat=live-union",
           "excerpt": "ノスタルジー・ステップ (Acoustic Rearrange)"
+        }
+      ]
+    },
+    {
+      "youtube_video_id": "5Pj-DXUpzVI",
+      "genres": ["synth-pop"],
+      "sources": [
+        {
+          "dimension": "genre",
+          "tag": "synth-pop",
+          "source_url": "https://www.youtube.com/watch?v=5Pj-DXUpzVI",
+          "excerpt": "Essentia 오디오 분석. Discogs400 신스팝 0.0564. MTG-Jamendo 악기 모델에서 신시사이저가 전체 1위(0.4072), 20초 단위 9개 구간 중 7개에서 1위.",
+          "basis": "audio_analysis"
+        }
+      ]
+    },
+    {
+      "youtube_video_id": "kqQ8TJ5hw0E",
+      "genres": ["dance-pop"],
+      "sources": [
+        {
+          "dimension": "genre",
+          "tag": "dance-pop",
+          "source_url": "https://www.youtube.com/watch?v=kqQ8TJ5hw0E",
+          "excerpt": "Essentia 오디오 분석. Discogs400 댄스팝 0.0517, 주요 20초 구간 149.9–150.9 BPM. MTG-Jamendo 악기 모델에서 신시사이저가 전체 1위(0.3537).",
+          "basis": "audio_analysis"
         }
       ]
     }

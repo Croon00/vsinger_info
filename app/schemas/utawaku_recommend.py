@@ -7,7 +7,7 @@ RecommendSource = Literal['utawaku', 'cover']
 TagGroup = Literal['genre', 'sound', 'style', 'energy', 'emotion', 'vocal', 'perform']
 UtawakuTag = Literal['anime', 'jpop', 'vocaloid', 'western', 'other',
                      'band', 'piano', 'acoustic', 'orchestral', 'electronic',
-                     'rock', 'ballad', 'funk',
+                     'rock', 'ballad', 'funk', 'synth-pop', 'dance-pop',
                      'calm', 'upbeat', 'powerful', 'grand',
                      'bright', 'warm', 'healing', 'melancholic', 'dreamy', 'dark',
                      'high_notes', 'fast_lyrics', 'rap', 'duet']
@@ -27,6 +27,7 @@ TAGS: dict[str, tuple[str, str]] = {
     'orchestral': ('sound', '오케스트라'), 'electronic': ('sound', '전자음'),
     # Metal was folded into rock and jazz into funk (재즈·시티팝) on 2026-11-30: too few songs alone.
     'rock': ('style', '록'), 'ballad': ('style', '발라드'), 'funk': ('style', '재즈·시티팝'),
+    'synth-pop': ('style', '신스팝'), 'dance-pop': ('style', '댄스팝'),
     'high_notes': ('vocal', '고음'), 'fast_lyrics': ('vocal', '빠른 가사'),
     'rap': ('vocal', '랩'), 'duet': ('vocal', '듀엣'),
     'calm': ('energy', '잔잔한'), 'upbeat': ('energy', '신나는'),

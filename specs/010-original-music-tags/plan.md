@@ -35,6 +35,8 @@ Pydantic으로 검수 파일을 검증하고 변경 시각별 캐시를 사용�
 
 ## 검증과 운영 적용
 
+- FR-004 · 기존 `genres`에 두 값을 추가한다. 공식 영상 ID로 시범 곡을 연결하고 근거에 `basis=audio_analysis`를 둔다. SC-004는 필터 API fixture와 실제 카탈로그 읽기 전용 조회로 검증한다.
+
 - `tests/test_song_explore.py`
 
 US1의 FR-001·FR-002·FR-003은 각각 SC-001·SC-002·SC-003과 대조한다. 기존 테스트의 실제 적용 범위를 확인한 뒤 관련 fixture를 실행한다. PostgreSQL 의존 건너뜀·mock provider·실데이터 읽기·실제 수집·배포 확인은 날짜와 환경을 구분해 기록한다. 이번 정리는 문서·참조 경로·식별자 검증에 한정한다.

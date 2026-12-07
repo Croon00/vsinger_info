@@ -21,7 +21,10 @@ def test_published_catalog_requires_exact_identity_and_evidence():
     from app.services.music_tags import CATALOG
     data = json.loads(CATALOG.read_text(encoding='utf8'))
     parsed = MusicTagCatalog.model_validate(data)
-    assert parsed.items
+    added = {item.youtube_video_id: item for item in parsed.items
+             if any(source.basis == 'audio_analysis' for source in item.sources)}
+    assert added['5Pj-DXUpzVI'].genres == ['synth-pop']
+    assert added['kqQ8TJ5hw0E'].genres == ['dance-pop']
     good = parsed.items[0].model_dump(mode='json')
     for mutation in [dict(genres=['unknown']), dict(sources=[]), dict(youtube_video_id=None, recording_key=None),
                      dict(genres=['acoustic'], sources=good['sources'])]:
@@ -95,7 +98,12 @@ def test_music_filter_contract(monkeypatch):
         client.headers['X-API-Key'] = 'fixture'
         options = client.get('/api/explore/music-tags')
         assert options.status_code == 200
-        assert 'jpop' not in [r['value'] for r in options.json()['genres']]
+        labels = {r['value']: r['label'] for r in options.json()['genres']}
+        assert 'jpop' not in labels
+        assert labels['synth-pop'] == '신스팝' and labels['dance-pop'] == '댄스팝'
+        styles = '&'.join(f'genres={value}' for value in ('synth-pop', 'dance-pop'))
+        assert client.get(f'/api/explore/songs?kind=original&{styles}').status_code == 200
+        assert calls[-1]['genres'] == ['dance-pop', 'synth-pop']
         assert client.get('/api/explore/songs?kind=original&genres=rock&genres=ballad&genres=rock&moods=calm').status_code == 200
         assert calls[-1]['genres'] == ['ballad', 'rock'] and calls[-1]['moods'] == ['calm']
         for query in ['kind=cover&genres=rock', 'kind=original&moods=rock', 'kind=original&genres=jpop']:

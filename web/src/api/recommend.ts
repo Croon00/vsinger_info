@@ -15,6 +15,8 @@ export type UtawakuTag =
   | 'rock'
   | 'ballad'
   | 'funk'
+  | 'synth-pop'
+  | 'dance-pop'
   | 'calm'
   | 'upbeat'
   | 'powerful'

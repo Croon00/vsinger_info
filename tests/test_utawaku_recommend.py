@@ -1,4 +1,8 @@
+import json
+import sys
+
 from app.services import utawaku_recommend as svc
+from scripts import merge_utawaku_tag_batches
 
 
 def rows():
@@ -11,7 +15,8 @@ def rows():
 SONGS = [dict(song_id=10, title='voc', title_ko=None, artist_name='P'),
          dict(song_id=11, title='ani', title_ko='애니', artist_name='Q'),
          dict(song_id=12, title='calm', title_ko=None, artist_name='R')]
-TAGS = {10: ('voc', ['vocaloid', 'upbeat']), 11: ('ani', ['anime', 'jpop']), 12: ('renamed', ['calm'])}
+TAGS = {10: ('voc', ['vocaloid', 'upbeat', 'synth-pop']),
+        11: ('ani', ['anime', 'jpop', 'dance-pop']), 12: ('renamed', ['calm'])}
 
 
 def index():
@@ -23,6 +28,41 @@ def test_tags_require_matching_title_and_counts_are_summed():
     assert idx['songs'][12]['tags'] == []  # stored title changed: tag not applied
     assert idx['songs'][10]['performance_count'] == 47 and idx['songs'][10]['singer_count'] == 3
     assert idx['singers'][1]['total'] == 46
+
+
+def test_merge_fill_empty_preserves_catalog_tags(monkeypatch, tmp_path):
+    catalog = tmp_path / 'catalog.json'
+    original = {
+        'source': 'fixture', 'generated_on': '2026-12-07',
+        'items': [
+            {'song_id': 10, 'title': 'Tagged', 'tags': ['rock']},
+            {'song_id': 11, 'title': 'Empty', 'tags': []},
+            {'song_id': 12, 'title': 'Still empty', 'tags': []},
+        ],
+    }
+    catalog.write_text(json.dumps(original), encoding='utf-8')
+    monkeypatch.setattr(merge_utawaku_tag_batches, 'TAGS_FILE', catalog)
+    inputs = original['items'] + [{'song_id': 13, 'title': 'New'}]
+    result = [
+        {'song_id': 10, 'style': ['dance-pop']},
+        {'song_id': 11, 'style': ['synth-pop']},
+        {'song_id': 12, 'style': []},
+        {'song_id': 13, 'style': ['dance-pop']},
+    ]
+    for name, rows in [('batch_00.jsonl', inputs), ('batch_00.result.jsonl', result)]:
+        (tmp_path / name).write_text('\n'.join(json.dumps(row) for row in rows), encoding='utf-8')
+
+    command = ['merge', str(tmp_path), '--fill-empty']
+    monkeypatch.setattr(sys, 'argv', [*command, '--dry-run'])
+    merge_utawaku_tag_batches.main()
+    assert json.loads(catalog.read_text(encoding='utf-8')) == original
+
+    monkeypatch.setattr(sys, 'argv', command)
+    merge_utawaku_tag_batches.main()
+    actual = json.loads(catalog.read_text(encoding='utf-8'))['items']
+    assert {item['song_id']: item['tags'] for item in actual} == {
+        10: ['rock'], 11: ['synth-pop'], 12: [], 13: ['dance-pop'],
+    }
 
 
 def test_tag_recommendation_ranks_by_share_and_skips_small_history():
@@ -99,7 +139,12 @@ def test_song_page_filters_and_options():
     assert svc.song_page(idx, tags=['vocaloid'])['total'] == 1
     assert svc.song_page(idx, tags=['anime', 'vocaloid'])['total'] == 2  # same group: OR
     assert svc.song_page(idx, tags=['anime', 'upbeat'])['total'] == 0  # across groups: AND
+    assert svc.song_page(idx, tags=['synth-pop', 'dance-pop'])['total'] == 2
+    assert svc.song_page(idx, tags=['dance-pop', 'vocaloid'])['total'] == 0
     opts = svc.options(idx)
+    assert {tag['label'] for tag in opts['tags'] if tag['group'] == 'style' and tag['song_count']} == {
+        '신스팝', '댄스팝'
+    }
     assert {tag['value']: tag['group'] for tag in opts['tags']}['melancholic'] == 'emotion'
     assert opts['tagged_song_count'] == 2
     assert {tag['value']: tag['song_count'] for tag in opts['tags']}['anime'] == 1

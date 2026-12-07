@@ -766,11 +766,16 @@ function videoUrl(song: ExploredSong) {
                   <a
                     v-if="song.music_tag_sources?.length"
                     :href="song.music_tag_sources[0]?.source_url"
+                    :title="song.music_tag_sources[0]?.excerpt"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="text-xs text-muted-foreground underline"
                   >
-                    분류 근거
+                    {{
+                      song.music_tag_sources[0]?.basis === 'audio_analysis'
+                        ? '음원 분석 근거'
+                        : '분류 근거'
+                    }}
                   </a>
                 </div>
               </div>

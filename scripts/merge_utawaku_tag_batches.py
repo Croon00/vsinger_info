@@ -4,7 +4,8 @@ Each result line must follow specs/019-utawaku-recommend/tagging-guide.md:
   {"song_id": 1, "genre": [], "sound": [], "style": [], "energy": [], "emotion": [], "vocal": []}
 Result files are paired with their input batch (batch_NN.jsonl → batch_NN.result.jsonl); song_id
 order must match. Invalid tags or rule violations stop the merge (nothing is written) unless
---fix drops them with a warning. Existing items are replaced only with --replace.
+--fix drops them with a warning. --fill-empty fills empty entries while preserving nonempty ones.
+--replace permits overwriting nonempty entries as well.
 
   .venv\\Scripts\\python.exe scripts/merge_utawaku_tag_batches.py outputs/utawaku-tagging --dry-run
 """
@@ -50,7 +51,9 @@ def main():
     parser.add_argument('folder', type=Path)
     parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--fix', action='store_true', help='drop invalid tags instead of stopping')
-    parser.add_argument('--replace', action='store_true', help='overwrite songs already in the list')
+    updates = parser.add_mutually_exclusive_group()
+    updates.add_argument('--replace', action='store_true', help='overwrite songs already in the list')
+    updates.add_argument('--fill-empty', action='store_true', help='fill empty entries and preserve nonempty ones')
     parser.add_argument('--source', help='replace the catalog source text')
     args = parser.parse_args()
 
@@ -72,7 +75,8 @@ def main():
         for song, row in zip(songs, rows):
             tags, problems = check(row, args.fix)
             errors += [f'{result.name} song {song["song_id"]}: {p}' for p in problems]
-            if song['song_id'] in existing and not args.replace:
+            current = existing.get(song['song_id'])
+            if current and not args.replace and not (args.fill_empty and tags and not current['tags']):
                 continue
             merged[song['song_id']] = dict(song_id=song['song_id'], title=song['title'], tags=tags)
             counts.update(tags)

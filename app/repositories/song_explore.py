@@ -42,6 +42,22 @@ AGENCY_SCOPE_SQL = """(:agency='all' OR (:agency='independent' AND g.id IS NULL)
   AND (cardinality(CAST(:agency_names AS text[]))=0 OR g.name_native=ANY(CAST(:agency_names AS text[])))"""
 
 
+def original_song_ids(session, song_ids):
+    """Identify songs that have a recording eligible for the original catalog."""
+    from sqlalchemy import text
+
+    return set(session.execute(text(f"""WITH {ORIGINAL_GROUPS_CTE}
+        SELECT DISTINCT r.song_id
+        FROM recordings r
+        JOIN recording_artists ra ON ra.recording_id=r.id
+        JOIN artists credited ON credited.id=ra.artist_id AND credited.archived_at IS NULL
+        LEFT JOIN original_groups og ON og.member_id=ra.artist_id
+        JOIN artists a ON a.id=COALESCE(og.group_id,ra.artist_id)
+        {ORIGINAL_VIDEO_JOIN_SQL}
+        WHERE r.song_id=ANY(:ids) AND {ORIGINAL_RECORDING_SQL} AND {ORIGINAL_ARTIST_SQL}
+    """), ORIGINAL_RECORDING_PARAMS | {'ids': song_ids}).scalars())
+
+
 def explore(session, *, kind, agency, q, order, offset, limit, repository=None, style='all', artist_ids=None, agency_names=None, start=None, end=None, genres=None, moods=None, music_tags=None, published_only=False, mv_only=False, song_keys=None, recording_ids=None, only_keys=None):
     """``song_keys``: extra entry keys that match ``q`` through their matched song (cover tab).
     ``recording_ids``: recordings whose Korean title answers match ``q`` (original tab).
