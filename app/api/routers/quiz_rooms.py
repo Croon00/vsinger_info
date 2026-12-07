@@ -38,6 +38,8 @@ class RoomPool(BaseModel):
     min_songs: int
     agencies: list[PoolAgency]  # pool.GROUPS: the four agencies, then 'others'
     artists: list[PoolArtist]  # singers with at least one askable title, most titles first
+    # covers and utawaku: askable titles per difficulty (easy, normal, hard); empty for originals
+    difficulties: list[PoolAgency] = []
 
 
 def _load_songs(source: str) -> list[pool.Song]:
@@ -55,17 +57,22 @@ hub = Hub(_songs)
 @router.get('/pool', response_model=RoomPool, dependencies=[Depends(require_api_key)])
 def room_pool(session: Annotated[Session, Depends(get_catalog_session)], response: Response,
               source: Annotated[str, Query(pattern='^(original|cover|utawaku)$')] = 'original',
-              genre: Annotated[list[Literal['anime', 'jpop', 'vocaloid']] | None, Query(max_length=3)] = None):
+              genre: Annotated[list[Literal['anime', 'jpop', 'vocaloid']] | None, Query(max_length=3)] = None,
+              difficulty: Literal['random', 'easy', 'normal', 'hard'] = 'random'):
     """Clip counts per source for the room setup screen (cached for 10 minutes).
 
-    ``genre`` (covers and utawaku): count only songs of these genres (any of them)."""
+    ``genre`` (covers and utawaku): count only songs of these genres (any of them).
+    ``difficulty`` (covers and utawaku): count only songs of that difficulty; ``difficulties`` always counts
+    each level (within the genre pick)."""
     if not settings.quiz_rooms_enabled:
         raise HTTPException(404, 'Not Found')
     response.headers['Cache-Control'] = 'private, max-age=300'
     songs = pool.load(session, source)
     if source != 'original':
         songs = pool.by_genre(songs, genre)
-    return pool.summary(songs, pool.artist_names(session))
+    levels = pool.difficulty_counts(songs, source)
+    songs = pool.by_difficulty(songs, source, difficulty)
+    return dict(pool.summary(songs, pool.artist_names(session)), difficulties=levels)
 
 
 @router.websocket('/ws')

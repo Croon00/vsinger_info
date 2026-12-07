@@ -51,3 +51,4 @@
 - [x] T023 부른 사람 맞히기 보기에 가수 프로필 이미지(2026-12-04 요청): `quiz_room_pool.Song.avatar_url`, 보기 `avatar_url`, `QuizRoom.vue` 보기 왼쪽 아바타("누가 불렀게?"와 같은 모양). 실데이터 커버·우타와꾸 각 10문제 보기 40개 모두 이미지 있음.
 
 로컬 실행: 백엔드 `.venv/Scripts/python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000`, 웹 `cd web && npm run dev` → http://localhost:5174/games/room . 두 참가자 진행 확인 스크립트는 `websockets`로 `/api/quiz/rooms/ws`에 `create`·`join`·`settings`·`start` 순서로 보내면 된다([검증 기록](../../docs/records/backend/quiz-rooms-2026-12-01.md)).
+- [x] T024 난이도 설정(FR-025, 2026-12-07): `quiz_room_pool.Song.singers`·`DIFFICULTY_SINGERS`·`by_difficulty`·`difficulty_counts`, `quiz_repository.song_singer_counts`, 방 설정 `difficulty`, `GET /api/quiz/rooms/pool?difficulty=`와 `difficulties`, `QuizRoom.vue` 난이도 토글. `tests/test_quiz_rooms.py::test_difficulty_by_singer_count`. [기록](../../docs/records/backend/quiz-rooms-difficulty-2026-12-07.md)

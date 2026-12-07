@@ -98,6 +98,7 @@ class Room:
     agencies: list[str] = field(default_factory=list)  # whole groups (pool.GROUPS)
     artists: list[int] = field(default_factory=list)  # single singers mixed in with the groups
     genres: list[str] = field(default_factory=list)  # song genres (covers and utawaku); none means every song
+    difficulty: str = 'random'  # covers and utawaku: pool.DIFFICULTIES, by how many singers sang the song
     players: dict[str, Player] = field(default_factory=dict)
     state: str = 'lobby'  # lobby | loading | question | reveal | finished
     questions: list[dict] = field(default_factory=list)
@@ -119,7 +120,7 @@ class Room:
 
     def settings(self) -> dict:
         return dict(count=self.count, listen_seconds=self.listen, agencies=self.agencies, artists=self.artists,
-                    genres=self.genres, mode=self.mode, source=self.source, target=self.target)
+                    genres=self.genres, difficulty=self.difficulty, mode=self.mode, source=self.source, target=self.target)
 
 
 def clean_name(value: Any) -> str:
@@ -229,6 +230,9 @@ class Hub:
         agencies, mode = data.get('agencies', room.agencies), data.get('mode', room.mode)
         source, artists = data.get('source', room.source), data.get('artists', room.artists)
         target, genres = data.get('target', room.target), data.get('genres', room.genres)
+        difficulty = data.get('difficulty', room.difficulty)
+        if difficulty not in pool.DIFFICULTIES:
+            raise RoomError('invalid_settings', '설정 값을 확인해 주세요.')
         if not isinstance(genres, list) or any(g not in quiz_service.SINGER_GENRES for g in genres):
             raise RoomError('invalid_settings', '설정 값을 확인해 주세요.')
         if target not in pool.TARGETS:
@@ -249,6 +253,7 @@ class Hub:
         room.count, room.listen, room.agencies, room.mode = count, listen, sorted(set(agencies)), mode
         room.source, room.artists, room.target = source, sorted(set(artists)), target
         room.genres = [g for g in quiz_service.SINGER_GENRES if g in genres]
+        room.difficulty = difficulty
         await self.broadcast_room(room)
 
     async def start(self, room: Room, player: Player) -> None:
@@ -260,7 +265,8 @@ class Hub:
         try:
             # Original MVs carry no genre: the genre pick applies to covers and utawaku only.
             genres = room.genres if room.source != 'original' else []
-            songs = pool.scoped(await self.load_songs(room.source), room.agencies, room.artists, genres)
+            songs = pool.scoped(await self.load_songs(room.source), room.agencies, room.artists, genres,
+                                room.source, room.difficulty)
             questions = pool.draw(songs, count=room.count, listen=room.listen, rng=self.rng, target=room.target)
         except Exception as exc:
             room.state = 'lobby'

@@ -112,3 +112,24 @@ class UtawakuBracket(BaseModel):
     title_ko: str | None = None
     original_artist: str | None = None
     entries: list[UtawakuEntry]
+
+
+class CoverSongEntry(BaseModel):
+    """One cover video of the song by one credited singer set."""
+    cover_id: int
+    video_id: str
+    video_title: str = ''
+    singers: list[str]
+    singers_ko: list[str]
+    avatar_url: str | None = None
+    agency: str | None = None
+    view_count: int | None = None
+    published_at: datetime | None = None
+
+
+class CoverSongBracket(BaseModel):
+    song_id: int
+    title: str
+    title_ko: str | None = None
+    original_artist: str | None = None
+    entries: list[CoverSongEntry]

@@ -9,6 +9,10 @@ Three sources, chosen by the host:
   up to six singers per song. The clip stays inside the song; the year is the stream's broadcast year.
 Nothing is written; each list is cached in process memory for 10 minutes.
 
+Difficulty (covers and utawaku, 2026-12-07): how many catalog singers sang the song in that source (covers: solo
+cover videos in the pool; utawaku: every playable solo setlist take, not only the six kept per song). Songs many
+singers sang are easy, songs one or two sang are hard (`DIFFICULTY_SINGERS`).
+
 In the chat mode players type the title in the room chat; the choice mode also gets four options. Accepted answers per recording come from
 `app/resources/quiz/original_title_answers.json` (clean title, Korean translation and reading, aliases;
 unreviewed model-written data used only for judging), with hand edits in `quiz_title_answers` (revision 010)
@@ -58,6 +62,13 @@ TARGETS = ('title', 'singer')
 UTAWAKU_PER_SONG = 6      # singers kept per song (one random stream each)
 UTAWAKU_MIN_SECONDS = 30  # shortest usable song segment in a stream
 UTAWAKU_FALLBACK_LISTEN = 30  # segment length when the stream gives no end, length or next song
+# Singer-count bounds (inclusive, None = no upper bound) per difficulty. Picked from the 2026-12-07 askable titles:
+# covers 1,227 (one singer 621, 2-3: 393, 4+: 213), utawaku 3,085 (quartiles 2 / 6 / 14 singers).
+DIFFICULTIES = ('random', 'easy', 'normal', 'hard')
+DIFFICULTY_SINGERS = {
+    'cover': dict(easy=(4, None), normal=(2, 3), hard=(1, 1)),
+    'utawaku': dict(easy=(10, None), normal=(3, 9), hard=(1, 2)),
+}
 logger = logging.getLogger(__name__)
 
 
@@ -81,6 +92,7 @@ class Song:
     avatar_url: str | None = None  # covers and utawaku: the singer's profile image (singer options)
     genres: frozenset[str] = frozenset()  # covers and utawaku: quiz_service.SINGER_GENRES of the song
     song_id: int | None = None  # covers and utawaku: song master id (song-keyed answers)
+    singers: int = 0  # covers and utawaku: how many singers sang this song in the source (difficulty)
 
     @property
     def key(self) -> str:
@@ -170,8 +182,13 @@ def _load_cover(session) -> list[Song]:
     artists = _artists(session)
     info = _song_info(session, {cover['song_id'] for _, cover in covers})
     years = quiz_repository.video_years(session, {cover['video_id'] for _, cover in covers})
+    singers: dict[int, set[int]] = {}
+    for artist_id, cover in covers:
+        if artist_id in artists:
+            singers.setdefault(cover['song_id'], set()).add(artist_id)
     return [_sung(info[cover['song_id']], artists[artist_id], artist_id, video_id=cover['video_id'],
-                  duration=int(cover['duration']), year=years.get(cover['video_id']))
+                  duration=int(cover['duration']), year=years.get(cover['video_id']),
+                  singers=len(singers[cover['song_id']]))
             for artist_id, cover in covers if cover['song_id'] in info and artist_id in artists]
 
 
@@ -179,6 +196,7 @@ def _load_utawaku(session) -> list[Song]:
     rows = quiz_repository.utawaku_room_rows(session, quiz_service.collab_archives(session), UTAWAKU_PER_SONG)
     artists = _artists(session)
     info = _song_info(session, {row['song_id'] for row in rows})
+    counts = quiz_repository.song_singer_counts(session, sorted(unplayable_videos()))
     songs = []
     for row in rows:
         if row['song_id'] not in info or row['artist_id'] not in artists:
@@ -189,7 +207,7 @@ def _load_utawaku(session) -> list[Song]:
             continue
         songs.append(_sung(info[row['song_id']], artists[row['artist_id']], row['artist_id'],
                            video_id=row['video_id'], duration=int(length), offset=int(row['start_seconds']),
-                           year=row['broadcast_year']))
+                           year=row['broadcast_year'], singers=counts.get(row['song_id'], 1)))
     return songs
 
 
@@ -254,11 +272,39 @@ def by_genre(songs: list[Song], genres: list[str] | None = None) -> list[Song]:
     return [s for s in songs if s.genres & picked] if picked else list(songs)
 
 
+def difficulty_of(song: Song, source: str) -> str | None:
+    """easy / normal / hard by how many singers sang the song; None for originals."""
+    for level, (low, high) in DIFFICULTY_SINGERS.get(source, {}).items():
+        if song.singers >= low and (high is None or song.singers <= high):
+            return level
+    return None
+
+
+def by_difficulty(songs: list[Song], source: str, difficulty: str = 'random') -> list[Song]:
+    """Songs of one difficulty (covers and utawaku); everything for 'random' or originals."""
+    if difficulty == 'random' or source not in DIFFICULTY_SINGERS:
+        return list(songs)
+    return [s for s in songs if difficulty_of(s, source) == difficulty]
+
+
+def difficulty_counts(songs: list[Song], source: str) -> list[dict]:
+    """Askable titles per difficulty (covers and utawaku), for the setup screen; empty for originals."""
+    if source not in DIFFICULTY_SINGERS:
+        return []
+    answers = title_answers()
+    keys: dict[str, set[str]] = {level: set() for level in DIFFICULTY_SINGERS[source]}
+    for song in songs:
+        level = difficulty_of(song, source)
+        if level and answer_entry(song, answers) is not None:
+            keys[level].add(song.key)
+    return [dict(name=level, count=len(found)) for level, found in keys.items()]
+
+
 def scoped(songs: list[Song], agencies: list[str], artists: list[int] | None = None,
-           genres: list[str] | None = None) -> list[Song]:
-    """Songs of the picked groups or of the picked singers (either matches), then of the picked genres;
-    everything when nothing is picked."""
-    songs = by_genre(songs, genres)
+           genres: list[str] | None = None, source: str = 'original', difficulty: str = 'random') -> list[Song]:
+    """Songs of the picked groups or of the picked singers (either matches), then of the picked genres and
+    difficulty; everything when nothing is picked."""
+    songs = by_difficulty(by_genre(songs, genres), source, difficulty)
     groups, picked = set(agencies), set(artists or ())
     if not groups and not picked:
         return list(songs)

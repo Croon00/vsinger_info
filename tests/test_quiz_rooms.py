@@ -722,3 +722,39 @@ def test_song_keyed_answers_cover_songs_without_recording_answers(monkeypatch):
                                                  aliases=[])})
     assert pool.is_correct('약속', entry['answers']) and not pool.is_correct('세계의 약속', entry['answers'])
     assert pool.answer_entry(dataclasses.replace(sung, song_id=43), {}) is None
+
+
+def test_difficulty_by_singer_count(monkeypatch):
+    monkeypatch.setattr(pool, 'title_answers', lambda: ANSWERS)
+    # 15 songs: singer counts 1..15 (each song its own title).
+    counted = [dataclasses.replace(s, singers=i + 1) for i, s in enumerate(SONGS)]
+    cover = {level: {s.singers for s in pool.by_difficulty(counted, 'cover', level)} for level in ('easy', 'normal', 'hard')}
+    assert cover == dict(easy=set(range(4, 16)), normal={2, 3}, hard={1})
+    utawaku = {level: len(pool.by_difficulty(counted, 'utawaku', level)) for level in ('easy', 'normal', 'hard')}
+    assert utawaku == dict(easy=6, normal=7, hard=2)
+    assert len(pool.by_difficulty(counted, 'cover', 'random')) == 15
+    assert len(pool.by_difficulty(counted, 'original', 'hard')) == 15  # originals have no difficulty
+    assert pool.difficulty_counts(counted, 'cover') == [dict(name='easy', count=12), dict(name='normal', count=2),
+                                                        dict(name='hard', count=1)]
+    assert pool.difficulty_counts(counted, 'original') == []
+
+    async def by_source(source='original'):
+        return counted
+
+    async def scenario():
+        hub = Hub(by_source, rng=random.Random(1))
+        inbox = Inbox()
+        room, host = await hub.create('a', inbox)
+        assert room.settings()['difficulty'] == 'random'
+        with pytest.raises(RoomError):
+            await hub.update_settings(room, host, dict(difficulty='extreme'))
+        await hub.update_settings(room, host, dict(source='utawaku', difficulty='normal', count=30))
+        assert inbox.last()['room']['settings']['difficulty'] == 'normal'
+        await hub.start(room, host)
+        assert len(room.questions) == 7  # singer counts 3..9
+        room.timer.cancel()
+        room.state = 'lobby'
+        await hub.update_settings(room, host, dict(difficulty='hard'))
+        with pytest.raises(RoomError):  # two titles: fewer than MIN_SONGS
+            await hub.start(room, host)
+    run(scenario())

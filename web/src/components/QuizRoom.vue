@@ -26,6 +26,8 @@ import {
 } from '@lucide/vue'
 import {
   ROOM_CHAT_MAX,
+  ROOM_DIFFICULTIES,
+  ROOM_DIFFICULTY_HINTS,
   ROOM_GENRES,
   ROOM_GROUPS,
   ROOM_MAX_ARTISTS,
@@ -44,6 +46,7 @@ import {
   roomInviteUrl,
   roomPool,
   type RoomFoundKind,
+  type RoomDifficulty,
   type RoomGenre,
   type RoomOption,
   type RoomPoolArtist,
@@ -83,10 +86,23 @@ const genreSource = computed(() => source.value.value !== 'original')
 const genres = computed<RoomGenre[]>(() =>
   genreSource.value ? (room.value?.settings.genres ?? []) : [],
 )
-const { data: pool, error: poolError } = useResource(
-  (signal) => roomPool(source.value.value, genres.value, signal),
-  [() => source.value.value, () => genres.value.join(',')],
+// Difficulty (covers and utawaku): how many singers sang the song.
+const difficulty = computed<RoomDifficulty>(() =>
+  genreSource.value ? (room.value?.settings.difficulty ?? 'random') : 'random',
 )
+const difficultyHint = computed(() =>
+  source.value.value === 'original'
+    ? ''
+    : ROOM_DIFFICULTY_HINTS[source.value.value as 'cover' | 'utawaku'][difficulty.value],
+)
+const { data: pool, error: poolError } = useResource(
+  (signal) => roomPool(source.value.value, genres.value, signal, difficulty.value),
+  [() => source.value.value, () => genres.value.join(','), difficulty],
+)
+function difficultyCount(value: RoomDifficulty) {
+  if (value === 'random') return null
+  return pool.value?.difficulties?.find((level) => level.name === value)?.count ?? null
+}
 
 function loadName() {
   try {
@@ -727,6 +743,29 @@ watch(
             </template>
             <template v-else>분류를 여러 개 고를 수 있어요.</template>
           </p>
+        </Field>
+        <Field v-if="genreSource">
+          <FieldLabel id="room-difficulty">난이도</FieldLabel>
+          <ToggleGroup
+            type="single"
+            variant="outline"
+            :model-value="difficulty"
+            :disabled="!isHost"
+            aria-labelledby="room-difficulty"
+            @update:model-value="(v) => v && changeSettings({ difficulty: v as RoomDifficulty })"
+          >
+            <ToggleGroupItem
+              v-for="level in ROOM_DIFFICULTIES"
+              :key="level.value"
+              :value="level.value"
+            >
+              {{ level.label }}
+              <span v-if="difficultyCount(level.value) != null" class="quiz-agency-count">
+                {{ difficultyCount(level.value) }}곡
+              </span>
+            </ToggleGroupItem>
+          </ToggleGroup>
+          <p class="worldcup-hint">{{ difficultyHint }} 여러 사람이 부른 곡일수록 쉬워요.</p>
         </Field>
         <Field>
           <FieldLabel id="room-agency">출제 범위</FieldLabel>

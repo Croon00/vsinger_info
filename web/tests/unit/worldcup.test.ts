@@ -14,6 +14,8 @@ import {
   undo,
   utawakuSizes,
   toUtawakuCandidates,
+  toCoverSongCandidates,
+  isOneSongKind,
   type WorldcupSong,
 } from '@/lib/worldcup'
 
@@ -243,5 +245,44 @@ describe('utawaku', () => {
     ].map((song) => song!.key)
     expect(new Set(everyone).size).toBe(5)
     expect(() => start('one', songs.slice(0, 1), rng(), 'artists', 0, 'utawaku')).toThrow()
+  })
+})
+
+describe('same-song cover world cup', () => {
+  const cover = (id: number, singers: string[], ko: string[] = singers) => ({
+    cover_id: id,
+    video_id: `cover${String(id).padStart(6, '0')}`,
+    video_title: `Cover ${id}`,
+    singers,
+    singers_ko: ko,
+    avatar_url: null,
+    agency: id === 1 ? 'Agency' : null,
+    view_count: 100 - id,
+    published_at: id === 1 ? '2026-12-01T16:00:00Z' : null,
+  })
+  it('keeps one candidate per cover with singer names and the Seoul upload date', () => {
+    const songs = toCoverSongCandidates([
+      cover(1, ['A'], ['에이']),
+      cover(1, ['A']),
+      cover(2, ['B', 'C']),
+    ])
+    expect(songs).toHaveLength(2)
+    expect(songs[0]).toMatchObject({
+      key: 'cover:1',
+      title: '에이',
+      viewCount: 99,
+      subtitle: 'Agency · 2026.12.02 공개',
+      detail: 'Cover 1',
+    })
+    expect(songs[1].title).toBe('B · C')
+    expect(songs[1].start).toBeUndefined()
+  })
+  it('plays any entrant count and is never submitted', () => {
+    const songs = toCoverSongCandidates([1, 2, 3].map((n) => cover(n, [`S${n}`])))
+    let state = start('Song 커버 · 3명', songs, rng(2), 'artists', 0, 'cover_song')
+    while (!isFinished(state)) state = choose(state, 1)
+    expect(state.matches).toHaveLength(2)
+    expect(isOneSongKind(state.songKind)).toBe(true)
+    expect(isOneSongKind('cover')).toBe(false)
   })
 })

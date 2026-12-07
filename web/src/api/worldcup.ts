@@ -167,3 +167,49 @@ export async function utawakuBracket(
   if (!response.ok) throw await failure(response)
   return response.json()
 }
+
+// Same-song cover world cup: one song, one cover video per singer (or duet) that covered it (read-only).
+export interface CoverSongEntry {
+  cover_id: number
+  video_id: string
+  video_title: string
+  singers: string[]
+  singers_ko: string[]
+  avatar_url: string | null
+  agency: string | null
+  view_count: number | null
+  published_at: string | null
+}
+export interface CoverSongBracket {
+  song_id: number
+  title: string
+  title_ko: string | null
+  original_artist: string | null
+  entries: CoverSongEntry[]
+}
+
+/** Every song that two or more singers covered on video, most singers first. */
+export async function coverSongs(signal?: AbortSignal): Promise<UtawakuSongOption[]> {
+  if (isMock) return []
+  const response = await fetch('/api/worldcup/cover-songs?limit=2000', {
+    headers: { Accept: 'application/json' },
+    signal,
+  })
+  if (!response.ok) throw await failure(response)
+  return (await response.json()).items
+}
+
+export async function coverSongBracket(
+  songId: number,
+  signal?: AbortSignal,
+): Promise<CoverSongBracket> {
+  if (isMock) throw new WorldcupApiError(503, '목업 모드에서는 같은 곡 커버 월드컵을 열 수 없어요.')
+  const response = await fetch(`/api/worldcup/cover-songs/${songId}`, {
+    headers: { Accept: 'application/json' },
+    signal,
+  })
+  if (response.status === 404)
+    throw new WorldcupApiError(404, '이 곡은 두 명 이상이 부른 커버 영상이 없어요.')
+  if (!response.ok) throw await failure(response)
+  return response.json()
+}

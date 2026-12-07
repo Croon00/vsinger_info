@@ -248,3 +248,57 @@ def test_utawaku_bracket_uses_each_singers_latest_take(api, monkeypatch):
     takes[7] = takes[7][:1]
     assert client.get('/api/worldcup/utawaku/songs/7').status_code == 404  # one singer is not a world cup
     assert client.get('/api/worldcup/utawaku/songs/8').status_code == 404
+
+
+def test_cover_song_groups_one_cover_per_singer_set():
+    from app.services.worldcup_cover_song import group_covers
+    entry = lambda cover, names, views, video=True: dict(
+        key=f'cover:{cover}', artist_name=names, view_count=views,
+        youtube_video_id=f'video{cover:06d}' if video else None)
+    entries = [entry(1, 'A', 100), entry(2, 'A', 500), entry(3, 'B', None), entry(4, 'A · B', 50),
+               entry(5, 'C', 900), entry(6, 'D', 10, video=False), entry(7, 'E', 10)]
+    matched = {1: 10, 2: 10, 3: 10, 4: 10, 5: 20, 6: 20, 7: None}
+    groups = group_covers(entries, matched)
+    # A's most viewed cover only; the duet is its own entry; song 20 has one usable singer and is dropped.
+    assert list(groups) == [10]
+    assert [item['key'] for item in groups[10]] == ['cover:2', 'cover:4', 'cover:3']
+
+
+def test_cover_song_endpoints(api, monkeypatch):
+    client, _ = api
+    from datetime import datetime, timezone
+    from app.services import worldcup_cover_song as service
+    monkeypatch.setattr(service, '_cache', None)
+    published = datetime(2026, 12, 1, tzinfo=timezone.utc)
+    entry = lambda cover, names, views: dict(key=f'cover:{cover}', title=f'Song cover {cover}', artist_name=names,
+                                             view_count=views, youtube_video_id=f'video{cover:06d}',
+                                             published_at=published)
+    entries = [entry(1, 'A', 100), entry(2, 'B · C', 300), entry(3, 'D', 5), entry(4, 'E', 6), entry(5, 'F', 7)]
+    loads = []
+
+    class Read:
+        def __init__(self, session):
+            pass
+
+        def explore_songs(self, **kwargs):
+            loads.append(kwargs)
+            return dict(items=entries)
+    monkeypatch.setattr(service.catalog_read, 'CatalogRead', Read)
+    monkeypatch.setattr(service.catalog_read, '_cover_song_index',
+                        lambda session: ({1: 7, 2: 7, 3: 8, 4: 8, 5: 8}, {}, {}))
+    monkeypatch.setattr(service.quiz_repository, 'songs', lambda session, ids: {
+        song_id: dict(title=f'曲{song_id}', title_ko='곡' if song_id == 7 else None, original_artist='Orig')
+        for song_id in ids if song_id in (7, 8)})
+    monkeypatch.setattr(service.repository, 'singer_profiles', lambda session, names: {
+        'A': dict(name_ko='에이', avatar_url='a.webp', agency='L'), 'B': dict(name_ko=None, agency='M'),
+        'C': dict(name_ko='씨', agency='M')})
+    page = client.get('/api/worldcup/cover-songs').json()
+    assert [item['song_id'] for item in page['items']] == [8, 7] and page['items'][0]['singers'] == 3
+    assert client.get('/api/worldcup/cover-songs?q=곡').json()['items'][0]['song_id'] == 7
+    body = client.get('/api/worldcup/cover-songs/7').json()
+    assert [e['cover_id'] for e in body['entries']] == [2, 1]  # most viewed first
+    assert body['entries'][0]['singers_ko'] == ['B', '씨']
+    assert body['entries'][0]['agency'] == 'M' and body['entries'][0]['avatar_url'] is None  # no avatar for duets
+    assert body['entries'][1]['avatar_url'] == 'a.webp'
+    assert loads[0]['kind'] == 'cover' and loads[0]['published_only'] and len(loads) == 1  # cached
+    assert client.get('/api/worldcup/cover-songs/9').status_code == 404

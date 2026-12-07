@@ -1,13 +1,18 @@
 // Song world cup: candidate draw, bracket progress and results.
 // Pure functions over plain data so a run can be saved to localStorage and resumed.
-// Original and cover runs use power-of-two brackets; utawaku runs (one song, every singer's take) use the
+// Original and cover runs use power-of-two brackets; one-song runs (utawaku takes or same-song covers) use the
 // singer count, so an odd round sends one entrant straight to the next round (a bye).
 
 export const WORLDCUP_SIZES = [8, 16, 32, 64, 128] as const
 export type WorldcupSize = (typeof WORLDCUP_SIZES)[number]
 export type WorldcupMode = 'agency' | 'artists' | 'random'
 export type WorldcupDraw = 'random' | 'popular'
-export type WorldcupKind = 'original' | 'cover' | 'utawaku'
+export type WorldcupKind = 'original' | 'cover' | 'utawaku' | 'cover_song'
+
+/** One song, many singers: any entrant count, kept in the browser only (not sent to the statistics API). */
+export function isOneSongKind(kind: WorldcupKind | undefined) {
+  return kind === 'utawaku' || kind === 'cover_song'
+}
 
 export interface WorldcupSong {
   key: string
@@ -162,7 +167,7 @@ export function start(
 ): WorldcupState {
   const size = songs.length
   if (
-    songKind === 'utawaku'
+    isOneSongKind(songKind)
       ? size < 2 || new Set(songs.map((song) => song.key)).size !== size
       : !WORLDCUP_SIZES.includes(size as WorldcupSize)
   )
@@ -340,6 +345,39 @@ export function toUtawakuCandidates(takes: UtawakuTake[]): WorldcupSong[] {
     })
   }
   return [...bySinger.values()]
+}
+
+export interface CoverSongTake {
+  cover_id: number
+  video_id: string
+  video_title: string
+  singers: string[]
+  singers_ko: string[]
+  avatar_url: string | null
+  agency: string | null
+  view_count: number | null
+  published_at: string | null
+}
+
+/** One candidate per cover (one per singer set), in the API's order (most viewed first). */
+export function toCoverSongCandidates(takes: CoverSongTake[]): WorldcupSong[] {
+  const byCover = new Map<number, WorldcupSong>()
+  for (const take of takes) {
+    if (!VIDEO_ID.test(take.video_id) || byCover.has(take.cover_id)) continue
+    const name = take.singers_ko.join(' · ') || take.singers.join(' · ')
+    const date = take.published_at ? broadcastDate(take.published_at) : ''
+    byCover.set(take.cover_id, {
+      key: `cover:${take.cover_id}`,
+      videoId: take.video_id,
+      title: name,
+      artist: name,
+      viewCount: take.view_count,
+      subtitle: [take.agency, date && `${date} 공개`].filter(Boolean).join(' · '),
+      detail: take.video_title,
+      avatarUrl: take.avatar_url,
+    })
+  }
+  return [...byCover.values()]
 }
 
 function broadcastDate(value: string) {

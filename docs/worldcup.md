@@ -47,6 +47,19 @@
 - 가수별 가장 최근 방송의 가창 하나: `artist_id`, `name`, `name_ko`, `avatar_url`, `agency`, `video_id`, `video_title`, `start_seconds`, `end_seconds`(곡 끝, 다음 곡 시작 전까지), `broadcast_at`. 방송일 최신 순. 곡이 없거나 가수가 2명 미만이면 404.
 - 화면은 결과를 브라우저에만 저장하고 `POST /api/worldcup/results`로 보내지 않는다(방송 영상 하나에 여러 곡이 있어 영상 ID 집계에 맞지 않음). 규모는 `전체 N명`(홀수 라운드 부전승) 또는 N보다 작은 4~64강이다.
 
+## 같은 곡 커버 월드컵 (2026-12-07, 로컬 구현)
+
+요구사항은 [022-cover-song-worldcup](../specs/022-cover-song-worldcup/spec.md), 검증은 [작업 기록](records/backend/worldcup-cover-song-2026-12-07.md)에 있다. 화면의 곡 종류 `커버`에서 방식 `같은 곡 겨루기`를 고른다. 저장하지 않는 읽기 전용 경로다.
+
+`GET /api/worldcup/cover-songs?q=&offset=&limit=` → `{items[{song_id,title,title_ko,original_artist,singers}],total,offset,limit}`
+
+- 커버 월드컵 후보(커버 탐색, `published_only`)를 커버 탭 제목 매처로 곡에 연결하고, 부른 사람 조합이 2개 이상인 곡. `singers`는 조합 수. 정렬·검색·`limit`은 우타와꾸 곡 목록과 같다. 프로세스 메모리 10분 캐시(2026-12-07 629곡, 첫 계산 5.7초).
+
+`GET /api/worldcup/cover-songs/{song_id}` → `{song_id,title,title_ko,original_artist,entries[...]}`
+
+- 부른 사람 조합마다 조회수가 가장 높은 커버 하나: `cover_id`, `video_id`, `video_title`, `singers`, `singers_ko`, `avatar_url`(혼자 부른 커버만), `agency`, `view_count`, `published_at`. 조회수 내림차순. 곡이 없거나 조합이 2개 미만이면 404.
+- 결과는 브라우저에만 저장하고 제출하지 않는다(저장된 범위 종류에 맞지 않음). 규모·부전승은 우타와꾸 월드컵과 같다.
+
 ## 로컬 판 구분
 
 로컬 Vite 프록시는 모든 `/api` 요청에 `X-UtaMowa-Client: local-dev`를 붙인다. 이 헤더로 저장된 판은 `is_local=true`이며 공개 통계에서 빠지고, 같은 헤더가 있는 통계 요청(로컬 화면)에서만 포함된다. 로컬 백엔드도 운영 DB를 쓰므로 이 구분이 필요하다.

@@ -167,6 +167,14 @@ def utawaku_room_rows(session, excluded=(), per_song=6):
     return [dict(row) for row in rows]
 
 
+def song_singer_counts(session, blocked=()):
+    """song_id -> distinct singers with a playable solo setlist take (utawaku difficulty)."""
+    rows = session.execute(text(f"""SELECT p.song_id,count(DISTINCT pa.artist_id) {SINGLE_SINGER} AND {PLAYABLE}
+      AND p.start_seconds IS NOT NULL AND NOT (v.platform_video_id=ANY(CAST(:blocked AS text[]))) GROUP BY 1"""),
+        {'blocked': list(blocked)}).all()
+    return dict(rows)
+
+
 def song_aliases(session, song_ids):
     rows = session.execute(text('SELECT song_id,alias FROM song_aliases WHERE song_id=ANY(:ids)'),
                            {'ids': list(song_ids)}).all()

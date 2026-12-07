@@ -46,6 +46,29 @@ export const ROOM_GENRES = [
   { value: 'vocaloid', label: '보카로' },
 ] as const
 export type RoomGenre = (typeof ROOM_GENRES)[number]['value']
+/** Covers and utawaku: how many singers sang the song. Bounds per source match the server's
+ * `quiz_room_pool.DIFFICULTY_SINGERS`. */
+export const ROOM_DIFFICULTIES = [
+  { value: 'random', label: '무작위' },
+  { value: 'easy', label: '쉬움' },
+  { value: 'normal', label: '중간' },
+  { value: 'hard', label: '어려움' },
+] as const
+export type RoomDifficulty = (typeof ROOM_DIFFICULTIES)[number]['value']
+export const ROOM_DIFFICULTY_HINTS: Record<'cover' | 'utawaku', Record<RoomDifficulty, string>> = {
+  cover: {
+    random: '쉬운 곡부터 어려운 곡까지 섞여요.',
+    easy: '4명 이상이 커버한 곡만 나와요.',
+    normal: '2~3명이 커버한 곡만 나와요.',
+    hard: '한 명만 커버한 곡만 나와요.',
+  },
+  utawaku: {
+    random: '쉬운 곡부터 어려운 곡까지 섞여요.',
+    easy: '우타와꾸에서 10명 이상이 부른 곡만 나와요.',
+    normal: '우타와꾸에서 3~9명이 부른 곡만 나와요.',
+    hard: '우타와꾸에서 1~2명만 부른 곡만 나와요.',
+  },
+}
 export function roomSource(value: RoomSource | undefined) {
   return ROOM_SOURCES.find((s) => s.value === value) ?? ROOM_SOURCES[0]
 }
@@ -57,6 +80,8 @@ export interface RoomPool {
   agencies: { name: string; count: number }[]
   /** Singers with at least one askable title, most titles first */
   artists: RoomPoolArtist[]
+  /** Covers and utawaku: askable titles per difficulty (easy, normal, hard) within the genre pick */
+  difficulties?: { name: Exclude<RoomDifficulty, 'random'>; count: number }[]
 }
 export interface RoomPoolArtist {
   id: number
@@ -76,6 +101,8 @@ export interface RoomSettings {
   artists: number[]
   /** Song genres (covers and utawaku only); missing or empty means every song */
   genres?: RoomGenre[]
+  /** Covers and utawaku only; missing means 'random' */
+  difficulty?: RoomDifficulty
   mode: RoomMode
   source: RoomSource
   target: RoomTarget
@@ -222,6 +249,7 @@ export function roomPool(
   source: RoomSource = 'original',
   genres: RoomGenre[] = [],
   signal?: AbortSignal,
+  difficulty: RoomDifficulty = 'random',
 ): Promise<RoomPool> {
   if (isMock)
     return Promise.resolve({
@@ -231,7 +259,10 @@ export function roomPool(
       artists: [],
     })
   const params = new URLSearchParams({ source })
-  if (source !== 'original') for (const genre of genres) params.append('genre', genre)
+  if (source !== 'original') {
+    for (const genre of genres) params.append('genre', genre)
+    if (difficulty !== 'random') params.set('difficulty', difficulty)
+  }
   return request<RoomPool>(`/api/quiz/rooms/pool?${params}`, signal)
 }
 

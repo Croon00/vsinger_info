@@ -16,6 +16,8 @@ import {
 import { api } from '@/api/client'
 import type { Artist, ExploredSong, SongKind as ApiSongKind } from '@/api/types'
 import {
+  coverSongBracket,
+  coverSongs,
   percent,
   submitWorldcup,
   utawakuBracket,
@@ -35,6 +37,7 @@ import {
   currentPair,
   drawSongs,
   isFinished,
+  isOneSongKind,
   load,
   progress,
   ranking,
@@ -43,6 +46,7 @@ import {
   submission,
   shuffle,
   toCandidates,
+  toCoverSongCandidates,
   toUtawakuCandidates,
   undo,
   utawakuSizes,
@@ -83,15 +87,32 @@ const KINDS: { value: SongKind; label: string }[] = [
   { value: 'cover', label: '커버' },
   { value: 'utawaku', label: '우타와꾸' },
 ]
+// Covers: many songs at once (agency, artists, random) or one song, every singer's cover of it.
+type CoverStyle = 'pool' | 'song'
+const COVER_STYLES: { value: CoverStyle; label: string }[] = [
+  { value: 'pool', label: '여러 곡 겨루기' },
+  { value: 'song', label: '같은 곡 겨루기' },
+]
 const VIDEO_SCOPES = [
   { value: 'all', label: '전체 (음원 포함)' },
   { value: 'mv', label: 'MV만' },
 ] as const
 const songKind = ref<SongKind>('original')
+const coverStyle = ref<CoverStyle>('pool')
 const isUtawaku = computed(() => songKind.value === 'utawaku')
-// Original and cover pools (the utawaku kind has its own song picker below).
+// One song, many singers: utawaku takes or same-song covers share the song picker below.
+const oneSongKind = computed<'utawaku' | 'cover_song' | null>(() =>
+  isUtawaku.value
+    ? 'utawaku'
+    : songKind.value === 'cover' && coverStyle.value === 'song'
+      ? 'cover_song'
+      : null,
+)
+const isOneSong = computed(() => oneSongKind.value != null)
+const isCoverSong = computed(() => oneSongKind.value === 'cover_song')
+// Original and cover pools (one-song runs have their own song picker below).
 const poolKind = computed<PoolKind | null>(() =>
-  isUtawaku.value ? null : (songKind.value as PoolKind),
+  isOneSong.value ? null : (songKind.value as PoolKind),
 )
 // Originals only: official-channel uploads (MVs) vs. also Topic distribution audio.
 const mvOnly = ref(false)
@@ -180,9 +201,13 @@ watch(songKind, () => {
 
 const headingKind = computed(() => {
   const kind = run.value ? (run.value.songKind ?? 'original') : songKind.value
-  return kind === 'cover' ? '커버' : kind === 'utawaku' ? '우타와꾸' : '오리지널'
+  return kind === 'cover' || kind === 'cover_song'
+    ? '커버'
+    : kind === 'utawaku'
+      ? '우타와꾸'
+      : '오리지널'
 })
-const runIsUtawaku = computed(() => run.value?.songKind === 'utawaku')
+const runIsOneSong = computed(() => isOneSongKind(run.value?.songKind))
 const poolNoun = computed(() =>
   songKind.value === 'cover'
     ? '커버 영상'
@@ -272,19 +297,32 @@ const label = computed(() => {
     : names.join(', ')
 })
 
-// Utawaku: pick one song, then every singer's latest take of it competes.
+// One song: every singer's latest utawaku take of it, or every singer's cover video of it, competes.
 const UTAWAKU_RANDOM_MIN = 4
 const utawakuList = ref<HTMLElement | null>(null)
 const utawakuQuery = ref('')
 const utawakuSongId = ref<number | null>(null)
 const utawakuSize = ref(16)
+// 'recent': the API's order (utawaku: latest broadcast first; covers: most viewed first).
 const utawakuDraw = ref<'random' | 'recent'>('random')
 const {
   data: utawakuOptions,
   loading: utawakuOptionsLoading,
   error: utawakuOptionsError,
   reload: reloadUtawakuOptions,
-} = useResource(async (signal) => (isUtawaku.value ? utawakuSongs(signal) : null), [isUtawaku])
+} = useResource(
+  async (signal) =>
+    oneSongKind.value === 'utawaku'
+      ? utawakuSongs(signal)
+      : oneSongKind.value === 'cover_song'
+        ? coverSongs(signal)
+        : null,
+  [oneSongKind],
+)
+watch(oneSongKind, () => {
+  utawakuSongId.value = null
+  utawakuQuery.value = ''
+})
 const fold = (value: string | null) => (value ?? '').normalize('NFKC').toLocaleLowerCase()
 const utawakuMatches = computed(() => {
   const needle = fold(utawakuQuery.value.trim())
@@ -304,9 +342,11 @@ function songName(option: { title: string; title_ko: string | null }) {
     : option.title
 }
 function randomUtawakuSong() {
-  const options = (utawakuOptions.value ?? []).filter(
-    (option) => option.singers >= UTAWAKU_RANDOM_MIN && option.song_id !== utawakuSongId.value,
+  const others = (utawakuOptions.value ?? []).filter(
+    (option) => option.song_id !== utawakuSongId.value,
   )
+  const popular = others.filter((option) => option.singers >= UTAWAKU_RANDOM_MIN)
+  const options = popular.length ? popular : others
   if (!options.length) return
   utawakuQuery.value = ''
   utawakuSongId.value = options[Math.floor(Math.random() * options.length)].song_id
@@ -323,15 +363,24 @@ const {
   error: utawakuError,
   reload: reloadUtawaku,
 } = useResource(
-  async (signal) =>
-    isUtawaku.value && utawakuSongId.value != null
-      ? utawakuBracket(utawakuSongId.value, signal)
-      : null,
-  [isUtawaku, utawakuSongId],
+  async (signal) => {
+    const id = utawakuSongId.value
+    if (id == null) return null
+    if (oneSongKind.value === 'utawaku')
+      return { kind: 'utawaku' as const, ...(await utawakuBracket(id, signal)) }
+    if (oneSongKind.value === 'cover_song')
+      return { kind: 'cover_song' as const, ...(await coverSongBracket(id, signal)) }
+    return null
+  },
+  [oneSongKind, utawakuSongId],
 )
-const utawakuTakes = computed(() =>
-  utawakuData.value ? toUtawakuCandidates(utawakuData.value.entries) : [],
-)
+const utawakuTakes = computed(() => {
+  const data = utawakuData.value
+  if (!data || data.kind !== oneSongKind.value) return []
+  return data.kind === 'utawaku'
+    ? toUtawakuCandidates(data.entries)
+    : toCoverSongCandidates(data.entries)
+})
 const utawakuSizeOptions = computed(() => utawakuSizes(utawakuTakes.value.length))
 watch(utawakuSizeOptions, (options) => {
   if (options.length && !options.includes(utawakuSize.value))
@@ -350,17 +399,17 @@ function beginUtawaku() {
       ? takes.slice(0, utawakuSize.value)
       : drawSongs(takes, utawakuSize.value, 'random')
   run.value = start(
-    `${songName(bracket)} 우타와꾸 · ${songs.length}명`,
+    `${songName(bracket)} ${bracket.kind === 'utawaku' ? '우타와꾸' : '커버'} · ${songs.length}명`,
     songs,
     Math.random,
     'artists',
     Date.now(),
-    'utawaku',
+    bracket.kind,
   )
 }
 
 function begin() {
-  if (isUtawaku.value) return beginUtawaku()
+  if (isOneSong.value) return beginUtawaku()
   if (!canStart.value || !pool.value) return
   // Random mixes cap each artist so one prolific singer cannot fill the bracket.
   const cap = mode.value === 'random' ? Math.max(2, Math.ceil(size.value / 8)) : undefined
@@ -402,8 +451,9 @@ const submitting = ref(false)
 const submitError = ref('')
 async function send() {
   const state = run.value
-  // Utawaku runs stay in the browser: stream videos hold many songs, so video-keyed stats do not fit.
-  if (!state || !isFinished(state) || submitting.value || state.songKind === 'utawaku') return
+  // One-song runs stay in the browser: utawaku stream videos hold many songs, and same-song cover runs
+  // are not one of the stored scopes (agency, artists, random).
+  if (!state || !isFinished(state) || submitting.value || isOneSongKind(state.songKind)) return
   submitting.value = true
   submitError.value = ''
   try {
@@ -490,7 +540,11 @@ function views(song: WorldcupSong) {
       </TabsContent>
       <TabsContent value="play">
         <section v-if="!run" class="worldcup-setup" aria-label="월드컵 설정">
-          <p v-if="isUtawaku" class="worldcup-intro">
+          <p v-if="isCoverSong" class="worldcup-intro">
+            한 곡을 고르면 그 곡을 커버한 사람들의 커버 영상이 겨뤄요. 둘씩 듣고 더 좋은 쪽을 골라
+            보세요. 진행 상황은 이 브라우저에 저장돼요.
+          </p>
+          <p v-else-if="isUtawaku" class="worldcup-intro">
             한 곡을 고르면 그 곡을 우타와꾸에서 부른 사람들이 겨뤄요. 사람마다 가장 최근에 부른
             방송을 틀어 주니 둘씩 듣고 더 좋은 쪽을 골라 보세요. 진행 상황은 이 브라우저에 저장돼요.
           </p>
@@ -513,7 +567,28 @@ function views(song: WorldcupSong) {
                 </ToggleGroupItem>
               </ToggleGroup>
             </Field>
-            <template v-if="isUtawaku">
+            <Field v-if="songKind === 'cover'">
+              <FieldLabel>방식</FieldLabel>
+              <ToggleGroup
+                type="single"
+                variant="outline"
+                :model-value="coverStyle"
+                aria-label="커버 월드컵 방식"
+                @update:model-value="(value) => value && (coverStyle = value as CoverStyle)"
+              >
+                <ToggleGroupItem
+                  v-for="option in COVER_STYLES"
+                  :key="option.value"
+                  :value="option.value"
+                >
+                  {{ option.label }}
+                </ToggleGroupItem>
+              </ToggleGroup>
+              <p class="worldcup-hint">
+                같은 곡 겨루기는 한 곡을 골라 아티스트마다 올린 커버 영상끼리 대결해요.
+              </p>
+            </Field>
+            <template v-if="isOneSong">
               <Field>
                 <FieldLabel for="worldcup-utawaku-search">곡</FieldLabel>
                 <div class="worldcup-song-search">
@@ -540,7 +615,11 @@ function views(song: WorldcupSong) {
                   :error="utawakuOptionsError"
                   :empty="!utawakuMatches.total"
                   :title="utawakuQuery ? '찾는 곡이 없어요' : '여러 명이 부른 곡이 없어요'"
-                  description="두 명 이상이 우타와꾸에서 부른 곡만 보여요."
+                  :description="
+                    isCoverSong
+                      ? '두 명 이상이 커버 영상을 올린 곡만 보여요.'
+                      : '두 명 이상이 우타와꾸에서 부른 곡만 보여요.'
+                  "
                   @retry="reloadUtawakuOptions"
                 >
                   <ul ref="utawakuList" class="worldcup-song-list" aria-label="곡 목록">
@@ -604,7 +683,9 @@ function views(song: WorldcupSong) {
                   "
                 >
                   <ToggleGroupItem value="random">무작위</ToggleGroupItem>
-                  <ToggleGroupItem value="recent">최근에 부른 순</ToggleGroupItem>
+                  <ToggleGroupItem value="recent">
+                    {{ isCoverSong ? '조회수 상위' : '최근에 부른 순' }}
+                  </ToggleGroupItem>
                 </ToggleGroup>
               </Field>
             </template>
@@ -759,7 +840,7 @@ function views(song: WorldcupSong) {
             </template>
           </FieldGroup>
 
-          <div v-if="isUtawaku" class="worldcup-start">
+          <div v-if="isOneSong" class="worldcup-start">
             <p class="worldcup-pool" role="status" aria-live="polite">
               <template v-if="utawakuSongId == null">곡을 골라 주세요.</template>
               <template v-else-if="utawakuLoading">부른 사람들을 불러오는 중…</template>
@@ -947,8 +1028,9 @@ function views(song: WorldcupSong) {
               </p>
               <p v-if="result.winner.detail" class="worldcup-views">{{ result.winner.detail }}</p>
               <p v-if="views(result.winner)" class="worldcup-views">{{ views(result.winner) }}</p>
-              <p v-if="runIsUtawaku" class="worldcup-winner-stats">
-                우타와꾸 월드컵 결과는 랭킹에 집계하지 않고 이 브라우저에만 남아요.
+              <p v-if="runIsOneSong" class="worldcup-winner-stats">
+                {{ run.songKind === 'utawaku' ? '우타와꾸' : '같은 곡 커버' }} 월드컵 결과는 랭킹에
+                집계하지 않고 이 브라우저에만 남아요.
               </p>
               <p v-else-if="winnerStat" class="worldcup-winner-stats">
                 전체 {{ winnerStat.appearances.toLocaleString('ko-KR') }}판 출전 · 우승
@@ -1001,7 +1083,7 @@ function views(song: WorldcupSong) {
               <RotateCcw data-icon="inline-start" />
               새 월드컵
             </Button>
-            <Button v-if="!runIsUtawaku" size="lg" variant="outline" @click="changeView('ranking')">
+            <Button v-if="!runIsOneSong" size="lg" variant="outline" @click="changeView('ranking')">
               <ChartNoAxesColumnIncreasing data-icon="inline-start" />
               랭킹 보기
             </Button>

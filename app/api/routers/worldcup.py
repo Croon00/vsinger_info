@@ -7,9 +7,9 @@ from sqlalchemy.orm import Session
 from app.core.security import require_api_key
 from app.db.catalog_session import CatalogIdentityError, catalog_runtime_session, get_catalog_session
 from app.repositories import worldcup as repository
-from app.schemas.worldcup import (UtawakuBracket, UtawakuSongPage, VideoId, WorldcupPoolSummary,
+from app.schemas.worldcup import (CoverSongBracket, UtawakuBracket, UtawakuSongPage, VideoId, WorldcupPoolSummary,
                                   WorldcupStatsPage, WorldcupSubmission, WorldcupSubmitResult)
-from app.services import worldcup_utawaku
+from app.services import worldcup_cover_song, worldcup_utawaku
 from app.services.worldcup import (CLIENT_RUNS_PER_HOUR, SubmissionRejected, address_limiter, check_pace,
                                    validate_bracket)
 from app.services.worldcup_pool import pool_summary
@@ -117,5 +117,25 @@ def utawaku_bracket(song_id: int, session: Annotated[Session, Depends(get_catalo
     result = worldcup_utawaku.bracket(session, song_id)
     if result is None:
         raise HTTPException(404, 'Song not found or sung by fewer than two singers')
+    response.headers['Cache-Control'] = 'private, max-age=300'
+    return result
+
+
+@router.get('/cover-songs', response_model=UtawakuSongPage)
+def cover_songs(session: Annotated[Session, Depends(get_catalog_session)], response: Response,
+                q: Annotated[str, Query(max_length=200)] = '',
+                offset: Annotated[int, Query(ge=0, le=100000)] = 0,
+                limit: Annotated[int, Query(ge=1, le=2000)] = 100):
+    """Songs that two or more singer sets covered on video, most singers first (cached briefly)."""
+    response.headers['Cache-Control'] = 'private, max-age=300'
+    return worldcup_cover_song.song_page(session, q=q, offset=offset, limit=limit)
+
+
+@router.get('/cover-songs/{song_id}', response_model=CoverSongBracket)
+def cover_song_bracket(song_id: int, session: Annotated[Session, Depends(get_catalog_session)], response: Response):
+    """One cover video of the song per credited singer set, most viewed first."""
+    result = worldcup_cover_song.bracket(session, song_id)
+    if result is None:
+        raise HTTPException(404, 'Song not found or covered by fewer than two singers')
     response.headers['Cache-Control'] = 'private, max-age=300'
     return result
