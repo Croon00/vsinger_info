@@ -14,7 +14,7 @@ from app.services.catalog_read import CatalogRead
 from app.schemas.read_models import ArtistRead, LiveRead, SearchRead, Page, StatisticsRead, ConcertRead
 from app.schemas.read_models import CatalogAlbumRead, CatalogLyricsRead, CoverRead, LiveStreamRead, StreamGroupRead
 from app.schemas.utawaku_recommend import (ArtistUtawakuProfile, RecommendMode, RecommendOptions, RecommendResult,
-                                           RecommendSongPage, RecommendSource, RecommendTag)
+                                           RecommendSongPage, RecommendSource, RecommendTag, ORIGINAL_STYLE_TAGS)
 from app.services import utawaku_recommend
 
 router = APIRouter(tags=['frontend-read'],dependencies=[Depends(require_api_key)])
@@ -203,8 +203,10 @@ def recommend_options(response: Response, session: Annotated[Session, Depends(ge
 @router.get('/recommend/utawaku/songs', response_model=RecommendSongPage)
 def recommend_songs(response: Response, session: Annotated[Session, Depends(get_catalog_session)],
                     q: Annotated[str, Query(max_length=200)] = '',
-                    tags: Annotated[list[RecommendTag] | None, Query(max_length=27)] = None,
+                    tags: Annotated[list[RecommendTag] | None, Query(max_length=256)] = None,
                     offset: Offset = 0, limit: Limit = 24, source: RecommendSource = 'utawaku'):
+    if source != 'original' and (ORIGINAL_STYLE_TAGS.keys() & set(tags or ()) or len(tags or ()) > 27):
+        raise HTTPException(422, '이 추천 종류에서 사용할 수 없는 태그 선택입니다.')
     response.headers['Cache-Control'] = 'private, no-store'
     return utawaku_recommend.song_page(recommend_index(session, source), q=q, tags=sorted(set(tags or [])),
                                        offset=offset, limit=limit)
@@ -213,12 +215,14 @@ def recommend_songs(response: Response, session: Annotated[Session, Depends(get_
 @router.get('/recommend/utawaku/artists', response_model=RecommendResult)
 def recommend_artists(response: Response, session: Annotated[Session, Depends(get_catalog_session)],
                       song_ids: Annotated[list[Annotated[int, Field(ge=1)]] | None, Query(max_length=30)] = None,
-                      tags: Annotated[list[RecommendTag] | None, Query(max_length=27)] = None,
+                      tags: Annotated[list[RecommendTag] | None, Query(max_length=256)] = None,
                       agency: Annotated[str, Query(min_length=1, max_length=200)] = 'all',
                       mode: RecommendMode = 'specialist', source: RecommendSource = 'utawaku',
                       limit: Annotated[int, Query(ge=1, le=50)] = 12):
     if not song_ids and not tags and mode != 'versatile':
         raise HTTPException(422, '곡 또는 장르를 하나 이상 선택하세요.')
+    if source != 'original' and (ORIGINAL_STYLE_TAGS.keys() & set(tags or ()) or len(tags or ()) > 27):
+        raise HTTPException(422, '이 추천 종류에서 사용할 수 없는 태그 선택입니다.')
     response.headers['Cache-Control'] = 'private, no-store'
     result = utawaku_recommend.recommend(recommend_index(session, source), song_ids=sorted(set(song_ids or [])),
                                          tags=sorted(set(tags or [])), agency=agency, limit=limit, mode=mode)

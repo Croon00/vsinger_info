@@ -1,9 +1,16 @@
 """Map the normalized catalog to frontend read contracts."""
+import logging
 import re
 import unicodedata
 
+from pydantic import ValidationError
+
 from app.repositories.catalog_read import CatalogReadRepository
+from app.schemas.utawaku_recommend import TAG_LABELS
 from app.services.avatar_assets import avatar_variants, public_base
+from app.services.original_audio_tags import audio_tag_catalog, original_tag_selection
+
+logger = logging.getLogger(__name__)
 
 class CatalogRead:
     def __init__(self, session):
@@ -64,6 +71,16 @@ class CatalogRead:
             if kwargs.get('q'):
                 kwargs['recording_ids'] = matching_title_answer_recordings(kwargs['q'])
             page = with_title_answers(explore(self.repository.session, repository=self.repository, **kwargs))
+            if any(row.get('youtube_video_id') for row in page['items']):
+                try:
+                    estimates = audio_tag_catalog()
+                except (OSError, UnicodeError, ValidationError):
+                    logger.warning('Original audio tag catalog is unreadable')
+                else:
+                    for row in page['items']:
+                        reviewed = [*row.get('genres', []), *row.get('moods', [])]
+                        _, inferred = original_tag_selection(estimates, row.get('youtube_video_id'), reviewed)
+                        row['audio_tags'] = [dict(value=tag, label=TAG_LABELS[tag]) for tag in inferred]
             return with_korean_names(self.repository.session, page, 'original')
         if kwargs.get('kind') == 'cover' and kwargs.get('q'):
             kwargs['song_keys'] = matching_cover_keys(self.repository.session, kwargs['q'])

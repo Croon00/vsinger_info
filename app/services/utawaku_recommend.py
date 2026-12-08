@@ -25,17 +25,18 @@ from threading import Lock
 from app.repositories import utawaku_recommend as repository
 from app.services.cover_song_match import build_title_index, match_title, norm
 from app.services.music_tags import MusicTagCatalogUnavailable, tag_rows
+from app.services.original_audio_tags import audio_tag_catalog, original_tag_selection
 from app.repositories.utawaku_recommend import HIKIGATARI_PATTERN
 from app.schemas.utawaku_recommend import (ALL_TAGS, CoverTitleTagCatalog, GROUP_LABELS, PERFORM_TAGS, TAGS,
-                                           OriginalRecommendTagCatalog, UtawakuSongTagCatalog)
+                                           ORIGINAL_STYLE_TAGS, UtawakuSongTagCatalog)
 
 TAGS_FILE = Path(__file__).resolve().parents[1] / 'resources/classification/utawaku_song_tags.json'
 # Optional: covers of songs missing from the song master, identified and tagged from their titles.
 COVER_TAGS_FILE = TAGS_FILE.with_name('cover_title_tags.json')
-ORIGINAL_TAGS_FILE = TAGS_FILE.with_name('original_recommend_tags.json')
 ORIGINAL_GENRE = 'vsinger-original'
-ORIGINAL_REVIEWED_TAGS = {'metal': 'rock', 'alternative-rock': 'rock', 'hard-rock': 'rock',
-                          'jazz': 'funk', 'disco': 'funk'}
+ORIGINAL_LEGACY_FUNK_TAGS = (
+    'style-jazz-jazz', 'style-funk-funk', 'style-electronic-disco', 'style-electronic-nu-disco',
+)
 TTL_SECONDS = 600
 MIN_SINGER_PERFORMANCES = 30  # fewer identified songs than this is too little history to rank
 MIN_COVERS = 8  # cover videos matched to tagged songs; covers are far fewer than live performances
@@ -86,14 +87,9 @@ def tag_catalog():
         raise TagCatalogUnavailable from exc
 
 
-@lru_cache(maxsize=2)
-def _load_original_tags(path, modified):
-    return OriginalRecommendTagCatalog.model_validate_json(Path(path).read_text(encoding='utf-8'))
-
-
 def load_original_index(session, now):
     try:
-        estimates = _load_original_tags(str(ORIGINAL_TAGS_FILE), ORIGINAL_TAGS_FILE.stat().st_mtime_ns)
+        estimates = audio_tag_catalog()
         reviewed = tag_rows()
     except (FileNotFoundError, MusicTagCatalogUnavailable) as exc:
         raise TagCatalogUnavailable from exc
@@ -109,12 +105,9 @@ def load_original_index(session, now):
     for release in releases:
         song_id, video_id = release['recording_id'], release['youtube_video_id']
         song = {k: release[k] for k in ('title', 'title_ko', 'artist_name')}
-        songs.append(dict(song, song_id=song_id))
-        reviewed_tags = [ORIGINAL_REVIEWED_TAGS.get(tag, tag) for tag in release['genres'] + release['moods']]
-        supported = [tag for tag in reviewed_tags if tag in TAGS]
-        reviewed_groups = {TAGS[tag][0] for tag in supported}
-        inferred = [tag for tag in estimates.items.get(video_id, [])
-                    if TAGS[tag][0] not in reviewed_groups | {'genre'}]
+        songs.append(dict(song, song_id=song_id, video_id=video_id,
+                          credited_artist_ids=release['credited_artist_ids']))
+        supported, inferred = original_tag_selection(estimates, video_id, release['genres'] + release['moods'])
         tags_by_song[song_id] = (song['title'], list(dict.fromkeys([ORIGINAL_GENRE, *supported, *inferred])))
         counts.extend(dict(artists[artist_id], song_id=song_id, n=1, video_id=video_id)
                       for artist_id in release['credited_artist_ids'])
@@ -323,9 +316,12 @@ def options(index):
     agencies = sorted({s['agency'] for s in index['singers'].values()
                        if s['agency'] and s['total'] >= index['min_count']})
     original = index['source'] == 'original'
+    style_tags = TAGS | ORIGINAL_STYLE_TAGS if original else TAGS
     tags = [dict(value=value, label=label, group=group, song_count=tag_counts[value])
-            for value, (group, label) in TAGS.items()
-            if group != 'genre' or (value == ORIGINAL_GENRE) == original]
+            for value, (group, label) in style_tags.items()
+            if (group != 'genre' or (value == ORIGINAL_GENRE) == original)
+            and (not original or value != 'funk')
+            and (value not in ORIGINAL_STYLE_TAGS or tag_counts[value])]
     if not original:
         tags.append(dict(value='hikigatari', label=PERFORM_TAGS['hikigatari'][1], group='perform',
                          song_count=sum(1 for song in index['songs'].values() if song.get('hikigatari_count'))))
@@ -340,6 +336,10 @@ def options(index):
         candidate_count=sum(1 for s in index['singers'].values() if s['total'] >= index['min_count']),
         **index.get('stats', {}),
     )
+
+
+def _expand_original_funk(tags):
+    return [value for tag in tags for value in (ORIGINAL_LEGACY_FUNK_TAGS if tag == 'funk' else (tag,))]
 
 
 def _selected_groups(tags):
@@ -358,6 +358,8 @@ def _matches(song_tags, groups):
 
 def song_page(index, *, q='', tags=(), offset=0, limit=24):
     needle = q.strip().casefold()
+    if index['source'] == 'original':
+        tags = _expand_original_funk(tags)
     groups, hiki = _selected_groups(tags)
     items = [song for song in index['songs'].values()
              if _matches(song['tags'], groups) == len(groups) and (not hiki or song.get('hikigatari_count'))
@@ -422,8 +424,10 @@ def _versatility_scores(singers, profiles, standalone):
 def recommend(index, *, song_ids=(), tags=(), agency='all', limit=12, mode='specialist'):
     """``mode='versatile'`` mixes in how evenly a singer's whole repertoire spreads over tags."""
     songs = index['songs']
-    if index['source'] == 'original' and len(tags) > 1:
-        tags = [tag for tag in tags if tag != ORIGINAL_GENRE]
+    if index['source'] == 'original':
+        if len(tags) > 1:
+            tags = [tag for tag in tags if tag != ORIGINAL_GENRE]
+        tags = _expand_original_funk(tags)
     singers = [s for s in index['singers'].values() if s['total'] >= index['min_count']
                and (agency == 'all' or (agency == 'independent' and not s['agency']) or s['agency'] == agency)]
     parts = [part for part in (_song_scores(singers, songs, song_ids), _tag_scores(singers, songs, tags)) if part[0]]

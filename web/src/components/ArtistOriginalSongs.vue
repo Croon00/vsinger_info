@@ -34,10 +34,12 @@ import StarButton from '@/components/StarButton.vue'
 import { isStarred, setStars } from '@/composables/preferences'
 import { listView } from '@/composables/preferences'
 import OriginalLyricsPanel from '@/components/OriginalLyricsPanel.vue'
+import OriginalSongTags from '@/components/OriginalSongTags.vue'
 import OriginalLyricsEditor from '@/components/OriginalLyricsEditor.vue'
 import { useOriginalLyricsEditor } from '@/composables/useOriginalLyricsEditor'
 
 const props = defineProps<{ artistId: number }>()
+const { data: tagOptions } = useResource((signal) => api.musicTags(signal))
 const order = ref('latest')
 const query = ref('')
 const searchTerm = ref('')
@@ -204,7 +206,7 @@ function titleGloss(song: ExploredSong) {
         오리지널 곡
         <span v-if="data">{{ data.total.toLocaleString('ko-KR') }}곡</span>
       </h2>
-      <div class="section-heading-tools">
+      <div class="section-heading-tools min-w-0 flex-wrap">
         <PlaylistControls
           v-model:mode="playlist.mode.value"
           :active="playlist.active.value"
@@ -324,6 +326,7 @@ function titleGloss(song: ExploredSong) {
                   </time>
                   <span v-else>{{ playable(song) ? '게시일 미등록' : '등록된 영상 없음' }}</span>
                 </ItemDescription>
+                <OriginalSongTags :song="song" :options="tagOptions" />
               </ItemContent>
               <ItemActions
                 v-if="song.view_count != null || song.lyrics_recording_id || song.recording_id"

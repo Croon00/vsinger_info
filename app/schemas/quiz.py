@@ -3,10 +3,12 @@ from datetime import datetime
 from typing import Literal
 
 from pydantic import BaseModel, Field
+from app.schemas.music_tags import MusicTagOption
 
 # Each axis is written as (negative pole, positive pole); a type code lists the axes in this order.
 AXES: dict[str, tuple[str, str]] = {'energy': ('C', 'U'), 'mood': ('B', 'M'), 'origin': ('A', 'J'),
                                     'sound': ('R', 'E')}
+TasteStyle = Literal['rock', 'ballad', 'synth-pop', 'dance-pop', 'style-jazz-jazz']
 
 
 class AxisScores(BaseModel):
@@ -36,6 +38,17 @@ class TasteSong(BaseModel):
     performance_count: int
     singer_count: int
     clip: PerformanceClip | None = None
+    styles: list[str] = Field(default_factory=list)
+
+
+class TasteOriginalSong(BaseModel):
+    recording_id: int
+    title: str
+    title_ko: str | None = None
+    artist_name: str
+    video_id: str
+    matched_axes: list[Literal['energy', 'mood', 'sound']] = Field(default_factory=list)
+    styles: list[str] = Field(default_factory=list)
 
 
 class QuizArtist(BaseModel):
@@ -46,11 +59,18 @@ class QuizArtist(BaseModel):
     agency: str | None = None
 
 
+class TasteOriginalArtistMatch(QuizArtist):
+    similarity: float = Field(ge=0, le=1)
+    songs: list[TasteOriginalSong] = Field(default_factory=list, max_length=3)
+    styles: list[str] = Field(default_factory=list)
+
+
 class TasteArtistMatch(QuizArtist):
     similarity: float = Field(ge=0, le=1)
     profile: AxisScores
     labeled_performances: int
     feature_tags: list[str] = []  # the recommendation's feature tags (labels), e.g. '보카로'
+    styles: list[str] = Field(default_factory=list)
     hikigatari: bool = Field(default=False, description='추천 기능의 히키가타리 배지')
     hikigatari_share: float = Field(default=0, description='곡이 식별된 가창 중 弾き語り 방송 비율')
     song: TasteSong | None = Field(default=None, description='songs의 첫 곡(이전 계약 호환)')
@@ -64,6 +84,9 @@ class TasteResult(BaseModel):
     hikigatari: float = Field(default=0, ge=-1, le=1, description='히키가타리 선호(-1 반주 음원 ~ 1 弾き語り)')
     artists: list[TasteArtistMatch]
     songs: list[TasteSong]
+    original_artists: list[TasteOriginalArtistMatch] = Field(default_factory=list, max_length=3)
+    original_songs: list[TasteOriginalSong] = Field(default_factory=list, max_length=8)
+    preferred_styles: list[MusicTagOption] = Field(default_factory=list, max_length=2)
     analyzed_artists: int
     analyzed_songs: int
 

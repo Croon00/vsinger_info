@@ -3,13 +3,14 @@
 // sound (R 생악기 / E 전자음). Negative weights lean to the first pole.
 // `hikigatari` is a preference outside the type code (-: backing tracks, +: 弾き語り streams); it only
 // reweights which singers match.
-import type { AxisScores } from '@/api/quiz'
+import type { AxisScores, TasteStyle } from '@/api/quiz'
 
 export type Axis = keyof AxisScores
 type Weights = Partial<Record<Axis | 'hikigatari', number>>
 export interface TasteOption {
   label: string
   weights: Weights
+  style?: TasteStyle
 }
 export interface TasteQuestion {
   prompt: string
@@ -145,7 +146,74 @@ export const QUESTIONS: TasteQuestion[] = [
       { label: '반주 음원에 맞춰 부르는 게 더 좋아요', weights: { hikigatari: -2 } },
     ],
   },
+  {
+    prompt: '좋아하는 곡이 새 버전으로 나왔어요. 어떤 버전을 먼저 들어볼래요?',
+    options: [
+      {
+        label: '기타 리프가 귀에 걸리고 후렴에서 밴드가 한꺼번에 터져요',
+        weights: {},
+        style: 'rock',
+      },
+      { label: '피아노와 목소리로 시작해 후렴에서 감정이 차올라요', weights: {}, style: 'ballad' },
+      { label: '반짝이는 신시사이저가 멜로디를 이끌어요', weights: {}, style: 'synth-pop' },
+      { label: '일정한 킥과 반복되는 후렴에 몸이 먼저 움직여요', weights: {}, style: 'dance-pop' },
+      {
+        label: '피아노와 베이스가 주고받고 연주 사이에 즉흥적인 변화가 생겨요',
+        weights: {},
+        style: 'style-jazz-jazz',
+      },
+      { label: '어떤 편곡이든 괜찮아요', weights: {} },
+    ],
+  },
+  {
+    prompt: '처음 듣는 곡을 저장한다면, 어떤 장면이 가장 기억에 남을 것 같나요?',
+    options: [
+      {
+        label: '리듬이 살짝 비켜 가고 악기들이 서로 대답하는 순간',
+        weights: {},
+        style: 'style-jazz-jazz',
+      },
+      {
+        label: '한 번 들은 후렴에 발걸음이 저절로 맞아 들어가는 순간',
+        weights: {},
+        style: 'dance-pop',
+      },
+      {
+        label: '속삭이던 목소리가 마지막 한 소절에서 크게 열리는 순간',
+        weights: {},
+        style: 'ballad',
+      },
+      {
+        label: '여러 겹의 전자 멜로디가 겹쳐지며 새로운 소리가 나는 순간',
+        weights: {},
+        style: 'synth-pop',
+      },
+      {
+        label: '드럼 필인 다음에 기타와 베이스가 힘 있게 들어오는 순간',
+        weights: {},
+        style: 'rock',
+      },
+      { label: '그날 기분에 따라 달라요', weights: {} },
+    ],
+  },
 ]
+
+export function restoreTasteAnswers(answers: unknown): (number | null)[] {
+  return QUESTIONS.map((question, index) => {
+    const answer: unknown = Array.isArray(answers) ? answers[index] : undefined
+    return typeof answer === 'number' && Number.isInteger(answer) && question.options[answer]
+      ? answer
+      : null
+  })
+}
+
+export function preferredTasteStyles(answers: (number | null)[]): TasteStyle[] {
+  return QUESTIONS.flatMap((question, index) => {
+    const answer = answers[index]
+    const style = answer == null ? undefined : question.options[answer]?.style
+    return style ? [style] : []
+  })
+}
 
 /** Axis scores in [-1, 1]: answer weights divided by the largest total the answers could reach. */
 export function scoreAnswers(answers: (number | null)[]): AxisScores {

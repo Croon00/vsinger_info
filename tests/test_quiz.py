@@ -16,6 +16,47 @@ def test_song_vector_from_recommend_tags():
     assert quiz.song_code([1, 0, -1, None]) == 'U-A-'
 
 
+def test_original_taste_ranking_uses_audio_axes_and_excludes_blocked_videos(monkeypatch):
+    from app.services import quiz_room_pool
+
+    def song(song_id, tags, credits):
+        return dict(song_id=song_id, title=str(song_id), title_ko=None, artist_name='Singer',
+                    video_id=f'Video{song_id:06}', credited_artist_ids=credits, tags=list(tags))
+
+    matching = ['calm', 'bright', 'piano']
+    candidates = {
+        1: song(1, matching, [10]), 2: song(2, matching, [10]), 3: song(3, matching, [10, 20]),
+        4: song(4, ['bright', 'piano'], [20]), 5: song(5, ['vocaloid'], [30]),
+        6: song(6, ['upbeat', 'electronic'], [40]), 7: song(7, matching, [50]),
+        8: song(8, ['upbeat', 'electronic'], [20]), 9: song(9, ['upbeat', 'electronic'], [20]),
+    }
+    candidates[2]['tags'].append('style-jazz-jazz')
+    monkeypatch.setattr(quiz.utawaku_recommend, 'load_index', lambda _, source: {'songs': candidates})
+    monkeypatch.setattr(quiz_room_pool, 'unplayable_videos', lambda: {'Video000007'})
+    monkeypatch.setattr(quiz.repository, 'artists', lambda _, ids: {
+        artist_id: dict(id=artist_id, name=str(artist_id)) for artist_id in ids
+    })
+    artists, matched = quiz.taste_original_matches(None, [-1, -1, 1, -1])
+    assert (artists, matched) == quiz.taste_original_matches(None, [-1, -1, -1, -1])
+    assert [artist['id'] for artist in artists] == [10, 20]
+    assert artists[0]['similarity'] > artists[1]['similarity']
+    assert [song['recording_id'] for song in artists[0]['songs']] == [1, 2, 3]
+    assert [row['recording_id'] for row in matched] == [1, 2, 4]
+    assert matched[0]['matched_axes'] == ['energy', 'mood', 'sound']
+    assert matched[2]['matched_axes'] == ['mood', 'sound']
+    _, preferred = quiz.taste_original_matches(None, [-1, -1, 1, -1], ['style-jazz-jazz'] * 2)
+    assert [song['recording_id'] for song in preferred] == [2, 1, 4]
+    assert preferred[0]['styles'] == ['재즈']
+    assert quiz._style_preferences(['style-jazz-jazz'], {'style-jazz-jazz'}) == {'style-jazz-jazz': .5}
+    assert all(not row['matched_axes'] for row in quiz.taste_original_matches(None, [0, 0, 1, 0])[1])
+
+    def unavailable(*_):
+        raise quiz.utawaku_recommend.TagCatalogUnavailable
+
+    monkeypatch.setattr(quiz.utawaku_recommend, 'load_index', unavailable)
+    assert quiz.taste_original_matches(None, [-1, -1, 1, -1]) == ([], [])
+
+
 def test_type_code():
     assert quiz.type_code([-0.2, 0.5, 0.0, -1]) == 'CMJR'
     assert quiz.type_code([1, -1, -1, 1]) == 'UBAE'
@@ -141,10 +182,27 @@ def test_routes_validate_scores_and_report_small_pools(monkeypatch):
     assert api.get('/api/quiz/taste/result', params=dict(energy=2, mood=0, origin=0, sound=0)).status_code == 422
     assert api.get('/api/quiz/taste/result',
                    params=dict(energy=0, mood=0, origin=0, sound=0, hikigatari=1.5)).status_code == 422
+    assert api.get('/api/quiz/taste/result',
+                   params=dict(energy=0, mood=0, origin=0, sound=0, style='unrecognized')).status_code == 422
     assert api.get('/api/quiz/singer/round', params=dict(difficulty='extreme')).status_code == 422
     assert api.get('/api/quiz/singer/round', params=dict(count=31)).status_code == 422
     response = api.get('/api/quiz/singer/round', params=dict(agency='Tiny'))
     assert response.status_code == 422 and response.json()['detail'] == 'not_enough_artists'
+
+
+def test_taste_result_exposes_original_songs_alongside_existing_result(monkeypatch):
+    original = dict(recording_id=1, title='Release', artist_name='Singer', video_id='Video000001',
+                    matched_axes=['sound'])
+    scores = dict(energy=0, mood=0, origin=0, sound=1)
+    api = client(monkeypatch, taste_result=lambda *_: dict(
+        type_code='UMJE', scores=scores, artists=[], songs=[], analyzed_artists=0,
+        analyzed_songs=0, original_songs=[original],
+        original_artists=[dict(id=2, name='Singer', similarity=.8, songs=[original])],
+    ))
+    body = api.get('/api/quiz/taste/result', params=scores).json()
+    assert body['original_songs'] == [{**original, 'title_ko': None, 'styles': []}]
+    assert body['original_artists'][0]['songs'] == body['original_songs']
+    assert body['songs'] == []
 
 
 def test_round_route_returns_questions(monkeypatch):

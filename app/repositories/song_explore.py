@@ -15,6 +15,7 @@ ORIGINAL_RECORDING_SQL = f"""r.archived_at IS NULL
   AND NOT EXISTS(SELECT 1 FROM covers c WHERE c.video_id=r.official_video_id AND c.archived_at IS NULL AND {COVER_TITLE_SQL})
   AND NOT {RELEASED_COVER_SQL}"""
 ORIGINAL_RECORDING_PARAMS = COVER_TITLE_PARAMS | RELEASED_COVER_PARAMS
+INSTRUMENTAL_MARKER = r'\m(?:instru[n]?mental|off[[:space:]_-]*vocal)\M'
 # Uploads from a channel an artist owns (MVs and other official uploads), as opposed to
 # auto-generated "- Topic" distribution audio, whose accounts are not owned by any artist.
 OFFICIAL_CHANNEL_VIDEO_SQL = """EXISTS(SELECT 1 FROM artist_external_accounts mv_owner
@@ -58,10 +59,11 @@ def original_song_ids(session, song_ids):
     """), ORIGINAL_RECORDING_PARAMS | {'ids': song_ids}).scalars())
 
 
-def explore(session, *, kind, agency, q, order, offset, limit, repository=None, style='all', artist_ids=None, agency_names=None, start=None, end=None, genres=None, moods=None, music_tags=None, published_only=False, mv_only=False, song_keys=None, recording_ids=None, only_keys=None, include_original_credits=False):
+def explore(session, *, kind, agency, q, order, offset, limit, repository=None, style='all', artist_ids=None, agency_names=None, start=None, end=None, genres=None, moods=None, music_tags=None, published_only=False, mv_only=False, song_keys=None, recording_ids=None, only_keys=None, include_original_credits=False, exclude_instrumentals=False):
     """``song_keys``: extra entry keys that match ``q`` through their matched song (cover tab).
     ``recording_ids``: recordings whose Korean title answers match ``q`` (original tab).
     ``only_keys``: restrict to these entry keys (single-artist songs, resolved by the service).
+    ``exclude_instrumentals``: original recommendation omits releases marked as backing tracks.
     ``kind='acoustic'``: utawaku streams (one entry per stream, ``live:<archive id>``) whose title says
     弾き語り, アカペラ, a sleep-inducing word (睡眠導入 ...) or an anime-song-only / vocaloid-only word
     (アニソン縛り, ボカロ縛り ...), ピアノ or an acoustic instrument (アコースティック, アコギ, ギター ...);
@@ -160,6 +162,11 @@ def explore(session, *, kind, agency, q, order, offset, limit, repository=None, 
               GROUP BY c.id,v.id,cs.external_account_id
               HAVING cardinality(CAST(:artists AS integer[]))=0 OR bool_or(a.id=ANY(CAST(:artists AS integer[])))"""
         else:
+            instrumental_filter = ''
+            if exclude_instrumentals:
+                params['instrumental_marker'] = INSTRUMENTAL_MARKER
+                instrumental_filter = """AND NOT (
+                  concat_ws(' ',r.title_native,r.version_label,v.title) ~* :instrumental_marker)"""
             # Singles and albums can reference different recordings of the
             # same YouTube upload. Collapse those before counting/pagination;
             # recordings without a visible video keep their own identity.
@@ -186,6 +193,7 @@ def explore(session, *, kind, agency, q, order, offset, limit, repository=None, 
               LEFT JOIN collection_states cs ON cs.external_account_id=v.source_account_id
               WHERE {ORIGINAL_RECORDING_SQL} AND {ORIGINAL_ARTIST_SQL}
                 AND {AGENCY_SCOPE_SQL}{' AND ' + OFFICIAL_CHANNEL_VIDEO_SQL if mv_only else ''}
+                {instrumental_filter}
               GROUP BY CASE WHEN v.id IS NULL THEN r.id END,v.id,cs.external_account_id
               HAVING cardinality(CAST(:artists AS integer[]))=0 OR bool_or(
                 a.id=ANY(CAST(:artists AS integer[])) OR ra.source_artist_id=ANY(CAST(:artists AS integer[])) OR EXISTS(

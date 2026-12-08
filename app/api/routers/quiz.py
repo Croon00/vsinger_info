@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 
 from app.core.security import require_api_key
 from app.db.catalog_session import get_catalog_session
-from app.schemas.quiz import SingerPool, SingerRound, TasteResult
+from app.schemas.quiz import SingerPool, SingerRound, TasteResult, TasteStyle
 from app.services import quiz as service
 
 router = APIRouter(prefix='/quiz', tags=['quiz'], dependencies=[Depends(require_api_key)])
@@ -16,12 +16,13 @@ Source = Annotated[Literal['utawaku', 'cover'], Query(description='utawaku: 우�
 
 @router.get('/taste/result', response_model=TasteResult)
 def taste_result(session: Annotated[Session, Depends(get_catalog_session)], response: Response,
-                 energy: Score, mood: Score, origin: Score, sound: Score, hikigatari: Score = 0):
-    """Type code, the three most similar singers and songs of the type for the given axis scores.
+                 energy: Score, mood: Score, origin: Score, sound: Score, hikigatari: Score = 0,
+                 style: Annotated[list[TasteStyle] | None, Query(max_length=2)] = None):
+    """Type code, matching singers and setlist songs, and original releases for the given scores.
 
     ``hikigatari`` (optional): preference for 弾き語り streams; it reweights the singer ranking only."""
     response.headers['Cache-Control'] = 'private, max-age=300'
-    return service.taste_result(session, [energy, mood, origin, sound], hikigatari)
+    return service.taste_result(session, [energy, mood, origin, sound], hikigatari, style or ())
 
 
 @router.get('/singer/pool', response_model=SingerPool)

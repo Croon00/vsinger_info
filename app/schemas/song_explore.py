@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import Literal
 from pydantic import BaseModel, Field
-from app.schemas.music_tags import GenreTag, MoodTag, MusicTagSource
+from app.schemas.music_tags import GenreTag, MoodTag, MusicTagOption, MusicTagSource
 
 
 class SongPerformerRead(BaseModel):
@@ -14,6 +14,7 @@ class SongExploreRead(BaseModel):
     genres: list[GenreTag] = Field(default_factory=list)
     moods: list[MoodTag] = Field(default_factory=list)
     music_tag_sources: list[MusicTagSource] = Field(default_factory=list)
+    audio_tags: list[MusicTagOption] = Field(default_factory=list, description='오리지널 곡: YouTube 영상 ID로 연결한 음원 모델 추정 태그')
     key: str
     title: str
     title_ko: str | None = None

@@ -2,6 +2,7 @@
 from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
+from app.schemas.original_style_tags import ORIGINAL_STYLE_LABELS
 
 RecommendSource = Literal['utawaku', 'cover', 'original']
 TagGroup = Literal['genre', 'sound', 'style', 'energy', 'emotion', 'vocal', 'perform']
@@ -14,7 +15,9 @@ UtawakuTag = Literal['anime', 'jpop', 'vocaloid', 'western', 'other', 'vsinger-o
 # How a singer performed in the stream, not a song tag: 'hikigatari' (弾き語り, playing their own
 # guitar/piano) comes from stream titles, so it never appears in the song tag files.
 PerformTag = Literal['hikigatari']
-RecommendTag = Literal[UtawakuTag, PerformTag]
+OriginalStyleTag = Literal[tuple(ORIGINAL_STYLE_LABELS)]
+SongTag = UtawakuTag | OriginalStyleTag
+RecommendTag = SongTag | PerformTag
 # Sound/style keys reuse the original-song genre tags, energy/emotion the mood tags
 # (app/schemas/music_tags.py); vocal is specific to karaoke singing demands.
 GROUP_LABELS: dict[str, str] = {'genre': '장르', 'sound': '사운드', 'style': '스타일',
@@ -37,7 +40,8 @@ TAGS: dict[str, tuple[str, str]] = {
     'melancholic': ('emotion', '애절한'), 'dreamy': ('emotion', '몽환적인'), 'dark': ('emotion', '어두운'),
 }
 PERFORM_TAGS: dict[str, tuple[str, str]] = {'hikigatari': ('perform', '히키가타리')}
-ALL_TAGS = {**TAGS, **PERFORM_TAGS}
+ORIGINAL_STYLE_TAGS = {tag: ('style', label) for tag, label in ORIGINAL_STYLE_LABELS.items()}
+ALL_TAGS = {**TAGS, **ORIGINAL_STYLE_TAGS, **PERFORM_TAGS}
 TAG_LABELS = {value: label for value, (_, label) in ALL_TAGS.items()}
 
 
@@ -77,7 +81,7 @@ class CoverTitleTagCatalog(BaseModel):
 class OriginalRecommendTagCatalog(BaseModel):
     model_config = ConfigDict(extra='forbid')
     source: str = Field(min_length=1, max_length=300)
-    items: dict[Annotated[str, Field(pattern=r'^[A-Za-z0-9_-]{11}$')], list[UtawakuTag]]
+    items: dict[Annotated[str, Field(pattern=r'^[A-Za-z0-9_-]{11}$')], list[SongTag]]
 
 
 class RecommendTagOption(BaseModel):
@@ -99,7 +103,7 @@ class RecommendSong(BaseModel):
     artist_name: str
     performance_count: int
     singer_count: int
-    tags: list[UtawakuTag]
+    tags: list[SongTag]
     hikigatari_count: int = Field(default=0, description='제목에 弾き語り가 있는 방송에서 불린 횟수')
 
 
@@ -139,7 +143,7 @@ RecommendMode = Literal['specialist', 'versatile']
 
 
 class FeatureTag(BaseModel):
-    value: UtawakuTag
+    value: SongTag
     label: str
     share: float = Field(description='태그된 가창 중 이 태그 곡의 비율')
     lift: float = Field(description='추천 후보 전체 비율 대비 배수')

@@ -19,6 +19,10 @@
 - [ ] T014 FR-015 커버 제목 태깅 2,554개(못 찾은 2,458 + 태그 없는 곡 96) — 사용자 결정으로 곡 마스터는 그대로 두고 제목 단위 태그 파일 방식, 전부 Codex 담당. 추출·병합 스크립트(`scripts/export_cover_tag_batches.py`, `scripts/merge_cover_tag_batches.py`)와 서비스 연결은 완료, 테스트 13 passed. 결과 병합·분포 확인 대기.
 - [x] T021 FR-020·SC-006 · 신스팝·댄스팝 스타일과 시범 곡을 연결했다. [검증 기록](../../docs/records/backend/original-pop-styles-2026-12-07.md)
 - [x] T023 FR-021·SC-007 · 오리지널곡 추천 탭과 영상별 태그 자료, 태그·곡·재생 연결을 구현했다. [작업 기록](../../docs/records/backend/original-recommend-2026-12-07.md)
+- [x] T024 FR-022·SC-008 · 오리지널곡 추천에서 반주 버전을 제외했다. [2026-12-08 검증 기록](../../docs/records/backend/original-recommend-instrumentals-2026-12-08.md)
+- [x] T025 FR-023·SC-009 · 세부 스타일 선택과 곡 검색을 오리지널곡 추천에 연결했다. [세부 장르 작업 기록](../../docs/records/backend/original-style-details-2026-12-08.md)
+- [x] T026 FR-023·SC-009 · 세부 스타일의 계열·이름 검색과 표시 범위 밖 선택 유지를 데스크톱·모바일에서 검증했다. [스타일 탐색 기록](../../docs/records/backend/original-style-details-2026-12-08.md#추천의-세부-스타일-탐색)
+- [x] T027 FR-024 · 대표 스타일을 정리하고 재즈·펑크·디스코의 독립 분류와 기존 필터 호환을 검증했다. [대표 스타일 검증](../../docs/records/backend/original-style-details-2026-12-08.md#대표-스타일과-재즈-계열-정리)
 - [ ] T007 태그 검수 방법 결정(교차 검증·사람 검수·근거 URL), 듀엣 기준 정리.
 - [ ] T008 곡 추천 점수가 가창 수 많은 아티스트에 유리한지 검토.
 - [ ] T009 연결 안 된 원문 가창의 처리 방식 결정(곡 마스터 연결 우선 또는 원문 키 태깅).

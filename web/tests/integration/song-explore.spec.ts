@@ -10,6 +10,8 @@ test('song exploration switches kinds, orders, agency and search with pagination
       return route.fulfill({
         json: [{ id: 1, name: 'Singer', display_name: '가수', agency: 'Group', sources: [] }],
       })
+    if (url.pathname === '/api/explore/music-tags')
+      return route.fulfill({ json: { genres: [{ value: 'rock', label: '록' }], moods: [] } })
     requests.push(url)
     const offset = Number(url.searchParams.get('offset'))
     const kind = url.searchParams.get('kind')
@@ -29,6 +31,9 @@ test('song exploration switches kinds, orders, agency and search with pagination
             archive_id: 1,
             start_seconds: 60,
             published_at: '2026-10-01T00:00:00Z',
+            ...(kind === 'original'
+              ? { genres: ['rock'], audio_tags: [{ value: 'band', label: '밴드' }] }
+              : {}),
           },
         ],
         total: 2,
@@ -63,6 +68,14 @@ test('song exploration switches kinds, orders, agency and search with pagination
   await page.getByRole('tab', { name: '오리지널 곡', exact: true }).click()
   await expect(page.locator('.song-explore-row')).toHaveCount(1)
   await expect.poll(() => requests.at(-1)?.searchParams.get('kind')).toBe('original')
+  const musicTags = page.getByRole('group', { name: '곡 분류 태그' })
+  await expect(musicTags).toContainText('록')
+  await expect(musicTags).toContainText('음원 분석 추정')
+  await expect(musicTags).toContainText('밴드')
+  const view = page.getByRole('group', { name: '곡 목록 보기 방식' })
+  await view.getByRole('button', { name: '카드형' }).click()
+  await expect(page.locator('.song-explore-list')).toHaveClass(/as-cards/)
+  await expect(musicTags).toContainText('밴드')
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
   await page.screenshot({
     path: `../outputs/song-explore-2026-11-01/${info.project.name}.png`,

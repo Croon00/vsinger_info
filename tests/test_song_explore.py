@@ -192,6 +192,33 @@ def test_originals_deduplicate_same_video_before_pagination_but_keep_other_video
         assert alternate['total']==1 and alternate['items'][0]['youtube_video_id']=='sameVideo01'
 
 
+def test_original_recommendation_omits_marked_instrumental_versions(store):
+    from app.repositories.utawaku_recommend import original_releases
+
+    db, engine = store
+    artist, *_ = seed(db)
+    versions = [
+        ('Original001', 'Vocal single', None, 'Official MV'),
+        ('Original002', 'Vocal single (Instrumental)', None, 'Backing track'),
+        ('Original003', 'Vocal single', 'Off Vocal', 'Backing track'),
+        ('Original004', 'Another song', None, 'Another song (INSTRUNMENTAL)'),
+        ('Original005', 'Instrumentalist', None, 'Official MV'),
+    ]
+    for video_id, title, version, video_title in versions:
+        video = row(db, 'videos', platform='youtube', platform_video_id=video_id, title=video_title,
+                    published_at='2026-01-10T00:00:00Z')
+        release = row(db, 'recordings', title_native=title, version_label=version, official_video_id=video)
+        row(db, 'recording_artists', recording_id=release, artist_id=artist, role='primary')
+    db.commit()
+
+    with Session(engine) as session:
+        releases, _ = original_releases(session, [])
+        assert {item['youtube_video_id'] for item in releases} == {'Original001', 'Original005'}
+        page = explore(session, kind='original', agency='all', q='', order='high',
+                       offset=0, limit=24, published_only=True)
+        assert {item['youtube_video_id'] for item in page['items']} == {version[0] for version in versions}
+
+
 def test_artist_union_keeps_collaborator_names_and_scopes_before_pagination(store):
     db,engine=store
     artist,guest,original,archive,concert,album,recording=seed(db)

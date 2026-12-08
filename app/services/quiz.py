@@ -6,7 +6,7 @@ estimate list). Each song's tags are folded into four quiz axes. An artist's pro
 their repertoire leans toward each pole compared with the other eligible artists, so a population
 that sings mostly ballads does not make every artist look "calm".
 """
-from collections import defaultdict
+from collections import Counter, defaultdict
 import logging
 import math
 import random
@@ -18,6 +18,7 @@ from app.repositories import quiz as repository
 from app.repositories import utawaku_recommend as recommend_repository
 from app.services.cover_song_match import build_title_index, match_title
 from app.schemas.quiz import AXES
+from app.schemas.utawaku_recommend import ALL_TAGS, TAG_LABELS
 from app.services import utawaku_recommend
 
 TTL_SECONDS = 600
@@ -40,6 +41,10 @@ ARTIST_SONG_CANDIDATES = 10  # looked up so songs without a public archive can g
 HIKIGATARI_WEIGHT = 0.3
 HIKIGATARI_FULL_SHARE = 0.5
 TYPE_SONGS = 8
+ORIGINAL_TASTE_AXES = ('energy', 'mood', 'sound')
+ORIGINAL_ARTIST_MIN_SONGS = 3
+TASTE_STYLE_WEIGHT = 0.3
+TASTE_STYLE_QUESTIONS = 2
 # (first pole tags, second pole tags) per axis, in type-code order. Tag keys: app/schemas/utawaku_recommend.py
 AXIS_TAGS: dict[str, tuple[set[str], set[str]]] = {
     'energy': ({'calm'}, {'upbeat', 'powerful', 'grand'}),
@@ -140,6 +145,19 @@ def matched_axes(code: str, user_code: str) -> int:
     return sum(letter == mine for letter, mine in zip(code, user_code))
 
 
+def _song_styles(tags):
+    return [tag for tag in tags if ALL_TAGS[tag][0] == 'style']
+
+
+def _style_preferences(answers, available):
+    counts = Counter(style for style in answers if style in available)
+    return {style: n / TASTE_STYLE_QUESTIONS for style, n in counts.items()}
+
+
+def _ranked_styles(counts):
+    return [TAG_LABELS[tag] for tag, _ in sorted(counts.items(), key=lambda entry: (-entry[1], entry[0]))[:3]]
+
+
 def _taste_data(session):
     index = utawaku_recommend.load_index(session, 'utawaku')
     eligible = {aid: s for aid, s in index['singers'].items() if s['total'] >= index['min_count']}
@@ -149,7 +167,8 @@ def _taste_data(session):
     profiles, totals = build_profiles(counts, vectors)
     by_artist = {aid: {sid: n for sid, n in singer['counts'].items() if sid in codes}
                  for aid, singer in eligible.items()}
-    songs = {sid: dict(title=song['title'], title_ko=song['title_ko'], original_artist=song['artist_name'] or None)
+    songs = {sid: dict(title=song['title'], title_ko=song['title_ko'], original_artist=song['artist_name'] or None,
+                       style_tags=_song_styles(song['tags']))
              for sid, song in index['songs'].items() if sid in codes}
     features = {aid: [tag['label'] for tag in data['feature_tags']]
                 for aid, data in index['profiles'].items()}
@@ -192,15 +211,104 @@ def _song(data, song_id, user_code, clip=None):
     return dict(song_id=song_id, title=song['title'], title_ko=song['title_ko'],
                 original_artist=song['original_artist'], type=code, matched_axes=matched_axes(code, user_code),
                 performance_count=data['song_totals'].get(song_id, 0),
-                singer_count=data['song_singers'].get(song_id, 0), clip=clip)
+                singer_count=data['song_singers'].get(song_id, 0), clip=clip,
+                styles=[TAG_LABELS[tag] for tag in song['style_tags']])
 
 
-def taste_result(session, scores: list[float], hikigatari: float = 0):
+def taste_original_matches(session, scores, styles=()):
+    """Rank original releases and their credited artists on the supported audio axes."""
+    from app.services.quiz_room_pool import unplayable_videos
+
+    try:
+        index = utawaku_recommend.load_index(session, 'original')
+    except utawaku_recommend.TagCatalogUnavailable:
+        return [], []
+
+    blocked = unplayable_videos()
+    style_weights = _style_preferences(styles, {tag for song in index['songs'].values() for tag in song['tags']})
+    style_weight = TASTE_STYLE_WEIGHT * sum(style_weights.values())
+    preferences = dict(zip(AXES, scores))
+    neutral = not any(preferences[axis] for axis in ORIGINAL_TASTE_AXES)
+    ranked = []
+    vectors = {}
+    artist_counts = []
+    artist_styles = defaultdict(Counter)
+    release_totals = Counter()
+    for song in index['songs'].values():
+        if not song['video_id'] or song['video_id'] in blocked:
+            continue
+        tags = song['tags']
+        song_styles = _song_styles(tags)
+        for artist_id in song['credited_artist_ids']:
+            artist_styles[artist_id].update(song_styles)
+            release_totals[artist_id] += 1
+        style_fit = sum(style_weights.get(tag, 0) for tag in song_styles)
+        vector = dict(zip(AXES, song_vector(tags)))
+        evidence = {axis: vector[axis] for axis in ORIGINAL_TASTE_AXES if vector[axis] is not None}
+        if not evidence and not style_fit:
+            continue
+        song_id = song['song_id']
+        vectors[song_id] = [evidence.get(axis) for axis in AXES]
+        artist_counts.extend((artist_id, song_id, 1) for artist_id in song['credited_artist_ids'])
+        contributions = {axis: preferences[axis] * value for axis, value in evidence.items()}
+        score = sum(contributions.values()) + style_fit
+        if score > 0 or neutral:
+            matched = [axis for axis, contribution in contributions.items() if contribution > 0]
+            ranked.append((round(score, 4), matched, song))
+
+    ranked.sort(key=lambda item: (-item[0], -len(item[1]), item[2]['song_id']))
+    profiles, totals = build_profiles(artist_counts, vectors, min_labeled=ORIGINAL_ARTIST_MIN_SONGS)
+    user_vector = [preferences[axis] if axis in ORIGINAL_TASTE_AXES else 0 for axis in AXES]
+    artist_picks = defaultdict(list)
+    recommendations = []
+    counts = Counter()
+    for _, matched, song in ranked:
+        credits = song['credited_artist_ids']
+        release = dict(
+            recording_id=song['song_id'], title=song['title'], title_ko=song['title_ko'],
+            artist_name=song['artist_name'], video_id=song['video_id'], matched_axes=matched,
+            styles=[TAG_LABELS[tag] for tag in _song_styles(song['tags'])],
+        )
+        for artist_id in credits:
+            if artist_id in profiles and len(artist_picks[artist_id]) < ARTIST_SONGS:
+                artist_picks[artist_id].append(release)
+        if len(recommendations) < TYPE_SONGS and all(counts[artist_id] < 2 for artist_id in credits):
+            counts.update(credits)
+            recommendations.append(release)
+
+    def score_artist(artist_id):
+        base = similarity(user_vector, profiles[artist_id])
+        if not style_weights:
+            return base
+        fit = sum(artist_styles[artist_id][tag] * weight for tag, weight in style_weights.items())
+        return round((1 - style_weight) * base + TASTE_STYLE_WEIGHT * fit / release_totals[artist_id], 4)
+
+    scores_by_artist = {a: score_artist(a) for a in artist_picks}
+    best = sorted(artist_picks, key=lambda a: (-scores_by_artist[a], -totals[a], a))[:ARTIST_MATCHES]
+    info = repository.artists(session, best) if best else {}
+    artists = [dict(info[a], similarity=scores_by_artist[a], songs=artist_picks[a],
+                    styles=_ranked_styles(artist_styles[a])) for a in best if a in info]
+    return artists, recommendations
+
+
+def taste_result(session, scores: list[float], hikigatari: float = 0, styles=()):
     data = taste_data(session)
     user_code = type_code(scores)
+    style_weights = _style_preferences(styles, {tag for song in data['songs'].values() for tag in song['style_tags']})
+    style_weight = TASTE_STYLE_WEIGHT * sum(style_weights.values())
+    song_style_fit = {sid: sum(style_weights.get(tag, 0) for tag in song['style_tags'])
+                      for sid, song in data['songs'].items()}
+
+    def rank_song(song_id):
+        return -(matched_axes(data['codes'][song_id], user_code) + song_style_fit[song_id])
 
     def score(artist_id, profile):
-        return match_score(scores, profile, hikigatari, data['hikigatari'].get(artist_id, (False, 0))[1])
+        base = match_score(scores, profile, hikigatari, data['hikigatari'].get(artist_id, (False, 0))[1])
+        sung = data['by_artist'][artist_id]
+        if not style_weights or not sung:
+            return base
+        fit = sum(song_style_fit[sid] * n for sid, n in sung.items()) / sum(sung.values())
+        return round((1 - style_weight) * base + TASTE_STYLE_WEIGHT * fit, 4)
 
     ranked = sorted(data['profiles'].items(), key=lambda item: (-score(*item), item[0]))
     top = ranked[:ARTIST_MATCHES]
@@ -210,10 +318,10 @@ def taste_result(session, scores: list[float], hikigatari: float = 0):
     for artist_id, _ in top:
         sung = data['by_artist'].get(artist_id, {})
         pick_candidates[artist_id] = sorted(
-            sung, key=lambda s: (-matched_axes(data['codes'][s], user_code), -sung[s], s))[:ARTIST_SONG_CANDIDATES]
+            sung, key=lambda s: (rank_song(s), -sung[s], s))[:ARTIST_SONG_CANDIDATES]
     type_songs = sorted((s for s in data['valid'] if data['song_totals'].get(s)),
-                        key=lambda s: (-matched_axes(data['codes'][s], user_code), -data['song_totals'][s], s))
-    type_songs = [s for s in type_songs if matched_axes(data['codes'][s], user_code) >= 3][:TYPE_SONGS]
+                        key=lambda s: (rank_song(s), -data['song_totals'][s], s))
+    type_songs = [s for s in type_songs if matched_axes(data['codes'][s], user_code) >= (2 if song_style_fit[s] else 3)][:TYPE_SONGS]
     # Song list clips come from the best-matching singers who sang the song, else its latest public one.
     clip_pairs = {(a, s) for a, songs in pick_candidates.items() for s in songs}
     candidates = {song_id: [a for a, _ in ranked if song_id in data['by_artist'].get(a, {})][:5]
@@ -244,18 +352,25 @@ def taste_result(session, scores: list[float], hikigatari: float = 0):
         info = data['artists'].get(artist_id, {})
         artist_songs = [_song(data, s, user_code, clip(clips.get((artist_id, s))))
                         for s in picks.get(artist_id, [])]
+        style_counts = Counter()
+        for sid, n in data['by_artist'][artist_id].items():
+            for tag in data['songs'][sid]['style_tags']:
+                style_counts[tag] += n
         artists.append(dict(id=artist_id, name=info.get('name') or '', name_ko=info.get('name_ko'),
                             avatar_url=info.get('avatar_url'), agency=info.get('agency'),
                             similarity=score(artist_id, profile),
                             profile=dict(zip(AXES, (round(v, 3) for v in profile))),
                             labeled_performances=data['totals'][artist_id],
                             feature_tags=data['features'].get(artist_id, []),
+                            styles=_ranked_styles(style_counts),
                             hikigatari=data['hikigatari'].get(artist_id, (False, 0))[0],
                             hikigatari_share=data['hikigatari'].get(artist_id, (False, 0))[1],
                             song=artist_songs[0] if artist_songs else None, songs=artist_songs))
     songs = [_song(data, s, user_code, clip(song_clips[s])) for s in type_songs]
+    original_artists, original_songs = taste_original_matches(session, scores, styles)
     return dict(type_code=user_code, scores=dict(zip(AXES, scores)), hikigatari=hikigatari,
-                artists=artists, songs=songs,
+                artists=artists, songs=songs, original_artists=original_artists, original_songs=original_songs,
+                preferred_styles=[dict(value=tag, label=TAG_LABELS[tag]) for tag in dict.fromkeys(styles)],
                 analyzed_artists=len(data['profiles']), analyzed_songs=len(data['valid']))
 
 

@@ -31,9 +31,13 @@
   - 같은 곡 커버 월드컵: 새 읽기 API(`/api/worldcup/cover-songs...`)를 포함한 백엔드를 먼저 배포한 뒤 웹을 배포하고 실제 재생·모바일 사용성을 확인한다. [2026-12-07 기록](records/backend/worldcup-cover-song-2026-12-07.md)
   - 월드컵 소속사 복수 선택: 새 백엔드에 반복 `agency_names` 필터를 먼저 반영한 뒤 웹을 배포한다. [복수 선택 검증](records/backend/worldcup-agencies-2026-11-26.md)
   - 퀴즈(취향 유형 테스트·누가 불렀게?): 로컬 검증만 완료. 추천 곡 태그 검수(019와 공동), 답하는 동안 플레이어를 가리는 방식의 YouTube 약관 확인 후 배포한다. 배포 환경에서 초반·중반·후반 듣기 구간의 실제 재생을 확인한다. [퀴즈](quiz.md)
+  - 취향 유형 테스트의 우타와꾸·오리지널 전환을 배포한 뒤 저장된 결과 열기, 오리지널 VTuber 추천과 영상 재생을 확인한다. [023](../specs/023-taste-original-songs/tasks.md)
   - 같이 맞추기(베타, 2026-12-01 로컬 검증, 같은 날 채팅 정답 방식으로 전환): 배포 후 운영 프록시를 거친 WebSocket·휴대폰 자동 재생 확인. 정답 자료(번역·독음) 전체 검수, 곡 기준 정답 자료(2026-12-06 993곡, [기록](records/data/match-key-relink-2026-12-06.md))의 검수와 정답 편집 화면 지원, 여러 API 인스턴스용 공유 저장소는 후속. 정답 편집(FR-015, 2026-12-02): 운영 DB에 migration 010 적용 완료. 배포 사이트에서 실제 편집·출제 반영 확인 남음. [020](../specs/020-quiz-rooms/tasks.md)
   - 아티스트 추천은 태그 검수와 배포 범위 결정을 기능 작업 목록에서 추적한다. 비오리지널 미분류 1,467곡의 LLM 태깅 입력 8묶음을 준비했다. 오리지널곡 추천의 추정 태그는 청취 표본에서 검수한다. [019](../specs/019-utawaku-recommend/tasks.md) T007·T010·T022·T023 · [오리지널곡 추천](records/backend/original-recommend-2026-12-07.md)
   - 오리지널 곡 목록의 발매 커버 제외(실데이터 2,471→2,141). [017](../specs/017-released-cover-exclusion/tasks.md)
+  - 오리지널 곡 태그 표시를 배포한 뒤 아티스트 상세와 곡 탐색에서 검수 태그와 음원 분석 태그를 확인한다. [2026-12-08 기록](records/backend/original-song-tags-2026-12-08.md)
+  - 오리지널곡 추천의 반주 제외를 배포한 뒤 추천 곡 목록과 카드에서 확인한다. [2026-12-08 기록](records/backend/original-recommend-instrumentals-2026-12-08.md)
+  - 오리지널곡 오디오 카탈로그에서 142개 항목의 스타일을 보완했다. 영상 미연결 음원과 세부 스타일 근거가 부족한 음원 조사, 표본 청취 및 배포 확인이 남았다. [2026-12-08 기록](records/backend/original-style-coverage-2026-12-08.md)
   - 오리지널 곡 가사 등록·수정. FastAPI에 `LYRICS_EDITOR_KEY`를 설정하고 새 웹·API를 배포한 뒤 저장 경로를 확인한다. [가사 등록](original-lyrics.md#웹에서-등록수정), [016](../specs/016-original-lyrics-review/tasks.md)
   - 아티스트 상세 Spotify 장르(실데이터 저장 완료, 화면 검수 포함). [015](../specs/015-artist-spotify-genres/tasks.md)
 - [ ] 로컬 PostgreSQL이 없어 건너뛴 DB fixture 테스트를 CI 또는 PostgreSQL이 있는 환경에서 실행한다. 여러 스펙의 검증에서 반복해서 남은 항목이다(011·012·013 포함).

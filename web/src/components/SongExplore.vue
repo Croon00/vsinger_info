@@ -25,6 +25,7 @@ import SongVideoDialog from '@/components/SongVideoDialog.vue'
 import ViewModeToggle from '@/components/ViewModeToggle.vue'
 import { listView } from '@/composables/preferences'
 import OriginalLyricsPanel from '@/components/OriginalLyricsPanel.vue'
+import OriginalSongTags from '@/components/OriginalSongTags.vue'
 import CoverSiblingsPanel from '@/components/CoverSiblingsPanel.vue'
 import LiveSetlistPanel from '@/components/LiveSetlistPanel.vue'
 import PlaylistControls from '@/components/PlaylistControls.vue'
@@ -139,9 +140,6 @@ function selectTags(key: string, value: unknown) {
   if (!tags.length || tags.includes('all')) delete next[key]
   else next[key] = [...new Set(tags)].sort()
   router.replace({ query: next })
-}
-function tagLabel(dimension: 'genres' | 'moods', value: string) {
-  return tagOptions.value?.[dimension].find((option) => option.value === value)?.label ?? value
 }
 function selectArtists(value: unknown) {
   const ids = Array.isArray(value) ? value.map(String) : []
@@ -658,8 +656,8 @@ function videoUrl(song: ExploredSong) {
       포함돼요. 검색은 방송에서 부른 곡도 찾아요.
     </p>
     <p v-if="kind === 'original'" class="mb-5 text-xs text-muted-foreground">
-      등록된 발매곡 기준이며, 커버 여부가 확인되지 않은 곡이 포함될 수 있어요. 장르·분위기는 공식
-      소개에서 확인된 곡부터 표시합니다. 각 분류 안에서는 하나라도 일치하는 곡을 찾습니다.
+      등록된 발매곡 기준이며, 커버 여부가 확인되지 않은 곡이 포함될 수 있어요. 장르·분위기 필터는
+      근거가 확인된 태그에 적용되며, 각 분류 안에서는 하나라도 일치하는 곡을 찾습니다.
     </p>
     <div class="original-songs-layout" :class="{ docked: !!docked }">
       <div class="original-songs-list">
@@ -740,44 +738,12 @@ function videoUrl(song: ExploredSong) {
                     ({{ song.artist_name_ko }})
                   </template>
                 </p>
-                <div v-if="kind === 'original'" class="mt-2 flex flex-wrap items-center gap-1.5">
-                  <Badge
-                    v-for="tag in song.genres ?? []"
-                    :key="`genre-${tag}`"
-                    variant="secondary"
-                    aria-label="장르"
-                  >
-                    {{ tagLabel('genres', tag) }}
-                  </Badge>
-                  <Badge
-                    v-for="tag in song.moods ?? []"
-                    :key="`mood-${tag}`"
-                    variant="outline"
-                    aria-label="분위기"
-                  >
-                    {{ tagLabel('moods', tag) }}
-                  </Badge>
-                  <span
-                    v-if="!song.genres?.length && !song.moods?.length"
-                    class="text-xs text-muted-foreground"
-                  >
-                    미분류
-                  </span>
-                  <a
-                    v-if="song.music_tag_sources?.length"
-                    :href="song.music_tag_sources[0]?.source_url"
-                    :title="song.music_tag_sources[0]?.excerpt"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="text-xs text-muted-foreground underline"
-                  >
-                    {{
-                      song.music_tag_sources[0]?.basis === 'audio_analysis'
-                        ? '음원 분석 근거'
-                        : '분류 근거'
-                    }}
-                  </a>
-                </div>
+                <OriginalSongTags
+                  v-if="kind === 'original'"
+                  :song="song"
+                  :options="tagOptions"
+                  class="mt-2"
+                />
               </div>
               <div class="song-explore-metric">
                 <strong>

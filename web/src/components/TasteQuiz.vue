@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, onScopeDispose, ref, watch } from 'vue'
 import { ArrowLeft, ArrowUpRight, Guitar, Play, RotateCcw, Sparkles } from '@lucide/vue'
 import {
   tasteResult,
   type QuizClip,
   type TasteArtistMatch,
+  type TasteOriginalSong,
   type TasteResult,
   type TasteSong,
 } from '@/api/quiz'
@@ -13,6 +14,8 @@ import {
   AXES,
   AXIS_LABELS,
   QUESTIONS,
+  preferredTasteStyles,
+  restoreTasteAnswers,
   scoreAnswers,
   scoreHikigatari,
   typeCode,
@@ -21,8 +24,10 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import ResourceState from '@/components/ResourceState.vue'
 import QuizClipDialog, { type QuizClipTarget } from '@/components/QuizClipDialog.vue'
+import TasteStyleBadges from '@/components/TasteStyleBadges.vue'
 
 const STORAGE_KEY = 'utamowa-taste-quiz'
 interface Saved {
@@ -32,8 +37,8 @@ interface Saved {
 function load(): Saved {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null') as Saved | null
-    if (saved && Array.isArray(saved.answers) && saved.answers.length === QUESTIONS.length)
-      return saved
+    if (saved && Array.isArray(saved.answers))
+      return { started: saved.started, answers: restoreTasteAnswers(saved.answers) }
   } catch {
     /* storage unavailable: start fresh */
   }
@@ -56,6 +61,7 @@ const finished = computed(() => state.value.started && index.value === -1)
 const question = computed(() => (index.value >= 0 ? QUESTIONS[index.value] : null))
 const scores = computed(() => scoreAnswers(state.value.answers))
 const hikigatari = computed(() => scoreHikigatari(state.value.answers))
+const styles = computed(() => preferredTasteStyles(state.value.answers))
 const hikigatariLabel = computed(() =>
   hikigatari.value >= 0.75
     ? '히키가타리를 정말 좋아해요'
@@ -87,20 +93,32 @@ const error = ref('')
 let controller: AbortController | undefined
 async function fetchResult() {
   controller?.abort()
-  controller = new AbortController()
+  const request = new AbortController()
+  controller = request
   loading.value = true
   error.value = ''
   result.value = null
   try {
-    result.value = await tasteResult(scores.value, hikigatari.value, controller.signal)
+    const response = await tasteResult(scores.value, hikigatari.value, styles.value, request.signal)
+    if (!request.signal.aborted) result.value = response
   } catch (e) {
-    if (!controller.signal.aborted)
+    if (!request.signal.aborted)
       error.value = e instanceof Error ? e.message : '결과를 불러오지 못했어요.'
   } finally {
-    loading.value = false
+    if (controller === request) loading.value = false
   }
 }
-watch(finished, (done) => done && fetchResult(), { immediate: true })
+watch(
+  finished,
+  (done) => {
+    if (done) void fetchResult()
+    else controller?.abort()
+  },
+  { immediate: true },
+)
+onScopeDispose(() => controller?.abort())
+const originalSongs = computed(() => result.value?.original_songs ?? [])
+const originalArtists = computed(() => result.value?.original_artists ?? [])
 
 const clip = ref<QuizClipTarget | null>(null)
 function play(song: TasteSong, source: QuizClip) {
@@ -116,6 +134,15 @@ function play(song: TasteSong, source: QuizClip) {
     archiveId: source.archive_id,
     videoId: source.video_id,
     start: source.start_seconds,
+  }
+}
+function playOriginal(song: TasteOriginalSong) {
+  clip.value = {
+    title: song.title_ko || song.title,
+    subtitle: song.artist_name,
+    archiveId: null,
+    videoId: song.video_id,
+    start: 0,
   }
 }
 // Up to three songs; an older cached response may only carry `song`.
@@ -237,6 +264,17 @@ function letterClass(songCode: string, position: number) {
         <Guitar aria-hidden="true" />
         {{ hikigatariLabel }}
       </p>
+      <div
+        v-if="result?.preferred_styles?.length"
+        class="mt-3 flex flex-wrap items-center gap-2"
+        aria-label="선호 스타일"
+        role="group"
+      >
+        <span class="quiz-muted">선호 스타일</span>
+        <Badge v-for="style in result.preferred_styles" :key="style.value" variant="secondary">
+          {{ style.label }}
+        </Badge>
+      </div>
       <details class="quiz-method">
         <summary>결과는 어떻게 나오나요?</summary>
         <ul>
@@ -252,6 +290,15 @@ function letterClass(songCode: string, position: number) {
             이상이 일치하는 곡에서 골라요. 곡 태그는 AI로 추정해 붙였고 아직 검수 전이에요.
           </li>
           <li>
+            <strong>오리지널 VTuber와 대표곡</strong>
+            · 에너지·감정·사운드 점수를 발매곡과 아티스트의 발매곡 성향에 비교해 골라요.
+          </li>
+          <li>
+            <strong>선호 스타일</strong>
+            · 마지막 두 편곡 질문의 답과 맞는 곡 및 이 스타일을 자주 발표하거나 부르는 VTuber가
+            추천에서 우선돼요.
+          </li>
+          <li>
             <strong>히키가타리</strong>
             · 방송 제목에 弾き語り 표기가 있는 비율을 VTuber 추천에 반영해요. ‘제일 좋아요’를 고르면
             사운드 점수도 생악기 쪽으로 기울어요.
@@ -264,106 +311,241 @@ function letterClass(songCode: string, position: number) {
       </details>
     </article>
 
-    <ResourceState
-      :loading="loading"
-      :error="error"
-      :empty="!loading && !error && !result?.artists.length"
-      title="비교할 가창 기록이 아직 없어요"
-      @retry="fetchResult"
-    >
+    <ResourceState :loading="loading" :error="error" @retry="fetchResult">
       <template v-if="result">
-        <h3 class="quiz-section-title">이 취향과 닮은 VTuber</h3>
-        <div class="quiz-matches">
-          <article v-for="(artist, rank) in result.artists" :key="artist.id" class="quiz-match">
-            <div class="quiz-match-head">
-              <Avatar class="quiz-avatar">
-                <AvatarImage v-if="artist.avatar_url" :src="artist.avatar_url" alt="" />
-                <AvatarFallback>{{ artist.name.slice(0, 1) }}</AvatarFallback>
-              </Avatar>
-              <div class="min-w-0">
-                <p class="quiz-match-rank">
-                  {{ rank + 1 }}위 · 일치도 {{ percent(artist.similarity) }}
-                </p>
-                <RouterLink :to="`/artists/${artist.id}`" class="quiz-match-name">
-                  {{ displayName(artist.name, artist.name_ko) }}
-                </RouterLink>
-                <p v-if="artist.agency" class="quiz-muted">{{ artist.agency }}</p>
+        <Tabs default-value="utawaku">
+          <TabsList aria-label="취향 추천 유형" class="mb-2">
+            <TabsTrigger value="utawaku">우타와꾸</TabsTrigger>
+            <TabsTrigger value="original">오리지널</TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="original">
+            <ResourceState
+              :empty="!originalArtists.length && !originalSongs.length"
+              title="추천할 오리지널 곡이 아직 없어요"
+            >
+              <h3 v-if="originalArtists.length" class="quiz-section-title">
+                이 취향과 닮은 VTuber
+              </h3>
+              <div v-if="originalArtists.length" class="quiz-matches">
+                <article
+                  v-for="(artist, rank) in originalArtists"
+                  :key="artist.id"
+                  class="quiz-match"
+                >
+                  <div class="quiz-match-head">
+                    <Avatar class="quiz-avatar">
+                      <AvatarImage v-if="artist.avatar_url" :src="artist.avatar_url" alt="" />
+                      <AvatarFallback>{{ artist.name.slice(0, 1) }}</AvatarFallback>
+                    </Avatar>
+                    <div class="min-w-0">
+                      <p class="quiz-match-rank">
+                        {{ rank + 1 }}위 · 일치도 {{ percent(artist.similarity) }}
+                      </p>
+                      <RouterLink
+                        :to="`/artists/${artist.id}?tab=originals`"
+                        class="quiz-match-name"
+                      >
+                        {{ displayName(artist.name, artist.name_ko) }}
+                      </RouterLink>
+                      <p v-if="artist.agency" class="quiz-muted">{{ artist.agency }}</p>
+                    </div>
+                  </div>
+                  <TasteStyleBadges
+                    :styles="artist.styles"
+                    label="발매곡 주요 스타일"
+                    class="mt-2"
+                  />
+                  <div v-if="artist.songs.length" class="quiz-match-songs">
+                    <p class="quiz-muted">대표 오리지널 곡</p>
+                    <ol>
+                      <li
+                        v-for="song in artist.songs"
+                        :key="song.recording_id"
+                        class="quiz-match-song"
+                      >
+                        <div class="min-w-0">
+                          <p class="quiz-song-title">{{ song.title_ko || song.title }}</p>
+                          <TasteStyleBadges :styles="song.styles" label="곡 스타일" class="mt-1" />
+                        </div>
+                        <Button
+                          size="icon"
+                          variant="outline"
+                          aria-haspopup="dialog"
+                          :aria-label="`${displayName(artist.name, artist.name_ko)}의 ${song.title_ko || song.title} 듣기`"
+                          @click="playOriginal(song)"
+                        >
+                          <Play />
+                        </Button>
+                      </li>
+                    </ol>
+                  </div>
+                </article>
               </div>
-            </div>
-            <div class="quiz-feature-tags">
-              <Badge
-                v-if="artist.hikigatari"
-                :title="`곡을 찾은 가창의 ${percent(artist.hikigatari_share)}가 弾き語り 방송이에요`"
-              >
-                <Guitar data-icon="inline-start" />
-                히키가타리
-              </Badge>
-              <Badge v-for="tag in artist.feature_tags" :key="tag" variant="secondary">
-                {{ tag }}
-              </Badge>
-              <span v-if="!artist.feature_tags.length && !artist.hikigatari" class="quiz-muted">
-                여러 장르를 고르게 불러요
-              </span>
-            </div>
-            <div v-if="artistSongs(artist).length" class="quiz-match-songs">
-              <p class="quiz-muted">대표곡</p>
-              <ol>
-                <li v-for="song in artistSongs(artist)" :key="song.song_id" class="quiz-match-song">
+              <h3 v-if="originalSongs.length" class="quiz-section-title">
+                이 취향의 오리지널 대표곡
+              </h3>
+              <ol v-if="originalSongs.length" class="quiz-songs">
+                <li v-for="song in originalSongs" :key="song.recording_id" class="quiz-song">
                   <div class="min-w-0">
                     <p class="quiz-song-title">{{ song.title_ko || song.title }}</p>
-                    <p class="quiz-muted">{{ song.original_artist }}</p>
+                    <p class="quiz-muted">{{ song.artist_name }}</p>
+                    <TasteStyleBadges :styles="song.styles" label="곡 스타일" class="mt-1" />
+                    <div v-if="song.matched_axes.length" class="mt-1 flex flex-wrap gap-1">
+                      <Badge v-for="axis in song.matched_axes" :key="axis" variant="secondary">
+                        {{ AXIS_LABELS[axis].poles[scores[axis] < 0 ? 0 : 1] }}
+                      </Badge>
+                    </div>
                   </div>
+                  <Button
+                    class="col-start-3"
+                    size="icon"
+                    variant="outline"
+                    aria-haspopup="dialog"
+                    :aria-label="`${song.title_ko || song.title} 오리지널 듣기`"
+                    @click="playOriginal(song)"
+                  >
+                    <Play />
+                  </Button>
+                </li>
+              </ol>
+              <Button as-child variant="outline" class="mb-6">
+                <RouterLink to="/recommend?source=original">
+                  오리지널 추천 더 찾아보기
+                  <ArrowUpRight data-icon="inline-end" />
+                </RouterLink>
+              </Button>
+            </ResourceState>
+          </TabsContent>
+
+          <TabsContent value="utawaku">
+            <ResourceState
+              :empty="!result.artists.length && !result.songs.length"
+              title="추천할 가창 기록이 아직 없어요"
+            >
+              <h3 v-if="result.artists.length" class="quiz-section-title">이 취향과 닮은 VTuber</h3>
+              <div v-if="result.artists.length" class="quiz-matches">
+                <article
+                  v-for="(artist, rank) in result.artists"
+                  :key="artist.id"
+                  class="quiz-match"
+                >
+                  <div class="quiz-match-head">
+                    <Avatar class="quiz-avatar">
+                      <AvatarImage v-if="artist.avatar_url" :src="artist.avatar_url" alt="" />
+                      <AvatarFallback>{{ artist.name.slice(0, 1) }}</AvatarFallback>
+                    </Avatar>
+                    <div class="min-w-0">
+                      <p class="quiz-match-rank">
+                        {{ rank + 1 }}위 · 일치도 {{ percent(artist.similarity) }}
+                      </p>
+                      <RouterLink :to="`/artists/${artist.id}`" class="quiz-match-name">
+                        {{ displayName(artist.name, artist.name_ko) }}
+                      </RouterLink>
+                      <p v-if="artist.agency" class="quiz-muted">{{ artist.agency }}</p>
+                    </div>
+                  </div>
+                  <div class="quiz-feature-tags">
+                    <Badge
+                      v-if="artist.hikigatari"
+                      :title="`곡을 찾은 가창의 ${percent(artist.hikigatari_share)}가 弾き語り 방송이에요`"
+                    >
+                      <Guitar data-icon="inline-start" />
+                      히키가타리
+                    </Badge>
+                    <Badge
+                      v-for="tag in artist.feature_tags.filter(
+                        (tag) => !artist.styles?.includes(tag),
+                      )"
+                      :key="tag"
+                      variant="secondary"
+                    >
+                      {{ tag }}
+                    </Badge>
+                    <span
+                      v-if="
+                        !artist.feature_tags.length && !artist.hikigatari && !artist.styles?.length
+                      "
+                      class="quiz-muted"
+                    >
+                      여러 장르를 고르게 불러요
+                    </span>
+                  </div>
+                  <TasteStyleBadges
+                    :styles="artist.styles"
+                    label="가창곡 주요 스타일"
+                    class="mt-2"
+                  />
+                  <div v-if="artistSongs(artist).length" class="quiz-match-songs">
+                    <p class="quiz-muted">대표곡</p>
+                    <ol>
+                      <li
+                        v-for="song in artistSongs(artist)"
+                        :key="song.song_id"
+                        class="quiz-match-song"
+                      >
+                        <div class="min-w-0">
+                          <p class="quiz-song-title">{{ song.title_ko || song.title }}</p>
+                          <p class="quiz-muted">{{ song.original_artist }}</p>
+                          <TasteStyleBadges :styles="song.styles" label="곡 스타일" class="mt-1" />
+                        </div>
+                        <Button
+                          v-if="song.clip"
+                          size="icon"
+                          variant="outline"
+                          :aria-label="`${displayName(artist.name, artist.name_ko)}의 ${song.title} 듣기`"
+                          @click="play(song, song.clip)"
+                        >
+                          <Play />
+                        </Button>
+                      </li>
+                    </ol>
+                  </div>
+                </article>
+              </div>
+
+              <h3 v-if="result.songs.length" class="quiz-section-title">
+                {{ code }} 유형의 대표곡
+              </h3>
+              <ol v-if="result.songs.length" class="quiz-songs">
+                <li v-for="song in result.songs" :key="song.song_id" class="quiz-song">
+                  <div class="min-w-0">
+                    <p class="quiz-song-title">{{ song.title_ko || song.title }}</p>
+                    <p class="quiz-muted">
+                      {{ song.original_artist }} · VTuber {{ song.singer_count }}명이
+                      {{ song.performance_count.toLocaleString('ko-KR') }}번 불렀어요
+                    </p>
+                    <TasteStyleBadges :styles="song.styles" label="곡 스타일" class="mt-1" />
+                  </div>
+                  <span class="quiz-song-code" :aria-label="`곡 유형 ${song.type}`">
+                    <span
+                      v-for="(letter, position) in song.type"
+                      :key="position"
+                      :class="letterClass(song.type, position)"
+                    >
+                      {{ letter }}
+                    </span>
+                  </span>
                   <Button
                     v-if="song.clip"
                     size="icon"
                     variant="outline"
-                    :aria-label="`${displayName(artist.name, artist.name_ko)}의 ${song.title} 듣기`"
+                    :aria-label="`${song.title} 듣기`"
                     @click="play(song, song.clip)"
                   >
                     <Play />
                   </Button>
                 </li>
               </ol>
-            </div>
-          </article>
-        </div>
-
-        <h3 class="quiz-section-title">{{ code }} 유형의 대표곡</h3>
-        <ol class="quiz-songs">
-          <li v-for="song in result.songs" :key="song.song_id" class="quiz-song">
-            <div class="min-w-0">
-              <p class="quiz-song-title">{{ song.title_ko || song.title }}</p>
-              <p class="quiz-muted">
-                {{ song.original_artist }} · VTuber {{ song.singer_count }}명이
-                {{ song.performance_count.toLocaleString('ko-KR') }}번 불렀어요
-              </p>
-            </div>
-            <span class="quiz-song-code" :aria-label="`곡 유형 ${song.type}`">
-              <span
-                v-for="(letter, position) in song.type"
-                :key="position"
-                :class="letterClass(song.type, position)"
-              >
-                {{ letter }}
-              </span>
-            </span>
-            <Button
-              v-if="song.clip"
-              size="icon"
-              variant="outline"
-              :aria-label="`${song.title} 듣기`"
-              @click="play(song, song.clip)"
-            >
-              <Play />
-            </Button>
-          </li>
-        </ol>
-        <Button as-child variant="outline" class="mb-6">
-          <RouterLink to="/recommend">
-            추천 화면에서 태그로 더 찾아보기
-            <ArrowUpRight data-icon="inline-end" />
-          </RouterLink>
-        </Button>
+              <Button as-child variant="outline" class="mb-6">
+                <RouterLink to="/recommend">
+                  추천 화면에서 태그로 더 찾아보기
+                  <ArrowUpRight data-icon="inline-end" />
+                </RouterLink>
+              </Button>
+            </ResourceState>
+          </TabsContent>
+        </Tabs>
       </template>
     </ResourceState>
 

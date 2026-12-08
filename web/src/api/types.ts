@@ -105,6 +105,7 @@ export interface MusicTagOptions {
 export interface ExploredSong {
   genres?: string[]
   moods?: string[]
+  audio_tags?: { value: string; label: string }[]
   music_tag_sources?: {
     dimension: string
     tag: string

@@ -14,6 +14,7 @@
 - [x] T013 FR-011·SC-004 설명의 발매 크레딧 판정과 완료 프리미어 매칭을 구현하고 운영 RIM 3곡의 기존 녹음 연결 및 조회를 확인했다. [검증 기록](../../docs/records/data/youtube-original-release-credits-2026-11-29.md)
 - [x] T014 FR-011 등록 아티스트의 공식 채널 전체를 재검사하고 확인된 영상 연결·신규 녹음을 운영에 반영했다. [144개 채널 검증](../../docs/records/data/youtube-original-catalog-audit-2026-11-29.md)
 - [x] T015 FR-012 설명의 자기 선언 오리지널 문장, `✭` 가창 글머리표, 인용부호 없는 제목의 곡명 정리. 노아 폴라리스 3곡을 운영에 등록했다. [검증 기록](../../docs/records/data/youtube-original-self-declared-2026-11-29.md) 일일 worker 배포는 남았다.
+- [x] T016 T012 후속 사용자 요청으로 龍ヶ崎リン의 공식 영상 12개를 기존 녹음에 연결하고 〈RRR〉을 등록했다. [반영 및 확인 기록](../../docs/records/data/youtube-original-ryugasaki-rene-2026-12-08.md)
 
 ## 2026-11-22 검증
 

@@ -4,12 +4,12 @@ from pydantic import BaseModel, ConfigDict, Field, HttpUrl, model_validator
 
 GenreTag = Literal['pop', 'ballad', 'rock', 'alternative-rock', 'hard-rock', 'metal',
                    'jazz', 'rnb', 'folk', 'electronic', 'funk', 'disco',
-                   'acoustic', 'piano', 'band', 'orchestral', 'synth-pop', 'dance-pop']
+                   'acoustic', 'piano', 'band', 'orchestral', 'synth-pop', 'dance-pop', 'city-pop']
 MoodTag = Literal['calm', 'healing', 'warm', 'upbeat', 'powerful',
                   'melancholic', 'dreamy', 'dark', 'grand', 'bright']
 GENRES = dict(zip(GenreTag.__args__, ['팝', '발라드', '록', '얼터너티브 록', '하드 록', '메탈',
     '재즈', 'R&B', '포크', '일렉트로닉', '펑크(Funk)', '디스코', '어쿠스틱', '피아노 중심', '밴드', '오케스트라',
-    '신스팝', '댄스팝']))
+    '신스팝', '댄스팝', '시티팝']))
 MOODS = dict(zip(MoodTag.__args__, ['잔잔한', '치유되는', '따뜻한', '신나는', '힘찬',
     '애절한', '몽환적인', '어두운', '웅장한', '밝은']))
 

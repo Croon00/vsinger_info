@@ -9,7 +9,12 @@ import {
   load as loadWorldcup,
   progress as worldcupProgress,
 } from '@/lib/worldcup'
-import { QUESTIONS as TASTE_QUESTIONS, scoreAnswers, typeCode } from '@/lib/taste-quiz'
+import {
+  QUESTIONS as TASTE_QUESTIONS,
+  restoreTasteAnswers,
+  scoreAnswers,
+  typeCode,
+} from '@/lib/taste-quiz'
 
 type GameId = 'singer' | 'worldcup' | 'taste' | 'room'
 
@@ -57,15 +62,11 @@ function readTasteProgress(): GameProgress | null {
       started?: boolean
       answers?: (number | null)[]
     } | null
-    if (
-      !saved?.started ||
-      !Array.isArray(saved.answers) ||
-      saved.answers.length !== TASTE_QUESTIONS.length
-    )
-      return null
-    const answered = saved.answers.filter((value) => value != null).length
+    if (!saved?.started || !Array.isArray(saved.answers)) return null
+    const answers = restoreTasteAnswers(saved.answers)
+    const answered = answers.filter((value) => value != null).length
     if (answered >= TASTE_QUESTIONS.length) {
-      const code = typeCode(scoreAnswers(saved.answers))
+      const code = typeCode(scoreAnswers(answers))
       return { badge: `내 유형 · ${code}` }
     }
     return { badge: `진행 중 · ${answered}/${TASTE_QUESTIONS.length}문항` }

@@ -45,7 +45,15 @@ test('original music supports multiple genre and mood filters with persistent pa
     })
   })
   await page.goto('/explore?view=songs&kind=original')
-  await expect(page.getByLabel('장르', { exact: true })).toHaveCount(2)
+  const musicTags = page.getByRole('group', { name: '곡 분류 태그' })
+  await expect(musicTags.locator('[data-slot="badge"]')).toHaveCount(3)
+  await expect(musicTags).toContainText('록')
+  await expect(musicTags).toContainText('발라드')
+  await expect(musicTags).toContainText('잔잔한')
+  await expect(musicTags.getByRole('link', { name: '분류 근거' })).toHaveAttribute(
+    'href',
+    'https://example.com/release',
+  )
   for (const [dimension, labels] of [
     ['장르 분류', ['록', '발라드']],
     ['분위기 분류', ['잔잔한', '힘찬']],

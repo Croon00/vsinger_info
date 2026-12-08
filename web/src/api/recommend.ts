@@ -34,7 +34,20 @@ export type UtawakuTag =
   | 'duet'
 // Not a song tag: performances in streams titled 弾き語り (the singer plays their own accompaniment).
 export type PerformTag = 'hikigatari'
-export type RecommendTag = UtawakuTag | PerformTag
+type OriginalStyleFamily =
+  | 'rock'
+  | 'electronic'
+  | 'pop'
+  | 'jazz'
+  | 'funk'
+  | 'hiphop'
+  | 'folk'
+  | 'latin'
+  | 'classical'
+  | 'stage'
+type OriginalStyleTag = `style-${OriginalStyleFamily}-${string}`
+type SongTag = UtawakuTag | OriginalStyleTag
+export type RecommendTag = SongTag | PerformTag
 export type TagGroup = 'genre' | 'sound' | 'style' | 'energy' | 'emotion' | 'vocal' | 'perform'
 export interface RecommendOptions {
   groups: { value: TagGroup; label: string }[]
@@ -55,7 +68,7 @@ export interface RecommendSong {
   artist_name: string
   performance_count: number
   singer_count: number
-  tags: UtawakuTag[]
+  tags: SongTag[]
   /** Times sung in streams titled 弾き語り */
   hikigatari_count: number
 }
@@ -63,7 +76,7 @@ export type RecommendMode = 'specialist' | 'versatile'
 // utawaku: live karaoke performances; cover: official cover videos matched to songs by title.
 export type RecommendSource = 'utawaku' | 'cover' | 'original'
 export interface FeatureTag {
-  value: UtawakuTag
+  value: SongTag
   label: string
   share: number
   lift: number

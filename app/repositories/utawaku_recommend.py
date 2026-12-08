@@ -99,7 +99,7 @@ def original_releases(session, music_tags):
     while True:
         page = explore(session, kind='original', agency='all', q='', order='latest',
                        offset=len(release_rows), limit=5000, published_only=True,
-                       music_tags=music_tags, include_original_credits=True)
+                       music_tags=music_tags, include_original_credits=True, exclude_instrumentals=True)
         release_rows.extend(page['items'])
         if not page['items'] or len(release_rows) >= page['total']:
             break

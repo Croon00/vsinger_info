@@ -25,6 +25,8 @@ export interface AxisScores {
   origin: number
   sound: number
 }
+export type TasteStyle = 'rock' | 'ballad' | 'synth-pop' | 'dance-pop' | 'style-jazz-jazz'
+
 export interface TasteSong {
   song_id: number
   title: string
@@ -35,13 +37,31 @@ export interface TasteSong {
   performance_count: number
   singer_count: number
   clip: QuizClip | null
+  styles?: string[]
 }
+
+export interface TasteOriginalSong {
+  recording_id: number
+  title: string
+  title_ko: string | null
+  artist_name: string
+  video_id: string
+  matched_axes: ('energy' | 'mood' | 'sound')[]
+  styles?: string[]
+}
+export interface TasteOriginalArtistMatch extends QuizArtist {
+  similarity: number
+  songs: TasteOriginalSong[]
+  styles?: string[]
+}
+
 export interface TasteArtistMatch extends QuizArtist {
   similarity: number
   profile: AxisScores
   labeled_performances: number
   /** Feature tags from the recommendation (labels), e.g. '보카로' */
   feature_tags: string[]
+  styles?: string[]
   /** Hikigatari badge from the recommendation */
   hikigatari: boolean
   hikigatari_share: number
@@ -56,6 +76,9 @@ export interface TasteResult {
   hikigatari: number
   artists: TasteArtistMatch[]
   songs: TasteSong[]
+  original_artists?: TasteOriginalArtistMatch[]
+  original_songs?: TasteOriginalSong[]
+  preferred_styles?: { value: TasteStyle; label: string }[]
   analyzed_artists: number
   analyzed_songs: number
 }
@@ -104,11 +127,17 @@ export interface SingerPool {
 const mockError = () => new ApiError(503, '목업 모드에서는 퀴즈 데이터를 불러오지 않아요.')
 
 /** `hikigatari`: preference for 弾き語り streams in [-1, 1]; it only reweights the singer ranking. */
-export function tasteResult(scores: AxisScores, hikigatari: number, signal?: AbortSignal) {
+export function tasteResult(
+  scores: AxisScores,
+  hikigatari: number,
+  styles: TasteStyle[],
+  signal?: AbortSignal,
+) {
   if (isMock) return Promise.reject(mockError())
   const params = new URLSearchParams(
     Object.entries({ ...scores, hikigatari }).map(([key, value]) => [key, value.toFixed(3)]),
   )
+  for (const style of styles) params.append('style', style)
   return request<TasteResult>(`/api/quiz/taste/result?${params}`, signal)
 }
 

@@ -2,6 +2,7 @@ import json
 import sys
 
 from app.services import utawaku_recommend as svc
+from app.services import original_audio_tags
 from scripts import merge_utawaku_tag_batches
 
 
@@ -34,11 +35,129 @@ def test_original_audio_style_and_instrument_candidates_are_independent():
     assert classify([], evidence) == ['band', 'upbeat', 'melancholic']
 
 
+def test_original_style_export_merges_ranked_detail_without_losing_existing_tags(tmp_path):
+    from scripts.original_audio.export_recommend import export
+    from app.schemas.utawaku_recommend import OriginalRecommendTagCatalog
+
+    base = tmp_path / 'base.json'
+    report = tmp_path / 'report.json'
+    output = tmp_path / 'recommend.json'
+    base.write_text(json.dumps({'source': 'test', 'items': {
+        'Original001': ['rock', 'bright', 'style-rock-hard-rock'], 'Original002': ['dance-pop'],
+    }}), encoding='utf-8')
+    report.write_text(json.dumps({'items': [{
+        'status': 'completed', 'youtube_video_id': 'Original001', 'candidates': [
+            {'style': 'Rock---Gothic Metal', 'score': 0.22},
+            {'style': 'Rock---Melodic Death Metal', 'score': 0.14},
+            {'style': 'Electronic---Eurodance', 'score': 0.09},
+            {'style': 'Pop---K-pop', 'score': 0.08},
+            {'style': 'Rock---Power Metal', 'score': 0.04},
+            {'style': 'Rock---Indie Rock', 'score': 0.03},
+        ],
+    }]}), encoding='utf-8')
+    export(report, tmp_path, output, base)
+    tags = OriginalRecommendTagCatalog.model_validate_json(output.read_bytes()).items
+    assert tags['Original001'] == [
+        'rock', 'bright', 'electronic', 'style-rock-gothic-metal',
+        'style-rock-melodic-death-metal', 'style-electronic-eurodance',
+    ]
+    assert tags['Original002'] == ['dance-pop']
+
+
+def test_original_exports_split_jazz_funk_and_disco_from_city_pop():
+    from scripts.original_audio.export_recommend import with_style_details
+
+    def classify(label):
+        return with_style_details(['funk', 'bright'], [{'style': label, 'score': .12}])
+
+    assert classify('Jazz---Smooth Jazz') == ['bright', 'style-jazz-jazz']
+    assert classify('Funk / Soul---Funk') == ['bright', 'style-funk-funk']
+    assert classify('Funk / Soul---Disco') == ['bright', 'style-electronic-disco']
+    assert classify('Pop---City Pop') == ['bright', 'style-pop-city-pop']
+    assert classify('Hip Hop---Pop Rap') == ['bright', 'style-hiphop-pop-rap']
+    assert classify('Funk / Soul---Contemporary R&B') == ['bright', 'style-funk-contemporary-r-b']
+    assert classify('Non-Music---Radioplay') == ['bright']
+
+
+def test_original_style_imports_standalone_url_json_with_matching_catalog_id(tmp_path):
+    from scripts.original_audio.export_recommend import merge_url_results
+
+    catalog = tmp_path / 'recommend.json'
+    catalog.write_text(json.dumps({'source': 'test', 'items': {
+        'Original001': ['rock', 'bright'], 'Original002': ['dance-pop'],
+    }}), encoding='utf-8')
+    results = tmp_path / 'results'
+    results.mkdir()
+    for video_id in ('Original001', 'Unmatched01'):
+        (results / f'{video_id}.json').write_text(json.dumps({'youtube_id': video_id, 'genres': [
+            {'label': 'Rock---Gothic Metal', 'score': 0.22},
+        ]}), encoding='utf-8')
+
+    assert merge_url_results(results, catalog, catalog) == (1, 1)
+    assert merge_url_results(results, catalog, catalog) == (1, 0)
+    assert json.loads(catalog.read_text(encoding='utf-8'))['items'] == {
+        'Original001': ['rock', 'bright', 'style-rock-gothic-metal'], 'Original002': ['dance-pop'],
+    }
+
+
+def test_original_style_backfill_recovers_missing_styles_without_tagging_mc(tmp_path):
+    from scripts.original_audio.export_recommend import merge_url_results
+
+    catalog = tmp_path / 'recommend.json'
+    catalog.write_text(json.dumps({'source': 'fixture', 'items': {
+        'Original001': [], 'Original002': ['bright'], 'Original003': [],
+    }}), encoding='utf-8')
+    results = tmp_path / 'results'
+    results.mkdir()
+    report = tmp_path / 'report.json'
+    report.write_text(json.dumps({'items': [
+        dict(youtube_video_id='Original001', status='completed', title='MC2 - Live',
+             candidates=[dict(style='Folk, World, & Country---Folk', score=.10)]),
+        dict(youtube_video_id='Original002', status='completed', title='Track',
+             candidates=[dict(style='Pop---K-pop', score=.25),
+                         dict(style='Hip Hop---Trap', score=.07),
+                         dict(style='Pop---Ballad', score=.06)]),
+        dict(youtube_video_id='Original003', status='completed', title='Another track',
+             candidates=[dict(style='Funk / Soul---Contemporary R&B', score=.12)]),
+    ]}), encoding='utf-8')
+    (results / 'Original003.json').write_text(json.dumps({
+        'youtube_id': 'Original003', 'genres': [{'label': 'Hip Hop---Pop Rap', 'score': .15}],
+    }), encoding='utf-8')
+
+    assert merge_url_results(results, catalog, catalog, report) == (2, 2)
+    assert merge_url_results(results, catalog, catalog, report) == (2, 0)
+    assert json.loads(catalog.read_text(encoding='utf-8'))['items'] == {
+        'Original001': [], 'Original002': ['bright', 'ballad'], 'Original003': ['style-hiphop-pop-rap'],
+    }
+
+
+def test_new_original_url_json_adds_styles_and_moods_when_requested(tmp_path):
+    from scripts.original_audio.export_recommend import merge_url_results
+
+    catalog = tmp_path / 'recommend.json'
+    catalog.write_text(json.dumps({'source': 'fixture', 'items': {'Original001': ['band']}}),
+                       encoding='utf-8')
+    results = tmp_path / 'results'
+    results.mkdir()
+    (results / 'Original002.json').write_text(json.dumps({
+        'youtube_id': 'Original002',
+        'genres': [{'label': 'Hip Hop---Pop Rap', 'score': .15}, {'label': 'Rock---Hard Rock', 'score': .03}],
+        'moods': [{'label': 'upbeat', 'score': .12}, {'label': 'dark', 'score': .03}],
+    }), encoding='utf-8')
+
+    assert merge_url_results(results, catalog, catalog, include_new=True) == (1, 1)
+    assert merge_url_results(results, catalog, catalog, include_new=True) == (1, 0)
+    assert json.loads(catalog.read_text(encoding='utf-8'))['items'] == {
+        'Original001': ['band'], 'Original002': ['upbeat', 'style-hiphop-pop-rap'],
+    }
+
+
 def test_original_recommend_uses_video_tags_and_credited_artists(monkeypatch, tmp_path):
     path = tmp_path / 'original.json'
     path.write_text('''{"source":"audio estimates","items":{
-        "Original001":["rock","band"],"Original002":["dance-pop"]}}''', encoding='utf-8')
-    monkeypatch.setattr(svc, 'ORIGINAL_TAGS_FILE', path)
+        "Original001":["rock","band","style-rock-hard-rock"],
+        "Original002":["dance-pop","style-electronic-eurodance","style-jazz-jazz"]}}''', encoding='utf-8')
+    monkeypatch.setattr(original_audio_tags, 'CATALOG', path)
     monkeypatch.setattr(svc, 'tag_rows', lambda: [])
     monkeypatch.setattr(svc, '_cache', {})
     releases = [
@@ -55,10 +174,15 @@ def test_original_recommend_uses_video_tags_and_credited_artists(monkeypatch, tm
     assert tags['vsinger-original'] == 2 and tags['band'] == 1
     assert tags['rock'] == 0 and tags['synth-pop'] == 1
     assert 'hikigatari' not in tags and 'anime' not in tags
+    assert 'style-rock-hard-rock' not in tags and tags['style-electronic-eurodance'] == 1
+    assert 'funk' not in tags and tags['style-jazz-jazz'] == 1
     chosen = svc.recommend(original, tags=['vsinger-original', 'band'])['items']
     assert [row['artist_id'] for row in chosen] == [1, 2]
     assert all(row['top_songs'][0]['video_id'] == 'Original001' for row in chosen)
     assert svc.song_page(original, tags=['dance-pop'])['total'] == 1
+    assert svc.song_page(original, tags=['style-electronic-eurodance'])['items'][0]['song_id'] == 11
+    assert svc.song_page(original, tags=['funk'])['items'][0]['song_id'] == 11
+    assert svc.recommend(original, tags=['funk'])['items'][0]['artist_id'] == 3
     assert svc.recommend(original, song_ids=[11])['items'][0]['artist_id'] == 3
 
 

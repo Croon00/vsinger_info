@@ -62,7 +62,7 @@ def saved_results(results):
         )}
 
 
-def acquire(video_id, audio_dir, yt_dlp, throttled):
+def acquire(video_id, audio_dir, yt_dlp, throttled, js_runtime="node"):
     started = perf_counter()
     entry = {"youtube_video_id": video_id}
     if any(p.is_file() and p.suffix.lower() in AUDIO_EXTENSIONS
@@ -72,7 +72,7 @@ def acquire(video_id, audio_dir, yt_dlp, throttled):
         return {**entry, "status": "waiting_rate_limit", "elapsed_seconds": 0.0}
     command = [*yt_dlp, "--ignore-config", "--no-playlist", "--no-progress", "--no-warnings",
                "--socket-timeout", "20", "--retries", "1", "--fragment-retries", "1",
-               "--js-runtimes", "node", "-f", "bestaudio", "-o", str(audio_dir / "%(id)s.%(ext)s"),
+               "--js-runtimes", js_runtime, "-f", "bestaudio", "-o", str(audio_dir / "%(id)s.%(ext)s"),
                "--", f"https://www.youtube.com/watch?v={video_id}"]
     try:
         result = subprocess.run(command, capture_output=True, text=True, encoding="utf-8",
@@ -94,17 +94,22 @@ def acquire(video_id, audio_dir, yt_dlp, throttled):
     return {**entry, "elapsed_seconds": round(perf_counter() - started, 3)}
 
 
-def analyze_chunk(docker, work, batch_path):
-    output = subprocess.run([*docker, "python", "/code/analyze.py", "--batch",
-                             f"/work/{batch_path.relative_to(work).as_posix()}", "--audio-dir", "/work/audio",
-                             "--models", "/models", "--output", "/work/results"],
-                            check=True, capture_output=True, encoding="utf-8", errors="replace")
+def analyze_chunk(docker, work, models, batch_path):
+    if docker:
+        command = [*docker, "python", "/code/analyze.py", "--batch",
+                   f"/work/{batch_path.relative_to(work).as_posix()}", "--audio-dir", "/work/audio",
+                   "--models", "/models", "--output", "/work/results"]
+    else:
+        command = [sys.executable, str(Path(__file__).with_name("analyze.py")), "--batch", str(batch_path),
+                   "--audio-dir", str(work / "audio"), "--models", str(models),
+                   "--output", str(work / "results")]
+    output = subprocess.run(command, check=True, capture_output=True, encoding="utf-8", errors="replace")
     result = json.loads(output.stdout.strip().splitlines()[-1])
     result_path = work / "results" / Path(result["report"]).name
     return json.loads(result_path.read_text(encoding="utf-8"))["items"]
 
 
-def run(batch, work, models, yt_dlp, image, jobs):
+def run(batch, work, models, yt_dlp, image, jobs, *, local=False, js_runtime="node"):
     started = perf_counter()
     audio = work / "audio"
     results = work / "results"
@@ -114,7 +119,7 @@ def run(batch, work, models, yt_dlp, image, jobs):
     docker = ["docker", "run", "--rm", "--network", "none",
               "--mount", f"type=bind,source={Path(__file__).resolve().parent},target=/code,readonly",
               "--mount", f"type=bind,source={models},target=/models,readonly",
-              "--mount", f"type=bind,source={work},target=/work", image]
+              "--mount", f"type=bind,source={work},target=/work", image] if not local else []
     run_id = datetime.now(UTC).strftime("%Y%m%dT%H%M%S%fZ")
     run_dir = results / f"url-run-{run_id}"
     run_dir.mkdir()
@@ -159,11 +164,12 @@ def run(batch, work, models, yt_dlp, image, jobs):
                 for filename in (EMBEDDING, f"{HEAD}.pb", f"{HEAD}.json"):
                     if not (models / filename).is_file():
                         raise FileNotFoundError(models / filename)
-                subprocess.run(["docker", "image", "inspect", image], check=True, stdout=subprocess.DEVNULL)
+                if not local:
+                    subprocess.run(["docker", "image", "inspect", image], check=True, stdout=subprocess.DEVNULL)
             with ThreadPoolExecutor(max_workers=jobs) as pool:
                 for offset in range(0, len(pending), CHUNK_SIZE):
                     ids = pending[offset:offset + CHUNK_SIZE]
-                    acquired = pool.map(lambda i: acquire(i, audio, yt_dlp, throttled), ids)
+                    acquired = pool.map(lambda i: acquire(i, audio, yt_dlp, throttled, js_runtime), ids)
                     for row in acquired:
                         video_id = row["youtube_video_id"]
                         downloaded[video_id] = row
@@ -173,7 +179,7 @@ def run(batch, work, models, yt_dlp, image, jobs):
                     if ready:
                         batch_path = run_dir / f"batch-{offset:04d}.json"
                         write_json(batch_path, [item(i) for i in ready])
-                        for row in analyze_chunk(docker, work, batch_path):
+                        for row in analyze_chunk(docker, work, models, batch_path):
                             video_id = row.pop("youtube_video_id")
                             if row.pop("status") in {"completed", "skipped"}:
                                 completed[video_id] = row
@@ -202,6 +208,8 @@ def main():
     parser.add_argument("--models", type=Path, default=ROOT / ".tmp/original-audio-models")
     parser.add_argument("--yt-dlp-dir", type=Path, default=ROOT / ".tmp/original-audio-ytdlp")
     parser.add_argument("--image", default="utamowa-original-audio:1")
+    parser.add_argument("--local", action="store_true", help="Run Essentia using the current Python instead of Docker.")
+    parser.add_argument("--js-runtime", default="node")
     parser.add_argument("--jobs", type=int, choices=(1, 2, 3), default=2)
     args = parser.parse_args()
     try:
@@ -212,7 +220,8 @@ def main():
     if (args.yt_dlp_dir / "yt_dlp").is_dir():
         yt_dlp = [sys.executable, "-c", "import runpy,sys; sys.path.insert(0,sys.argv.pop(1)); "
                   "runpy.run_module('yt_dlp',run_name='__main__')", str(args.yt_dlp_dir.resolve())]
-    return run(batch, args.work.resolve(), args.models.resolve(), yt_dlp, args.image, args.jobs)
+    return run(batch, args.work.resolve(), args.models.resolve(), yt_dlp, args.image, args.jobs,
+               local=args.local, js_runtime=args.js_runtime)
 
 
 if __name__ == "__main__":

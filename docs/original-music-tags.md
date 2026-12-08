@@ -1,12 +1,12 @@
 # 오리지널 곡 장르·분위기
 
-최종 확인 2026-12-07 · [신스팝·댄스팝 시범 적용](records/backend/original-pop-styles-2026-12-07.md) · 이전 조사·검증은 [변경 이력](#변경-이력)에 있다.
+최종 확인 2026-12-08 · [오리지널 곡 목록 태그 표시](records/backend/original-song-tags-2026-12-08.md) · [신스팝·댄스팝 시범 적용](records/backend/original-pop-styles-2026-12-07.md) · 이전 조사·검증은 [변경 이력](#변경-이력)에 있다.
 
 오리지널/발매 음원 탐색에 곡별 장르·분위기 태그와 복수 선택 필터를 제공한다. 조회 전용이며 화면에서 태그를 수정하지 않는다. J-Pop·애니송·보컬로이드 같은 시장/출처 분류는 추가하지 않는다.
 
 ## 근거와 저장
 
-`app/resources/classification/original_music_tags.json`은 [`app/schemas/music_tags.py`](../app/schemas/music_tags.py)의 Pydantic 모델로 검증하는 검수 목록이다(현재 42항목). 태그마다 출처 URL과 240자 이하의 근거 문구를 보존하며, 게시하는 모든 태그에 자기 근거가 있어야 한다.
+`app/resources/classification/original_music_tags.json`은 [`app/schemas/music_tags.py`](../app/schemas/music_tags.py)의 Pydantic 모델로 검증하는 검수 목록이다(현재 45항목). 태그마다 출처 URL과 240자 이하의 근거 문구를 보존하며, 게시하는 모든 태그에 자기 근거가 있어야 한다.
 
 - 공식 발매 소개, 아티스트 공식 사이트의 곡별 설명, 유통사가 제공한 버전명/트랙 목록을 근거로 사용한다.
 - 공식 영상 음원의 모델 출력을 검토해 채택한 스타일은 `basis=audio_analysis`로 표시하고, 영상 URL과 모델 출력 요약을 보존한다. 신스팝은 신시사이저가 편곡을 이끄는 팝, 댄스팝은 춤추기 쉬운 박자와 팝 구성이 중심인 곡에 부여한다.
@@ -23,10 +23,13 @@ DB 마이그레이션 없이 검수 파일을 SQL `jsonb_to_recordset`으로 읽
 
 - `GET /api/explore/music-tags`: 인증된 조회. `genres,moods` 각각 `{value,label}` 배열을 반환한다.
 - `GET /api/explore/songs?kind=original&genres=rock&genres=ballad&moods=calm`: 반복 쿼리로 복수 선택. 같은 분류 안은 OR, 장르와 분위기는 AND다. 미분류 곡은 선택 필터가 없으면 표시한다. 다른 곡 종류에 음악 필터를 지정하거나 미등록 태그를 쓰면 422다.
-- 항목의 `genres,moods,music_tag_sources`는 배열이며 기존 필드를 유지한다. 화면은 첫 출처를 ‘분류 근거’ 링크로 표시하며 API에는 태그별 근거 전체가 있다.
+- 항목의 `genres,moods,music_tag_sources`는 배열이다. 아티스트 상세와 곡 탐색의 오리지널 곡은 장르·분위기와 첫 출처 링크를 함께 표시하며, API에는 태그별 근거 전체가 있다.
+- `audio_tags`는 추천에 사용한 음원 분석 태그를 동일 YouTube 영상 ID로 연결한 `{value,label}` 배열이다. 추천과 같은 기준으로 근거가 확인된 분류가 있는 그룹은 검수 태그를 우선한다. 두 목록에서는 남은 태그에 ‘음원 분석 추정’을 표시한다. 연결 태그가 없거나 분석 파일을 읽을 수 없으면 빈 배열을 반환한다. 장르·분위기 필터는 `genres,moods`를 사용한다.
+- Discogs400 상위 5개에서 지원 라벨을 추정 태그로 연결한다. 기존 스타일은 0.05, 추가한 R&B·소울·힙합·포크·라틴·클래식·사운드트랙 계열은 0.075 이상을 사용한다. 세부 스타일이 없으면 기준을 충족한 발라드·신스팝·댄스팝을 보완한다. 모델의 시장 분류와 비음악 라벨, 확인된 라이브 MC 구간은 태그 대상에서 제외한다. [카탈로그 보완 기록](records/backend/original-style-coverage-2026-12-08.md)
+- 새로 영상이 연결된 곡은 검수한 대상의 URL 분석 결과만 별도 폴더에 모아 `export_recommend.py --url-results <결과 폴더> --base <태그 파일> --include-new`로 추가한다. 장르와 분위기 후보는 기존 추정 기준을 사용한다. [龍ヶ崎リン 추가곡 분석](records/backend/original-audio-ryugasaki-rene-2026-12-08.md)
 - 프론트 URL은 반복 `song_genres,song_moods`를 쓴다. 검색·정렬·소속사·아티스트·기간·더보기와 결합한다. 곡 종류 변경 시 음악 필터를 해제한다.
 
-장르: 팝, 발라드, 록, 얼터너티브 록, 하드 록, 메탈, 재즈, R&B, 포크, 일렉트로닉, 펑크(Funk), 디스코, 어쿠스틱, 피아노 중심, 밴드, 오케스트라, 신스팝, 댄스팝.
+장르: 팝, 발라드, 록, 얼터너티브 록, 하드 록, 메탈, 재즈, R&B, 포크, 일렉트로닉, 펑크(Funk), 디스코, 어쿠스틱, 피아노 중심, 밴드, 오케스트라, 신스팝, 댄스팝, 시티팝.
 
 분위기: 잔잔한, 치유되는, 따뜻한, 신나는, 힘찬, 애절한, 몽환적인, 어두운, 웅장한, 밝은. 선택지가 있다고 분류된 곡이 반드시 존재하는 것은 아니다.
 

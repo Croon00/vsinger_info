@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "policy": "original-music-explicit-sources-and-reviewed-audio-v1",
-  "reviewed_on": "2026-11-15",
+  "reviewed_on": "2026-12-08",
   "items": [
     {
       "youtube_video_id": "lGXgYHlR8ww",
@@ -774,6 +774,42 @@
           "source_url": "https://www.youtube.com/watch?v=kqQ8TJ5hw0E",
           "excerpt": "Essentia 오디오 분석. Discogs400 댄스팝 0.0517, 주요 20초 구간 149.9–150.9 BPM. MTG-Jamendo 악기 모델에서 신시사이저가 전체 1위(0.3537).",
           "basis": "audio_analysis"
+        }
+      ]
+    },
+    {
+      "youtube_video_id": "BthbuS8thuo",
+      "genres": ["rnb"],
+      "sources": [
+        {
+          "dimension": "genre",
+          "tag": "rnb",
+          "source_url": "https://www.tunecore.co.jp/the-magazine/newreleases/274162",
+          "excerpt": "공식 MV가 안내하는 Twilight Stream 싱글의 장르 표기는 R&B/Soul / J-Pop."
+        }
+      ]
+    },
+    {
+      "youtube_video_id": "wU0XT5DHWkY",
+      "moods": ["dark"],
+      "sources": [
+        {
+          "dimension": "mood",
+          "tag": "dark",
+          "source_url": "https://magazine.tunecore.co.jp/news/301171/",
+          "excerpt": "공식 MV를 소개한 발매 기사에서 ギヴミー를 베이스라인이 전면에 드러나는 어둡고 도발적인 사운드라고 설명했다."
+        }
+      ]
+    },
+    {
+      "youtube_video_id": "XxdTKrHL5iA",
+      "genres": ["city-pop"],
+      "sources": [
+        {
+          "dimension": "genre",
+          "tag": "city-pop",
+          "source_url": "https://magazine.tunecore.co.jp/news/391966/",
+          "excerpt": "공식 MV와 발매를 소개한 기사에서 maeshima soshi가 편곡한 도시적이고 질주감 있는 시티팝 트랙이라고 설명했다."
         }
       ]
     }

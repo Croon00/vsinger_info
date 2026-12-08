@@ -37,12 +37,12 @@ API는 기본 8000, 프론트는 http://localhost:5174 이다. `web/.env.local`�
 | GET /artists/{id}/statistics | 가창자 기준 곡·원곡 아티스트 순위와 월별 활동량. 곡의 `searchText`는 이름·곡 별칭·원곡자 검색용 문자열. `titleKo`·`artistKo`, 원곡 아티스트 순위의 `nameKo`는 저장된 한국어 이름이며 없으면 null |
 | GET /search?q=... | 아래 [검색](#검색) |
 | GET /search/performers?q=... | 전체 검색 결과의 공개 가창자 선택지. [곡 탐색](song-exploration.md) |
-| GET /explore/songs, /explore/song-performers, /explore/cover-siblings | 우타와꾸·커버·오리지널 곡 탐색. 홈 최근 곡·즐겨찾기 캐러셀·아티스트 오리지널 탭도 이 경로를 쓴다(`published_only`). [곡 탐색](song-exploration.md) |
+| GET /explore/songs, /explore/song-performers, /explore/cover-siblings | 우타와꾸·커버·오리지널 곡 탐색. 홈 최근 곡·즐겨찾기 캐러셀·아티스트 오리지널 탭도 이 경로를 쓴다(`published_only`). 오리지널 응답에는 검수 장르·분위기와 음원 추정 `audio_tags`가 있다. [곡 탐색](song-exploration.md) · [음악 태그](original-music-tags.md) |
 | POST /worldcup/results, GET /worldcup/stats, GET /worldcup/pool-summary | 월드컵 결과 저장, 곡별 통계, 설정용 곡 수 요약(오리지널·커버). [월드컵](worldcup.md) |
 | GET /worldcup/utawaku/songs, GET /worldcup/utawaku/songs/{song_id} | 우타와꾸 월드컵: 2명 이상이 부른 곡 목록, 곡 하나의 가수별 최근 가창. [월드컵](worldcup.md) |
 | GET /worldcup/cover-songs, GET /worldcup/cover-songs/{song_id} | 같은 곡 커버 월드컵: 2명(조합) 이상이 커버한 곡 목록, 곡 하나의 조합별 대표 커버. [월드컵](worldcup.md) |
 | GET /quiz/rooms/pool?source=original\|cover\|utawaku&genre=, WebSocket /quiz/rooms/ws | 같이 맞추기: 문제 종류별 출제 곡 수(정답을 칠 수 있는 제목 수), 방 만들기·입장·진행 메시지. 보내는 메시지 `create`·`join`·`settings`·`start`·`chat{text≤50자}`·`answer{index,choice}`(4지선다)·`next`·`lobby`(방장, 끝난 방을 대기실로 되돌려 점수를 지우고 설정 변경 가능)·`ping`, `settings.mode`=`chat|choice`, `settings.source`=`original|cover|utawaku`, `settings.target`=`title|singer`(singer는 커버·우타와꾸만, 문제에 `target`과 곡 `prompt{title,ko_translation,ko_reading,original_artist}`, 보기 `title`=가수 이름·`title_ko`=한국어 이름·`avatar_url`=프로필 이미지), `settings.count`=10~100(10단위), `settings.agencies`=그룹(네 소속사·`others`), `settings.artists`=아티스트 ID(최대 500, 그룹과 섞으면 어느 쪽이든 맞는 곡), `settings.genres`=곡 분류(`anime`·`jpop`·`vocaloid` 중 여러 개, 비면 전체, 커버·우타와꾸만 적용. pool의 `genre` 반복 파라미터도 같은 기준으로 곡 수를 센다), `settings.difficulty`=`random|easy|normal|hard`(커버·우타와꾸만, 곡을 부른 가수 수 기준. pool의 `difficulty` 파라미터로 그 단계 곡 수를 세고, 응답 `difficulties[{name,count}]`는 곡 분류 안에서 단계별 곡 수), pool 응답 `agencies[{name,count}]`(그룹별 곡 수)·`artists[{id,name,name_ko,group,agency,count}]`, 메시지 최대 8KB, 받는 메시지 `welcome`·`room`(스냅샷, 참가자별 이름 색 번호 `color` 0~7, 최근 채팅 30개 `chat`, 공개 시 `reveal{song{title,clean_title,ko_translation,ko_reading,artist,original_artist,year,video_id},winner|null}`, 채팅 방식은 문제에 `kinds`(title·artist·year)와 지금까지 맞힌 답 `found[{kind,player,name,points,value}]`(제목·가수·연도를 맞히면 그때 `room` 스냅샷으로 방송), 남은 5초까지 미해결이면 문제에 초성 `hint[{label: 독음|번역, text}]`, 공개에 부분 점수 `parts[{kind: artist|year, player, name, points}]`와 `song.year`, 채팅 `kind: part`, 4지선다는 문제에 `options[{title,title_ko,artist,artist_ko,ko_translation,ko_reading}]`·`my_choice`(확정한 답, 접속 중인 전원이 확정하면 바로 공개), `settings.listen_seconds`=10(4지선다만)·15·20·30, 공개에 `correct`·`results`)·`chat{message}`·`pong`·`error{code,message}`. 채팅은 참가자당 2초에 5개(`slow`), 재생 전 정답 입력은 본인에게만 `too_early`, 이미 맞힌 가수·연도는 `claimed`. 방은 API 프로세스 메모리에만 있고 저장하지 않는다. 기본으로 열려 있고 `QUIZ_ROOMS_ENABLED=false`이면 404·연결 거부다. 웹 서버는 이 WebSocket 경로만 API 키를 붙여 전달한다. [020](../specs/020-quiz-rooms/spec.md) |
-| GET /quiz/taste/result, /quiz/singer/pool, /quiz/singer/round | 취향 유형 결과, 누가 불렀게 출제 범위·문제(우타와꾸·커버곡 유형, 저장 없음). [퀴즈](quiz.md) |
+| GET /quiz/taste/result, /quiz/singer/pool, /quiz/singer/round | 취향 결과의 반복 `style`은 편곡 응답 최대 2개(`rock`, `ballad`, `synth-pop`, `dance-pop`, `style-jazz-jazz`). 응답에 `preferred_styles[{value,label}]`, 곡·아티스트의 `styles`가 있다. 오리지널 추천은 `original_artists` 최대 3명(각각 대표곡 최대 3곡)과 `original_songs` 최대 8곡이다. 누가 불렀게 출제 범위·문제는 우타와꾸·커버곡 유형을 지원한다. [퀴즈](quiz.md) |
 | GET /explore/music-tags | 오리지널 장르·분위기 태그. [음악 분류](original-music-tags.md) |
 | GET /streams, /stream-groups | 아래 [생방송 멀티뷰](#생방송-멀티뷰) |
 | GET /concerts | 보관/취소 제외 공연. `artist_id`, `start`(포함), `end`(제외) 선택 필터 |
@@ -165,6 +165,9 @@ API는 기본 8000, 프론트는 http://localhost:5174 이다. `web/.env.local`�
 
 - `GET /api/recommend/utawaku/options`, `/songs`, `/artists`는 `source=original`을 지원한다. 공개 시각이 지난 YouTube 오리지널곡을 영상별로 한 번 집계하고 공동 크레딧은 각 아티스트에 해당 음원을 센다. 후보 기준은 아티스트별 1곡이다.
 - 오리지널곡의 `/songs` 응답과 `/artists?song_ids=`의 `song_id`는 오리지널 탐색의 대표 녹음 ID다. `/artists`의 `top_songs[].video_id`는 해당 발매 음원의 YouTube 영상이다. 장르 `vsinger-original`은 다른 태그와 함께 고르면 추천 점수에서 공통 조건으로 취급한다.
+- `source=original`은 녹음 제목·버전명 또는 영상 제목에 `Instrumental`·`Off Vocal` 표기가 있는 음원을 추천 곡 목록·곡 수·추천 점수 집계에서 제외한다.
+- `source=original`의 추천 옵션에 실제 곡이 있는 세부 스타일을 포함한다. 예를 들어 `style-rock-gothic-metal`, `style-electronic-synthwave`는 기존 스타일과 같은 그룹에 속하며 `tags` 반복 파라미터로 선택할 수 있다.
+- 오리지널곡의 재즈·펑크·디스코·시티팝은 각각 별도의 세부 스타일이다. 기존 `tags=funk` 요청은 재즈·펑크·디스코 계열을 검색한다.
 - 사운드·스타일·에너지·감정은 오프라인 추정 태그와 검수 근거를 읽는다. 분류와 수집은 요청 중 실행하지 않는다. [작업 기록](records/backend/original-recommend-2026-12-07.md)
 
 ## 프로필 이미지

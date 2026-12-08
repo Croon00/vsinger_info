@@ -6,6 +6,8 @@
 
 2026-11-29 등록 채널 144개를 재검사해 기존 음원 영상 연결 95건과 신규 녹음 6곡을 반영했다. [전 범위 조사 및 운영 검증](records/data/youtube-original-catalog-audit-2026-11-29.md) 같은 날 미등록 `- Topic` 채널의 배급 음원 1,071건을 곡명·크레딧·길이 대조로 기존 녹음에 연결했다. 이 연결은 일회성 반영이며 일일 worker에는 포함되지 않는다. [Topic 연결 기록](records/data/youtube-original-topic-2026-11-29.md)
 
+2026-12-08 龍ヶ崎リン의 요청 범위에서 기존 음원 12개에 전체 영상을 연결하고 오리지널 〈RRR〉 한 곡을 등록했다. [반영 기록](records/data/youtube-original-ryugasaki-rene-2026-12-08.md)
+
 ## 주기와 대상
 
 기존 YouTube 수집의 YOUTUBE_POLL_INTERVAL_SECONDS 기본 86400초를 공유한다. 활성 external_accounts의 고정 채널 ID·owner 관계를 사용하며 uploads 최대 4페이지/200개를 확인한다. 최초 youtube_baseline_at 이전 영상은 자동 과거 수집하지 않는다. 조회 API는 수집하지 않는다.

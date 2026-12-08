@@ -34,6 +34,14 @@ FR-005·FR-006은 별도 오프라인 명령에서 처리한다. Essentia의 Dis
 
 FR-007은 `analyze_full.py`에서 URL의 영상 ID를 정규화하거나 통합 카탈로그의 읽기 전용 내보내기를 읽는다. `yt-dlp` 수집 뒤 작은 묶음씩 Docker 오프라인 분석을 사용하고 SC-006 검증에 필요한 곡별 JSON과 전체 진행 상태를 갱신한다.
 
+FR-008은 `original_audio_tags.py`의 검증·캐시·검수 우선 규칙을 추천과 공유한다. `CatalogRead`가 페이지의 YouTube ID에 `audio_tags`를 붙이고 `OriginalSongTags.vue`가 두 오리지널 곡 목록에서 표시한다. SC-007은 API와 데스크톱·모바일 브라우저 fixture에서 확인한다.
+
+FR-009는 `discogs_detail_styles.json`의 모델 라벨을 점수 보고서와 대조한다. `export_recommend.py --base`는 기존 태그 자료에 재분석한 영상의 세부 라벨을 붙인다. SC-008은 낮은 점수, 미분석 영상, 기존 태그 보존과 양쪽 목록의 동일한 응답으로 확인한다.
+
+FR-010은 같은 매핑에 지원 계열을 추가한다. 내보내기에서 영상 ID별 URL 결과를 먼저 읽고, 해당 JSON이 없으면 `--fallback-report`의 완료된 후보를 사용한다. 발매 소개로 확인한 영상 미연결 음원의 태그는 기존 녹음 ID·곡명·아티스트 일치 계약을 사용한다. SC-009는 URL 우선순위, 낮은 모델 점수, MC 구간 제외, 반복 실행과 실제 조회 응답으로 확인한다.
+
+FR-011은 URL 결과의 영상 ID가 기존 카탈로그에 없을 때 `--include-new`를 통해 장르와 분위기를 산출한다. SC-010은 신규 ID의 기준 점수와 반복 실행, 실제 추가곡의 태그 응답으로 확인한다.
+
 원본 계약과 근거는 다음 문서를 따른다.
 
 - [original-music-tags](../../docs/original-music-tags.md)

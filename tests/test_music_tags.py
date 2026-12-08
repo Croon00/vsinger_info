@@ -84,6 +84,51 @@ def test_proposals_cannot_publish_fabricated_quotes_or_wrong_dimension():
     assert result['genres'] == ['ballad'] and result['moods'] == []
 
 
+def test_song_list_exposes_audio_tags_by_video_for_global_and_artist_pages(monkeypatch, tmp_path):
+    from app.services import original_audio_tags
+    from app.services.catalog_read import CatalogRead
+
+    path = tmp_path / 'original_recommend_tags.json'
+    path.write_text(json.dumps({'source': 'fixture', 'items': {
+        'Original001': ['rock', 'band', 'dreamy'],
+        'Original002': ['dance-pop'],
+    }}), encoding='utf-8')
+    monkeypatch.setattr(original_audio_tags, 'CATALOG', path)
+    monkeypatch.setattr(settings, 'api_key', 'fixture')
+    service = CatalogRead(None)
+    rows = [
+        dict(key='recording:1', title='Original', artist_name='Singer', youtube_video_id='Original001',
+             genres=['synth-pop'], moods=[]),
+        dict(key='recording:2', title='Original', artist_name='Singer', youtube_video_id='Original002'),
+        dict(key='recording:3', title='Original', artist_name='Singer'),
+    ]
+
+    def page(sql, params, offset, limit, order):
+        assert params['moods'] == []
+        items = rows[:1] if params['artists'] or params['genres'] else rows
+        return dict(items=[dict(row) for row in items], total=len(items), offset=offset, limit=limit)
+
+    monkeypatch.setattr(service.repository, 'page', page)
+    app = FastAPI()
+    app.include_router(router, prefix='/api')
+    app.dependency_overrides[catalog] = lambda: service
+    url = '/api/explore/songs?kind=original'
+    with TestClient(app, headers={'X-API-Key': 'fixture'}) as client:
+        response = client.get(url)
+        assert response.status_code == 200
+        first, second, unlinked = response.json()['items']
+        assert first['genres'] == ['synth-pop']
+        assert first['audio_tags'] == [
+            {'value': 'band', 'label': '밴드'}, {'value': 'dreamy', 'label': '몽환적인'},
+        ]
+        assert second['audio_tags'] == [{'value': 'dance-pop', 'label': '댄스팝'}]
+        assert unlinked['audio_tags'] == []
+        assert client.get(url + '&artist_ids=7').json()['items'] == [first]
+        assert client.get(url + '&genres=synth-pop').json()['items'] == [first]
+        path.write_text('invalid JSON', encoding='utf-8')
+        assert client.get(url).json()['items'][0]['audio_tags'] == []
+
+
 def test_music_filter_contract(monkeypatch):
     app = FastAPI()
     app.include_router(router, prefix='/api')
