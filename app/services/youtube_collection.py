@@ -115,7 +115,7 @@ async def collect_video(job, payload):
         if not comments:
             result['outcome'] = 'waiting' if payload.wait_count < 168 else 'wait_exhausted'
             return result
-        result.update(await select_setlist(comments, video.duration_seconds))
+        result.update(await select_setlist(comments, video.duration_seconds, payload.judged_digest))
         status = result['selection']['status']
         rules_selected = result['selection'].get('method') == 'rules'
         result['selection']['model'] = None if rules_selected else settings.openai_model

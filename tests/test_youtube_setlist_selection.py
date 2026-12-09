@@ -158,10 +158,33 @@ def test_invalid_source_decision_is_recorded_without_partial_rows(monkeypatch):
 def test_existing_job_key_is_unchanged_and_retries_are_distinct():
     req = JobRequest(job_type='youtube_collect', external_account_id=1,
         payload=dict(channel_id='UC' + 'a' * 22, youtube_video_id='abcdefghijk'))
-    old_payload = req.parsed_payload().model_dump(exclude={'selection_retry_count'})
+    old_payload = req.parsed_payload().model_dump(exclude={'selection_retry_count', 'judged_digest'})
     canonical = json.dumps(old_payload, sort_keys=True, separators=(',', ':'), ensure_ascii=True)
     assert req.key() == 'youtube_collect:v1:1:' + hashlib.sha256(canonical.encode()).hexdigest()
     assert req.key() != req.model_copy(update={'payload': {**req.payload, 'selection_retry_count': 1}}).key()
+
+
+def test_unchanged_comments_judged_no_songs_are_not_resent(monkeypatch):
+    decision = SetlistDecision(decision='no_songs', selected_candidate_id=None, reason='Chat',
+        judgments=[dict(candidate_id='chat', category='chat', reason='Not songs')], songs=[])
+    compare = AsyncMock(return_value=ComparisonResult(status='ok', decision=decision))
+    monkeypatch.setattr(service, 'compare_setlist_candidates', compare)
+    first = asyncio.run(service.select_setlist([comment('chat', CHAT)], 12424))
+    assert compare.await_count == 1 and first['contexts_digest']
+    again = asyncio.run(service.select_setlist([comment('chat', CHAT)], 12424, first['contexts_digest']))
+    assert compare.await_count == 1  # same comment set: no second model call
+    assert again['selection']['status'] == 'no_songs' and again['selection']['comparison_calls'] == 0
+    changed = asyncio.run(service.select_setlist(
+        [comment('chat', CHAT), comment('new', CHAT + '\n12:00 new line')], 12424, first['contexts_digest']))
+    assert compare.await_count == 2 and changed['contexts_digest'] != first['contexts_digest']
+
+
+def test_judged_digest_is_carried_only_into_a_new_key():
+    base = dict(channel_id='UC' + 'a' * 22, youtube_video_id='abcdefghijk')
+    plain = JobRequest(job_type='youtube_collect', external_account_id=1, payload=base)
+    with_none = JobRequest(job_type='youtube_collect', external_account_id=1, payload=base | {'judged_digest': None})
+    judged = JobRequest(job_type='youtube_collect', external_account_id=1, payload=base | {'judged_digest': 'a' * 32})
+    assert plain.key() == with_none.key() != judged.key()
 
 
 def mock_client(monkeypatch, *, content=None, finish='stop', error=None):

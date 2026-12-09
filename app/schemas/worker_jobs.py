@@ -43,6 +43,8 @@ class YouTubeCollect(Payload):
     extraction_version: str = Field(default='1', pattern=r'^[A-Za-z0-9._-]{1,40}$')
     wait_count: int = Field(default=0, ge=0, le=168)
     selection_retry_count: int = Field(default=0, ge=0, le=SELECTION_RETRY_LIMIT)
+    # Comment-set digest the model already judged no_songs; waiting re-checks reuse it.
+    judged_digest: str | None = Field(default=None, pattern=r'^[0-9a-f]{32}$')
 
 
 class SpotifyCollect(Payload):
@@ -78,6 +80,8 @@ class JobRequest(BaseModel):
         # Preserve keys of already queued v1 jobs when the new counter is zero.
         if payload.get('selection_retry_count') == 0:
             payload.pop('selection_retry_count')
+        if 'judged_digest' in payload and payload['judged_digest'] is None:
+            payload.pop('judged_digest')
         canonical = json.dumps(payload, sort_keys=True,
                                separators=(',', ':'), ensure_ascii=True)
         digest = hashlib.sha256(canonical.encode()).hexdigest()

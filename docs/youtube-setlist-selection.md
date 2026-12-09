@@ -33,7 +33,7 @@
 | 판정/호출 상태 | 가창 저장 | 후속 동작 |
 | --- | --- | --- |
 | `selected` | 원문 검증 통과 행만 저장 | `collected`; 신규 세트리스트는 `partial` |
-| `no_songs` | 0건 | 다른 댓글이 생길 수 있어 기존 1시간 간격·최대 168회 댓글 대기 계약 사용 |
+| `no_songs` | 0건 | 다른 댓글이 생길 수 있어 기존 1시간 간격·최대 168회 댓글 대기 계약 사용. 모델이 `no_songs`로 판정한 후보 문맥의 지문(`judged_digest`)을 다음 대기 작업에 넘기고, 후보 문맥이 같으면 모델을 다시 부르지 않는다(2026-12-09, [기록](records/backend/setlist-model-dedup-2026-12-09.md)) |
 | `uncertain` | 0건 | `review_required`; 자동 재시도 없음 |
 | `unconfigured` | 0건 | 키 설정 전 `review_required`; 자동 재시도 없음 |
 | `provider_error` | 0건 | 401/403 등 영구 오류를 보류; 자동 재시도 없음 |

@@ -1,6 +1,8 @@
 """Rank comments and validate bounded, explicit source spans for each song."""
 from __future__ import annotations
 
+import hashlib
+import json
 import re
 
 from app.integrations.youtube_catalog import Comment, timestamp_seconds, find_timestamps
@@ -109,9 +111,18 @@ def verified_rows(decision, contexts: list[dict], duration: int | None) -> list[
     return sorted(rows, key=lambda r: r['start_seconds'])
 
 
-async def select_setlist(comments: list[Comment], duration: int | None) -> dict:
+def contexts_digest(contexts: list[dict]) -> str:
+    """Fingerprint of exactly what the model would see; equal input means an equal answer."""
+    canonical = json.dumps(contexts, sort_keys=True, ensure_ascii=False, default=str)
+    return hashlib.sha256(canonical.encode('utf-8')).hexdigest()[:32]
+
+
+async def select_setlist(comments: list[Comment], duration: int | None,
+                         judged_digest: str | None = None) -> dict:
+    """``judged_digest``: digest the model already judged ``no_songs``; the same input is not resent."""
     candidates = shortlist(comments)
     contexts = [context_for(c['comment']) for c in candidates]
+    digest = contexts_digest(contexts) if contexts else None
     selected_index, rule_results = choose_rules(contexts, duration)
     for rank, (candidate, context, rules) in enumerate(zip(candidates, contexts, rule_results), 1):
         candidate.update(rank=rank, context_truncated=context['truncated'], rule_reason=rules.reason)
@@ -121,6 +132,12 @@ async def select_setlist(comments: list[Comment], duration: int | None) -> dict:
                     selection=dict(policy=POLICY, method='rules', rule_policy=RULE_POLICY, status='selected',
                         considered_count=len(comments), retained_count=len(candidates), comparison_calls=0,
                         validation_error=None, retry_after_seconds=0, model_result=None))
+    if digest is not None and digest == judged_digest:
+        # Waiting re-checks of an unchanged comment set (no new setlist comment) skip the model.
+        return dict(candidates=candidates, comment=None, rows=[], contexts_digest=digest,
+                    selection=dict(policy=POLICY, method='model', rule_policy=RULE_POLICY, status='no_songs',
+                        considered_count=len(comments), retained_count=len(candidates), comparison_calls=0,
+                        validation_error=None, retry_after_seconds=0, model_result=None, reused_judgment=True))
     result = await compare_setlist_candidates(contexts) if contexts else ComparisonResult(status='unconfigured')
     rows, selected, validation_error = [], None, None
     status = ('no_songs' if not contexts else
@@ -134,7 +151,7 @@ async def select_setlist(comments: list[Comment], duration: int | None) -> dict:
             status = 'invalid_response'
             validation_error = str(exc)
     return dict(candidates=candidates, comment=next((c['comment'] for c in candidates if c['comment'].id == selected), None),
-                rows=rows, selection=dict(policy=POLICY, method='model', rule_policy=RULE_POLICY, status=status,
+                rows=rows, contexts_digest=digest, selection=dict(policy=POLICY, method='model', rule_policy=RULE_POLICY, status=status,
                     considered_count=len(comments), retained_count=len(candidates),
                     comparison_calls=0 if result.status == 'unconfigured' else 1,
                     validation_error=validation_error,

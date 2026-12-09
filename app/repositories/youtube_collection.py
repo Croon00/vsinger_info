@@ -245,6 +245,10 @@ def persist_collect(session, job, payload, value):
             next_payload['selection_retry_count'] += 1
         else:
             next_payload['wait_count'] += 1
+            selection = value.get('selection') or {}
+            if (outcome == 'waiting' and selection.get('status') == 'no_songs'
+                    and selection.get('method') == 'model' and value.get('contexts_digest')):
+                next_payload['judged_digest'] = value['contexts_digest']
         worker_jobs.enqueue(session, JobRequest(job_type='youtube_collect', external_account_id=job.external_account_id,
             video_id=job.video_id, payload=next_payload, max_attempts=job.max_attempts),
             due_at=value.get('due_at') or datetime.now(UTC) + timedelta(hours=1))
