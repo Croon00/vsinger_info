@@ -25,6 +25,8 @@ class StoredPost:
     source_url: str
     raw_text: str
     published_at: datetime
+    # (short_url, expanded_url) pairs the provider returned with the post, in body order.
+    links: tuple[tuple[str | None, str], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -149,6 +151,7 @@ def store_x_posts(
         if item_id is None:
             continue
         inserted += 1
+        _store_links(session, item_id, post.links)
         if not account.baseline_initialized:
             continue
         if (account.last_seen_external_id and account.last_seen_external_id.isdigit()
@@ -185,6 +188,29 @@ def store_x_posts(
     if updated.rowcount != 1:
         raise RuntimeError(f"X collection lease was lost for account {account.id}")
     return inserted, deliveries
+
+
+_LINK_TABLE_READY: bool | None = None
+
+
+def _store_links(session: Session, item_id: int, links: tuple[tuple[str | None, str], ...]) -> None:
+    """Keep provider-expanded links; skipped until migration 011 creates the table."""
+    global _LINK_TABLE_READY
+    if not links:
+        return
+    if not _LINK_TABLE_READY:
+        _LINK_TABLE_READY = session.execute(text(
+            "SELECT to_regclass('public.source_item_links') IS NOT NULL"
+        )).scalar_one()
+        if not _LINK_TABLE_READY:
+            return
+    for position, (short_url, expanded_url) in enumerate(links):
+        session.execute(text("""
+            INSERT INTO source_item_links (source_item_id, position, short_url, expanded_url)
+            VALUES (:item_id, :position, :short_url, :expanded_url)
+            ON CONFLICT (source_item_id, position) DO NOTHING
+        """), {"item_id": item_id, "position": position,
+                 "short_url": short_url, "expanded_url": expanded_url})
 
 
 def fail_x_account(

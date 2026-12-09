@@ -107,4 +107,13 @@ export interface BackendEvent {
   status: string
   event_type: string
   event_format: string
+  source_kind?: string | null
+  ticket_windows?: BackendTicketWindow[]
+}
+export interface BackendTicketWindow {
+  label?: string | null
+  opens_at?: string | null
+  closes_at?: string | null
+  url?: string | null
+  price_text?: string | null
 }

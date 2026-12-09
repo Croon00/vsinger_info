@@ -8,6 +8,7 @@ import uvicorn
 
 from app.agents.scheduler import agent_loop
 from app.agents.live_site_monitor import live_site_loop
+from app.agents.concert_announcement_monitor import concert_announcement_loop
 from app.api.main import app
 from app.bots.discord_bot import start_discord_bot
 from app.core.config import settings
@@ -29,6 +30,9 @@ async def main() -> None:
     tasks = [_serve_api()]
     if settings.live_site_monitor_enabled:
         tasks.append(live_site_loop())
+    if settings.concert_announcement_enabled:
+        # Reads X posts already stored by the X scheduler; never calls X itself.
+        tasks.append(concert_announcement_loop())
 
     if settings.runtime_cutover_enabled:
         tasks.append(start_discord_bot())

@@ -206,7 +206,17 @@ export interface Lyrics {
   pronunciation_ko: string
   is_sample: boolean
 }
+export interface ConcertTicketWindow {
+  label: string
+  opens_at: string
+  closes_at: string
+  url: string
+  price_text: string
+}
 export interface Concert {
+  /** 'announcement' when the entry comes from an official X post (spec 024). */
+  source_kind?: string
+  ticket_windows?: ConcertTicketWindow[]
   artist_ids?: number[]
   ticket_url?: string
   id: number

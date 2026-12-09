@@ -30,6 +30,7 @@
 | 008_worldcup.sql / worldcup-columns.json | 오리지널·커버 월드컵 완료 판과 대결 기록 |
 | 009_worldcup_eight.sql | 기존 완료 판을 보존하면서 대진 규모 제약에 8강 추가 |
 | 010_quiz_title_answers.sql / quiz-title-answer-columns.json | 같이 맞추기 정답의 사람 편집본(녹음별 1행). 2026-12-02 코드 배포(6b98188) 확인 후 같은 날 운영 DB에 적용, `verified: true` |
+| 011_concert_announcements.sql / concert-announcement-columns.json | X 원문의 확장 링크(`source_item_links`)와 공식 X 공연 공지 처리 상태(`concert_announcement_extractions`). 기존 표·컬럼 변경 없음. 2026-12-09 작성, **운영 DB 미적용**(같은 날 한 번 적용했으나 배포 코드가 011을 허용하지 않아 DB 연결이 거부되는 것을 확인하고 빈 표 상태에서 즉시 되돌림). 반드시 011을 허용하는 코드를 먼저 배포한 뒤 적용한다. 새 코드는 미적용 상태에서도 X 수집을 멈추지 않고 공지 처리만 건너뛴다. [024](../../specs/024-x-concert-announcements/spec.md) |
 | columns.json | 31개 표의 필드·타입·NULL 계약 |
 | runtime-columns.json | 10개 운영 표의 필드·타입·NULL 계약 |
 | expected-schema.json | 로컬 PostgreSQL에서 검증한 컬럼·제약·인덱스·트리거·함수 정의 |

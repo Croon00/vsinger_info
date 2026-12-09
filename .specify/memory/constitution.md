@@ -22,7 +22,7 @@
 
 ### IV. 중복 방지와 최소 알림
 
-source_items로 원문 중복을 차단하고 route별 전송 이력을 유지한다. route가 없으면 알림을 생략한다. 재시도·동시 실행에서 중복 저장·전송을 방지한다. X는 신규 external_accounts 기준으로 원문을 저장하고 Discord에 원문 URL을 전송한다. X 분류·봇 명령·X 글의 YouTube 자동 등록은 제거 대상이다. Google Calendar 데이터는 기존 DB에 보존하고 실행 코드는 legacy로 격리한다.
+source_items로 원문 중복을 차단하고 route별 전송 이력을 유지한다. route가 없으면 알림을 생략한다. 재시도·동시 실행에서 중복 저장·전송을 방지한다. X는 신규 external_accounts 기준으로 원문을 저장하고 Discord에 원문 URL을 전송한다. 공연 공지 외 X 분류·봇 명령·X 글의 YouTube 자동 등록은 제거 대상이다. 공식 X 공연 공지 일정(024)은 저장된 원문을 X 수집·전송과 분리된 loop에서 처리한다. Google Calendar 데이터는 기존 DB에 보존하고 실행 코드는 legacy로 격리한다.
 
 ### V. 확정 서비스 범위
 

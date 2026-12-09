@@ -6,9 +6,9 @@ FastAPI + PostgreSQL(신규 DB, 단일 `DATABASE_URL`) 백엔드, 조회 프론�
 
 | 구분 | 대상 |
 | --- | --- |
-| 운영 경로 | 조회 전용 `/api`(`/api/v2`는 임시 숨김 별칭), `python -m app.runtime`의 X 원문 저장·Discord URL 전송, 독립 YouTube 수집, `external_accounts`에 등록된 Spotify 계정 수집, Holodex 멀티뷰, 공개 라이브 일정, 프로필 이미지 작업 |
+| 운영 경로 | 조회 전용 `/api`(`/api/v2`는 임시 숨김 별칭), `python -m app.runtime`의 X 원문 저장·Discord URL 전송, 독립 YouTube 수집, `external_accounts`에 등록된 Spotify 계정 수집, Holodex 멀티뷰, 공개 라이브 일정, 공식 X 공연 공지 일정([024](specs/024-x-concert-announcements/spec.md)), 프로필 이미지 작업 |
 | 보존 전용 | 마운트하지 않은 구 라우터(`artists`·`songs`·`youtube`·`spotify`·`auth`), Google Calendar 연동(데이터는 기존 DB에 보존), 기존 `app/core/db.py`, 기존 DB(읽기 전용 조사만) |
-| 제거 대상 | 봇 명령, X 분류, X 글의 YouTube 자동 등록 |
+| 제거 대상 | 봇 명령, 공연 공지 외 X 분류, X 글의 YouTube 자동 등록 |
 | 후속 TODO | 관리 도구(새로 설계, 2026-11-23 기존 `admin-web`·`web.bak` 삭제), 노래방(song_id 구축 후), 가사·번역·독음 |
 
 - 보존 코드와 실제 실행 경로를 구분한다. helper가 존재한다고 운영 경로에 연결된 것으로 간주하지 않는다.
@@ -26,7 +26,7 @@ FastAPI + PostgreSQL(신규 DB, 단일 `DATABASE_URL`) 백엔드, 조회 프론�
 
 ## 자동화 확장
 
-현재 운영 경로에는 게시글 분류가 없다(X 분류는 제거 대상, 세트리스트 후보 비교는 별도 계약). X 이외의 새 분류 경로를 추가할 때 collect → deduplicate → rule filter → classify → 필요한 타입별 extract → persist → notify 순서를 따른다. 현재 동작과 향후 설계를 구분한다.
+현재 운영 경로의 게시글 분류는 공식 X 공연 공지 일정(024, 2026-12-09 사용자 결정으로 재도입)뿐이다. 저장된 원문을 X scheduler와 분리된 loop에서 처리하며, 그 외 X 분류는 제거 대상이다(세트리스트 후보 비교는 별도 계약). 새 분류 경로를 추가할 때 collect → deduplicate → rule filter → classify → 필요한 타입별 extract → persist → notify 순서를 따른다. 현재 동작과 향후 설계를 구분한다.
 
 - 허용 타입: notice, release, live_event, ticket, merch, irrelevant.
 - 명백히 무관한 글은 규칙으로 제외하고 필요한 후보만 LLM에 보낸다.

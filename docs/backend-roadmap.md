@@ -40,6 +40,7 @@
   - 오리지널곡 오디오 카탈로그에서 142개 항목의 스타일을 보완했다. 영상 미연결 음원과 세부 스타일 근거가 부족한 음원 조사, 표본 청취 및 배포 확인이 남았다. [2026-12-08 기록](records/backend/original-style-coverage-2026-12-08.md)
   - 오리지널 곡 가사 등록·수정. FastAPI에 `LYRICS_EDITOR_KEY`를 설정하고 새 웹·API를 배포한 뒤 저장 경로를 확인한다. [가사 등록](original-lyrics.md#웹에서-등록수정), [016](../specs/016-original-lyrics-review/tasks.md)
   - 아티스트 상세 Spotify 장르(실데이터 저장 완료, 화면 검수 포함). [015](../specs/015-artist-spotify-genres/tasks.md)
+  - 공식 X 공연 공지 일정: 011을 허용하는 백엔드(`SUPPORTED_REVISIONS`)·웹을 먼저 배포한 뒤 운영 DB에 migration 011을 적용하고(반대 순서면 기존 코드의 DB 연결이 모두 거부됨, 2026-12-09 확인), 첫 처리 집계와 만들어진 일정을 원문과 대조한다. 기존 원문 120일치 첫 처리의 모델 비용 확인, PostgreSQL fixture 테스트 실행, RIOT MUSIC 소속사 X 계정 등록 여부 결정 포함. [024](../specs/024-x-concert-announcements/tasks.md)
 - [ ] 로컬 PostgreSQL이 없어 건너뛴 DB fixture 테스트를 CI 또는 PostgreSQL이 있는 환경에서 실행한다. 여러 스펙의 검증에서 반복해서 남은 항목이다(011·012·013 포함).
 - [ ] 운영 동일 출처 `/api` 프록시 구성.
 - [ ] Neon 사용량 확인: 빈 큐 확인을 15분 경계로 바꾼 뒤(`WORKER_IDLE_SECONDS=900`) worker 활성 설정·중복 runtime·`/ready` 감시 주기와 Neon Active 시간·CU-hours를 비교한다. 실제 절감량은 미검증이다.

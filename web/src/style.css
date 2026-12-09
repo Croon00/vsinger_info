@@ -1386,6 +1386,20 @@ button.original-song-thumb {
   font-size: 13px;
   line-height: 1.7;
 }
+.concert-source-badge {
+  margin-top: 8px;
+}
+.concert-windows {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.concert-windows li {
+  padding: 4px 0;
+}
+.concert-windows li small {
+  margin-top: 0;
+}
 .concert-facts small {
   display: block;
   font-size: 11px;

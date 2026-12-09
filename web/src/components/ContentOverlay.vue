@@ -22,7 +22,7 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { safeUrl } from '@/api/backend'
 import { api } from '@/api/client'
-import type { Track } from '@/api/types'
+import type { ConcertTicketWindow, Track } from '@/api/types'
 import { useResource } from '@/composables/useResource'
 import { formatDate } from '@/lib/dates'
 import {
@@ -101,6 +101,26 @@ const error = computed(() => resources[mode.value].error.value)
 const lyrics = computed(() => (mode.value === 'lyrics' ? lyricsResource.data.value : null))
 const release = computed(() => (mode.value === 'album' ? albumResource.data.value : null))
 const concertDetail = computed(() => (mode.value === 'event' ? eventResource.data.value : null))
+const fromAnnouncement = computed(() => concertDetail.value?.concert.source_kind === 'announcement')
+function windowTime(value: string) {
+  return value
+    ? formatDate(value, {
+        year: undefined,
+        month: 'numeric',
+        weekday: 'short',
+        hour: '2-digit',
+        minute: '2-digit',
+      })
+    : ''
+}
+function windowRange(window: ConcertTicketWindow) {
+  const opens = windowTime(window.opens_at)
+  const closes = windowTime(window.closes_at)
+  if (opens && closes) return `${opens} ~ ${closes}`
+  if (opens) return `${opens}부터`
+  if (closes) return `${closes}까지`
+  return ''
+}
 const title = computed(() => {
   if (mode.value === 'lyrics') return lyrics.value?.original_title || '가사'
   if (mode.value === 'album') return release.value?.album.name || '발매 정보'
@@ -230,6 +250,9 @@ async function restoreFocus(event: Event) {
                     concertDetail.concert.event_format === 'online' ? 'ONLINE LIVE' : 'LIVE EVENT'
                   }}
                 </p>
+                <Badge v-if="fromAnnouncement" variant="secondary" class="concert-source-badge">
+                  공식 X 공지 기반
+                </Badge>
               </div>
             </div>
             <dl class="concert-facts">
@@ -272,6 +295,20 @@ async function restoreFocus(event: Event) {
                 </dt>
                 <dd>
                   {{ concertDetail.concert.price_text || '가격 미정' }}
+                  <ul v-if="concertDetail.concert.ticket_windows?.length" class="concert-windows">
+                    <li
+                      v-for="window in concertDetail.concert.ticket_windows.filter(
+                        (w) => w.label !== '공연 정보' && (w.opens_at || w.closes_at),
+                      )"
+                      :key="window.label + window.opens_at"
+                    >
+                      <span>{{ window.label }}</span>
+                      <small>{{ windowRange(window) }}</small>
+                    </li>
+                  </ul>
+                  <small v-if="fromAnnouncement">
+                    공지에서 자동으로 정리한 정보예요. 구매 전에 공식 안내를 확인해 주세요.
+                  </small>
                 </dd>
               </div>
             </dl>
@@ -297,9 +334,26 @@ async function restoreFocus(event: Event) {
                   concertDetail.concert.ticket_url
                     ? '티켓 페이지'
                     : concertDetail.concert.source_url
-                      ? '공연 안내'
+                      ? fromAnnouncement
+                        ? '공지 원문 (X)'
+                        : '공연 안내'
                       : '아티스트 공식 사이트'
                 }}
+                <ArrowUpRight data-icon="inline-end" />
+              </a>
+            </Button>
+            <Button
+              v-if="
+                fromAnnouncement &&
+                concertDetail.concert.ticket_url &&
+                concertDetail.concert.source_url
+              "
+              as-child
+              variant="outline"
+              class="mt-2 w-full"
+            >
+              <a :href="concertDetail.concert.source_url" target="_blank" rel="noopener noreferrer">
+                공지 원문 (X)
                 <ArrowUpRight data-icon="inline-end" />
               </a>
             </Button>

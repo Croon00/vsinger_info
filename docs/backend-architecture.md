@@ -62,7 +62,9 @@ python -m app.runtime
 
 원문·delivery·cursor는 계정별 transaction으로 함께 반영한다. pagination 제한 초과나 provider 오류가 나면 cursor를 전진시키지 않는다. 봇이 offline이면 pending을 claim하지 않으며 만료된 sending lease는 unknown으로 바꾼다. 첫 성공 조회는 원문을 저장하되 알림 없이 기준선을 기록한다. 계정은 마지막 조회 순서로 순환하며 신규 계정의 활성 필드를 기준으로 재개한다. 전송 후 DB 기록 실패는 기록만 재시도하고 불명확한 결과는 unknown으로 격리한다. [보완 1단계 결과](records/backend/backend-service-step-1-runtime.md)에 검증 범위를 기록한다.
 
-X 분류·공연/티켓 추출 workflow와 `music_graph.py`는 제거했다. X 본문의 링크를 열거나 YouTube archive를 등록하거나 Google Calendar를 호출하지 않는다. X 본문에 YouTube URL이 있어도 원문 문자열로만 보존한다.
+X 분류 workflow와 `music_graph.py`는 제거했다. X scheduler는 본문의 링크를 열거나 YouTube archive를 등록하거나 Google Calendar를 호출하지 않는다. X 본문에 YouTube URL이 있어도 원문 문자열로만 보존한다. 2026-12-09부터 원문과 함께 provider가 준 확장 링크를 `source_item_links`에 보존한다(migration 011 적용 후).
+
+공식 X 공연 공지는 `concert_announcement_monitor`의 별도 loop가 저장된 원문을 읽어 규칙 필터 → 공식 링크 발췌 → 모델 분류·추출(schema 검증) → `concerts` 저장·병합으로 처리한다. X scheduler와 Discord 전송은 이 처리를 기다리지 않는다. 대상·제한은 [공식 X 공연 공지](concert-announcements.md)에 둔다.
 
 독립 YouTube 수집은 `music_jobs` → `services/youtube_collection.py` → `integrations/youtube_catalog.py` → `repositories/youtube_collection.py`로 실행한다. 신규 활성 계정의 채널 감시, 완료 라이브의 종료 후 24시간 대기, 세트리스트 원문/가창과 커버 저장을 지원한다. X scheduler와 공개 API는 이를 실행하지 않는다. [보완 2단계](records/backend/backend-service-step-2-jobs.md)에서 worker_jobs 실행기와 로컬 명령·/ready를 구현했다. YouTube handler 2개와 등록 Spotify 계정 handler 1개를 연결했다. 첫 채널 조회는 과거 자동 수집을 막는 기준선을 만든다. 댓글 대기와 기존 빈 아카이브의 재개는 [보완 5단계](records/backend/backend-service-step-5-migration.md)에서 이전 작업으로 연결했다. 기존 가창은 덮어쓰지 않고 변경 후보를 보존한다. Spotify 수집은 `services/spotify_collection.py` → `integrations/spotify_catalog.py` → `repositories/spotify_collection.py`로 처리하며 [보완 4단계 결과](records/backend/backend-service-step-4-spotify.md)에 등록 계정·크레딧·보존 규칙을 기록한다. 관리 앱에 의존하지 않으며 노래방·가사·번역·독음은 후속 TODO다.
 

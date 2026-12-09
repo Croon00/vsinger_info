@@ -357,20 +357,26 @@ class CatalogReadRepository:
         return self.page(f"""SELECT c.id,participants.ids artist_ids,
         COALESCE(CAST(:artist AS integer),participants.ids[1]) artist_id,c.title,
         c.starts_at,c.event_date,c.city,c.venue,c.event_format,c.status,
-        'live_event' event_type,doc.source_url,ticket.url ticket_url,ticket.price_text
+        'live_event' event_type,doc.source_url,doc.source_kind,ticket.url ticket_url,price.price_text
         FROM concerts c
         JOIN LATERAL (SELECT array_agg(ca.artist_id ORDER BY ca.position,ca.id) ids
           FROM concert_artists ca JOIN artists a ON a.id=ca.artist_id
           WHERE ca.concert_id=c.id AND a.archived_at IS NULL AND a.show_in_catalog) participants ON participants.ids IS NOT NULL
         LEFT JOIN source_documents doc ON doc.id=c.source_document_id
-        LEFT JOIN LATERAL (SELECT url,price_text FROM concert_ticket_windows WHERE concert_id=c.id
+        LEFT JOIN LATERAL (SELECT url FROM concert_ticket_windows WHERE concert_id=c.id AND url IS NOT NULL
           ORDER BY opens_at NULLS LAST,id LIMIT 1) ticket ON true
+        LEFT JOIN LATERAL (SELECT price_text FROM concert_ticket_windows WHERE concert_id=c.id AND price_text IS NOT NULL
+          ORDER BY opens_at NULLS LAST,id LIMIT 1) price ON true
         WHERE c.archived_at IS NULL AND c.status<>'cancelled'
         AND (CAST(:artist AS integer) IS NULL OR :artist=ANY(participants.ids))
         AND (CAST(:start AS date) IS NULL OR {day}>=:start)
         AND (CAST(:end AS date) IS NULL OR {day}<:end)
         AND (CAST(:key AS integer) IS NULL OR c.id=:key)""",
         {"artist":artist_id,"start":start,"end":end,"key":key},offset,limit,"COALESCE(q.starts_at,q.event_date::timestamp AT TIME ZONE 'Asia/Seoul') NULLS LAST,q.id")
+
+    def concert_ticket_windows(self, concert_id):
+        return self.rows("""SELECT label,opens_at,closes_at,url,price_text FROM concert_ticket_windows
+        WHERE concert_id=:id ORDER BY opens_at NULLS LAST,id""",{"id":concert_id})
 
     def albums(self, artist_id=None, key=None):
         # is_primary: the listed artist is an album-level credit (own release) rather than

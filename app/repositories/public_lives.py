@@ -9,6 +9,7 @@ from datetime import datetime, timedelta, timezone
 
 from app.db.catalog_session import catalog_runtime_session
 from app.integrations.live_site_pages import PublicLive
+from app.repositories.concert_announcements import announcement_concert_for
 
 _CHANNEL_OWNER = {
     "virtual_kaf": ("花譜", "KAF"),
@@ -85,6 +86,13 @@ def save_public_live(event: PublicLive, artist_ids: list[int]) -> bool:
         if current and current["collector"] != "public-live-sites":
             # A human-curated concert may cite the same page. Do not overwrite it.
             return False
+        if current is None:
+            # An official X announcement may already have this date (spec 024): complement it
+            # with the ticket page instead of adding a second calendar entry.
+            announced = announcement_concert_for(session, event.event_date, artist_ids)
+            if announced is not None:
+                _attach_official_page(conn, announced, event)
+                return False
         unchanged = bool(current and current["content_hash"] == digest)
         document_id = None if unchanged else conn.exec_driver_sql("""
             INSERT INTO source_documents
@@ -141,6 +149,22 @@ def save_public_live(event: PublicLive, artist_ids: list[int]) -> bool:
                     VALUES (%s,'Official ticket page',%s)
                 """, (concert_id, event.ticket_url))
         return current is None
+
+
+def _attach_official_page(conn, concert_id: int, event: PublicLive) -> None:
+    url = event.ticket_url or event.source_url
+    exists = conn.exec_driver_sql("""
+        SELECT 1 FROM concert_ticket_windows WHERE concert_id=%s AND url=%s LIMIT 1
+    """, (concert_id, url)).first()
+    if not exists:
+        conn.exec_driver_sql("""
+            INSERT INTO concert_ticket_windows (concert_id,label,url) VALUES (%s,'Official ticket page',%s)
+        """, (concert_id, url))
+    conn.exec_driver_sql("""
+        UPDATE concerts SET venue=COALESCE(venue,%s),
+          event_format=CASE WHEN %s='hybrid' AND event_format='onsite' THEN 'hybrid' ELSE event_format END
+        WHERE id=%s
+    """, (event.venue, event.event_format, concert_id))
 
 
 def catalog_artist_rows() -> list[dict]:

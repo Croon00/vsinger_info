@@ -25,6 +25,11 @@ class Settings(BaseSettings):
     agent_run_on_start: bool = False
     runtime_cutover_enabled: bool = False
     live_site_monitor_enabled: bool = True
+    # Concert dates from stored official X posts (spec 024). Needs OPENAI_API_KEY and migration 011.
+    concert_announcement_enabled: bool = True
+    concert_announcement_x_handles: str = "RKMusic_inc,kamitsubaki_jp"
+    concert_announcement_lookback_days: int = Field(default=120, ge=1, le=730)
+    concert_announcement_poll_seconds: int = Field(default=1800, ge=60, le=86400)
     # Title quiz rooms (beta, 2026-12-01): off unless set; only local development turns it on for now.
     quiz_rooms_enabled: bool = True  # QUIZ_ROOMS_ENABLED=false closes the title quiz rooms
     cors_allowed_origins: str = "http://localhost:5173,http://127.0.0.1:5173"

@@ -183,6 +183,14 @@ export function mapEvent(row: BackendEvent, artists: Artist[]): Concert | null {
     ticket_url: safeUrl(row.ticket_url),
     is_sample: false,
     event_format: row.event_format as 'onsite' | 'hybrid' | 'online',
+    source_kind: row.source_kind ?? undefined,
+    ticket_windows: (row.ticket_windows ?? []).map((w) => ({
+      label: w.label ?? '',
+      opens_at: w.opens_at ?? '',
+      closes_at: w.closes_at ?? '',
+      url: safeUrl(w.url),
+      price_text: w.price_text ?? '',
+    })),
   }
 }
 function mapAlbum(row: BackendAlbum, artistId: number): Album {
@@ -256,7 +264,8 @@ export const backendApi = {
       /** Utawaku/cover: songs only one catalog artist has sung or covered. */
       singleArtist?: boolean
       /** Acoustic streams: every kind, or only 弾き語り / アカペラ / sleep-inducing / アニソン / ボカロ / ピアノ / アコースティック. */
-      style?: 'all' | 'hikigatari' | 'acapella' | 'sleep' | 'anisong' | 'vocaloid' | 'piano' | 'unplugged'
+      style?:
+        'all' | 'hikigatari' | 'acapella' | 'sleep' | 'anisong' | 'vocaloid' | 'piano' | 'unplugged'
     } = {},
   ): Promise<Page<ExploredSong>> {
     const params = new URLSearchParams({

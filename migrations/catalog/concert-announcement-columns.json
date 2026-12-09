@@ -1,0 +1,27 @@
+{
+  "source_item_links": [
+    {"name":"source_item_id","type":"BIGINT","nullable":false},
+    {"name":"position","type":"INTEGER","nullable":false},
+    {"name":"short_url","type":"TEXT","nullable":true},
+    {"name":"expanded_url","type":"TEXT","nullable":false},
+    {"name":"created_at","type":"TIMESTAMPTZ","nullable":false}
+  ],
+  "concert_announcement_extractions": [
+    {"name":"source_item_id","type":"BIGINT","nullable":false},
+    {"name":"status","type":"TEXT","nullable":false},
+    {"name":"attempt_count","type":"INTEGER","nullable":false},
+    {"name":"next_attempt_at","type":"TIMESTAMPTZ","nullable":true},
+    {"name":"lease_owner","type":"TEXT","nullable":true},
+    {"name":"lease_expires_at","type":"TIMESTAMPTZ","nullable":true},
+    {"name":"extractor_version","type":"TEXT","nullable":true},
+    {"name":"model","type":"TEXT","nullable":true},
+    {"name":"linked_urls","type":"JSONB","nullable":false},
+    {"name":"result","type":"JSONB","nullable":true},
+    {"name":"concert_ids","type":"JSONB","nullable":false},
+    {"name":"last_error","type":"TEXT","nullable":true},
+    {"name":"processed_at","type":"TIMESTAMPTZ","nullable":true},
+    {"name":"created_at","type":"TIMESTAMPTZ","nullable":false},
+    {"name":"updated_at","type":"TIMESTAMPTZ","nullable":false},
+    {"name":"version","type":"INTEGER","nullable":false}
+  ]
+}

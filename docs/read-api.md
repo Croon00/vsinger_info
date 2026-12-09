@@ -46,7 +46,7 @@ API는 기본 8000, 프론트는 http://localhost:5174 이다. `web/.env.local`�
 | GET /explore/music-tags | 오리지널 장르·분위기 태그. [음악 분류](original-music-tags.md) |
 | GET /streams, /stream-groups | 아래 [생방송 멀티뷰](#생방송-멀티뷰) |
 | GET /concerts | 보관/취소 제외 공연. `artist_id`, `start`(포함), `end`(제외) 선택 필터 |
-| GET /concerts/{id} | 공연·도시·장소·출처 링크·첫 티켓 정보 |
+| GET /concerts/{id} | 공연·도시·장소·출처 링크·티켓 정보와 접수 일정(`ticket_windows`) |
 | GET /artists/{id}/albums | 앨범 명의(album_artists) 또는 수록 녹음의 가창 명의(recording_artists)로 연결된 앨범. 발매 연월일 내림차순+ID. `is_primary`는 해당 아티스트가 앨범 명의에 있으면 true, 트랙 명의로만 연결된 참여 발매면 false. 승인된 오리지널 그룹(VESPERBELL·KMNZ·HONK THE HORN·NUROJUNK)의 멤버는 그룹 발매도 함께 표시하며 그룹 명의는 `is_primary`에 포함한다(2026-11-25). 저장된 명의는 바꾸지 않는다 |
 | GET /albums/{id} | 앨범과 디스크/트랙 순 수록 녹음, 가사 존재 여부, `youtube_url`(연결된 공개/일부 공개 영상만, 없으면 null). 아티스트 기준이 없으므로 `is_primary`는 null |
 | GET /recordings/{id}/lyrics | 해당 녹음의 가사·번역·독음과 출처 URL, 수정에 쓰는 `version`. [가사 등록](original-lyrics.md) |
@@ -158,6 +158,8 @@ API는 기본 8000, 프론트는 http://localhost:5174 이다. `web/.env.local`�
 - 통계의 `searchText`에는 곡별 집계 후 연결된 활성 곡의 별칭을 붙인다. 실제 모드 프론트의 부른 곡 검색은 기존 문자열 정규화와 부분 검색을 적용하며 별도 요청을 추가하지 않는다. 제목·곡 ID·횟수·순위는 별칭으로 달라지지 않는다.
 - 공연은 starts_at의 시간대를 보존하고, 시각 미정이면 event_date만 전달한다. 날짜도 미정이면 빈 문자열로 반환해 프로필에는 날짜 미정으로 표시하고 달력에서는 제외한다.
 - 공연 범위 필터는 정확한 시각이면 한국시간 날짜, 날짜만 있으면 event_date 기준이다. 프로필은 온라인 공연도 표시하고 캘린더는 오프라인/복합만 표시한다.
+- `source_kind`는 공연 근거의 종류다. `announcement`는 공식 X 공지에서 자동 정리한 일정([공식 X 공연 공지](concert-announcements.md)), `official_page`는 공식 사이트·티켓 페이지다. 화면은 `announcement`에 `공식 X 공지 기반` 표시와 원문 링크를 보여 준다.
+- `ticket_url`은 URL이 있는 첫 티켓 행, `price_text`는 가격이 있는 첫 티켓 행(접수 시작순)에서 가져온다(2026-12-09부터 두 값을 따로 고른다). `ticket_windows`는 상세 조회에만 채운다.
 - 여러 출연자의 공연은 artist_ids를 함께 반환한다. 해당 아티스트별 조회에서는 그 아티스트를 대표로 표시하고, 캘린더 즐겨찾기 필터는 전체 참여 ID를 확인한다.
 - 여러 티켓 창은 상세 UI가 하나만 지원해 opens_at·ID 순 첫 창의 URL/가격을 보여준다. 전체 티켓 차수 UI, 공식 커버·노래방 번호·곡 상세 화면은 후속 범위다.
 

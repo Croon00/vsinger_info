@@ -137,6 +137,13 @@ class StatisticsRead(BaseModel):
     artists: list[ArtistStat]
     activity: list[MonthStat]
 
+class ConcertTicketWindowRead(BaseModel):
+    label: str | None = None
+    opens_at: str | None = None
+    closes_at: str | None = None
+    url: str | None = None
+    price_text: str | None = None
+
 class ConcertRead(BaseModel):
     id: int
     artist_id: int
@@ -151,6 +158,10 @@ class ConcertRead(BaseModel):
     status: str
     event_type: str
     event_format: str
+    # announcement: from an official X post (spec 024); official_page: official site/ticket page.
+    source_kind: str | None = None
+    # Sale/lottery phases; filled on the detail read only.
+    ticket_windows: list[ConcertTicketWindowRead] = Field(default_factory=list)
 
 class CatalogTrackArtistRead(BaseModel):
     # Null when the credited performer is not a catalog-visible artist.

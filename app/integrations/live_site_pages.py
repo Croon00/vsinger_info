@@ -164,6 +164,13 @@ def _schema_event(doc: _Document) -> dict | None:
     return None
 
 
+def page_text_chunks(html: str) -> tuple[str, list[str]]:
+    """Title and visible text chunks of a public page (scripts and styles removed)."""
+    doc = _document(html)
+    title = str(doc.meta.get("og:title") or "").strip()
+    return title, [chunk for chunk in doc.text if chunk]
+
+
 def parse_live_detail(url: str, html: str) -> PublicLive | None:
     """Use structured Event data first; fall back to visible Z-aN labels."""
     doc = _document(html)

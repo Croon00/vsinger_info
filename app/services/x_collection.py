@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import re
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Awaitable, Callable
@@ -38,6 +39,27 @@ def _published_at(value: str | None) -> datetime:
         return datetime.now(UTC)
     parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
     return parsed.replace(tzinfo=UTC) if parsed.tzinfo is None else parsed
+
+
+_HTTP_URL = re.compile(r"^https?://[^\s]+$")
+
+
+def post_links(post: dict) -> tuple[tuple[str | None, str], ...]:
+    """Expanded links from X API v2 / twscrape entities; t.co itself is never crawled."""
+    links: list[tuple[str | None, str]] = []
+    seen: set[str] = set()
+    for entity in (post.get("entities") or {}).get("urls") or []:
+        if not isinstance(entity, dict):
+            continue
+        expanded = str(entity.get("unwound_url") or entity.get("expanded_url") or "").strip()
+        short = str(entity.get("url") or "").strip() or None
+        if not _HTTP_URL.fullmatch(expanded) or expanded in seen:
+            continue
+        if short is not None and not _HTTP_URL.fullmatch(short):
+            short = None
+        seen.add(expanded)
+        links.append((short, expanded))
+    return tuple(links[:20])
 
 
 def _newest_id(posts: list[dict], fallback: str | None) -> str | None:
@@ -88,6 +110,7 @@ async def collect_x_once(
                     source_url=post_url(account.handle, str(post["id"])),
                     raw_text=str(post.get("text") or ""),
                     published_at=_published_at(post.get("created_at")),
+                    links=post_links(post),
                 )
                 for post in sorted(
                     raw_posts,

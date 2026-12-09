@@ -22,10 +22,17 @@ def _no_live_site_monitor(monkeypatch):
     # 로컬 .env가 모니터를 켜 두면 실제 사이트 조회 뒤 24시간 sleep으로 멈춘다.
     monkeypatch.setattr(runtime.settings, "live_site_monitor_enabled", False)
     monkeypatch.setattr(runtime, "live_site_loop", _unexpected_live_site_loop)
+    # 공연 공지 loop도 로컬 .env의 DB·모델 키로 실제 처리하지 않게 막는다.
+    monkeypatch.setattr(runtime.settings, "concert_announcement_enabled", False)
+    monkeypatch.setattr(runtime, "concert_announcement_loop", _unexpected_concert_loop)
 
 
 async def _unexpected_live_site_loop() -> None:
     raise AssertionError("live_site_loop must not run in runtime cutover tests")
+
+
+async def _unexpected_concert_loop() -> None:
+    raise AssertionError("concert_announcement_loop must not run in runtime cutover tests")
 
 
 @pytest.mark.anyio

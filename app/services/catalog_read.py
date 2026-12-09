@@ -117,7 +117,12 @@ class CatalogRead:
         return self._concert_dates(self.repository.concerts(offset,limit,artist_id,start,end))
     def concert(self, key):
         rows = self._concert_dates(self.repository.concerts(0,1,key=key))["items"]
-        return rows[0] if rows else None
+        if not rows: return None
+        rows[0]["ticket_windows"] = [
+            {**w, "opens_at": w["opens_at"].isoformat() if w["opens_at"] else None,
+             "closes_at": w["closes_at"].isoformat() if w["closes_at"] else None}
+            for w in self.repository.concert_ticket_windows(key)]
+        return rows[0]
     @staticmethod
     def _concert_dates(page):
         for row in page["items"]:

@@ -18,6 +18,9 @@ SUPPORTED_REVISIONS.add(tuple(f'{n:03}' for n in range(1, 9)))
 SUPPORTED_REVISIONS.add(tuple(f'{n:03}' for n in range(1, 10)))
 # 010 only adds quiz_title_answers; title answers fall back to the resource file until it is applied.
 SUPPORTED_REVISIONS.add(tuple(f'{n:03}' for n in range(1, 11)))
+# 011 only adds source_item_links and concert_announcement_extractions. Deploy this code
+# before applying it: code that lacks this line rejects every connection once 011 exists.
+SUPPORTED_REVISIONS.add(tuple(f'{n:03}' for n in range(1, 12)))
 
 
 class CatalogIdentityError(RuntimeError):

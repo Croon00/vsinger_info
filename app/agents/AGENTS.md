@@ -9,7 +9,7 @@
 - 저장된 pending/retry delivery의 Discord 전송 실행
 - 설정한 실행 주기에 따른 loop 유지
 
-X 게시글 타입 분류, 공연·티켓 추출, 링크 페이지 조회, Google Calendar, X 글의 YouTube 자동 등록은 추가하지 않는다. 독립 YouTube·Spotify·노래방·가사 기능을 X 처리에서 시작하지 않는다.
+scheduler에는 X 게시글 타입 분류, 공연·티켓 추출, 링크 페이지 조회, Google Calendar, X 글의 YouTube 자동 등록을 추가하지 않는다. 공식 X 공연 공지 일정은 `concert_announcement_monitor.py`의 별도 loop가 이미 저장된 원문만 읽어 처리한다([공식 X 공연 공지](../../docs/concert-announcements.md)). 이 loop는 X를 조회하거나 Discord 전송에 관여하지 않고, 공식 링크는 허용 도메인만 robots.txt를 지켜 읽는다. 독립 YouTube·Spotify·노래방·가사 기능을 X 처리에서 시작하지 않는다.
 
 ## 경계와 안정성
 
