@@ -39,3 +39,10 @@
 - OpenAI 크레딧 충전 후 실데이터 추출 품질 확인.
 - PostgreSQL이 있는 환경에서 fixture 흐름 테스트 실행.
 - RIOT MUSIC 소속사 X 계정 등록 여부 결정.
+
+## 첫 운영 처리와 보완 (2026-12-10)
+
+- 2026-12-09 배포 확인(운영 `/api/concerts` 응답에 `source_kind`·`ticket_windows`) 후 migration 011을 적용했다(`verified: true`, 적용 직후 API 200 3회).
+- OpenAI 크레딧 충전이 반영되기 전에는 공지 391건이 `retry`(provider paused)로 대기했고 실패로 바뀌지 않았다. 반영 후 첫 주기(06:57 UTC)에 5건 처리: HACHI 4th ONE-MAN 선행 마감 공지 2건이 공식 사이트 일정(공연 3)에 합쳐졌고, 입금 마감 안내는 `no_event`, 출연자 미기재 안내는 `no_artist`, 종연 인사는 `not_concert`였다.
+- 보완: 최신 원문부터 처리, 더 오래된 공지가 새 정보를 덮어쓰지 않게 함, 같은 접수 단계 이름 변형을 한 행으로 합침, 처리 기록의 공연 ID 중복 제거. 공연 3의 중복 접수 행(`先行(抽選)申し込み受付`, 내용 동일) 1개를 지웠다.
+- 검증: `tests/test_concert_announcements.py` 17개 통과·PostgreSQL fixture 1개 건너뜀. 바꾼 선점·조회 SQL은 운영 DB 읽기 전용 transaction에서 EXPLAIN으로 문법만 확인했다.

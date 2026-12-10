@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 
@@ -34,7 +35,8 @@ def tables_ready(session: Session) -> bool:
 
 def claim_posts(session: Session, *, handles: list[str], since: datetime, owner: str,
                 limit: int, lease_seconds: int = 600) -> list[ClaimedPost]:
-    """Lease new posts of the target accounts, then due retries and expired leases."""
+    """Lease new posts of the target accounts, then due retries and expired leases, newest first
+    so upcoming concerts appear before old announcements are backfilled."""
     lease = {"owner": owner, "lease": lease_seconds}
     ids = session.execute(text("""
         INSERT INTO concert_announcement_extractions (source_item_id,status,lease_owner,lease_expires_at)
@@ -44,7 +46,7 @@ def claim_posts(session: Session, *, handles: list[str], since: datetime, owner:
           AND lower(ltrim(btrim(ea.handle),'@')) = ANY(:handles)
           AND si.published_at >= :since
           AND NOT EXISTS (SELECT 1 FROM concert_announcement_extractions x WHERE x.source_item_id=si.id)
-        ORDER BY si.published_at, si.id
+        ORDER BY si.published_at DESC, si.id DESC
         LIMIT :limit
         ON CONFLICT (source_item_id) DO NOTHING
         RETURNING source_item_id
@@ -56,11 +58,12 @@ def claim_posts(session: Session, *, handles: list[str], since: datetime, owner:
             SET status='processing',lease_owner=:owner,
                 lease_expires_at=clock_timestamp() + (:lease * interval '1 second')
             WHERE x.source_item_id IN (
-              SELECT source_item_id FROM concert_announcement_extractions
-              WHERE (status='retry' AND next_attempt_at <= clock_timestamp())
-                 OR (status='processing' AND lease_expires_at < clock_timestamp())
-              ORDER BY next_attempt_at NULLS FIRST, source_item_id
-              FOR UPDATE SKIP LOCKED LIMIT :limit)
+              SELECT d.source_item_id FROM concert_announcement_extractions d
+              JOIN source_items si ON si.id=d.source_item_id
+              WHERE (d.status='retry' AND d.next_attempt_at <= clock_timestamp())
+                 OR (d.status='processing' AND d.lease_expires_at < clock_timestamp())
+              ORDER BY si.published_at DESC, si.id DESC
+              FOR UPDATE OF d SKIP LOCKED LIMIT :limit)
             RETURNING x.source_item_id
         """), {**lease, "limit": limit - len(ids)}).scalars().all()
     if not ids:
@@ -68,7 +71,7 @@ def claim_posts(session: Session, *, handles: list[str], since: datetime, owner:
     rows = session.execute(text("""
         SELECT si.id, si.source_url, si.external_id, si.raw_text, si.published_at, x.attempt_count
         FROM source_items si JOIN concert_announcement_extractions x ON x.source_item_id=si.id
-        WHERE si.id = ANY(:ids) ORDER BY si.published_at, si.id
+        WHERE si.id = ANY(:ids) ORDER BY si.published_at DESC, si.id DESC
     """), {"ids": list(ids)}).mappings().all()
     links: dict[int, list[tuple[str | None, str]]] = {}
     for link in session.execute(text("""
@@ -126,7 +129,8 @@ def _document_id(session: Session, post: ClaimedPost) -> int:
 def _matching_concert(session: Session, show: ShowFacts, artist_ids: list[int]) -> dict | None:
     """Same date and a shared catalog artist; different known start times stay separate."""
     rows = session.execute(text("""
-        SELECT c.id, c.starts_at, c.venue, c.city, d.source_metadata->>'collector' AS collector
+        SELECT c.id, c.starts_at, c.venue, c.city, d.source_metadata->>'collector' AS collector,
+               d.source_metadata->>'published_at' AS applied_published_at
         FROM concerts c LEFT JOIN source_documents d ON d.id=c.source_document_id
         WHERE c.archived_at IS NULL AND c.status <> 'cancelled'
           AND COALESCE((c.starts_at AT TIME ZONE COALESCE(c.timezone_name,'Asia/Tokyo'))::date, c.event_date)=:day
@@ -139,11 +143,36 @@ def _matching_concert(session: Session, show: ShowFacts, artist_ids: list[int]) 
     return dict(found) if found else None
 
 
+def _not_older(post: ClaimedPost, applied: str | None) -> bool:
+    if not applied:
+        return True
+    try:
+        return post.published_at >= datetime.fromisoformat(applied)
+    except ValueError:
+        return True
+
+
 def _status(show: ShowFacts) -> str:
     return "completed" if show.event_date < datetime.now(JST).date() else "scheduled"
 
 
+_LABEL_NOISE = re.compile(r"[\s　・/／:：()（）\[\]【】「」『』〈〉<>＜＞\-–—~〜～!！]+")
+_LABEL_SUFFIX = re.compile(r"(?:のお知らせ|お申し込み|申し込み|申込み|申込|受付期間|受付|期間|開始|販売期間|のご案内)+$")
+
+
+def window_key(label: str) -> str:
+    """Same sale phase written differently across posts ('先行(抽選)申し込み' / '…申し込み受付')."""
+    key = _LABEL_NOISE.sub("", label).casefold()
+    return _LABEL_SUFFIX.sub("", key) or key
+
+
 def _upsert_windows(session: Session, concert_id: int, show: ShowFacts, *, overwrite: bool) -> None:
+    existing = session.execute(text("""
+        SELECT id, label FROM concert_ticket_windows WHERE concert_id=:concert ORDER BY id
+    """), {"concert": concert_id}).mappings().all()
+    by_key: dict[str, int] = {}
+    for row in existing:
+        by_key.setdefault(window_key(row["label"] or ""), row["id"])
     windows = list(show.ticket_windows)
     if not windows and (show.price_text or show.ticket_url):
         windows = [None]  # A price/link without sale phases gets one summary row.
@@ -156,14 +185,12 @@ def _upsert_windows(session: Session, concert_id: int, show: ShowFacts, *, overw
             "url": (window.url if window else None) or show.ticket_url,
             "price": show.price_text,
         }
-        current = session.execute(text("""
-            SELECT id FROM concert_ticket_windows WHERE concert_id=:concert AND label=:label ORDER BY id LIMIT 1
-        """), values).scalar_one_or_none()
+        current = by_key.get(window_key(label))
         if current is None:
-            session.execute(text("""
+            by_key[window_key(label)] = session.execute(text("""
                 INSERT INTO concert_ticket_windows (concert_id,label,opens_at,closes_at,url,price_text)
-                VALUES (:concert,:label,:opens,:closes,:url,:price)
-            """), values)
+                VALUES (:concert,:label,:opens,:closes,:url,:price) RETURNING id
+            """), values).scalar_one()
         elif overwrite:
             session.execute(text("""
                 UPDATE concert_ticket_windows SET opens_at=COALESCE(:opens,opens_at),
@@ -182,7 +209,8 @@ def _upsert_windows(session: Session, concert_id: int, show: ShowFacts, *, overw
 def save_show(session: Session, post: ClaimedPost, show: ShowFacts, artist_ids: list[int]) -> tuple[int, bool] | None:
     """Create or complement one concert. Returns (concert_id, created) or None if left alone.
 
-    - x-announcement concerts are updated with the newest announcement facts.
+    - x-announcement concerts are updated when this post is not older than the applied one;
+      an older post (backfill runs newest first) only fills empty fields.
     - Official-page concerts (public-live-sites) only get empty venue/city and new ticket rows.
     - Any other (hand-curated) concert is never changed.
     """
@@ -193,7 +221,7 @@ def save_show(session: Session, post: ClaimedPost, show: ShowFacts, artist_ids: 
         return None
     if match:
         concert_id = match["id"]
-        own = match["collector"] == COLLECTOR
+        own = match["collector"] == COLLECTOR and _not_older(post, match["applied_published_at"])
         if own:
             session.execute(text("""
                 UPDATE concerts SET title=:title, event_format=:format,

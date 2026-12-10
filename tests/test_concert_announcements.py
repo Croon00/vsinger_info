@@ -321,3 +321,19 @@ def test_provider_quota_pauses_the_cycle_without_spending_attempts(monkeypatch):
     assert result["provider_paused"] == 1 and result["failed"] == 0 and len(calls) == 1
     assert [item for item, _ in finished] == [1, 2, 3]
     assert all(kw["status"] == "retry" and not kw.get("attempted") for _, kw in finished)
+
+
+def test_sale_phase_labels_written_differently_share_one_row():
+    from app.repositories.concert_announcements import window_key
+    assert window_key("先行(抽選)申し込み") == window_key("先行(抽選)申し込み受付") == window_key("先行（抽選） 受付")
+    assert window_key("一般販売(先着)") != window_key("先行(抽選)申し込み")
+    assert window_key("公演情報") == window_key("公演情報")
+    assert window_key("受付") == "受付"  # never reduced to an empty key
+
+
+def test_older_backfilled_post_does_not_overwrite_newer_facts():
+    from app.repositories.concert_announcements import ClaimedPost, _not_older
+    old = ClaimedPost(1, "u", "1", "", POSTED - timedelta(days=30), [], 0)
+    new = ClaimedPost(2, "u", "2", "", POSTED, [], 0)
+    assert not _not_older(old, POSTED.isoformat())
+    assert _not_older(new, POSTED.isoformat()) and _not_older(old, None)

@@ -162,7 +162,7 @@ async def _process_post(post: repo.ClaimedPost, *, owner, artists, reader, cache
                     continue
                 matched = True
                 saved = repo.save_show(session, post, show, artist_ids)
-                if saved:
+                if saved and saved[0] not in ids:  # two shows may land on one date-only entry
                     ids.append(saved[0])
                     created += int(saved[1])
                     updated += int(not saved[1])

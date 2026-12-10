@@ -14,7 +14,7 @@
 ## 대상과 처리 순서
 
 - 대상: `CONCERT_ANNOUNCEMENT_X_HANDLES`(기본 `RKMusic_inc,kamitsubaki_jp`) 계정이 이미 저장한 `source_items` 중 최근 `CONCERT_ANNOUNCEMENT_LOOKBACK_DAYS`(기본 120일) 원문. 계정이 X 수집 대상(`collection_enabled`)이어야 원문이 쌓인다.
-- 원문당 `concert_announcement_extractions` 1행으로 중복 처리를 막는다(선점 10분, 만료 시 재처리).
+- 원문당 `concert_announcement_extractions` 1행으로 중복 처리를 막는다(선점 10분, 만료 시 재처리). 새 원문과 재시도 모두 **최신 원문부터** 처리해 다가오는 공연이 먼저 올라온다(2026-12-10).
 - 규칙 필터: 장소·공연 단서(会場·開場·開演·📍 등)와 날짜가 모두 있어야 하고, 사후 통판·물판만 알리는 글은 제외한다(`skipped_rule`).
 - 공식 링크: X provider가 원문과 함께 준 확장 주소(`source_item_links`)만 쓴다. `t.co`는 robots.txt가 막으므로 열지 않는다. 허용 도메인(rkmusic.jp, kamitsubaki.jp, riot-music.com, zan-live.com, zaiko.io, eplus.jp, t.pia.jp, l-tike.com, livepocket.jp)의 https 페이지만 robots.txt를 지켜 원문당 최대 2쪽 읽고, 가격·일정·접수 줄 주변만 3,500자 이내로 발췌한다.
 - 모델: `OPENAI_MODEL`로 1회 호출, 엄격한 JSON schema. 분류는 notice·release·live_event·ticket·merch·irrelevant이며 live_event·ticket만 저장 후보다(`not_concert`).
@@ -25,11 +25,11 @@
 
 - 일정은 날짜 기준이다. 낮·밤 공연의 시작 시각이 모두 있으면 공연마다 하나(`제목 [昼公演]`), 아니면 날짜만 있는 하나를 만든다.
 - 같은 날짜·같은 출연 아티스트의 일정이 있으면 새로 만들지 않는다(시작 시각이 서로 다르면 별개).
-  - X 공지로 만든 일정(collector `x-announcement`): 최신 공지로 제목·장소·시각·가격·접수 기간을 갱신한다.
+  - X 공지로 만든 일정(collector `x-announcement`): 반영된 공지보다 새롭거나 같은 시각의 공지면 제목·장소·시각·가격·접수 기간을 갱신하고, 더 오래된 공지면 빈 칸만 채운다.
   - 공식 사이트 일정(collector `public-live-sites`): 빈 장소·도시와 새 티켓 행만 보완한다.
   - 그 밖의 일정: 바꾸지 않는다.
 - 근거 문서는 `source_documents(source_kind='announcement')`에 원문 그대로 남긴다.
-- 가격은 `concert_ticket_windows.price_text`, 접수 기간은 같은 표의 `opens_at`/`closes_at`이다. 접수 기간 없이 가격만 있으면 `공연 정보` 행 하나를 둔다.
+- 가격은 `concert_ticket_windows.price_text`, 접수 기간은 같은 표의 `opens_at`/`closes_at`이다. 같은 접수 단계를 공지마다 다르게 쓴 이름(`先行(抽選)申し込み`·`先行(抽選)申し込み受付`)은 공백·괄호·`受付`/`申し込み` 같은 꼬리를 뗀 키로 한 행에 합친다. 접수 기간 없이 가격만 있으면 `공연 정보` 행 하나를 둔다.
 - 공식 사이트 수집기([공개 라이브 일정](live-site-monitor.md))는 같은 날짜·출연자의 X 공지 일정이 있으면 새 일정 대신 티켓 페이지 링크를 붙인다.
 
 ## 표시
