@@ -157,7 +157,9 @@ SYSTEM_PROMPT = (
     "'スタンダード 8,000円 / プレミアム通し 25,000円(税込)・ドリンク代別'). ticket_windows: sale or "
     "lottery phases with label and opens_at/closes_at as YYYY-MM-DDTHH:MM local time. ticket_url "
     "and window url must be copied from the given links. Never invent anything: use null or an "
-    "empty list when the text does not state it. Ignore past-event goods sales."
+    "empty list when the text does not state it. A sale deadline such as '1/24 各公演開始まで' "
+    "is not the concert date unless the text says the show is on that day; never guess a date. "
+    "Ignore past-event goods sales."
 )
 
 
@@ -200,9 +202,28 @@ def _local_datetime(value: str | None, zone: ZoneInfo) -> datetime | None:
         return None
 
 
+def date_stated(event_date: date, text: str) -> bool:
+    """The concert date must be written in the post or linked page, not inferred by the model.
+
+    Accepts 1/24, 01.24, 1-24, 1月24日, 1월 24일 and ISO forms (2027-01-24) and ranges like 12.11-13.
+    """
+    m, d = event_date.month, event_date.day
+    sep = r"\s*[/.\-月월]\s*"
+    if re.search(rf"(?<!\d)0?{m}{sep}0?{d}(?!\d)", text):
+        return True
+    # Ranges that omit the month for later days: 12.11-13, 12/11〜13, 12月11日～13日
+    for match in re.finditer(rf"(?<!\d)0?{m}{sep}(\d{{1,2}})\s*日?\s*(?:\([^)]*\)|（[^）]*）)?\s*[-~〜～・,、/]\s*(\d{{1,2}})(?!\d)", text):
+        if int(match.group(1)) < d <= int(match.group(2)):
+            return True
+    return False
+
+
 def normalize(result: AnnouncementOut, published_at: datetime,
-              allowed_urls: set[str]) -> list[ShowFacts]:
-    """Validate model output; drop online-only, undated or implausible entries."""
+              allowed_urls: set[str], source_text: str | None = None) -> list[ShowFacts]:
+    """Validate model output; drop online-only, undated, unstated or implausible entries.
+
+    ``source_text`` (post plus linked page excerpts) grounds each date; None skips that check.
+    """
     if result.kind not in ("live_event", "ticket"):
         return []
     posted = published_at.astimezone(JST).date()
@@ -215,6 +236,8 @@ def normalize(result: AnnouncementOut, published_at: datetime,
         if concert.event_format == "online":
             continue
         if not posted - timedelta(days=60) <= event_date <= posted + timedelta(days=3 * 366):
+            continue
+        if source_text is not None and not date_stated(event_date, source_text):
             continue
         title = _clean(concert.title, 300)
         if not title:

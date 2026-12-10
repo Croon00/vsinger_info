@@ -12,8 +12,9 @@
 - 등록된 Spotify 계정의 카탈로그 조회(`spotify_catalog.py` 등)
 - 세트리스트 후보 비교용 OpenAI 호출([세트리스트 후보 비교](../../docs/youtube-setlist-selection.md))
 - 공식 사이트 공개 라이브 일정 페이지(`live_site_pages.py`)와 프로필 이미지 원본(`avatar_sources.py`)
+- 저장된 X 원문의 공연 공지 추출(`concert_announcements.py`, [공식 X 공연 공지](../../docs/concert-announcements.md)). 날짜는 원문·공식 페이지에 적힌 것만 인정한다
 
-보존 전용: `google_calendar.py`(Google Calendar legacy), 노래방 조회(`karaoke_lookup.py`, `jpop_playlist_tj.py`)는 후속 TODO다. 사용자 요청 없이 운영 경로에 연결하지 않는다. X 게시글 분류·추출은 제거 대상이다.
+보존 전용: `google_calendar.py`(Google Calendar legacy), 노래방 조회(`karaoke_lookup.py`, `jpop_playlist_tj.py`)는 후속 TODO다. 사용자 요청 없이 운영 경로에 연결하지 않는다. 공연 공지 외 X 게시글 분류·추출은 제거 대상이다.
 
 ## 설계 경계
 

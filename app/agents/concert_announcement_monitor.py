@@ -124,7 +124,10 @@ async def _process_post(post: repo.ClaimedPost, *, owner, artists, reader, cache
         return
     links = [expanded for _, expanded in post.links]
     pages = await read_linked_pages(reader, links, cache)
-    prompt = build_prompt(expand_text(post.raw_text, post.links), post.published_at, links, pages)
+    body = expand_text(post.raw_text, post.links)
+    prompt = build_prompt(body, post.published_at, links, pages)
+    # Dates must be written in the post or a linked page; the prompt's post-date line does not count.
+    grounding = "\n".join([body, *pages.values()])
     try:
         counters["llm_calls"] += 1
         result = await extract(prompt)
@@ -147,7 +150,7 @@ async def _process_post(post: repo.ClaimedPost, *, owner, artists, reader, cache
         counters["not_concert"] += 1
         await asyncio.to_thread(finish, status="not_concert", **common)
         return
-    shows = normalize(result, post.published_at, set(links))
+    shows = normalize(result, post.published_at, set(links), grounding)
     if not shows:
         counters["no_event"] += 1
         await asyncio.to_thread(finish, status="no_event", **common)

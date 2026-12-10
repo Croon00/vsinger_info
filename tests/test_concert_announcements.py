@@ -337,3 +337,17 @@ def test_older_backfilled_post_does_not_overwrite_newer_facts():
     new = ClaimedPost(2, "u", "2", "", POSTED, [], 0)
     assert not _not_older(old, POSTED.isoformat())
     assert _not_older(new, POSTED.isoformat()) and _not_older(old, None)
+
+
+def test_date_stated_accepts_written_dates_and_ranges():
+    from datetime import date
+    from app.integrations.concert_announcements import date_stated
+
+    assert date_stated(date(2027, 1, 24), "公演日：1/24(日) 開場17:00")
+    assert date_stated(date(2027, 1, 24), "2027.01.24 SUN")
+    assert date_stated(date(2027, 3, 6), "3月6日(金) 東京")
+    assert date_stated(date(2026, 12, 12), "12.11(金)-13(日) 後楽園ホール")
+    assert date_stated(date(2026, 12, 13), "12/11〜13")
+    assert not date_stated(date(2026, 12, 19), "一般販売中 1/24 各公演開始まで")
+    assert not date_stated(date(2026, 12, 1), "12/11 開催")
+    assert not date_stated(date(2027, 1, 2), "11/24 開催")

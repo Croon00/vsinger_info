@@ -13,12 +13,12 @@
 
 ## 대상과 처리 순서
 
-- 대상: `CONCERT_ANNOUNCEMENT_X_HANDLES`(기본 `RKMusic_inc,kamitsubaki_jp`) 계정이 이미 저장한 `source_items` 중 최근 `CONCERT_ANNOUNCEMENT_LOOKBACK_DAYS`(기본 120일) 원문. 계정이 X 수집 대상(`collection_enabled`)이어야 원문이 쌓인다.
+- 대상: `CONCERT_ANNOUNCEMENT_X_HANDLES`(기본 `*` = X 수집 중인 모든 계정, 소속사·아티스트 본인 계정 포함. 쉼표로 계정을 지정하면 그 계정만) 계정이 이미 저장한 `source_items` 중 최근 `CONCERT_ANNOUNCEMENT_LOOKBACK_DAYS`(기본 120일) 원문. 계정이 X 수집 대상(`collection_enabled`)이어야 원문이 쌓인다.
 - 원문당 `concert_announcement_extractions` 1행으로 중복 처리를 막는다(선점 10분, 만료 시 재처리). 새 원문과 재시도 모두 **최신 원문부터** 처리해 다가오는 공연이 먼저 올라온다(2026-12-10).
 - 규칙 필터: 장소·공연 단서(会場·開場·開演·📍 등)와 날짜가 모두 있어야 하고, 사후 통판·물판만 알리는 글은 제외한다(`skipped_rule`).
 - 공식 링크: X provider가 원문과 함께 준 확장 주소(`source_item_links`)만 쓴다. `t.co`는 robots.txt가 막으므로 열지 않는다. 허용 도메인(rkmusic.jp, kamitsubaki.jp, riot-music.com, zan-live.com, zaiko.io, eplus.jp, t.pia.jp, l-tike.com, livepocket.jp)의 https 페이지만 robots.txt를 지켜 원문당 최대 2쪽 읽고, 가격·일정·접수 줄 주변만 3,500자 이내로 발췌한다.
 - 모델: `OPENAI_MODEL`로 1회 호출, 엄격한 JSON schema. 분류는 notice·release·live_event·ticket·merch·irrelevant이며 live_event·ticket만 저장 후보다(`not_concert`).
-- 검증: 날짜·시각·URL 형식, 공지일 기준 60일 전~3년 후, 온라인 전용 제외, 원문 링크에 없는 URL 제거. 남는 일정이 없으면 `no_event`, 카탈로그 아티스트와 맞는 출연자가 없으면 `no_artist`.
+- 검증: 공연 날짜가 원문·읽은 공식 페이지에 적혀 있어야 함(`1/24`, `2027.01.24`, `3月6日`, `12.11-13` 범위 포함. 프롬프트의 공지일 줄은 근거가 아님), 날짜·시각·URL 형식, 공지일 기준 60일 전~3년 후, 온라인 전용 제외, 원문 링크에 없는 URL 제거. 남는 일정이 없으면 `no_event`, 카탈로그 아티스트와 맞는 출연자가 없으면 `no_artist`.
 - 실패는 `retry`로 30분부터 간격을 두 배로 늘려 최대 4회 시도하고 `failed`로 끝낸다.
 
 ## 저장과 병합

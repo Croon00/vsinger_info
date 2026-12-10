@@ -43,14 +43,14 @@ def claim_posts(session: Session, *, handles: list[str], since: datetime, owner:
         SELECT si.id,'processing',:owner,clock_timestamp() + (:lease * interval '1 second')
         FROM source_items si JOIN external_accounts ea ON ea.id=si.external_account_id
         WHERE ea.platform='x' AND ea.archived_at IS NULL
-          AND lower(ltrim(btrim(ea.handle),'@')) = ANY(:handles)
+          AND (CAST(:all_accounts AS boolean) OR lower(ltrim(btrim(ea.handle),'@')) = ANY(:handles))
           AND si.published_at >= :since
           AND NOT EXISTS (SELECT 1 FROM concert_announcement_extractions x WHERE x.source_item_id=si.id)
         ORDER BY si.published_at DESC, si.id DESC
         LIMIT :limit
         ON CONFLICT (source_item_id) DO NOTHING
         RETURNING source_item_id
-    """), {**lease, "handles": [h.lower().lstrip("@") for h in handles],
+    """), {**lease, "handles": [h.lower().lstrip("@") for h in handles], "all_accounts": "*" in handles,
            "since": since, "limit": limit}).scalars().all()
     if len(ids) < limit:
         ids += session.execute(text("""
