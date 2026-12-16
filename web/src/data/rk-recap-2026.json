@@ -1,0 +1,5164 @@
+{
+  "asOf": "2026-12-16T15:35:57+09:00",
+  "overall": {
+    "performances": 21842,
+    "songs": 1719,
+    "archives": 1534,
+    "top": [
+      {
+        "songId": 28,
+        "title": "JANE DOE",
+        "count": 125,
+        "video": "uvkUAKKE8qc",
+        "seconds": 7054,
+        "date": "2026-12-13",
+        "artist": "MOCO"
+      },
+      {
+        "songId": 3,
+        "title": "夜明けと蛍",
+        "count": 101,
+        "video": "7O8x4qKQ2Ds",
+        "seconds": 3527,
+        "date": "2026-12-01",
+        "artist": "MEDA"
+      },
+      {
+        "songId": 71,
+        "title": "rain stops, good-bye",
+        "count": 91,
+        "video": "2Pqy52yLe0M",
+        "seconds": 4188,
+        "date": "2026-12-11",
+        "artist": "深影"
+      },
+      {
+        "songId": 2,
+        "title": "雨とカプチーノ",
+        "count": 86,
+        "video": "jOXfR0EOwdg",
+        "seconds": 2016,
+        "date": "2026-12-14",
+        "artist": "NEUN"
+      },
+      {
+        "songId": 13,
+        "title": "少女レイ",
+        "count": 86,
+        "video": "DyWCnqItGvo",
+        "seconds": 10533,
+        "date": "2026-11-28",
+        "artist": "深影"
+      }
+    ]
+  },
+  "singers": [
+    {
+      "id": 41,
+      "name": "BAMBI",
+      "performances": 234,
+      "songs": 107,
+      "archives": 21,
+      "top": [
+        {
+          "songId": 86,
+          "title": "忘れてください",
+          "count": 5,
+          "video": "cW3rKhPS3lU",
+          "seconds": 2595,
+          "date": "2026-08-26",
+          "artist": "BAMBI"
+        },
+        {
+          "songId": 1161,
+          "title": "115万キロのフィルム",
+          "count": 5,
+          "video": "pVU4lQ4vBzs",
+          "seconds": 5002,
+          "date": "2026-09-08",
+          "artist": "BAMBI"
+        },
+        {
+          "songId": 1583,
+          "title": "キラーチューン",
+          "count": 4,
+          "video": "Q4sMZPvPCjk",
+          "seconds": 696,
+          "date": "2026-12-10",
+          "artist": "BAMBI"
+        },
+        {
+          "songId": 41,
+          "title": "ヒッチコック",
+          "count": 3,
+          "video": "Q4sMZPvPCjk",
+          "seconds": 2294,
+          "date": "2026-12-10",
+          "artist": "BAMBI"
+        },
+        {
+          "songId": 183,
+          "title": "踊",
+          "count": 3,
+          "video": "qvdTyEN9TuQ",
+          "seconds": 8573,
+          "date": "2026-08-07",
+          "artist": "BAMBI"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "name": "CULUA",
+      "performances": 309,
+      "songs": 168,
+      "archives": 33,
+      "top": [
+        {
+          "songId": 2,
+          "title": "雨とカプチーノ",
+          "count": 4,
+          "video": "gooqeVtC2IQ",
+          "seconds": 1254,
+          "date": "2026-08-27",
+          "artist": "CULUA"
+        },
+        {
+          "songId": 13,
+          "title": "少女レイ",
+          "count": 3,
+          "video": "gooqeVtC2IQ",
+          "seconds": 1973,
+          "date": "2026-08-27",
+          "artist": "CULUA"
+        },
+        {
+          "songId": 57,
+          "title": "ひまわりの約束",
+          "count": 3,
+          "video": "oBB1DtC2Vv0",
+          "seconds": 3259,
+          "date": "2026-08-24",
+          "artist": "CULUA"
+        },
+        {
+          "songId": 111,
+          "title": "ミカヅキ",
+          "count": 3,
+          "video": "hcMce2DSqXo",
+          "seconds": 2712,
+          "date": "2026-05-07",
+          "artist": "CULUA"
+        },
+        {
+          "songId": 1681,
+          "title": "眩しいDNAだけ",
+          "count": 3,
+          "video": "gooqeVtC2IQ",
+          "seconds": 5234,
+          "date": "2026-08-27",
+          "artist": "CULUA"
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "name": "Diα",
+      "performances": 810,
+      "songs": 267,
+      "archives": 47,
+      "top": [
+        {
+          "songId": 1882,
+          "title": "ティニタス",
+          "count": 13,
+          "video": "O8iJ73L7Evs",
+          "seconds": 170,
+          "date": "2026-11-29",
+          "artist": "Diα"
+        },
+        {
+          "songId": 13,
+          "title": "少女レイ",
+          "count": 8,
+          "video": "n2YrrBhTgvk",
+          "seconds": 1784,
+          "date": "2026-11-25",
+          "artist": "Diα"
+        },
+        {
+          "songId": 140,
+          "title": "フォニイ",
+          "count": 7,
+          "video": "n2YrrBhTgvk",
+          "seconds": 1145,
+          "date": "2026-11-25",
+          "artist": "Diα"
+        },
+        {
+          "songId": 1251,
+          "title": "ヒバナ",
+          "count": 7,
+          "video": "O8iJ73L7Evs",
+          "seconds": 516,
+          "date": "2026-11-29",
+          "artist": "Diα"
+        },
+        {
+          "songId": 1375,
+          "title": "乙女解剖",
+          "count": 7,
+          "video": "n2YrrBhTgvk",
+          "seconds": 3153,
+          "date": "2026-11-25",
+          "artist": "Diα"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "HACHI",
+      "performances": 278,
+      "songs": 128,
+      "archives": 34,
+      "top": [
+        {
+          "songId": 15,
+          "title": "変わらないもの",
+          "count": 6,
+          "video": "yPeO2rndlDQ",
+          "seconds": 2512,
+          "date": "2026-11-27",
+          "artist": "HACHI"
+        },
+        {
+          "songId": 13,
+          "title": "少女レイ",
+          "count": 4,
+          "video": "h-MA-ZBfzdo",
+          "seconds": 104,
+          "date": "2026-09-23",
+          "artist": "HACHI"
+        },
+        {
+          "songId": 28,
+          "title": "JANE DOE",
+          "count": 4,
+          "video": "ZHFBolJfs5Y",
+          "seconds": 3937,
+          "date": "2026-09-16",
+          "artist": "HACHI"
+        },
+        {
+          "songId": 1238,
+          "title": "対象a",
+          "count": 4,
+          "video": "RYrTfyEaZ24",
+          "seconds": 3403,
+          "date": "2026-07-29",
+          "artist": "HACHI"
+        },
+        {
+          "songId": 19,
+          "title": "月のワルツ",
+          "count": 3,
+          "video": "aPISZAQKzqQ",
+          "seconds": 1342,
+          "date": "2026-06-10",
+          "artist": "HACHI"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "name": "IMI",
+      "performances": 585,
+      "songs": 269,
+      "archives": 48,
+      "top": [
+        {
+          "songId": 1621,
+          "title": "Bad Girl",
+          "count": 9,
+          "video": "IErZOBrXC8c",
+          "seconds": 105,
+          "date": "2026-12-06",
+          "artist": "IMI"
+        },
+        {
+          "songId": 1623,
+          "title": "Drive",
+          "count": 9,
+          "video": "IErZOBrXC8c",
+          "seconds": 1100,
+          "date": "2026-12-06",
+          "artist": "IMI"
+        },
+        {
+          "songId": 2432,
+          "title": "RED LINE",
+          "count": 9,
+          "video": "Nmh-JT5sMV0",
+          "seconds": 517,
+          "date": "2026-11-29",
+          "artist": "IMI"
+        },
+        {
+          "songId": 37,
+          "title": "からくりピエロ",
+          "count": 6,
+          "video": "dtR6SzYtmDk",
+          "seconds": 2331,
+          "date": "2026-11-28",
+          "artist": "IMI"
+        },
+        {
+          "songId": 140,
+          "title": "フォニイ",
+          "count": 5,
+          "video": "csctTdQP6YE",
+          "seconds": 3716,
+          "date": "2026-10-23",
+          "artist": "IMI"
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "name": "KAGURA",
+      "performances": 135,
+      "songs": 72,
+      "archives": 13,
+      "top": [
+        {
+          "songId": 1606,
+          "title": "シャンティ",
+          "count": 3,
+          "video": "lev_1Zx4M9U",
+          "seconds": 1245,
+          "date": "2026-08-21",
+          "artist": "KAGURA"
+        },
+        {
+          "songId": 84,
+          "title": "Overdose",
+          "count": 2,
+          "video": "adtFJVZxC58",
+          "seconds": 2921,
+          "date": "2026-08-23",
+          "artist": "KAGURA"
+        },
+        {
+          "songId": 188,
+          "title": "プロポーズ",
+          "count": 2,
+          "video": "lev_1Zx4M9U",
+          "seconds": 3443,
+          "date": "2026-08-21",
+          "artist": "KAGURA"
+        },
+        {
+          "songId": 196,
+          "title": "シャルル",
+          "count": 2,
+          "video": "LCm2TfytMf4",
+          "seconds": 1320,
+          "date": "2026-11-07",
+          "artist": "KAGURA"
+        },
+        {
+          "songId": 1316,
+          "title": "ラブカ？",
+          "count": 2,
+          "video": "3IotcByyuNI",
+          "seconds": 2419,
+          "date": "2026-07-29",
+          "artist": "KAGURA"
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "name": "LEWNE",
+      "performances": 680,
+      "songs": 175,
+      "archives": 59,
+      "top": [
+        {
+          "songId": 1382,
+          "title": "よるのあと",
+          "count": 13,
+          "video": "h4Xdi0xm8Ag",
+          "seconds": 10177,
+          "date": "2026-12-03",
+          "artist": "LEWNE"
+        },
+        {
+          "songId": 26,
+          "title": "君の知らない物語",
+          "count": 8,
+          "video": "TlVO6kf5cyY",
+          "seconds": 163,
+          "date": "2026-10-28",
+          "artist": "LEWNE"
+        },
+        {
+          "songId": 71,
+          "title": "rain stops, good-bye",
+          "count": 8,
+          "video": "Jvkiyr19LMA",
+          "seconds": 313,
+          "date": "2026-09-26",
+          "artist": "LEWNE"
+        },
+        {
+          "songId": 125,
+          "title": "さよならミッドナイト",
+          "count": 8,
+          "video": "pOWuDXt5URI",
+          "seconds": 5867,
+          "date": "2026-09-14",
+          "artist": "LEWNE"
+        },
+        {
+          "songId": 10,
+          "title": "僕が死のうと思ったのは",
+          "count": 7,
+          "video": "Co8zNjiEcSE",
+          "seconds": 4819,
+          "date": "2026-11-07",
+          "artist": "LEWNE"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "name": "LITA",
+      "performances": 36,
+      "songs": 19,
+      "archives": 3,
+      "top": [
+        {
+          "songId": 16,
+          "title": "First Love",
+          "count": 2,
+          "video": "JIALpjQMB6w",
+          "seconds": 2987,
+          "date": "2026-08-31",
+          "artist": "LITA"
+        },
+        {
+          "songId": 1273,
+          "title": "エイリアンズ",
+          "count": 2,
+          "video": "-WZc3GVxydE",
+          "seconds": 4524,
+          "date": "2026-05-28",
+          "artist": "LITA"
+        },
+        {
+          "songId": 15,
+          "title": "変わらないもの",
+          "count": 1,
+          "video": "JIALpjQMB6w",
+          "seconds": 762,
+          "date": "2026-08-31",
+          "artist": "LITA"
+        },
+        {
+          "songId": 18,
+          "title": "カタオモイ",
+          "count": 1,
+          "video": "-WZc3GVxydE",
+          "seconds": 3684,
+          "date": "2026-05-28",
+          "artist": "LITA"
+        },
+        {
+          "songId": 20,
+          "title": "蝶々結び",
+          "count": 1,
+          "video": "-WZc3GVxydE",
+          "seconds": 3811,
+          "date": "2026-05-28",
+          "artist": "LITA"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "name": "MEDA",
+      "performances": 2981,
+      "songs": 412,
+      "archives": 147,
+      "top": [
+        {
+          "songId": 71,
+          "title": "rain stops, good-bye",
+          "count": 31,
+          "video": "uK0s1sgGSfU",
+          "seconds": 4537,
+          "date": "2026-11-28",
+          "artist": "MEDA"
+        },
+        {
+          "songId": 1400,
+          "title": "ひこうき雲",
+          "count": 28,
+          "video": "TmAvwgHUcM0",
+          "seconds": 4487,
+          "date": "2026-11-24",
+          "artist": "MEDA"
+        },
+        {
+          "songId": 58,
+          "title": "月光",
+          "count": 27,
+          "video": "EOPa1aMPdBg",
+          "seconds": 26375,
+          "date": "2026-12-14",
+          "artist": "MEDA"
+        },
+        {
+          "songId": 18,
+          "title": "カタオモイ",
+          "count": 25,
+          "video": "4b-3DPs9MN8",
+          "seconds": 5328,
+          "date": "2026-12-08",
+          "artist": "MEDA"
+        },
+        {
+          "songId": 32,
+          "title": "God knows...",
+          "count": 23,
+          "video": "yHiA15T9TMs",
+          "seconds": 5559,
+          "date": "2026-12-05",
+          "artist": "MEDA"
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "name": "MOCO",
+      "performances": 445,
+      "songs": 120,
+      "archives": 26,
+      "top": [
+        {
+          "songId": 28,
+          "title": "JANE DOE",
+          "count": 9,
+          "video": "uvkUAKKE8qc",
+          "seconds": 7054,
+          "date": "2026-12-13",
+          "artist": "MOCO"
+        },
+        {
+          "songId": 4,
+          "title": "たばこ",
+          "count": 7,
+          "video": "uvkUAKKE8qc",
+          "seconds": 5181,
+          "date": "2026-12-13",
+          "artist": "MOCO"
+        },
+        {
+          "songId": 1515,
+          "title": "食虫植物",
+          "count": 7,
+          "video": "uvkUAKKE8qc",
+          "seconds": 4022,
+          "date": "2026-12-13",
+          "artist": "MOCO"
+        },
+        {
+          "songId": 1592,
+          "title": "気になるあの娘",
+          "count": 7,
+          "video": "uvkUAKKE8qc",
+          "seconds": 1934,
+          "date": "2026-12-13",
+          "artist": "MOCO"
+        },
+        {
+          "songId": 3319,
+          "title": "マイハートハードピンチ",
+          "count": 7,
+          "video": "uvkUAKKE8qc",
+          "seconds": 2571,
+          "date": "2026-12-13",
+          "artist": "MOCO"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "name": "NERO",
+      "performances": 286,
+      "songs": 127,
+      "archives": 26,
+      "top": [
+        {
+          "songId": 39,
+          "title": "それがあなたの幸せとしても",
+          "count": 5,
+          "video": "GJzeefIuhm0",
+          "seconds": 86,
+          "date": "2026-06-13",
+          "artist": "NERO"
+        },
+        {
+          "songId": 54,
+          "title": "丸の内サディスティック",
+          "count": 5,
+          "video": "9KhZRrYYQYo",
+          "seconds": 3701,
+          "date": "2026-08-15",
+          "artist": "NERO"
+        },
+        {
+          "songId": 993,
+          "title": "新宝島",
+          "count": 5,
+          "video": "QHUwexY_8jw",
+          "seconds": 4247,
+          "date": "2026-07-08",
+          "artist": "NERO"
+        },
+        {
+          "songId": 2,
+          "title": "雨とカプチーノ",
+          "count": 4,
+          "video": "ar8C0Ue0cy8",
+          "seconds": 939,
+          "date": "2026-09-12",
+          "artist": "NERO"
+        },
+        {
+          "songId": 56,
+          "title": "カブトムシ",
+          "count": 4,
+          "video": "4EmV_iakVag",
+          "seconds": 1747,
+          "date": "2026-08-17",
+          "artist": "NERO"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "name": "NEUN",
+      "performances": 782,
+      "songs": 345,
+      "archives": 68,
+      "top": [
+        {
+          "songId": 1488,
+          "title": "右肩の蝶",
+          "count": 8,
+          "video": "PV-ZTtXZP0Y",
+          "seconds": 1097,
+          "date": "2026-11-28",
+          "artist": "NEUN"
+        },
+        {
+          "songId": 115,
+          "title": "ロミオとシンデレラ",
+          "count": 6,
+          "video": "PV-ZTtXZP0Y",
+          "seconds": 1369,
+          "date": "2026-11-28",
+          "artist": "NEUN"
+        },
+        {
+          "songId": 188,
+          "title": "プロポーズ",
+          "count": 5,
+          "video": "A-opYcoQaL0",
+          "seconds": 3757,
+          "date": "2026-11-23",
+          "artist": "NEUN"
+        },
+        {
+          "songId": 1167,
+          "title": "いーあるふぁんくらぶ",
+          "count": 5,
+          "video": "A-opYcoQaL0",
+          "seconds": 1048,
+          "date": "2026-11-23",
+          "artist": "NEUN"
+        },
+        {
+          "songId": 1596,
+          "title": "departure!",
+          "count": 5,
+          "video": "_VSRJtvvvek",
+          "seconds": 2326,
+          "date": "2026-08-15",
+          "artist": "NEUN"
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "name": "SAKUYA",
+      "performances": 166,
+      "songs": 75,
+      "archives": 12,
+      "top": [
+        {
+          "songId": 53,
+          "title": "ビビデバ",
+          "count": 3,
+          "video": "rgL4trzJ-14",
+          "seconds": 1868,
+          "date": "2026-10-18",
+          "artist": "SAKUYA"
+        },
+        {
+          "songId": 79,
+          "title": "IRIS OUT",
+          "count": 2,
+          "video": "KQWUU1JUE2E",
+          "seconds": 8584,
+          "date": "2026-10-10",
+          "artist": "SAKUYA"
+        },
+        {
+          "songId": 93,
+          "title": "KICK BACK",
+          "count": 2,
+          "video": "KQWUU1JUE2E",
+          "seconds": 8780,
+          "date": "2026-10-10",
+          "artist": "SAKUYA"
+        },
+        {
+          "songId": 99,
+          "title": "サマータイムレコード",
+          "count": 2,
+          "video": "hh-c-vz-UdI",
+          "seconds": 786,
+          "date": "2026-08-21",
+          "artist": "SAKUYA"
+        },
+        {
+          "songId": 142,
+          "title": "唱",
+          "count": 2,
+          "video": "KQWUU1JUE2E",
+          "seconds": 4261,
+          "date": "2026-10-10",
+          "artist": "SAKUYA"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "TINA",
+      "performances": 143,
+      "songs": 82,
+      "archives": 17,
+      "top": [
+        {
+          "songId": 1378,
+          "title": "泡沫の夜",
+          "count": 5,
+          "video": "2CEKUBudSMI",
+          "seconds": 704,
+          "date": "2026-08-14",
+          "artist": "TINA"
+        },
+        {
+          "songId": 4505,
+          "title": "Ride On",
+          "count": 4,
+          "video": "2CEKUBudSMI",
+          "seconds": 4138,
+          "date": "2026-08-14",
+          "artist": "TINA"
+        },
+        {
+          "songId": 53,
+          "title": "ビビデバ",
+          "count": 3,
+          "video": "4hPStEvQkFY",
+          "seconds": 3631,
+          "date": "2026-08-26",
+          "artist": "TINA"
+        },
+        {
+          "songId": 940,
+          "title": "メルト",
+          "count": 3,
+          "video": "XJ5RCdW1Ecw",
+          "seconds": 4103,
+          "date": "2026-06-10",
+          "artist": "TINA"
+        },
+        {
+          "songId": 1171,
+          "title": "ヤミタイガール",
+          "count": 3,
+          "video": "8aNnEeNaARQ",
+          "seconds": 4067,
+          "date": "2026-05-21",
+          "artist": "TINA"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "name": "XIDEN",
+      "performances": 2344,
+      "songs": 504,
+      "archives": 133,
+      "top": [
+        {
+          "songId": 28,
+          "title": "JANE DOE",
+          "count": 24,
+          "video": "hQPsySZ5XL8",
+          "seconds": 3842,
+          "date": "2026-11-20",
+          "artist": "XIDEN"
+        },
+        {
+          "songId": 1192,
+          "title": "OVERLAY",
+          "count": 16,
+          "video": "BKcrAzlLNAM",
+          "seconds": 3506,
+          "date": "2026-11-15",
+          "artist": "XIDEN"
+        },
+        {
+          "songId": 54,
+          "title": "丸の内サディスティック",
+          "count": 15,
+          "video": "C6hzwjNOBmw",
+          "seconds": 877,
+          "date": "2026-10-28",
+          "artist": "XIDEN"
+        },
+        {
+          "songId": 1420,
+          "title": "Day Opener",
+          "count": 15,
+          "video": "vFfBC4cPC0s",
+          "seconds": 1074,
+          "date": "2026-11-04",
+          "artist": "XIDEN"
+        },
+        {
+          "songId": 1714,
+          "title": "Don't Call It a Night!!",
+          "count": 15,
+          "video": "KAEYh307iXU",
+          "seconds": 5134,
+          "date": "2026-11-13",
+          "artist": "XIDEN"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "name": "wouca",
+      "performances": 1265,
+      "songs": 396,
+      "archives": 90,
+      "top": [
+        {
+          "songId": 1303,
+          "title": "Romantica",
+          "count": 38,
+          "video": "0WhPxOR1rp8",
+          "seconds": 6008,
+          "date": "2026-11-30",
+          "artist": "wouca"
+        },
+        {
+          "songId": 1920,
+          "title": "loosey",
+          "count": 14,
+          "video": "58AsZyV1Jqg",
+          "seconds": 5115,
+          "date": "2026-11-27",
+          "artist": "wouca"
+        },
+        {
+          "songId": 1851,
+          "title": "音を浮かべて",
+          "count": 13,
+          "video": "aoDCyw7-dVk",
+          "seconds": 1402,
+          "date": "2026-11-06",
+          "artist": "wouca"
+        },
+        {
+          "songId": 969,
+          "title": "traveling",
+          "count": 11,
+          "video": "3qDe7swuuQM",
+          "seconds": 8743,
+          "date": "2026-10-30",
+          "artist": "wouca"
+        },
+        {
+          "songId": 2012,
+          "title": "遊泳",
+          "count": 10,
+          "video": "58AsZyV1Jqg",
+          "seconds": 4732,
+          "date": "2026-11-27",
+          "artist": "wouca"
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "name": "カスカ",
+      "performances": 62,
+      "songs": 48,
+      "archives": 8,
+      "top": [
+        {
+          "songId": 14,
+          "title": "だから僕は音楽を辞めた",
+          "count": 2,
+          "video": "6m7H0EFNAMQ",
+          "seconds": 3226,
+          "date": "2026-06-25",
+          "artist": "カスカ"
+        },
+        {
+          "songId": 129,
+          "title": "愛をこめて花束を",
+          "count": 2,
+          "video": "AD27tGMrQSI",
+          "seconds": 2699,
+          "date": "2026-05-23",
+          "artist": "カスカ"
+        },
+        {
+          "songId": 1205,
+          "title": "空に歌えば",
+          "count": 2,
+          "video": "Ql_9FR3BsVs",
+          "seconds": 1731,
+          "date": "2026-04-04",
+          "artist": "カスカ"
+        },
+        {
+          "songId": 1561,
+          "title": "拝啓、少年よ",
+          "count": 2,
+          "video": "6m7H0EFNAMQ",
+          "seconds": 1825,
+          "date": "2026-06-25",
+          "artist": "カスカ"
+        },
+        {
+          "songId": 1604,
+          "title": "キミシダイ列車",
+          "count": 2,
+          "video": "6m7H0EFNAMQ",
+          "seconds": 2959,
+          "date": "2026-06-25",
+          "artist": "カスカ"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "name": "ヨノ",
+      "performances": 1037,
+      "songs": 322,
+      "archives": 94,
+      "top": [
+        {
+          "songId": 1453,
+          "title": "拝啓、はじまりの色",
+          "count": 16,
+          "video": "O_VDaftS3RM",
+          "seconds": 5015,
+          "date": "2026-08-20",
+          "artist": "ヨノ"
+        },
+        {
+          "songId": 2030,
+          "title": "僕は僕の速さで",
+          "count": 15,
+          "video": "k06ipTtPhWA",
+          "seconds": 9524,
+          "date": "2026-08-23",
+          "artist": "ヨノ"
+        },
+        {
+          "songId": 135,
+          "title": "星月夜",
+          "count": 12,
+          "video": "IA2ZmLsAOHk",
+          "seconds": 2760,
+          "date": "2026-10-29",
+          "artist": "ヨノ"
+        },
+        {
+          "songId": 2035,
+          "title": "花に落ちる",
+          "count": 12,
+          "video": "YPIFIbOK3bA",
+          "seconds": 6794,
+          "date": "2026-07-02",
+          "artist": "ヨノ"
+        },
+        {
+          "songId": 36,
+          "title": "斜陽",
+          "count": 11,
+          "video": "VtvXW83WNxc",
+          "seconds": 1227,
+          "date": "2026-11-17",
+          "artist": "ヨノ"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "name": "ヨミ",
+      "performances": 416,
+      "songs": 172,
+      "archives": 21,
+      "top": [
+        {
+          "songId": 166,
+          "title": "好きすぎて滅!",
+          "count": 12,
+          "video": "LgvYkeYoty8",
+          "seconds": 2969,
+          "date": "2026-08-02",
+          "artist": "ヨミ"
+        },
+        {
+          "songId": 1239,
+          "title": "有心論",
+          "count": 9,
+          "video": "TIT_DxHbY7w",
+          "seconds": 189,
+          "date": "2026-07-04",
+          "artist": "ヨミ"
+        },
+        {
+          "songId": 13,
+          "title": "少女レイ",
+          "count": 7,
+          "video": "VO0NLrxqZoY",
+          "seconds": 2495,
+          "date": "2026-08-19",
+          "artist": "ヨミ"
+        },
+        {
+          "songId": 28,
+          "title": "JANE DOE",
+          "count": 7,
+          "video": "TIT_DxHbY7w",
+          "seconds": 3342,
+          "date": "2026-07-04",
+          "artist": "ヨミ"
+        },
+        {
+          "songId": 70,
+          "title": "おやすみ泣き声、さよなら歌姫",
+          "count": 7,
+          "video": "VO0NLrxqZoY",
+          "seconds": 3470,
+          "date": "2026-08-19",
+          "artist": "ヨミ"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "name": "妃玖",
+      "performances": 554,
+      "songs": 271,
+      "archives": 39,
+      "top": [
+        {
+          "songId": 86,
+          "title": "忘れてください",
+          "count": 5,
+          "video": "TQL52b8xqlw",
+          "seconds": 9570,
+          "date": "2026-10-11",
+          "artist": "妃玖"
+        },
+        {
+          "songId": 106,
+          "title": "ブリキノダンス",
+          "count": 5,
+          "video": "FMsAfifcdMs",
+          "seconds": 9136,
+          "date": "2026-09-19",
+          "artist": "妃玖"
+        },
+        {
+          "songId": 1245,
+          "title": "憂一乗",
+          "count": 5,
+          "video": "28_eJPawXyk",
+          "seconds": 6473,
+          "date": "2026-11-13",
+          "artist": "妃玖"
+        },
+        {
+          "songId": 11,
+          "title": "残響散歌",
+          "count": 4,
+          "video": "28_eJPawXyk",
+          "seconds": 1989,
+          "date": "2026-11-13",
+          "artist": "妃玖"
+        },
+        {
+          "songId": 36,
+          "title": "斜陽",
+          "count": 4,
+          "video": "TQL52b8xqlw",
+          "seconds": 8009,
+          "date": "2026-10-11",
+          "artist": "妃玖"
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "name": "水瀬凪",
+      "performances": 1128,
+      "songs": 317,
+      "archives": 112,
+      "top": [
+        {
+          "songId": 166,
+          "title": "好きすぎて滅!",
+          "count": 18,
+          "video": "7SHBj1FdO-E",
+          "seconds": 2748,
+          "date": "2026-07-21",
+          "artist": "水瀬凪"
+        },
+        {
+          "songId": 1578,
+          "title": "アオハル進化論",
+          "count": 14,
+          "video": "7xfKSX5v9BQ",
+          "seconds": 1509,
+          "date": "2026-10-24",
+          "artist": "水瀬凪"
+        },
+        {
+          "songId": 63,
+          "title": "怪獣",
+          "count": 11,
+          "video": "xFNJ9BodsuY",
+          "seconds": 2958,
+          "date": "2026-11-11",
+          "artist": "水瀬凪"
+        },
+        {
+          "songId": 108,
+          "title": "水流のロック",
+          "count": 11,
+          "video": "AXPS0hCUpVE",
+          "seconds": 1004,
+          "date": "2026-09-20",
+          "artist": "水瀬凪"
+        },
+        {
+          "songId": 28,
+          "title": "JANE DOE",
+          "count": 10,
+          "video": "p5cJe1UOCk0",
+          "seconds": 3932,
+          "date": "2026-11-04",
+          "artist": "水瀬凪"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "name": "深影",
+      "performances": 2381,
+      "songs": 361,
+      "archives": 166,
+      "top": [
+        {
+          "songId": 92,
+          "title": "魂のルフラン",
+          "count": 34,
+          "video": "8U5DOa5wFgc",
+          "seconds": 11367,
+          "date": "2026-12-03",
+          "artist": "深影"
+        },
+        {
+          "songId": 1180,
+          "title": "天城越え",
+          "count": 33,
+          "video": "S_DeFfBRNRw",
+          "seconds": 10958,
+          "date": "2026-11-09",
+          "artist": "深影"
+        },
+        {
+          "songId": 1231,
+          "title": "ロストメモリー",
+          "count": 23,
+          "video": "2Pqy52yLe0M",
+          "seconds": 5594,
+          "date": "2026-12-11",
+          "artist": "深影"
+        },
+        {
+          "songId": 22,
+          "title": "ノーチラス",
+          "count": 21,
+          "video": "bOVegcUWmFo",
+          "seconds": 10965,
+          "date": "2026-12-13",
+          "artist": "深影"
+        },
+        {
+          "songId": 1246,
+          "title": "flos",
+          "count": 21,
+          "video": "uBn0MTkK0kQ",
+          "seconds": 8080,
+          "date": "2026-12-10",
+          "artist": "深影"
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "name": "瀬戸乃とと",
+      "performances": 484,
+      "songs": 130,
+      "archives": 66,
+      "top": [
+        {
+          "songId": 20,
+          "title": "蝶々結び",
+          "count": 7,
+          "video": "_IC2KMokQbE",
+          "seconds": 5844,
+          "date": "2026-12-09",
+          "artist": "瀬戸乃とと"
+        },
+        {
+          "songId": 104,
+          "title": "思想犯",
+          "count": 7,
+          "video": "BE8sDQ8qWn0",
+          "seconds": 1381,
+          "date": "2026-07-04",
+          "artist": "瀬戸乃とと"
+        },
+        {
+          "songId": 126,
+          "title": "都落ち",
+          "count": 7,
+          "video": "5uqm5ZdiTd0",
+          "seconds": 108,
+          "date": "2026-07-08",
+          "artist": "瀬戸乃とと"
+        },
+        {
+          "songId": 63,
+          "title": "怪獣",
+          "count": 6,
+          "video": "FsE25IIp8SE",
+          "seconds": 1630,
+          "date": "2026-08-19",
+          "artist": "瀬戸乃とと"
+        },
+        {
+          "songId": 120,
+          "title": "ギブス",
+          "count": 6,
+          "video": "J2Z7lNsTPow",
+          "seconds": 7778,
+          "date": "2026-07-22",
+          "artist": "瀬戸乃とと"
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "name": "焔魔るり",
+      "performances": 1333,
+      "songs": 280,
+      "archives": 121,
+      "top": [
+        {
+          "songId": 1622,
+          "title": "Calling",
+          "count": 21,
+          "video": "ZiPi988REz8",
+          "seconds": 8183,
+          "date": "2026-11-26",
+          "artist": "焔魔るり"
+        },
+        {
+          "songId": 2044,
+          "title": "Hope Song",
+          "count": 18,
+          "video": "Md999a3N_a8",
+          "seconds": 9103,
+          "date": "2026-10-11",
+          "artist": "焔魔るり"
+        },
+        {
+          "songId": 17,
+          "title": "青のすみか",
+          "count": 14,
+          "video": "Z3vWnjL24_0",
+          "seconds": 3989,
+          "date": "2026-11-22",
+          "artist": "焔魔るり"
+        },
+        {
+          "songId": 1335,
+          "title": "stargazer",
+          "count": 14,
+          "video": "eXDfdIEsUzQ",
+          "seconds": 9410,
+          "date": "2026-09-20",
+          "artist": "焔魔るり"
+        },
+        {
+          "songId": 7,
+          "title": "晩餐歌",
+          "count": 13,
+          "video": "x1jvSXweEwo",
+          "seconds": 5008,
+          "date": "2026-12-05",
+          "artist": "焔魔るり"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "name": "羽緒",
+      "performances": 2982,
+      "songs": 293,
+      "archives": 132,
+      "top": [
+        {
+          "songId": 86,
+          "title": "忘れてください",
+          "count": 30,
+          "video": "Tb7NhUPbinE",
+          "seconds": 983,
+          "date": "2026-12-08",
+          "artist": "羽緒"
+        },
+        {
+          "songId": 36,
+          "title": "斜陽",
+          "count": 28,
+          "video": "Tb7NhUPbinE",
+          "seconds": 3933,
+          "date": "2026-12-08",
+          "artist": "羽緒"
+        },
+        {
+          "songId": 5,
+          "title": "花に亡霊",
+          "count": 27,
+          "video": "cMuCpqqxC1Y",
+          "seconds": 2081,
+          "date": "2026-12-11",
+          "artist": "羽緒"
+        },
+        {
+          "songId": 19,
+          "title": "月のワルツ",
+          "count": 27,
+          "video": "RnmKDQ5iLlI",
+          "seconds": 598,
+          "date": "2026-11-23",
+          "artist": "羽緒"
+        },
+        {
+          "songId": 38,
+          "title": "糸",
+          "count": 27,
+          "video": "cMuCpqqxC1Y",
+          "seconds": 9226,
+          "date": "2026-12-11",
+          "artist": "羽緒"
+        }
+      ]
+    }
+  ],
+  "months": [
+    {
+      "performances": 2177,
+      "songs": 740,
+      "archives": 133,
+      "top": [
+        {
+          "songId": 92,
+          "title": "魂のルフラン",
+          "count": 28,
+          "video": "rU4RddvJVyc",
+          "seconds": 3781,
+          "date": "2026-01-23",
+          "artist": "XIDEN"
+        }
+      ]
+    },
+    {
+      "performances": 1521,
+      "songs": 612,
+      "archives": 109,
+      "top": [
+        {
+          "songId": 19,
+          "title": "月のワルツ",
+          "count": 11,
+          "video": "4ZK_Y1LTbDs",
+          "seconds": 1978,
+          "date": "2026-02-25",
+          "artist": "wouca"
+        }
+      ]
+    },
+    {
+      "performances": 1372,
+      "songs": 588,
+      "archives": 102,
+      "top": [
+        {
+          "songId": 166,
+          "title": "好きすぎて滅!",
+          "count": 16,
+          "video": "RIRT0BC9Z8A",
+          "seconds": 3676,
+          "date": "2026-03-28",
+          "artist": "NEUN"
+        }
+      ]
+    },
+    {
+      "performances": 1878,
+      "songs": 742,
+      "archives": 156,
+      "top": [
+        {
+          "songId": 166,
+          "title": "好きすぎて滅!",
+          "count": 20,
+          "video": "DrdKqPGwoaM",
+          "seconds": 961,
+          "date": "2026-04-29",
+          "artist": "水瀬凪"
+        }
+      ]
+    },
+    {
+      "performances": 1916,
+      "songs": 753,
+      "archives": 147,
+      "top": [
+        {
+          "songId": 3,
+          "title": "夜明けと蛍",
+          "count": 11,
+          "video": "ZjuceO4sBTs",
+          "seconds": 277,
+          "date": "2026-05-23",
+          "artist": "深影"
+        }
+      ]
+    },
+    {
+      "performances": 1771,
+      "songs": 718,
+      "archives": 135,
+      "top": [
+        {
+          "songId": 3,
+          "title": "夜明けと蛍",
+          "count": 11,
+          "video": "l6ZNud-UpkE",
+          "seconds": 5625,
+          "date": "2026-06-25",
+          "artist": "ヨノ"
+        }
+      ]
+    },
+    {
+      "performances": 2439,
+      "songs": 887,
+      "archives": 161,
+      "top": [
+        {
+          "songId": 1180,
+          "title": "天城越え",
+          "count": 30,
+          "video": "6p1mPwS-xOQ",
+          "seconds": 1485,
+          "date": "2026-07-21",
+          "artist": "MEDA"
+        }
+      ]
+    },
+    {
+      "performances": 2305,
+      "songs": 808,
+      "archives": 162,
+      "top": [
+        {
+          "songId": 13,
+          "title": "少女レイ",
+          "count": 16,
+          "video": "l9Iy12EVgwQ",
+          "seconds": 5950,
+          "date": "2026-08-30",
+          "artist": "XIDEN"
+        }
+      ]
+    },
+    {
+      "performances": 2099,
+      "songs": 805,
+      "archives": 127,
+      "top": [
+        {
+          "songId": 71,
+          "title": "rain stops, good-bye",
+          "count": 11,
+          "video": "Jvkiyr19LMA",
+          "seconds": 313,
+          "date": "2026-09-26",
+          "artist": "LEWNE"
+        }
+      ]
+    },
+    {
+      "performances": 2037,
+      "songs": 816,
+      "archives": 137,
+      "top": [
+        {
+          "songId": 28,
+          "title": "JANE DOE",
+          "count": 14,
+          "video": "S7PSi_Amhqg",
+          "seconds": 2130,
+          "date": "2026-10-30",
+          "artist": "BAMBI"
+        }
+      ]
+    },
+    {
+      "performances": 1644,
+      "songs": 742,
+      "archives": 115,
+      "top": [
+        {
+          "songId": 70,
+          "title": "おやすみ泣き声、さよなら歌姫",
+          "count": 13,
+          "video": "B2FSSELP6B8",
+          "seconds": 6646,
+          "date": "2026-11-30",
+          "artist": "MEDA"
+        }
+      ]
+    },
+    {
+      "performances": 683,
+      "songs": 390,
+      "archives": 50,
+      "top": [
+        {
+          "songId": 54,
+          "title": "丸の内サディスティック",
+          "count": 8,
+          "video": "EOPa1aMPdBg",
+          "seconds": 11239,
+          "date": "2026-12-14",
+          "artist": "MEDA"
+        }
+      ]
+    }
+  ],
+  "original": {
+    "total": 80,
+    "measured": 80,
+    "top": [
+      {
+        "title": "NO LEASH",
+        "artist": "HONK THE HORN",
+        "video": "7kTUgS414QE",
+        "artists": [
+          39,
+          40,
+          41
+        ],
+        "views": 1413316,
+        "date": "2026-03-07",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "透明軌道",
+        "artist": "HACHI",
+        "video": "0jNRwkn-VyA",
+        "artists": [
+          12
+        ],
+        "views": 831532,
+        "date": "2026-10-11",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "DEMOLISHER",
+        "artist": "NUROJUNK",
+        "video": "R4NQ8j5cyRY",
+        "artists": [
+          24,
+          42,
+          43
+        ],
+        "views": 736966,
+        "date": "2026-04-19",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "∞",
+        "artist": "HACHI",
+        "video": "kfDHCH0o8MA",
+        "artists": [
+          12
+        ],
+        "views": 562110,
+        "date": "2026-03-04",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "To Be Alive",
+        "artist": "HACHI",
+        "video": "zPxuJLwDCJw",
+        "artists": [
+          12
+        ],
+        "views": 541817,
+        "date": "2026-03-17",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "Synchronizer",
+        "artist": "KMNZ",
+        "video": "TsILoCA8Mm4",
+        "artists": [
+          13,
+          14,
+          15,
+          16
+        ],
+        "views": 465009,
+        "date": "2026-08-07",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "MiMiMi",
+        "artist": "KMNZ",
+        "video": "UCs1CQ59uoE",
+        "artists": [
+          13,
+          14,
+          15,
+          16
+        ],
+        "views": 368055,
+        "date": "2026-09-28",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "PULSE",
+        "artist": "妃玖",
+        "video": "w4I3nqsuo8M",
+        "artists": [
+          28
+        ],
+        "views": 356039,
+        "date": "2026-02-08",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "SLOW FLAME",
+        "artist": "HONK THE HORN",
+        "video": "nJYWAnZYMiM",
+        "artists": [
+          39,
+          40,
+          41
+        ],
+        "views": 332479,
+        "date": "2026-04-28",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "Moon Engine",
+        "artist": "KMNZ",
+        "video": "pVn8V2kEvmQ",
+        "artists": [
+          13,
+          14,
+          15,
+          16
+        ],
+        "views": 285319,
+        "date": "2026-05-29",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "OPENER",
+        "artist": "KMNZ",
+        "video": "SJcnSAK-pak",
+        "artists": [
+          13,
+          14,
+          15,
+          16
+        ],
+        "views": 281053,
+        "date": "2026-01-10",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "Banger!!!",
+        "artist": "KMNZ",
+        "video": "o5NxNNLT-q4",
+        "artists": [
+          13,
+          14,
+          15,
+          16
+        ],
+        "views": 274744,
+        "date": "2026-05-06",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "ティニタス",
+        "artist": "Diα",
+        "video": "fRZz3SbVJCM",
+        "artists": [
+          35
+        ],
+        "views": 236371,
+        "date": "2026-02-22",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "ふたりだけの鏡鳴 (feat. NEUN)",
+        "artist": "NEUN · ヨノ",
+        "video": "URpMbSKu5MI",
+        "artists": [
+          22,
+          33
+        ],
+        "views": 234188,
+        "date": "2026-01-30",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "METRO",
+        "artist": "KMNZ",
+        "video": "BhgelQ0WLHQ",
+        "artists": [
+          13,
+          14,
+          15,
+          16
+        ],
+        "views": 227128,
+        "date": "2026-08-14",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "WILD SIDE",
+        "artist": "HONK THE HORN",
+        "video": "sl9-fFuNfRg",
+        "artists": [
+          39,
+          40,
+          41
+        ],
+        "views": 225831,
+        "date": "2026-07-02",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "808",
+        "artist": "HONK THE HORN",
+        "video": "NHmKgTm2t64",
+        "artists": [
+          39,
+          40,
+          41
+        ],
+        "views": 215053,
+        "date": "2026-08-31",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "Notes of Color",
+        "artist": "ヨノ",
+        "video": "grRECSLzx3Y",
+        "artists": [
+          33
+        ],
+        "views": 203293,
+        "date": "2026-05-29",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "MACH",
+        "artist": "VESPERBELL",
+        "video": "ajk1-WYk_Ls",
+        "artists": [
+          17,
+          18,
+          19
+        ],
+        "views": 164129,
+        "date": "2026-02-11",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "WANTED",
+        "artist": "KMNZ",
+        "video": "2QWD8NbEGac",
+        "artists": [
+          13,
+          14,
+          15,
+          16
+        ],
+        "views": 157129,
+        "date": "2026-06-05",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "執着駅",
+        "artist": "ヨノ",
+        "video": "7immtpVEh_w",
+        "artists": [
+          33
+        ],
+        "views": 151046,
+        "date": "2026-07-30",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "RELOAD",
+        "artist": "KMNZ",
+        "video": "ZEhcGNJgc6Q",
+        "artists": [
+          13,
+          14,
+          15,
+          16
+        ],
+        "views": 149131,
+        "date": "2026-10-17",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "WELCOME TO THE WILD PACK",
+        "artist": "HONK THE HORN",
+        "video": "kUIYVjoLQSw",
+        "artists": [
+          39,
+          40,
+          41
+        ],
+        "views": 146316,
+        "date": "2026-11-27",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "POPSTA",
+        "artist": "KMNZ",
+        "video": "G_Le1WrMu0g",
+        "artists": [
+          13,
+          14,
+          15,
+          16
+        ],
+        "views": 139430,
+        "date": "2026-06-10",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "いつから僕は息をして",
+        "artist": "ヨノ",
+        "video": "d3bAFvjmp5w",
+        "artists": [
+          33
+        ],
+        "views": 139135,
+        "date": "2026-02-28",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "ブルーダイバー",
+        "artist": "NEUN",
+        "video": "djkKLb9_eF8",
+        "artists": [
+          22
+        ],
+        "views": 136068,
+        "date": "2026-04-08",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "自分ごっこ",
+        "artist": "CULUA",
+        "video": "pjiTdkZ9DoI",
+        "artists": [
+          23
+        ],
+        "views": 125688,
+        "date": "2026-04-29",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "PRESS PLAY",
+        "artist": "HONK THE HORN",
+        "video": "64z6jJLkk7c",
+        "artists": [
+          39,
+          40,
+          41
+        ],
+        "views": 112109,
+        "date": "2026-11-30",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "春霞",
+        "artist": "CONA",
+        "video": "syzAIzAiYXo",
+        "artists": [
+          32
+        ],
+        "views": 108314,
+        "date": "2026-10-29",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "Q.U.E.S.T",
+        "artist": "KMNZ",
+        "video": "sZ7UM-_zgRI",
+        "artists": [
+          13,
+          14,
+          15,
+          16
+        ],
+        "views": 99466,
+        "date": "2026-11-13",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "無色夏",
+        "artist": "CONA",
+        "video": "5EwYD9Q3VeY",
+        "artists": [
+          32
+        ],
+        "views": 98352,
+        "date": "2026-02-27",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "同じ夜にいよう",
+        "artist": "CULUA",
+        "video": "8nv2z9xC2CM",
+        "artists": [
+          23
+        ],
+        "views": 95476,
+        "date": "2026-11-28",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "Cont‘d",
+        "artist": "KMNZ",
+        "video": "I5ldJc-T7vE",
+        "artists": [
+          13,
+          14,
+          15,
+          16
+        ],
+        "views": 95079,
+        "date": "2026-07-31",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "DIM LIGHT",
+        "artist": "HONK THE HORN",
+        "video": "2iYMxZphYR4",
+        "artists": [
+          39,
+          40,
+          41
+        ],
+        "views": 92636,
+        "date": "2026-10-01",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "Rising a Tide",
+        "artist": "NUROJUNK",
+        "video": "DzG1lIzdGy4",
+        "artists": [
+          24,
+          42,
+          43
+        ],
+        "views": 91672,
+        "date": "2026-05-10",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "少しの自信があったら、",
+        "artist": "CULUA",
+        "video": "KKIKy5dS8i0",
+        "artists": [
+          23
+        ],
+        "views": 91407,
+        "date": "2026-01-07",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "THE AFTER",
+        "artist": "KMNZ",
+        "video": "0_BmqKhNtF8",
+        "artists": [
+          13,
+          14,
+          15,
+          16
+        ],
+        "views": 91325,
+        "date": "2026-03-25",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "at dawn",
+        "artist": "CULUA",
+        "video": "cEeiyOp94WI",
+        "artists": [
+          23
+        ],
+        "views": 74219,
+        "date": "2026-08-30",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "Murmur",
+        "artist": "焔魔るり",
+        "video": "ANH-qtTREzk",
+        "artists": [
+          36
+        ],
+        "views": 73476,
+        "date": "2026-09-03",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "覚醒.exe",
+        "artist": "MEDA",
+        "video": "MHaTH4jUHdI",
+        "artists": [
+          25
+        ],
+        "views": 69442,
+        "date": "2026-05-25",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "傷と瘡蓋",
+        "artist": "MEDA",
+        "video": "cAZkr_vVObM",
+        "artists": [
+          25
+        ],
+        "views": 68014,
+        "date": "2026-11-05",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "放-HANATE-",
+        "artist": "VESPERBELL",
+        "video": "QRscoNqSCRg",
+        "artists": [
+          17,
+          18,
+          19
+        ],
+        "views": 65209,
+        "date": "2026-06-01",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "RED LINE",
+        "artist": "IMI",
+        "video": "TpjlLLo3itc",
+        "artists": [
+          29
+        ],
+        "views": 64091,
+        "date": "2026-02-01",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "Lost Ego",
+        "artist": "Diα",
+        "video": "-0uXmRoKnnA",
+        "artists": [
+          35
+        ],
+        "views": 48708,
+        "date": "2026-11-20",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "loosey",
+        "artist": "wouca",
+        "video": "ZMRCIsFKJFI",
+        "artists": [
+          20
+        ],
+        "views": 48704,
+        "date": "2026-06-29",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "呪り-inori-",
+        "artist": "焔魔るり",
+        "video": "BXR5S-miLcA",
+        "artists": [
+          36
+        ],
+        "views": 48176,
+        "date": "2026-04-27",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "透影",
+        "artist": "深影",
+        "video": "K9rYQ0ne6gE",
+        "artists": [
+          27
+        ],
+        "views": 41473,
+        "date": "2026-04-20",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "UNCHAIN",
+        "artist": "瀬戸乃とと",
+        "video": "5jgzaHQKReg",
+        "artists": [
+          37
+        ],
+        "views": 40101,
+        "date": "2026-04-23",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "DEEP SHADOW",
+        "artist": "深影",
+        "video": "rrxqOzy87_Q",
+        "artists": [
+          27
+        ],
+        "views": 33798,
+        "date": "2026-06-08",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "夢追い人",
+        "artist": "CULUA",
+        "video": "o2Q0hF7aa38",
+        "artists": [
+          23
+        ],
+        "views": 33533,
+        "date": "2026-05-30",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "送華",
+        "artist": "羽緒",
+        "video": "8gtimx1Z79w",
+        "artists": [
+          26
+        ],
+        "views": 32434,
+        "date": "2026-10-17",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "Id-Entity",
+        "artist": "MEDA",
+        "video": "YKx8fWKMyrQ",
+        "artists": [
+          25
+        ],
+        "views": 30088,
+        "date": "2026-01-25",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "残声",
+        "artist": "Diα",
+        "video": "EyJNc5V8x3U",
+        "artists": [
+          35
+        ],
+        "views": 29551,
+        "date": "2026-03-09",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "Don't Call It a Night!!",
+        "artist": "XIDEN",
+        "video": "uwgV-gMy75Q",
+        "artists": [
+          34
+        ],
+        "views": 29353,
+        "date": "2026-01-31",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "脱色",
+        "artist": "CULUA",
+        "video": "KMVr2-52x9s",
+        "artists": [
+          23
+        ],
+        "views": 28130,
+        "date": "2026-03-31",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "花霞",
+        "artist": "NEUN",
+        "video": "FHxX8owuTr0",
+        "artists": [
+          22
+        ],
+        "views": 28029,
+        "date": "2026-02-14",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "CHEMISTREAM",
+        "artist": "MEDA",
+        "video": "ncVSWHePxyA",
+        "artists": [
+          25
+        ],
+        "views": 26938,
+        "date": "2026-02-27",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "The Awakening",
+        "artist": "HACHI · 焔魔るり · 瀬戸乃とと · 水瀬凪",
+        "video": "sjUtwDPvG-8",
+        "artists": [
+          12,
+          36,
+          37,
+          38
+        ],
+        "views": 26841,
+        "date": "2026-03-25",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "傀儡華",
+        "artist": "羽緒",
+        "video": "acEeKsE8dr0",
+        "artists": [
+          26
+        ],
+        "views": 23257,
+        "date": "2026-05-09",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "音を浮かべて",
+        "artist": "wouca",
+        "video": "vBvLxRB4IKI",
+        "artists": [
+          20
+        ],
+        "views": 21042,
+        "date": "2026-03-30",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "ノクタンブルー",
+        "artist": "LEWNE",
+        "video": "hage4wVtnBs",
+        "artists": [
+          30
+        ],
+        "views": 20009,
+        "date": "2026-04-30",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "Chase the Sun",
+        "artist": "NUROJUNK",
+        "video": "fb-IXSjVSFQ",
+        "artists": [
+          24,
+          42,
+          43
+        ],
+        "views": 19849,
+        "date": "2026-07-26",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "OUTSIDER",
+        "artist": "IMI",
+        "video": "_wvrdn_Cxpo",
+        "artists": [
+          29
+        ],
+        "views": 19788,
+        "date": "2026-05-31",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "NOVA",
+        "artist": "XIDEN",
+        "video": "ttwOBxEhSwk",
+        "artists": [
+          34
+        ],
+        "views": 19450,
+        "date": "2026-04-18",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "MEMS",
+        "artist": "NUROJUNK",
+        "video": "sSMet08HbfQ",
+        "artists": [
+          24,
+          42,
+          43
+        ],
+        "views": 19089,
+        "date": "2026-12-05",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "遊泳",
+        "artist": "wouca",
+        "video": "e9ZWHZYSDfk",
+        "artists": [
+          20
+        ],
+        "views": 18047,
+        "date": "2026-07-29",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "RUNWAY",
+        "artist": "XIDEN",
+        "video": "lyiTWPOuPu4",
+        "artists": [
+          34
+        ],
+        "views": 17614,
+        "date": "2026-02-23",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "Rdy U",
+        "artist": "XIDEN",
+        "video": "2eGhG0Fw1mI",
+        "artists": [
+          34
+        ],
+        "views": 16063,
+        "date": "2026-06-26",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "SIGNAL",
+        "artist": "Diα",
+        "video": "brEkKunWV_w",
+        "artists": [
+          35
+        ],
+        "views": 15278,
+        "date": "2026-07-19",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "Chu lu Chu!",
+        "artist": "MEDA",
+        "video": "UA7IN60dOyo",
+        "artists": [
+          25
+        ],
+        "views": 14333,
+        "date": "2026-10-19",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "午前零時逃避行",
+        "artist": "水瀬凪",
+        "video": "q8JJ2wzJB6o",
+        "artists": [
+          38
+        ],
+        "views": 12481,
+        "date": "2026-08-01",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "UNION DRIVE",
+        "artist": "HACHI · 焔魔るり · 瀬戸乃とと · 水瀬凪",
+        "video": "YSrtTbu63Lw",
+        "artists": [
+          12,
+          36,
+          37,
+          38
+        ],
+        "views": 11960,
+        "date": "2026-05-08",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "HOMURA",
+        "artist": "妃玖",
+        "video": "8izPzIwmsJ4",
+        "artists": [
+          28
+        ],
+        "views": 11202,
+        "date": "2026-03-09",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "Goodbye Goodnight",
+        "artist": "LEWNE",
+        "video": "HL2ohGHFXGY",
+        "artists": [
+          30
+        ],
+        "views": 11166,
+        "date": "2026-06-28",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "前途",
+        "artist": "妃玖",
+        "video": "YLj9QKqI9p0",
+        "artists": [
+          28
+        ],
+        "views": 10464,
+        "date": "2026-09-29",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "道化讃歌",
+        "artist": "羽緒",
+        "video": "17ZiZ6uXzew",
+        "artists": [
+          26
+        ],
+        "views": 9941,
+        "date": "2026-06-29",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "ノイゼルフィ・ライナーノート",
+        "artist": "妃玖",
+        "video": "_EU4ScbY5Qo",
+        "artists": [
+          28
+        ],
+        "views": 8642,
+        "date": "2026-06-20",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "Figalescape",
+        "artist": "wouca",
+        "video": "RgB6LBRClTA",
+        "artists": [
+          20
+        ],
+        "views": 8200,
+        "date": "2026-07-07",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "UNTAKEN",
+        "artist": "XIDEN",
+        "video": "nmhQK5FR5ns",
+        "artists": [
+          34
+        ],
+        "views": 8079,
+        "date": "2026-11-15",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "(Re)BONE!!!",
+        "artist": "瀬戸乃とと",
+        "video": "7L_pCWfK--s",
+        "artists": [
+          37
+        ],
+        "views": 4725,
+        "date": "2026-07-03",
+        "captured": "2026-12-16"
+      }
+    ],
+    "artists": [
+      {
+        "id": 41,
+        "name": "BAMBI",
+        "total": 7
+      },
+      {
+        "id": 32,
+        "name": "CONA",
+        "total": 2
+      },
+      {
+        "id": 23,
+        "name": "CULUA",
+        "total": 6
+      },
+      {
+        "id": 35,
+        "name": "Diα",
+        "total": 4
+      },
+      {
+        "id": 12,
+        "name": "HACHI",
+        "total": 5
+      },
+      {
+        "id": 39,
+        "name": "HONK THE HORN",
+        "total": 7
+      },
+      {
+        "id": 29,
+        "name": "IMI",
+        "total": 2
+      },
+      {
+        "id": 43,
+        "name": "KAGURA",
+        "total": 4
+      },
+      {
+        "id": 13,
+        "name": "KMNZ",
+        "total": 12
+      },
+      {
+        "id": 30,
+        "name": "LEWNE",
+        "total": 2
+      },
+      {
+        "id": 14,
+        "name": "LITA",
+        "total": 12
+      },
+      {
+        "id": 25,
+        "name": "MEDA",
+        "total": 5
+      },
+      {
+        "id": 40,
+        "name": "MOCO",
+        "total": 7
+      },
+      {
+        "id": 16,
+        "name": "NERO",
+        "total": 12
+      },
+      {
+        "id": 22,
+        "name": "NEUN",
+        "total": 3
+      },
+      {
+        "id": 24,
+        "name": "NUROJUNK",
+        "total": 4
+      },
+      {
+        "id": 42,
+        "name": "SAKUYA",
+        "total": 4
+      },
+      {
+        "id": 15,
+        "name": "TINA",
+        "total": 12
+      },
+      {
+        "id": 17,
+        "name": "VESPERBELL",
+        "total": 2
+      },
+      {
+        "id": 34,
+        "name": "XIDEN",
+        "total": 5
+      },
+      {
+        "id": 20,
+        "name": "wouca",
+        "total": 4
+      },
+      {
+        "id": 19,
+        "name": "カスカ",
+        "total": 2
+      },
+      {
+        "id": 33,
+        "name": "ヨノ",
+        "total": 4
+      },
+      {
+        "id": 18,
+        "name": "ヨミ",
+        "total": 2
+      },
+      {
+        "id": 28,
+        "name": "妃玖",
+        "total": 4
+      },
+      {
+        "id": 38,
+        "name": "水瀬凪",
+        "total": 3
+      },
+      {
+        "id": 27,
+        "name": "深影",
+        "total": 2
+      },
+      {
+        "id": 37,
+        "name": "瀬戸乃とと",
+        "total": 4
+      },
+      {
+        "id": 36,
+        "name": "焔魔るり",
+        "total": 4
+      },
+      {
+        "id": 26,
+        "name": "羽緒",
+        "total": 3
+      }
+    ]
+  },
+  "cover": {
+    "total": 194,
+    "measured": 194,
+    "top": [
+      {
+        "title": "ワールズエンド・ダンスホール - wowaka (Cover) / KMNZ TINA",
+        "artist": "KMNZ · TINA",
+        "video": "thJ1JsunRbE",
+        "artists": [
+          13,
+          15
+        ],
+        "views": 1213281,
+        "date": "2026-01-23",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "愛をこめて花束を - Superfly (Cover) / VESPERBELL ヨミ",
+        "artist": "VESPERBELL · ヨミ",
+        "video": "u5qw6SKMnbs",
+        "artists": [
+          17,
+          18
+        ],
+        "views": 1166024,
+        "date": "2026-05-07",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "自遊空間 - GADORO (Cover) / KMNZ NERO",
+        "artist": "KMNZ · NERO",
+        "video": "tVU2Ozdvsfo",
+        "artists": [
+          13,
+          16
+        ],
+        "views": 1145980,
+        "date": "2026-06-26",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "COZMIC TRAVEL - SOUL'd OUT(Cover) / KMNZ LITA",
+        "artist": "KMNZ · LITA",
+        "video": "LVr1ZKf2XTE",
+        "artists": [
+          13,
+          14
+        ],
+        "views": 1068259,
+        "date": "2026-01-30",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "シュガーソングとビターステップ - UNISON SQUARE GARDEN  (Cover)  / VESPERBELL カスカ",
+        "artist": "VESPERBELL · カスカ",
+        "video": "OP-xnXIFOGQ",
+        "artists": [
+          17,
+          19
+        ],
+        "views": 933813,
+        "date": "2026-11-19",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "IRIS OUT - 米津玄師 (Cover) / KMNZ NERO",
+        "artist": "KMNZ · NERO",
+        "video": "BErJ70wqaZI",
+        "artists": [
+          13,
+          16
+        ],
+        "views": 719237,
+        "date": "2026-01-16",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "サムライハート (Some Like It Hot!!) - SPYAIR (Cover) / VESPERBELL",
+        "artist": "VESPERBELL · カスカ · ヨミ",
+        "video": "wxce_c_Bpoc",
+        "artists": [
+          17,
+          18,
+          19
+        ],
+        "views": 673654,
+        "date": "2026-04-23",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "白日 - King Gnu (Cover) / VESPERBELL ヨミ",
+        "artist": "VESPERBELL · ヨミ",
+        "video": "u4zViNLwPM0",
+        "artists": [
+          17,
+          18
+        ],
+        "views": 667295,
+        "date": "2026-02-03",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "サウダージ - ポルノグラフィティ(Cover)  / VESPERBELL カスカ",
+        "artist": "VESPERBELL · カスカ",
+        "video": "cM5Ek6AOJbg",
+        "artists": [
+          17,
+          19
+        ],
+        "views": 629542,
+        "date": "2026-02-26",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "君と羊と青 - RADWIMPS  (Cover)  / VESPERBELL カスカ",
+        "artist": "VESPERBELL · カスカ",
+        "video": "fZwSQRRchCk",
+        "artists": [
+          17,
+          19
+        ],
+        "views": 593619,
+        "date": "2026-08-20",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "Hello,world!  - BUMP OF CHICKEN (Cover) / VESPERBELL ヨミ",
+        "artist": "VESPERBELL · ヨミ",
+        "video": "jRdHIzyJc9c",
+        "artists": [
+          17,
+          18
+        ],
+        "views": 546571,
+        "date": "2026-11-12",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "ハイド・アンド・シーク - NOMELON NOLEMON (Cover) / KMNZ TINA",
+        "artist": "KMNZ · TINA",
+        "video": "bNGkNKGOMRI",
+        "artists": [
+          13,
+          15
+        ],
+        "views": 531040,
+        "date": "2026-02-11",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "拝啓、少年よ - Hump Back (Cover)  / VESPERBELL カスカ",
+        "artist": "VESPERBELL · カスカ",
+        "video": "irfRE7klKa8",
+        "artists": [
+          17,
+          19
+        ],
+        "views": 515988,
+        "date": "2026-05-21",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "奏  - スキマスイッチ (Cover) / VESPERBELL ヨミ",
+        "artist": "VESPERBELL · ヨミ",
+        "video": "-BYdGfsSrHA",
+        "artists": [
+          17,
+          18
+        ],
+        "views": 469887,
+        "date": "2026-08-13",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "きらり - 藤井風 (Cover) / VESPERBELL ヨミ",
+        "artist": "VESPERBELL · ヨミ",
+        "video": "LaWgV98HI3k",
+        "artists": [
+          17,
+          18
+        ],
+        "views": 399948,
+        "date": "2026-03-26",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "ローリンガール - wowaka (Cover) / VESPERBELL×幸祜",
+        "artist": "VESPERBELL · カスカ · ヨミ",
+        "video": "yxvE27TkVww",
+        "artists": [
+          17,
+          18,
+          19
+        ],
+        "views": 393128,
+        "date": "2026-11-26",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "ninelie - Aimer with chelly（EGOIST） / Cover:焔魔るり× Enna Alouette",
+        "artist": "焔魔るり",
+        "video": "Tx0oitGJGV8",
+        "artists": [
+          36
+        ],
+        "views": 387756,
+        "date": "2026-01-30",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "おつかれSUMMER - HALCALI (Cover) / KMNZ",
+        "artist": "KMNZ · LITA · NERO · TINA",
+        "video": "7jRDmvhsfAs",
+        "artists": [
+          13,
+          14,
+          15,
+          16
+        ],
+        "views": 354743,
+        "date": "2026-08-21",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "アガリサガリ - SPICY CHOCOLATE feat. R-指定 & CHEHON (Cover) / KMNZ LITA×NERO",
+        "artist": "KMNZ · LITA",
+        "video": "KsDh4kfVj_M",
+        "artists": [
+          13,
+          14
+        ],
+        "views": 354453,
+        "date": "2026-03-13",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "BPM",
+        "artist": "KMNZ · NERO",
+        "video": "cy1Fb2aq7OE",
+        "artists": [
+          13,
+          16
+        ],
+        "views": 346388,
+        "date": "2026-11-27",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "ピッカーン！ - Giga & TeddyLoid (Cover) / KMNZ TINA",
+        "artist": "KMNZ · TINA",
+        "video": "u1LWGCiGCHE",
+        "artists": [
+          13,
+          15
+        ],
+        "views": 337187,
+        "date": "2026-08-28",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "Alice in 冷凍庫 - Orangestar (Cover) / KMNZ TINA",
+        "artist": "KMNZ · TINA",
+        "video": "FFLYHWCcxS8",
+        "artists": [
+          13,
+          15
+        ],
+        "views": 325591,
+        "date": "2026-09-11",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "三原色 - YOASOBI (Cover) / VESPERBELL × 松永依織",
+        "artist": "VESPERBELL · カスカ · ヨミ",
+        "video": "TEeHGJ4dKnM",
+        "artists": [
+          17,
+          18,
+          19
+        ],
+        "views": 316650,
+        "date": "2026-07-30",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "春を告げる - yama (Cover) / KMNZ NERO",
+        "artist": "KMNZ · NERO",
+        "video": "KdbOWsemi-4",
+        "artists": [
+          13,
+          16
+        ],
+        "views": 313176,
+        "date": "2026-06-19",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "FAKE STYLE - FAKE TYPE. (Cover) / KMNZ TINA",
+        "artist": "KMNZ · TINA",
+        "video": "LOnNzke3j5E",
+        "artists": [
+          13,
+          15
+        ],
+        "views": 306741,
+        "date": "2026-07-10",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "命にふさわしい / HACHI.cover【歌ってみた】",
+        "artist": "HACHI",
+        "video": "bk6ApD04DE4",
+        "artists": [
+          12
+        ],
+        "views": 293596,
+        "date": "2026-04-03",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "IRIS OUT  - 米津玄師 (Cover) / VESPERBELL ヨミ",
+        "artist": "VESPERBELL · ヨミ",
+        "video": "4FaE1AAe__E",
+        "artists": [
+          17,
+          18
+        ],
+        "views": 293276,
+        "date": "2026-09-17",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "Pellicule - 不可思議/wonderboy (Cover) / KMNZ LITA",
+        "artist": "KMNZ · LITA",
+        "video": "Qk9W5QT0RFc",
+        "artists": [
+          13,
+          14
+        ],
+        "views": 288032,
+        "date": "2026-09-25",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "アフターダーク - ASIAN KUNG-FU GENERATION (Cover) / VESPERBELL",
+        "artist": "VESPERBELL · カスカ · ヨミ",
+        "video": "6nJCClLtDqA",
+        "artists": [
+          17,
+          18,
+          19
+        ],
+        "views": 286894,
+        "date": "2026-03-12",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "敗北の少年 - kemu (Cover) / MEDA × 春猿火",
+        "artist": "MEDA",
+        "video": "36yhSgOvDUE",
+        "artists": [
+          25
+        ],
+        "views": 275102,
+        "date": "2026-02-11",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "獣謳無尽",
+        "artist": "KMNZ · LITA · TINA · NERO",
+        "video": "EKJVmhPb9FI",
+        "artists": [
+          13,
+          14,
+          15,
+          16
+        ],
+        "views": 261767,
+        "date": "2026-02-25",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "狭心症  - RADWIMPS (Cover) / VESPERBELL ヨミ",
+        "artist": "VESPERBELL · ヨミ",
+        "video": "4eaIABAiMRg",
+        "artists": [
+          17,
+          18
+        ],
+        "views": 257971,
+        "date": "2026-10-15",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "Just Awake - Fear, and Loathing in Las Vegas (Cover) / VESPERBELL",
+        "artist": "VESPERBELL · カスカ · ヨミ",
+        "video": "Hv_e8HnNii8",
+        "artists": [
+          17,
+          18,
+          19
+        ],
+        "views": 248775,
+        "date": "2026-10-08",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "本能 - 椎名林檎 (Cover) / KMNZ LITA",
+        "artist": "KMNZ · LITA",
+        "video": "pRIidGiIpNY",
+        "artists": [
+          13,
+          14
+        ],
+        "views": 246486,
+        "date": "2026-02-28",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "宵々古今 Cover - BAMBI【HONK THE HORN】",
+        "artist": "BAMBI · HONK THE HORN",
+        "video": "O0Xd6Z0F_zE",
+        "artists": [
+          39,
+          41
+        ],
+        "views": 237516,
+        "date": "2026-08-10",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "Close to you / HACHI & 幸祜 .cover【歌ってみた】",
+        "artist": "HACHI",
+        "video": "OCof94YL8mc",
+        "artists": [
+          12
+        ],
+        "views": 229694,
+        "date": "2026-06-16",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "どON - RIP SLYME (Cover) / KMNZ",
+        "artist": "KMNZ · LITA · NERO · TINA",
+        "video": "weThJ2lcLIo",
+        "artists": [
+          13,
+          14,
+          15,
+          16
+        ],
+        "views": 226750,
+        "date": "2026-01-06",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "DRUG - SUSHIBOYS (Cover) / KMNZ NERO",
+        "artist": "KMNZ · NERO",
+        "video": "vXxHT2hyBNI",
+        "artists": [
+          13,
+          16
+        ],
+        "views": 223180,
+        "date": "2026-08-25",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "コノヨ Loading... - REOL (Cover) / KMNZ TINA",
+        "artist": "KMNZ · TINA",
+        "video": "HxbMxOTJvxw",
+        "artists": [
+          13,
+          15
+        ],
+        "views": 220233,
+        "date": "2026-03-20",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "セレナーデ / なとり - Cover【NEUN / RK Music】",
+        "artist": "NEUN",
+        "video": "VZCqzbSO9F8",
+        "artists": [
+          22
+        ],
+        "views": 213801,
+        "date": "2026-05-22",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "BRAIN",
+        "artist": "KMNZ · TINA",
+        "video": "N9AMS-_Dk_Y",
+        "artists": [
+          13,
+          15
+        ],
+        "views": 211604,
+        "date": "2026-11-08",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "ホログラム - NICO Touches the Walls  (Cover)  / VESPERBELL カスカ",
+        "artist": "VESPERBELL · カスカ",
+        "video": "QHJTl3cC1r8",
+        "artists": [
+          17,
+          19
+        ],
+        "views": 211499,
+        "date": "2026-10-29",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "ポラリス - BLUE ENCOUNT (Cover) / VESPERBELL",
+        "artist": "VESPERBELL · カスカ · ヨミ",
+        "video": "Y2vZbifCG1U",
+        "artists": [
+          17,
+          18,
+          19
+        ],
+        "views": 208003,
+        "date": "2026-08-27",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "こっから - SixTONES (Cover) / KMNZ",
+        "artist": "KMNZ · LITA · NERO · TINA",
+        "video": "y8tq_0bGKvo",
+        "artists": [
+          13,
+          14,
+          15,
+          16
+        ],
+        "views": 206215,
+        "date": "2026-05-26",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "閃光 - Alexandros (Cover) / VESPERBELL",
+        "artist": "VESPERBELL · カスカ · ヨミ",
+        "video": "V44SWVd-OQA",
+        "artists": [
+          17,
+          18,
+          19
+        ],
+        "views": 206070,
+        "date": "2026-06-04",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "拝啓ドッペルゲンガー - kemu (Cover)  / VESPERBELL カスカ",
+        "artist": "VESPERBELL · カスカ",
+        "video": "mz23_8sIV7E",
+        "artists": [
+          17,
+          19
+        ],
+        "views": 201073,
+        "date": "2026-07-23",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "Revival - OddRe: (Cover) / KMNZ NERO",
+        "artist": "KMNZ · NERO",
+        "video": "utHgT3i8Dj8",
+        "artists": [
+          13,
+          16
+        ],
+        "views": 196342,
+        "date": "2026-09-18",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "嫌々 Cover - MOCO【HONK THE HORN】",
+        "artist": "HONK THE HORN · MOCO",
+        "video": "Kr9g7kvgvrg",
+        "artists": [
+          39,
+          40
+        ],
+        "views": 193606,
+        "date": "2026-10-26",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "あかるいみらい - Mom (Cover) / KMNZ TINA",
+        "artist": "KMNZ · TINA",
+        "video": "F59pi4ymkNE",
+        "artists": [
+          13,
+          15
+        ],
+        "views": 193481,
+        "date": "2026-04-17",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "JANE DOE - 米津玄師, 宇多田ヒカル(Cover) / VESPERBELL ヨミ × subaru",
+        "artist": "VESPERBELL · ヨミ",
+        "video": "UAQ6jfpsrPs",
+        "artists": [
+          17,
+          18
+        ],
+        "views": 181438,
+        "date": "2026-07-05",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "ベランダ - ヤングスキニー feat. 戦慄かなの (Cover) / KMNZ LITA×TINA",
+        "artist": "KMNZ · LITA",
+        "video": "D60mNg5ZDi0",
+        "artists": [
+          13,
+          14
+        ],
+        "views": 174041,
+        "date": "2026-03-27",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "Rambling Beast - DYES IWASAKI feat.RainyBlueBell (Cover) / KMNZ",
+        "artist": "KMNZ · LITA · NERO · TINA",
+        "video": "AGfF2BU2Psc",
+        "artists": [
+          13,
+          14,
+          15,
+          16
+        ],
+        "views": 152845,
+        "date": "2026-10-11",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "かくれんぼ - AliA (Cover)  / VESPERBELL カスカ",
+        "artist": "VESPERBELL · カスカ",
+        "video": "lpaAe7LW1Zs",
+        "artists": [
+          17,
+          19
+        ],
+        "views": 149839,
+        "date": "2026-04-09",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "No.13 - ELLEGARDEN  (Cover)  / VESPERBELL カスカ",
+        "artist": "VESPERBELL · カスカ",
+        "video": "PbNM-sX_WVg",
+        "artists": [
+          17,
+          19
+        ],
+        "views": 138351,
+        "date": "2026-09-09",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "Stormy - Nissy × SKY-HI (Cover) / KMNZ NERO×VESPERBELL ヨミ",
+        "artist": "KMNZ · NERO · ヨミ",
+        "video": "vt_A0P9jhYI",
+        "artists": [
+          13,
+          16,
+          17,
+          18
+        ],
+        "views": 138065,
+        "date": "2026-10-28",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "終点 / DUSTCELL - Cover【NEUN / RK Music】",
+        "artist": "NEUN",
+        "video": "chyBTdizpUU",
+        "artists": [
+          22
+        ],
+        "views": 130728,
+        "date": "2026-06-22",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "居酒屋 - SKRYU feat. 徳利 (Cover) / KMNZ LITA",
+        "artist": "KMNZ · LITA",
+        "video": "Wm8v00APsw8",
+        "artists": [
+          13,
+          14
+        ],
+        "views": 129682,
+        "date": "2026-11-20",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "君が夜の海に還るまで",
+        "artist": "深影",
+        "video": "LDVWRM2UpyI",
+        "artists": [
+          27
+        ],
+        "views": 127103,
+        "date": "2026-05-09",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "涙の薫りがする - HIMEHINA(Cover) / KMNZ TINA × NERO",
+        "artist": "KMNZ · NERO · TINA",
+        "video": "07c93sMYrYE",
+        "artists": [
+          13,
+          15,
+          16
+        ],
+        "views": 120154,
+        "date": "2026-07-03",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "洗濯機と君とラヂオ Cover - MOCO【HONK THE HORN】",
+        "artist": "HONK THE HORN · MOCO",
+        "video": "KVNb4oVOg8U",
+        "artists": [
+          39,
+          40
+        ],
+        "views": 117979,
+        "date": "2026-07-28",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "Runnin' - BIM feat. kZm, SIRUP (Cover) / KMNZ LITA",
+        "artist": "KMNZ · LITA",
+        "video": "ZSDbjx_lhKY",
+        "artists": [
+          13,
+          14
+        ],
+        "views": 115163,
+        "date": "2026-07-24",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "まほう - 花譜 feat. 理芽 (Cover) / KMNZ TINA × VESPERBELL ヨミ",
+        "artist": "KMNZ · TINA · ヨミ",
+        "video": "7nSwrd5W_Pw",
+        "artists": [
+          13,
+          15,
+          17,
+          18
+        ],
+        "views": 114251,
+        "date": "2026-11-07",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "泥中に咲く/HarryP (cover)【深影 / RK Music】",
+        "artist": "深影",
+        "video": "hCo6e12OFuA",
+        "artists": [
+          27
+        ],
+        "views": 110827,
+        "date": "2026-09-28",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "私が明日死ぬなら / 深影【Cover】",
+        "artist": "深影",
+        "video": "LXjR6CfR9Q0",
+        "artists": [
+          27
+        ],
+        "views": 109071,
+        "date": "2026-01-30",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "悪党の詩 Cover - MOCO【HONK THE HORN】",
+        "artist": "HONK THE HORN · MOCO",
+        "video": "pwh0JrTdHfc",
+        "artists": [
+          39,
+          40
+        ],
+        "views": 107742,
+        "date": "2026-04-30",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "NEW ERA - 十明 (Cover) / 羽緒",
+        "artist": "羽緒",
+        "video": "1Iau2I9dIOY",
+        "artists": [
+          26
+        ],
+        "views": 100382,
+        "date": "2026-03-30",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "ninelie / Aimer with chelly - covered by ヨノ×美古途",
+        "artist": "ヨノ",
+        "video": "BUcSL9OtiQo",
+        "artists": [
+          33
+        ],
+        "views": 99476,
+        "date": "2026-08-25",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "エンヴィキャットウォーク / covered by XIDEN",
+        "artist": "XIDEN",
+        "video": "p9_zls6qyzc",
+        "artists": [
+          34
+        ],
+        "views": 98576,
+        "date": "2026-05-29",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "分かってないよ Cover - MOCO【HONK THE HORN】",
+        "artist": "HONK THE HORN · MOCO",
+        "video": "lRotaWydVSY",
+        "artists": [
+          39,
+          40
+        ],
+        "views": 98485,
+        "date": "2026-08-19",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "RE:I AM - Aimer (Cover)  / MEDA【機動戦士ガンダムUC】",
+        "artist": "MEDA",
+        "video": "C7intHar30g",
+        "artists": [
+          25
+        ],
+        "views": 98072,
+        "date": "2026-03-30",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "DOGLAND Cover【HONK THE HORN】",
+        "artist": "BAMBI · HONK THE HORN · MOCO",
+        "video": "kaMGYcrHN58",
+        "artists": [
+          39,
+          40,
+          41
+        ],
+        "views": 97929,
+        "date": "2026-10-15",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "甘えちゃってSorry - AYA a.k.a PANDA  (Cover) / KMNZ LITA",
+        "artist": "KMNZ · LITA",
+        "video": "3mHuva-jBvQ",
+        "artists": [
+          13,
+          14
+        ],
+        "views": 95809,
+        "date": "2026-11-03",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "Sweet Devil / covered by XIDEN",
+        "artist": "XIDEN",
+        "video": "9Uf4o4kvnc8",
+        "artists": [
+          34
+        ],
+        "views": 95372,
+        "date": "2026-03-25",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "サマータイムレコード",
+        "artist": "焔魔るり · 瀬戸乃とと · 水瀬凪 · HACHI · LITA · NERO · TINA · ヨミ · カスカ · MEDA · CULUA · NEUN · CONA · IMI · XIDEN · ヨノ · LEWNE · 羽緒 · 深影 · wouca · 妃玖 · Diα · MOCO · BAMBI · KAGURA · SAKUYA",
+        "video": "9E5QwYXvcMk",
+        "artists": [
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43
+        ],
+        "views": 93375,
+        "date": "2026-06-19",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "パンダヒーロー Cover - HONK THE HORN × NUROJUNK",
+        "artist": "BAMBI · HONK THE HORN · KAGURA · MOCO · SAKUYA",
+        "video": "aa0zL9BKGhI",
+        "artists": [
+          24,
+          39,
+          40,
+          41,
+          42,
+          43
+        ],
+        "views": 93203,
+        "date": "2026-08-27",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "ウェルテル Cover - MOCO【HONK THE HORN】",
+        "artist": "HONK THE HORN · MOCO",
+        "video": "6sq6ybf1D8M",
+        "artists": [
+          39,
+          40
+        ],
+        "views": 86488,
+        "date": "2026-09-29",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "夜の自販機 / にほしか - Cover【NEUN × TINA / RK Music】",
+        "artist": "NEUN",
+        "video": "6Ar7eQbG_6U",
+        "artists": [
+          22
+        ],
+        "views": 85490,
+        "date": "2026-08-30",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "JANE DOE / 米津玄師, 宇多田ヒカル - Cover【NEUN / RK Music】",
+        "artist": "NEUN",
+        "video": "GKXvyoZNVag",
+        "artists": [
+          22
+        ],
+        "views": 84720,
+        "date": "2026-01-25",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "基準 -  KREVA (Cover) / KMNZ LITA",
+        "artist": "KMNZ · LITA",
+        "video": "6Az5pIkB9E4",
+        "artists": [
+          13,
+          14
+        ],
+        "views": 82951,
+        "date": "2026-05-01",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "ちょっとだけバカ - 餓鬼レンジャー with Creepy Nuts (Cover) / KMNZ",
+        "artist": "KMNZ · LITA · NERO · TINA",
+        "video": "zFhmR8Vq2VE",
+        "artists": [
+          13,
+          14,
+          15,
+          16
+        ],
+        "views": 81682,
+        "date": "2026-12-04",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "青と夏",
+        "artist": "瀬戸乃とと · 水瀬凪 · MEDA · IMI · ヨノ · wouca · 妃玖 · Diα",
+        "video": "5s-VcdJ5NZw",
+        "artists": [
+          20,
+          25,
+          28,
+          29,
+          33,
+          35,
+          37,
+          38
+        ],
+        "views": 81369,
+        "date": "2026-11-19",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "未完成婚姻論 - Dannie May (Cover) / NUROJUNK KAGURA",
+        "artist": "KAGURA · NUROJUNK",
+        "video": "5B9vJpDNWGo",
+        "artists": [
+          24,
+          43
+        ],
+        "views": 72335,
+        "date": "2026-09-10",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "-ERROR / 深影【Cover】",
+        "artist": "深影",
+        "video": "emQAoYcwbzA",
+        "artists": [
+          27
+        ],
+        "views": 66172,
+        "date": "2026-03-17",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "一番の宝物～Yui final ver.～ / Girls Dead Monster STARRING LiSA - covered by ヨノ",
+        "artist": "ヨノ",
+        "video": "XC_AiIft2kM",
+        "artists": [
+          33
+        ],
+        "views": 65881,
+        "date": "2026-03-30",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "Soda Water - 唾奇 (Cover) / KMNZ LITA",
+        "artist": "KMNZ · LITA",
+        "video": "I3QNp7NnQpE",
+        "artists": [
+          13,
+          14
+        ],
+        "views": 58759,
+        "date": "2026-09-04",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "ヒバナ / DECO*27 (Covered by 瀬戸乃とと)",
+        "artist": "瀬戸乃とと",
+        "video": "MZgqnhdpZr8",
+        "artists": [
+          37
+        ],
+        "views": 57931,
+        "date": "2026-07-31",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "W●RK Cover【HONK THE HORN】",
+        "artist": "BAMBI · HONK THE HORN · MOCO",
+        "video": "iZ0bNfLYfMI",
+        "artists": [
+          39,
+          40,
+          41
+        ],
+        "views": 56956,
+        "date": "2026-11-01",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "Recollect - 鈴木このみ feat. Ashnikko / Cover:焔魔るり×理芽",
+        "artist": "焔魔るり",
+        "video": "qM-88xdtmns",
+        "artists": [
+          36
+        ],
+        "views": 55340,
+        "date": "2026-11-10",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "踊 Cover - BAMBI【HONK THE HORN】",
+        "artist": "BAMBI · HONK THE HORN",
+        "video": "377p1tzpqiw",
+        "artists": [
+          39,
+          41
+        ],
+        "views": 55039,
+        "date": "2026-11-18",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "【無職転生Ⅲ OP】決意の唄 - 大原ゆい子 / Cover:焔魔るり",
+        "artist": "焔魔るり",
+        "video": "GAfP66seS90",
+        "artists": [
+          36
+        ],
+        "views": 53858,
+        "date": "2026-08-30",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "fake face dance music / 音田雅則 (Covered by wouca)",
+        "artist": "wouca",
+        "video": "cVIcIr6PsLM",
+        "artists": [
+          20
+        ],
+        "views": 52932,
+        "date": "2026-03-02",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "偽顔 Cover - BAMBI【HONK THE HORN】",
+        "artist": "BAMBI · HONK THE HORN",
+        "video": "_di2jwLfnRU",
+        "artists": [
+          39,
+          41
+        ],
+        "views": 52130,
+        "date": "2026-11-21",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "【空の境界 第五章 矛盾螺旋】sprinter - Kalafina / Cover:焔魔るり",
+        "artist": "焔魔るり",
+        "video": "d7XgPc8YdXc",
+        "artists": [
+          36
+        ],
+        "views": 51037,
+        "date": "2026-02-17",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "花はかぐや - Myuk (Cover) / 羽緒",
+        "artist": "羽緒",
+        "video": "WhS9nKi0g0s",
+        "artists": [
+          26
+        ],
+        "views": 49860,
+        "date": "2026-08-28",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "PEACH Cover - BAMBI【HONK THE HORN】",
+        "artist": "BAMBI · HONK THE HORN",
+        "video": "BGHT4RjG908",
+        "artists": [
+          39,
+          41
+        ],
+        "views": 46927,
+        "date": "2026-09-14",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "女々しくて - ゴールデンボンバー (Cover) / NUROJUNK ×HONK THE HORN",
+        "artist": "BAMBI · KAGURA · MOCO · NUROJUNK · SAKUYA",
+        "video": "hhlxsAMb8F0",
+        "artists": [
+          24,
+          39,
+          40,
+          41,
+          42,
+          43
+        ],
+        "views": 44303,
+        "date": "2026-08-30",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "初恋/Covered by CONA × 夕凪機",
+        "artist": "CONA",
+        "video": "wNecisffp-Y",
+        "artists": [
+          32
+        ],
+        "views": 42998,
+        "date": "2026-08-14",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "ラブ＆デストロイ Cover - MOCO【HONK THE HORN】",
+        "artist": "HONK THE HORN · MOCO",
+        "video": "NJRiPpCF5_o",
+        "artists": [
+          39,
+          40
+        ],
+        "views": 42597,
+        "date": "2026-12-02",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "シリウスの心臓 - ヰ世界情緒 (Cover) / 羽緒",
+        "artist": "羽緒",
+        "video": "E6hYIP4B2tM",
+        "artists": [
+          26
+        ],
+        "views": 42378,
+        "date": "2026-06-26",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "月光 / LEWNE 【Cover】",
+        "artist": "LEWNE",
+        "video": "Wv455ESKdAc",
+        "artists": [
+          30
+        ],
+        "views": 42368,
+        "date": "2026-08-29",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "あなたにはなれない / 椎乃味醂 - Cover【NEUN / RK Music】",
+        "artist": "NEUN",
+        "video": "pRKkPi4VrV0",
+        "artists": [
+          22
+        ],
+        "views": 36605,
+        "date": "2026-03-20",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "かなしばりに遭ったら / Diα【Cover】",
+        "artist": "Diα",
+        "video": "nTL1715yN-8",
+        "artists": [
+          35
+        ],
+        "views": 34762,
+        "date": "2026-02-08",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "背景、夏に溺れる/n-buna (cover)【深影 / RK Music】",
+        "artist": "深影",
+        "video": "ASFjaq8e2Bo",
+        "artists": [
+          27
+        ],
+        "views": 33132,
+        "date": "2026-07-21",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "プラネテス / seiza - Cover【NEUN / RK Music】",
+        "artist": "NEUN",
+        "video": "vPXifg3OH5I",
+        "artists": [
+          22
+        ],
+        "views": 30897,
+        "date": "2026-08-15",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "The Story of Us - milet / Cover:焔魔るり",
+        "artist": "焔魔るり",
+        "video": "VPzfZf6JHgk",
+        "artists": [
+          36
+        ],
+        "views": 29766,
+        "date": "2026-04-19",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "Beautiful World / 宇多田ヒカル  (Covered by wouca / RK Music)",
+        "artist": "wouca",
+        "video": "rjMTOWQ1S7A",
+        "artists": [
+          20
+        ],
+        "views": 29321,
+        "date": "2026-08-14",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "Buffer / Empty old City - Cover【NEUN / RK Music】",
+        "artist": "NEUN",
+        "video": "qoFeTnTKdvs",
+        "artists": [
+          22
+        ],
+        "views": 29170,
+        "date": "2026-09-20",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "儚くも永久のカナシ - UVERworld (Cover)  / MEDA 【機動戦士ガンダム00 OP】",
+        "artist": "MEDA",
+        "video": "V4P-n8Hl0sU",
+        "artists": [
+          25
+        ],
+        "views": 27649,
+        "date": "2026-04-27",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "紫色の向日葵 / covered by XIDEN",
+        "artist": "XIDEN",
+        "video": "jje-JS9AiEY",
+        "artists": [
+          34
+        ],
+        "views": 27579,
+        "date": "2026-07-24",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "匙ノ咒 / Diα【Cover】",
+        "artist": "Diα",
+        "video": "0S2Kw5ol6eA",
+        "artists": [
+          35
+        ],
+        "views": 27470,
+        "date": "2026-04-17",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "8.32/Covered by CONA",
+        "artist": "CONA",
+        "video": "IixIo_fF7uA",
+        "artists": [
+          32
+        ],
+        "views": 27440,
+        "date": "2026-01-15",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "狂乱 Hey Kids!! - THE ORAL CIGARETTES (Cover) / NUROJUNK",
+        "artist": "NUROJUNK",
+        "video": "jB1jruo8LsA",
+        "artists": [
+          24
+        ],
+        "views": 26101,
+        "date": "2026-11-28",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "脳裏上のクラッカー/Covered by CONA",
+        "artist": "CONA",
+        "video": "nhOpjTklIW0",
+        "artists": [
+          32
+        ],
+        "views": 24622,
+        "date": "2026-11-27",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "ムーンライト - 星街すいせい (Cover) / wouca",
+        "artist": "wouca",
+        "video": "pI2-pCSQ434",
+        "artists": [
+          20
+        ],
+        "views": 24524,
+        "date": "2026-11-30",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "snooze / Diα【Cover】",
+        "artist": "Diα",
+        "video": "iCOIbS7NwMY",
+        "artists": [
+          35
+        ],
+        "views": 23356,
+        "date": "2026-03-07",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "storia - Kalafina (Cover) / 羽緒",
+        "artist": "羽緒",
+        "video": "bUJpGQR4xg8",
+        "artists": [
+          26
+        ],
+        "views": 23128,
+        "date": "2026-02-13",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "真夜中のドア～stay with me / 松原みき (Covered by wouca)",
+        "artist": "wouca",
+        "video": "zeArpWT-Drg",
+        "artists": [
+          20
+        ],
+        "views": 23043,
+        "date": "2026-04-30",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "虎視眈々 / covered by XIDEN",
+        "artist": "XIDEN",
+        "video": "9YiFwEeTqks",
+        "artists": [
+          34
+        ],
+        "views": 22934,
+        "date": "2026-11-27",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "-ERROR - niki (Cover)  / MEDA",
+        "artist": "MEDA",
+        "video": "TPRvddpp9m8",
+        "artists": [
+          25
+        ],
+        "views": 22414,
+        "date": "2026-09-19",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "インザバックルーム - syudou (Cover) / NUROJUNK カグラ",
+        "artist": "KAGURA · NUROJUNK",
+        "video": "1lC9QrFySe4",
+        "artists": [
+          24,
+          43
+        ],
+        "views": 21758,
+        "date": "2026-06-26",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "This game / LEWNE【Cover】",
+        "artist": "LEWNE",
+        "video": "lYMBgNaTKMo",
+        "artists": [
+          30
+        ],
+        "views": 21417,
+        "date": "2026-01-07",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "再教育/Covered by CONA × 青い子",
+        "artist": "CONA",
+        "video": "IXJk4_IA5LM",
+        "artists": [
+          32
+        ],
+        "views": 21175,
+        "date": "2026-03-31",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "Ref:rain - Aimer (Cover)  / MEDA",
+        "artist": "MEDA",
+        "video": "Zb3aO4jLKCg",
+        "artists": [
+          25
+        ],
+        "views": 20375,
+        "date": "2026-11-30",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "ALONE - MY FIRST STORY (Cover) / NUROJUNK SAKUYA",
+        "artist": "NUROJUNK · SAKUYA",
+        "video": "seoMIo6zKXg",
+        "artists": [
+          24,
+          42
+        ],
+        "views": 19483,
+        "date": "2026-10-15",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "きみのためのうた / nyamura × 内緒のピアス - Cover【NEUN / RK Music】",
+        "artist": "NEUN",
+        "video": "YI9j6AN8mhU",
+        "artists": [
+          22
+        ],
+        "views": 18433,
+        "date": "2026-11-07",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "親愛なるあなたは火葬 - 虻瀬犬 (Cover) / NUROJUNK カグラ",
+        "artist": "KAGURA · NUROJUNK",
+        "video": "6LNVQLZ5XzU",
+        "artists": [
+          24,
+          43
+        ],
+        "views": 18256,
+        "date": "2026-07-17",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "Kissing the machine - cover",
+        "artist": "CONA",
+        "video": "l4CXxNgPhBc",
+        "artists": [
+          32
+        ],
+        "views": 17857,
+        "date": "2026-02-11",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "ア・プリオリ - Mrs. GREEN APPLE (Cover) / NUROJUNK SAKUYA",
+        "artist": "NUROJUNK · SAKUYA",
+        "video": "4fseXnif6wM",
+        "artists": [
+          24,
+          42
+        ],
+        "views": 17803,
+        "date": "2026-09-17",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "スピカ/帰りの会 - cover",
+        "artist": "CONA",
+        "video": "AT7AnEHVQQc",
+        "artists": [
+          32
+        ],
+        "views": 17746,
+        "date": "2026-04-12",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "CURTSY",
+        "artist": "焔魔るり",
+        "video": "C3RrabGMweQ",
+        "artists": [
+          36
+        ],
+        "views": 17381,
+        "date": "2026-12-06",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "キルマー-煮ル果実 / covered by IMI",
+        "artist": "IMI",
+        "video": "GRLWYOOh0_k",
+        "artists": [
+          29
+        ],
+        "views": 17188,
+        "date": "2026-02-26",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "ENDROLL / 川上洋平 [Alexandros]×SennaRin Cover:焔魔るり【機動戦士ガンダム 閃光のハサウェイ キルケーの魔女】",
+        "artist": "焔魔るり",
+        "video": "vP_02mVuZWA",
+        "artists": [
+          36
+        ],
+        "views": 17145,
+        "date": "2026-07-01",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "銃の部品 - PEOPLE 1 (Cover) / NUROJUNK",
+        "artist": "KAGURA · NUROJUNK · SAKUYA",
+        "video": "W96LNlB8Rtw",
+        "artists": [
+          24,
+          42,
+          43
+        ],
+        "views": 17083,
+        "date": "2026-09-25",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "たぶん/Covered by CONA",
+        "artist": "CONA",
+        "video": "MMtpGZSDNHM",
+        "artists": [
+          32
+        ],
+        "views": 16414,
+        "date": "2026-05-22",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "メクルメ / Diα【Cover】",
+        "artist": "Diα",
+        "video": "qvn40WWJkTc",
+        "artists": [
+          35
+        ],
+        "views": 16351,
+        "date": "2026-08-22",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "Beat Eater - ポリスピカデリー  (Covered by wouca / RK Music)",
+        "artist": "wouca",
+        "video": "3U-XCk0CsF8",
+        "artists": [
+          20
+        ],
+        "views": 16214,
+        "date": "2026-10-23",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "カーテンコール - 優里 (Cover) / NUROJUNK SAKUYA",
+        "artist": "NUROJUNK · SAKUYA",
+        "video": "2g96drgeW90",
+        "artists": [
+          24,
+          42
+        ],
+        "views": 15778,
+        "date": "2026-11-12",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "とても素敵な六月でした - Eight (Cover) / NUROJUNK サクヤ",
+        "artist": "NUROJUNK · SAKUYA",
+        "video": "0GLgNzfhgPo",
+        "artists": [
+          24,
+          42
+        ],
+        "views": 15576,
+        "date": "2026-06-30",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "LilaS/SawanoHiroyuki[nZk]:Honoka Takahashi (cover)【深影 / RK Music】",
+        "artist": "深影",
+        "video": "5wawr2Bemjo",
+        "artists": [
+          27
+        ],
+        "views": 15123,
+        "date": "2026-08-25",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "頓珍漢の宴 - ピノキオピー (Cover) / NUROJUNK",
+        "artist": "KAGURA · NUROJUNK · SAKUYA",
+        "video": "CsrRj-lKGs8",
+        "artists": [
+          24,
+          42,
+          43
+        ],
+        "views": 14774,
+        "date": "2026-10-22",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "Gimme That! / DUSTCELL - Cover【NEUN / RK Music】",
+        "artist": "NEUN",
+        "video": "49Ft4UqyLoo",
+        "artists": [
+          22
+        ],
+        "views": 14570,
+        "date": "2026-10-31",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "此処 / のあ - Cover【NEUN / RK Music】",
+        "artist": "NEUN",
+        "video": "2qn7k3KrUO4",
+        "artists": [
+          22
+        ],
+        "views": 14422,
+        "date": "2026-11-23",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "【黄泉のツガイ】飛ぶ時 - Vaundy / Cover:焔魔るり",
+        "artist": "焔魔るり",
+        "video": "6AsrID7euxE",
+        "artists": [
+          36
+        ],
+        "views": 14210,
+        "date": "2026-07-31",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "MACARON / Diα【Cover】",
+        "artist": "Diα",
+        "video": "7x9SsRtAs4M",
+        "artists": [
+          35
+        ],
+        "views": 14144,
+        "date": "2026-05-29",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "VEIL / 初星学園 - Cover【NEUN / RK Music】",
+        "artist": "NEUN",
+        "video": "E0QpiCMuudE",
+        "artists": [
+          22
+        ],
+        "views": 14098,
+        "date": "2026-07-31",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "うみたがり/ covered by IMI",
+        "artist": "IMI",
+        "video": "O6M3Gy1Q9ww",
+        "artists": [
+          29
+        ],
+        "views": 13738,
+        "date": "2026-04-29",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "キュートアグレッション - キタニタツヤ (Cover) / NUROJUNK　KAGURA",
+        "artist": "KAGURA · NUROJUNK",
+        "video": "VFRNEFTi2eM",
+        "artists": [
+          24,
+          43
+        ],
+        "views": 13540,
+        "date": "2026-10-27",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "【歌ってみた】明日も/SHISHAMO Covered by 水瀬 凪【RK Music / ライブユニオン】",
+        "artist": "水瀬凪",
+        "video": "eeg6cmtFfHk",
+        "artists": [
+          38
+        ],
+        "views": 13255,
+        "date": "2026-06-20",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "新次元の禁じ手 / Diα【Cover】",
+        "artist": "Diα",
+        "video": "a_hK08tt29M",
+        "artists": [
+          35
+        ],
+        "views": 13177,
+        "date": "2026-02-11",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "オルフェンズの涙 - MISIA (Cover)  / MEDA",
+        "artist": "MEDA",
+        "video": "LB3xECoDUMI",
+        "artists": [
+          25
+        ],
+        "views": 13132,
+        "date": "2026-07-03",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "季節は次々死んでいく / 妃玖【Cover】",
+        "artist": "妃玖",
+        "video": "KX0oAlbqTtQ",
+        "artists": [
+          28
+        ],
+        "views": 12897,
+        "date": "2026-08-30",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "五月の蝿 - RADWIMPS (Cover) / NUROJUNK KAGURA",
+        "artist": "KAGURA · NUROJUNK",
+        "video": "8fjNHqWcI4k",
+        "artists": [
+          24,
+          43
+        ],
+        "views": 11263,
+        "date": "2026-08-25",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "食虫植物 / Diα【Cover】",
+        "artist": "Diα",
+        "video": "BjkakHXZ-so",
+        "artists": [
+          35
+        ],
+        "views": 11106,
+        "date": "2026-04-03",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "少女レイ - みきとP (Cover)  / MEDA",
+        "artist": "MEDA",
+        "video": "fVKruMCuFU8",
+        "artists": [
+          25
+        ],
+        "views": 11087,
+        "date": "2026-08-10",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "い咒り / なきそ - Cover【NEUN / RK Music】",
+        "artist": "NEUN",
+        "video": "TCZK6x3UxlE",
+        "artists": [
+          22
+        ],
+        "views": 10904,
+        "date": "2026-07-26",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "Luna say maybe / 初星学園 (Covered by 瀬戸乃とと)",
+        "artist": "瀬戸乃とと",
+        "video": "q0Q6mwcNC0s",
+        "artists": [
+          37
+        ],
+        "views": 10580,
+        "date": "2026-03-14",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "紋白蝶 feat.石原慎也 (Saucy Dog) - TOKYO SKA PARADISE ORCHESTRA (Cover) / NUROJUNK　KAGURA",
+        "artist": "KAGURA · NUROJUNK",
+        "video": "hj_HBMZi3rs",
+        "artists": [
+          24,
+          43
+        ],
+        "views": 10569,
+        "date": "2026-11-19",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "深愛 / 水樹奈々 (Covered by 瀬戸乃とと)",
+        "artist": "瀬戸乃とと",
+        "video": "372XkQRalq8",
+        "artists": [
+          37
+        ],
+        "views": 10433,
+        "date": "2026-02-13",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "Happy Halloween",
+        "artist": "焔魔るり · NEUN · XIDEN · 羽緒 · BAMBI · SAKUYA",
+        "video": "-QlSKI8tMoU",
+        "artists": [
+          22,
+          24,
+          26,
+          34,
+          36,
+          39,
+          41,
+          42
+        ],
+        "views": 10104,
+        "date": "2026-12-01",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "化けの花 / Diα【Cover】",
+        "artist": "Diα",
+        "video": "c33V6UzXE0k",
+        "artists": [
+          35
+        ],
+        "views": 10039,
+        "date": "2026-10-31",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "晴る/LEWNE【Cover】",
+        "artist": "LEWNE",
+        "video": "C9qj2BAGTuc",
+        "artists": [
+          30
+        ],
+        "views": 10010,
+        "date": "2026-02-26",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "【歌ってみた】Giga & KIRA - 'GETCHA!' ft.初音ミク & GUMI Covered by 水瀬 凪 & 響歌シノ【RK Music / ライブユニオン】",
+        "artist": "水瀬凪",
+        "video": "tIsOvda5lpY",
+        "artists": [
+          38
+        ],
+        "views": 9490,
+        "date": "2026-05-17",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "-ERROR - niki / MEDA (Cover Live Performance at DUALCORE)",
+        "artist": "MEDA",
+        "video": "wmYi7hAqJnw",
+        "artists": [
+          25
+        ],
+        "views": 9328,
+        "date": "2026-10-09",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "九夏 / rinri - Cover【NEUN / RK Music】",
+        "artist": "NEUN",
+        "video": "-RuTkjiOJJc",
+        "artists": [
+          22
+        ],
+        "views": 9061,
+        "date": "2026-09-30",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "カメレオン - King Gnu (Cover) / NUROJUNK サクヤ",
+        "artist": "NUROJUNK · SAKUYA",
+        "video": "jfFT36LAzQ4",
+        "artists": [
+          24,
+          42
+        ],
+        "views": 9058,
+        "date": "2026-08-19",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "魔法少女とチョコレゐト / covered by IMI",
+        "artist": "IMI",
+        "video": "3_KstPd60Z4",
+        "artists": [
+          29
+        ],
+        "views": 8965,
+        "date": "2026-03-28",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "DAYBREAK'S BELL - L'Arc〜en〜Ciel (Cover) / NUROJUNK サクヤ",
+        "artist": "NUROJUNK · SAKUYA",
+        "video": "a_WbMgXYQFk",
+        "artists": [
+          24,
+          42
+        ],
+        "views": 8953,
+        "date": "2026-07-31",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "【歌ってみた】タンタカタンタンタンタンメン/ぼっちぼろまる Covered by 水瀬 凪【RK Music / ライブユニオン】",
+        "artist": "水瀬凪",
+        "video": "A3cJf_6xzek",
+        "artists": [
+          38
+        ],
+        "views": 8498,
+        "date": "2026-05-26",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "Loveit? / Diα【Cover】",
+        "artist": "Diα",
+        "video": "EbKWOVtfYaw",
+        "artists": [
+          35
+        ],
+        "views": 7780,
+        "date": "2026-04-10",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "革命道中/LEWNE【Cover】",
+        "artist": "LEWNE",
+        "video": "TMleBbPVask",
+        "artists": [
+          30
+        ],
+        "views": 6889,
+        "date": "2026-03-21",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "Love Love Re:boot / covered by IMI",
+        "artist": "IMI",
+        "video": "SWadFQ5mPv8",
+        "artists": [
+          29
+        ],
+        "views": 6630,
+        "date": "2026-06-23",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "【歌ってみた】少女レイ/みきとP -Piano Ver.- Covered by 水瀬 凪【RK Music / ライブユニオン】",
+        "artist": "水瀬凪",
+        "video": "b6Cp5lBCDQI",
+        "artists": [
+          38
+        ],
+        "views": 6066,
+        "date": "2026-05-20",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "ファーストレディー - 奏音69  (Cover) / NUROJUNK　KAGURA",
+        "artist": "KAGURA · NUROJUNK",
+        "video": "fSTXMawqHag",
+        "artists": [
+          24,
+          43
+        ],
+        "views": 5579,
+        "date": "2026-12-10",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "【歌ってみた】ウルトラレア/buzzG Covered by 水瀬 凪【RK Music / ライブユニオン】",
+        "artist": "水瀬凪",
+        "video": "I4Um6OSXmdg",
+        "artists": [
+          38
+        ],
+        "views": 5338,
+        "date": "2026-06-17",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "メビウス / 妃玖【Cover】",
+        "artist": "妃玖",
+        "video": "fv3X3TXDzr0",
+        "artists": [
+          28
+        ],
+        "views": 5217,
+        "date": "2026-02-15",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "狂乱 Hey Kids!! / 妃玖【Cover】",
+        "artist": "妃玖",
+        "video": "QwWSTUzWri0",
+        "artists": [
+          28
+        ],
+        "views": 4945,
+        "date": "2026-12-12",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "【歌ってみた】火星人(Acoustic ver.)/ヨルシカ Covered by 水瀬 凪【RK Music / ライブユニオン】",
+        "artist": "水瀬凪",
+        "video": "sNK9ib_zrmE",
+        "artists": [
+          38
+        ],
+        "views": 4769,
+        "date": "2026-06-18",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "【歌ってみた】寄り酔い/和ぬか Covered by 水瀬 凪【RK Music / ライブユニオン】",
+        "artist": "水瀬凪",
+        "video": "VB0yVMX1wwM",
+        "artists": [
+          38
+        ],
+        "views": 4288,
+        "date": "2026-05-18",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "【歌ってみた】とても素敵な六月でした/Eight Covered by 水瀬 凪【RK Music / ライブユニオン】",
+        "artist": "水瀬凪",
+        "video": "V7rCaKaRhT0",
+        "artists": [
+          38
+        ],
+        "views": 4234,
+        "date": "2026-05-22",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "BANG!!! / 妃玖【Cover】",
+        "artist": "妃玖",
+        "video": "3mGbJw3fFAk",
+        "artists": [
+          28
+        ],
+        "views": 4210,
+        "date": "2026-05-15",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "曇天 - DOES (Cover)  / MEDA【銀魂 OP】",
+        "artist": "MEDA",
+        "video": "5zt0A8G-08g",
+        "artists": [
+          25
+        ],
+        "views": 4113,
+        "date": "2026-12-15",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "虚虚(UROBORO)",
+        "artist": "水瀬凪",
+        "video": "4iN_wRUlFWw",
+        "artists": [
+          38
+        ],
+        "views": 3917,
+        "date": "2026-12-13",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "悪魔の踊り方 / 妃玖【Cover】",
+        "artist": "妃玖",
+        "video": "xgR-zC-VDHM",
+        "artists": [
+          28
+        ],
+        "views": 3843,
+        "date": "2026-07-15",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "【歌ってみた】DEEP BLUE TOWNへおいでよ/アイマリンプロジェクト Covered by 水瀬 凪【RK Music / ライブユニオン】",
+        "artist": "水瀬凪",
+        "video": "6dzeT5HVzX4",
+        "artists": [
+          38
+        ],
+        "views": 3059,
+        "date": "2026-05-21",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "【供養】デビュー前に趣味で録った歌ってみた音源を、ここで供養します。【#NUROJUNK】",
+        "artist": "NUROJUNK",
+        "video": "qqORM7ICEXA",
+        "artists": [
+          24
+        ],
+        "views": 2693,
+        "date": "2026-10-03",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "QUEEN / 妃玖【Cover】",
+        "artist": "妃玖",
+        "video": "rtFeO75Gsk8",
+        "artists": [
+          28
+        ],
+        "views": 2604,
+        "date": "2026-04-10",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "【歌ってみた】DOGMA/wotaku Covered by 水瀬 凪【RK Music / ライブユニオン】",
+        "artist": "水瀬凪",
+        "video": "fVxEkcQslQ0",
+        "artists": [
+          38
+        ],
+        "views": 2246,
+        "date": "2026-05-25",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "【歌ってみた】YONAKI/みきとP Covered by 水瀬 凪【RK Music / ライブユニオン】",
+        "artist": "水瀬凪",
+        "video": "u9X5gOKem5Q",
+        "artists": [
+          38
+        ],
+        "views": 1885,
+        "date": "2026-05-23",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "【バンドで演奏してみた】真夏のダイナソー/日食なつこ Covered by 海神バンド【RK Music / ライブユニオン】",
+        "artist": "水瀬凪",
+        "video": "0vAcePKPT2M",
+        "artists": [
+          38
+        ],
+        "views": 1792,
+        "date": "2026-06-16",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "【歌ってみた】チチンプイプイ/真島ゆろ Covered by 水瀬 凪【RK Music / ライブユニオン】",
+        "artist": "水瀬凪",
+        "video": "jV5oyom2CyU",
+        "artists": [
+          38
+        ],
+        "views": 1681,
+        "date": "2026-05-24",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "【歌ってみた】公然の秘密/椎名林檎 Covered by 水瀬 凪【RK Music / ライブユニオン】",
+        "artist": "水瀬凪",
+        "video": "xhEZKgBzXgA",
+        "artists": [
+          38
+        ],
+        "views": 1577,
+        "date": "2026-05-19",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "【歌ってみた】ヒロイックリトル/TOKOTOKO（西沢さんP） Covered by 水瀬 凪【RK Music / ライブユニオン】",
+        "artist": "水瀬凪",
+        "video": "6xOY5BZdvD8",
+        "artists": [
+          38
+        ],
+        "views": 1486,
+        "date": "2026-05-28",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "【歌ってみた】会いたい / Dios/シグナルP Covered by 水瀬 凪【RK Music / ライブユニオン】",
+        "artist": "水瀬凪",
+        "video": "cIepwaQZmRs",
+        "artists": [
+          38
+        ],
+        "views": 1471,
+        "date": "2026-05-27",
+        "captured": "2026-12-16"
+      },
+      {
+        "title": "【歌ってみた】げのげ/なきそ Covered by 水瀬 凪【RK Music / ライブユニオン】",
+        "artist": "水瀬凪",
+        "video": "GtfFXK1EcEw",
+        "artists": [
+          38
+        ],
+        "views": 1173,
+        "date": "2026-05-29",
+        "captured": "2026-12-16"
+      }
+    ],
+    "artists": [
+      {
+        "id": 41,
+        "name": "BAMBI",
+        "total": 10
+      },
+      {
+        "id": 32,
+        "name": "CONA",
+        "total": 8
+      },
+      {
+        "id": 23,
+        "name": "CULUA",
+        "total": 1
+      },
+      {
+        "id": 35,
+        "name": "Diα",
+        "total": 11
+      },
+      {
+        "id": 12,
+        "name": "HACHI",
+        "total": 3
+      },
+      {
+        "id": 39,
+        "name": "HONK THE HORN",
+        "total": 16
+      },
+      {
+        "id": 29,
+        "name": "IMI",
+        "total": 6
+      },
+      {
+        "id": 43,
+        "name": "KAGURA",
+        "total": 12
+      },
+      {
+        "id": 13,
+        "name": "KMNZ",
+        "total": 34
+      },
+      {
+        "id": 30,
+        "name": "LEWNE",
+        "total": 5
+      },
+      {
+        "id": 14,
+        "name": "LITA",
+        "total": 17
+      },
+      {
+        "id": 25,
+        "name": "MEDA",
+        "total": 11
+      },
+      {
+        "id": 40,
+        "name": "MOCO",
+        "total": 11
+      },
+      {
+        "id": 16,
+        "name": "NERO",
+        "total": 15
+      },
+      {
+        "id": 22,
+        "name": "NEUN",
+        "total": 15
+      },
+      {
+        "id": 24,
+        "name": "NUROJUNK",
+        "total": 21
+      },
+      {
+        "id": 42,
+        "name": "SAKUYA",
+        "total": 12
+      },
+      {
+        "id": 15,
+        "name": "TINA",
+        "total": 17
+      },
+      {
+        "id": 17,
+        "name": "VESPERBELL",
+        "total": 26
+      },
+      {
+        "id": 34,
+        "name": "XIDEN",
+        "total": 6
+      },
+      {
+        "id": 20,
+        "name": "wouca",
+        "total": 7
+      },
+      {
+        "id": 19,
+        "name": "カスカ",
+        "total": 16
+      },
+      {
+        "id": 33,
+        "name": "ヨノ",
+        "total": 4
+      },
+      {
+        "id": 18,
+        "name": "ヨミ",
+        "total": 18
+      },
+      {
+        "id": 28,
+        "name": "妃玖",
+        "total": 8
+      },
+      {
+        "id": 38,
+        "name": "水瀬凪",
+        "total": 20
+      },
+      {
+        "id": 27,
+        "name": "深影",
+        "total": 7
+      },
+      {
+        "id": 37,
+        "name": "瀬戸乃とと",
+        "total": 5
+      },
+      {
+        "id": 36,
+        "name": "焔魔るり",
+        "total": 10
+      },
+      {
+        "id": 26,
+        "name": "羽緒",
+        "total": 6
+      }
+    ]
+  }
+}

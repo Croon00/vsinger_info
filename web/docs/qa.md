@@ -224,3 +224,11 @@ Playwright는 설치된 Chrome을 사용하며 다른 경로는 CHROME_PATH로 �
 # 2026-11-15 오리지널 장르·분위기
 
 fixture 브라우저 테스트 `song-music-tags.spec.ts`, `song-artist-filters.spec.ts` 6개 통과. 데스크톱·390px 모바일에서 복수 선택, 두 분류 조합, 페이지 추가, 새로고침, 분류별 해제, 탭 전환 초기화, 가로 넘침 없음을 검증했다. 스크린샷은 `outputs/song-music-tags/`다. 프론트 빌드 통과. 실데이터와 수집 검증은 [음악 분류](../../docs/original-music-tags.md)에 별도로 기록한다.
+
+## 2026-12-16 RK Music 리캡
+
+실데이터 집계 파일과 Chrome 데스크톱·모바일에서 `npm run test:integration -- recap.spec.ts` 2건 및 프론트 빌드 통과. [세부 검증과 한계](../../docs/records/data/rk-recap-2026-12-16.md)
+
+2026-12-16 확장 후 10개 챕터에 대해 데스크톱·모바일 2건 재통과. 유닛 신곡 포함, 데뷔일, 페스티벌 회차 필터, 전체 방송·우타와꾸 전환과 월별 링크 수를 검사했다. [확장 검증 기록](../../docs/records/data/rk-recap-2026-12-16.md)
+
+2026-12-16 전체 순위 확장 후 Chrome PC·모바일 통합 4건 통과. 모든 차트의 마지막 순위, HACHI 필터·전체 등수, 이미지 오류 처리를 확인했다. 별도 실화면에서 신곡 111곡의 이미지 표시를 확인했다. [결과](../../docs/records/data/rk-recap-2026-12-16.md)

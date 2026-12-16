@@ -91,3 +91,7 @@ npm run build:mock        # 디자인 목업 배포 빌드
 | .agents/skills | 설치된 스킬. 프로젝트 문서 정리 대상에서 제외 |
 
 백엔드의 구조·계약·후속 작업은 상위 docs에서 공통 관리합니다. 성능 원시 JSON과 당시 스크린샷은 검증 근거로 보존하되 최신 화면의 사양으로 사용하지 않습니다.
+
+## RK Music 2026 로컬 결산
+
+`npm run dev` 후 [리캡](http://localhost:5174/recap)을 연다. 2026년 실데이터 집계 파일을 사용하므로 이 페이지 자체에는 API 서버가 필요 없다. 홈 등 다른 화면은 기존 API를 사용한다. [화면 계약](docs/design-plan.md) · [집계 도구](../scripts/README.md)

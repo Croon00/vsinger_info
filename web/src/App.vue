@@ -27,6 +27,7 @@ import { Button } from '@/components/ui/button'
 import { statusMessage } from '@/composables/preferences'
 import ContentOverlay from '@/components/ContentOverlay.vue'
 const route = useRoute()
+const isDev = import.meta.env.DEV
 const wide = useMediaQuery('(min-width: 1024px)')
 const mobile = useMediaQuery('(max-width: 768px)')
 const nav = [
@@ -54,7 +55,13 @@ const activeIndex = computed(() => nav.findIndex((item) => item.href === active.
 <template>
   <ConfigProvider :scroll-body="false">
     <a href="#main-content" class="skip-link">본문으로 이동</a>
-    <main v-if="route.path === '/multiview'" id="main-content" tabindex="-1"><RouterView /></main>
+    <main
+      v-if="route.path === '/multiview' || (isDev && route.path === '/recap')"
+      id="main-content"
+      tabindex="-1"
+    >
+      <RouterView />
+    </main>
     <SidebarProvider v-else :open="wide" style="--sidebar-width: 232px; --sidebar-width-icon: 80px">
       <Sidebar v-if="!mobile" collapsible="icon">
         <SidebarHeader class="px-5 pt-8 pb-10 group-data-[collapsible=icon]:px-3">

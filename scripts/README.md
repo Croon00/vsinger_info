@@ -104,3 +104,7 @@ Re:AcT 신규 16개 채널의 과거 영상 수집 범위·진행 조회·재개
 `original_audio/analyze.py`는 영상 ID와 사용 허가된 로컬 오디오를 연결해 Essentia 장르 후보와 처리 통계를 작성한다. [Docker 설치·실행 및 검수](../docs/original-music-tags.md#오디오-장르-후보-배치)
 
 `original_audio/analyze_full.py`는 URL 한 곡 또는 내보낸 영상 배치를 받아 오디오 확보부터 검수 보고서까지 실행한다. [URL 단일·전체 배치](../docs/original-music-tags.md#url-한-곡과-전체-배치)
+
+## RK Music 2026 리캡
+
+저장소 루트에서 `python scripts/fetch_rk_recap.py`로 YouTube API의 공개 영상과 조회수를 `.tmp/rk-uploads`에 저장한다. 같은 조회를 중단 후 재개할 때만 `--resume`을 사용한다. 완료한 다음 `python scripts/export_rk_recap.py`로 신규 DB를 읽기 전용 조회해 `web/src/data/rk-*-2026.json` 4개를 교체한다. 검수한 공연과 발매·영상 보완 자료는 `scripts/rk_recap_catalog.py`에 있다. DB 갱신은 하지 않는다. [집계 설계](../specs/025-rk-recap/plan.md)

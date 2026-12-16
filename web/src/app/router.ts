@@ -8,6 +8,10 @@ export const router = createRouter({
   history: createWebHistory(),
   routes: [
     { path: '/', component: HomePage },
+    // Local review only: production builds leave the recap page and its data out (404).
+    ...(import.meta.env.DEV
+      ? [{ path: '/recap', component: () => import('@/pages/RecapPage.vue') }]
+      : []),
     { path: '/explore', component: () => import('@/pages/ExplorePage.vue') },
     { path: '/multiview', component: () => import('@/pages/MultiviewPage.vue') },
     { path: '/games', component: () => import('@/pages/GamesPage.vue') },
@@ -67,6 +71,7 @@ router.beforeEach((to, from) => {
   if (to.path !== from.path) positions.set(key(from.fullPath), window.scrollY)
 })
 function pageTitle(path: string) {
+  if (path === '/recap') return 'RK Music 2026 Recap'
   if (path === '/multiview') return '멀티뷰'
   if (path === '/games') return '게임'
   if (path === '/games/singer') return '누가 불렀게? · 게임'

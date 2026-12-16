@@ -1,0 +1,162 @@
+import { test, expect } from '@playwright/test'
+import recap from '../../src/data/rk-recap-2026.json' with { type: 'json' }
+import catalog from '../../src/data/rk-catalog-2026.json' with { type: 'json' }
+
+test('전체 순위의 연속 로드와 아티스트별 순위 및 신곡 표지', async ({ page }) => {
+  await page.route('https://**/*', (route) => route.abort())
+  const artist = page.getByLabel('아티스트 선택')
+  const list = page.locator('.recap-ranking')
+  const entries = list.locator('li')
+  for (const [track, total] of [
+    [6, recap.original.measured],
+    [7, recap.cover.measured],
+    [5, recap.overall.songs],
+  ]) {
+    await page.goto('/recap?track=' + track + (track === 5 ? '' : '&sort=views'))
+    await expect(entries).toHaveCount(20)
+    // Scroll the list itself so no mouse wheel or button is required.
+    await list.evaluate(async (el, count) => {
+      for (let i = 0; i < count && el.querySelectorAll('li').length < count; i++) {
+        el.scrollTop = el.scrollHeight
+        await new Promise(requestAnimationFrame)
+      }
+    }, total)
+    await expect(entries).toHaveCount(total)
+    await expect(entries.last().locator('b')).toHaveText(String(total))
+    if (track === 5) {
+      await page.getByLabel('가창자 선택').selectOption({ label: 'LITA' })
+      await expect(entries).toHaveCount(recap.singers.find((s) => s.name === 'LITA')!.songs)
+    } else {
+      await artist.selectOption({ label: 'HACHI' })
+      await expect(entries).toHaveCount(track === 6 ? 5 : 3)
+      const best = recap[track === 6 ? 'original' : 'cover'].top
+        .filter((row) => row.artists.includes(12))
+        .sort((a, b) => b.views - a.views)[0]
+      await expect(entries.first()).toContainText(best.title.split(' - ')[0])
+      await page.reload()
+      await expect(artist).toHaveValue('12')
+      await expect(page.getByRole('button', { name: '조회수순' })).toHaveAttribute(
+        'aria-pressed',
+        'true',
+      )
+      await expect(entries.first()).toContainText('HACHI')
+    }
+    await expect.poll(() => list.evaluate((el) => el.scrollTop)).toEqual(0)
+  }
+  await page.goto('/recap?track=9')
+  const jacket = page.locator('.recap-jacket img').first()
+  await expect
+    .poll(() => jacket.evaluate((el) => (el as HTMLImageElement).naturalWidth))
+    .toBeGreaterThan(0)
+  await artist.selectOption({ label: 'HACHI' })
+  await expect(page.locator('.recap-release').first()).toContainText('透明軌道')
+  await expect(page.locator('.recap-jacket').first().locator('svg')).toBeVisible()
+  await expect(
+    page.locator('.recap-release').first().getByLabel('透明軌道 YouTube'),
+  ).toHaveAttribute('href', /0jNRwkn-VyA/)
+})
+
+test('RK Music 리캡의 챕터, 가창자, 월별 기록과 영상 링크', async ({ page }) => {
+  await page.route('https://**/*', (route) => route.abort())
+  await page.goto('/recap')
+  const button = (name: string) => page.getByRole('button', { name, exact: true })
+  await button('집계 기준').click()
+  await expect(page.getByRole('dialog')).toContainText('2026.01.01')
+  await page.keyboard.press('Escape')
+  await button('리캡 시작하기').click()
+  await expect(page.locator('h1')).toContainText(recap.overall.performances.toLocaleString('ko-KR'))
+  // Broadcast stats come right before the live chart.
+  await button('다음 챕터').click()
+  const artist = page.getByLabel('아티스트 선택')
+  await artist.selectOption({ label: 'HACHI' })
+  await expect(page.locator('tbody tr')).toHaveCount(1)
+  const total = page.locator('tbody button').first()
+  const singing = Number(await total.innerText())
+  await page.getByLabel('방송 유형').selectOption('all')
+  await expect.poll(async () => Number(await total.innerText())).toBeGreaterThan(singing)
+  const month = page.locator('tbody button').nth(1)
+  const count = Number(await month.innerText())
+  await month.click()
+  await expect(page.getByRole('dialog').getByRole('link')).toHaveCount(count)
+  await page.keyboard.press('Escape')
+  // Collabs: pair ranking, then one member's partners narrowing the list.
+  await button('다음 챕터').click()
+  await expect(page.locator('h1')).toContainText('콜라보 방송')
+  const collabs = catalog.collabs
+  await expect(page.locator('.recap-collab')).toHaveCount(collabs.length)
+  await artist.selectOption({ label: '水瀬凪' })
+  const nagi = collabs.filter((c) => c.artists.includes(38))
+  await expect(page.locator('.recap-collab')).toHaveCount(nagi.length)
+  const partner = page.locator('.recap-partners button').first()
+  await expect(partner).toContainText('焔魔るり')
+  await partner.click()
+  await expect(partner).toHaveAttribute('aria-pressed', 'true')
+  const pair = nagi.filter((c) => c.artists.includes(36))
+  await expect(page.locator('.recap-collab')).toHaveCount(pair.length)
+  await expect(partner).toContainText(pair.length + '회')
+  await button('노래 방송만').click()
+  await expect(page.locator('.recap-collab')).toHaveCount(pair.filter((c) => c.singing).length)
+  await expect(page.locator('.recap-scroll')).not.toContainText('BD 3DLIVE')
+  await button('다음 챕터').click()
+  const first = page.locator('ol a').first()
+  const expectSearch = async (songId: number, title: string, singerId?: number) => {
+    const href = new URL((await first.getAttribute('href'))!, 'http://x')
+    expect(href.pathname).toBe('/search')
+    expect(Object.fromEntries(href.searchParams)).toEqual({
+      q: title,
+      song_key: 'song:' + songId,
+      agency: 'RK Music',
+      start: '2026-01-01',
+      end: recap.asOf.slice(0, 10),
+      ...(singerId ? { artist_ids: String(singerId) } : {}),
+    })
+  }
+  const hit = recap.overall.top[0]
+  await expect(first).toContainText(hit.title)
+  await expectSearch(hit.songId, hit.title)
+  const singer = recap.singers.find((s) => s.name === 'HACHI')!
+  await page.getByLabel('가창자 선택').selectOption({ label: singer.name })
+  await expect(first).toContainText(singer.top[0].title)
+  await page.reload()
+  await expect(page.getByLabel('가창자 선택')).toHaveValue(String(singer.id))
+  const top = singer.top[0]
+  await expect(first).toContainText(top.title)
+  await expectSearch(top.songId, top.title, singer.id)
+  await first.click()
+  await expect(page).toHaveURL(/\/search\?/)
+  await expect
+    .poll(() => new URL(page.url()).searchParams.get('song_key'))
+    .toBe('song:' + top.songId)
+  await page.goBack()
+  await expect(page.getByLabel('가창자 선택')).toHaveValue(String(singer.id))
+  await page.keyboard.press('ArrowRight')
+  await expect(button('월별')).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('.recap-video-month').first()).toBeVisible()
+  await button('조회수순').click()
+  await expect(page.locator('.recap-video-month')).toHaveCount(0)
+  await expect(first).toContainText(recap.original.top[0].title)
+  await button('다음 챕터').click()
+  await expect(first).toContainText(recap.cover.top[0].artist)
+  await button('다음 챕터').click()
+  await page.locator('.recap-bars button').first().click()
+  await expect(page.locator('.recap-side')).toContainText(recap.months[0].top[0].title)
+  await button('올해의 신곡 보기').click()
+  await artist.selectOption({ label: 'MOCO' })
+  await expect(page.locator('.recap-scroll')).toContainText('NO LEASH')
+  await expect(page.locator('.recap-scroll')).not.toContainText('Revealia')
+  await button('다음 챕터').click()
+  await expect(page.locator('.recap-debut')).toHaveCount(4)
+  await expect(page.locator('.recap-debut').last()).toContainText('5월 16일')
+  await button('다음 챕터').click()
+  await expect(page.locator('.recap-scroll')).not.toContainText('YouTube 온라인 공연')
+  await button('RK Music Fes.').click()
+  await expect(page.locator('.recap-entry')).toHaveCount(2)
+  // External key visuals are blocked here, so each card must fall back to the icon.
+  await expect(page.locator('.recap-visual svg')).toHaveCount(2)
+  await artist.selectOption({ label: 'MOCO' })
+  await expect(page.locator('.recap-entry')).toHaveCount(1)
+  await expect(page.locator('.recap-entry')).toContainText('13:30')
+  await button('처음으로').click()
+  await expect(page).toHaveURL(/\/recap$/)
+  await expect(button('리캡 시작하기')).toBeVisible()
+})
