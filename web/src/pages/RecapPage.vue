@@ -132,18 +132,34 @@ watch(
   { immediate: true },
 )
 const bySingers = computed(() => chapter.value === 'live' && route.query.sort === 'singers')
-const singerCounts = computed(() => {
-  const counts = new Map<number, number>()
+// Each singer's complete chart has one row per song, including duets.
+const songSingers = computed(() => {
+  const bySong = new Map<number, { artist: (typeof recap.singers)[number]; count: number }[]>()
   const charts = liveCharts.value
-  if (!charts) return counts
-  // Each singer's complete chart has one row per song, including duets.
+  if (!charts) return bySong
   for (const artist of recap.singers) {
     for (const row of charts[artist.id]) {
-      counts.set(row.songId, (counts.get(row.songId) ?? 0) + 1)
+      const list = bySong.get(row.songId) ?? []
+      list.push({ artist, count: row.count })
+      bySong.set(row.songId, list)
     }
   }
-  return counts
+  // Most frequent singers of the song first; stable sort keeps name order on ties.
+  for (const list of bySong.values()) list.sort((a, b) => b.count - a.count)
+  return bySong
 })
+const singerCounts = computed(
+  () => new Map([...songSingers.value].map(([songId, list]) => [songId, list.length])),
+)
+const avatarLimit = 5
+function songAvatars(songId: number) {
+  return (songSingers.value.get(songId) ?? []).slice(0, avatarLimit)
+}
+function avatarTitle(songId: number) {
+  return (songSingers.value.get(songId) ?? [])
+    .map(({ artist, count }) => artist.name + ' ' + t('times', { count: number(count) }))
+    .join(' · ')
+}
 function singerCountLabel(songId: number) {
   const count = singerCounts.value.get(songId)
   if (!count) return ''
@@ -630,7 +646,29 @@ async function copy() {
                     >
                       {{ t('views', { count: number(row.views) }) }}
                     </span>
-                    <div v-else class="recap-live-counts" :class="{ 'by-singers': bySingers }">
+                    <span
+                      v-else-if="'songId' in row && songAvatars(row.songId).length"
+                      class="recap-live-singers"
+                      :title="avatarTitle(row.songId)"
+                      aria-hidden="true"
+                    >
+                      <template v-for="({ artist: a }, j) in songAvatars(row.songId)" :key="a.id">
+                        <img
+                          v-if="a.image"
+                          :src="a.image"
+                          :style="{ zIndex: avatarLimit - j }"
+                          alt=""
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        <i v-else :style="{ zIndex: avatarLimit - j }">{{ a.name.slice(0, 1) }}</i>
+                      </template>
+                    </span>
+                    <div
+                      v-if="!('views' in row)"
+                      class="recap-live-counts"
+                      :class="{ 'by-singers': bySingers }"
+                    >
                       <span>{{ t('times', { count: number(row.count) }) }}</span>
                       <span v-if="liveCharts">{{ singerCountLabel(row.songId) }}</span>
                     </div>

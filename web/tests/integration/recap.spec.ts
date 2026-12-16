@@ -88,6 +88,10 @@ test('라이브 차트에서 곡별 가창자 수와 순위, 개인 필터 유�
   await expect(page.getByLabel('가창자 선택')).toHaveValue('12')
   await expect(rows.first().locator('a')).toHaveAttribute('href', /artist_ids=12/)
   await expect(rows.first().locator('.recap-live-counts')).toContainText(/\d{2}명/)
+  // Songs with many singers show at most five small avatars, most frequent first.
+  const avatars = rows.first().locator('.recap-live-singers img')
+  await expect(avatars).toHaveCount(5)
+  await expect(avatars.first()).toHaveAttribute('src', /\/128\.webp$/)
   await page.getByRole('button', { name: '가창 횟수순' }).click()
   await expect(rows.first()).toContainText(recap.singers.find((s) => s.id === 12)!.top[0].title)
 })

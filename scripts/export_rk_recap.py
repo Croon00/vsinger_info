@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from scripts.rk_recap_catalog import COVER_VIDEOS, ORIGINAL_VIDEOS, MEMBERS, build_catalog, uploads
 from app.db.catalog_session import get_catalog_session
+from app.services.avatar_assets import PATH_PATTERN
 from app.repositories.shared_youtube import COVER_CREDITS_CTE, SHARED_PARAMS
 from app.repositories.song_explore import UTAWAKU_FROM_SQL, UTAWAKU_VISIBLE_SQL, explore
 
@@ -136,6 +137,16 @@ def videos(session, kind, cutoff, fetched, catalog):
     return dict(total=len(unique), measured=len(ranked), top=top, artists=totals)
 
 
+def add_avatars(session, singers):
+    # Live chart rows show small singer avatars; use the stored 128px variant when managed.
+    urls = dict(session.execute(text("SELECT id, avatar_url FROM artists WHERE id=ANY(:ids)"),
+                                dict(ids=[s["id"] for s in singers])).all())
+    for singer in singers:
+        url = urls.get(singer["id"])
+        singer["image"] = (url[:-len("512.webp")] + "128.webp"
+                           if url and PATH_PATTERN.search(url) else url or None)
+
+
 def main():
     fetched = uploads()
     with contextmanager(get_catalog_session)() as session:
@@ -146,6 +157,7 @@ def main():
         data = dict(asOf=cutoff.isoformat(timespec="seconds"), **live_stats(rows),
                     original=videos(session, "original", cutoff, fetched, catalog),
                     cover=videos(session, "cover", cutoff, fetched, catalog))
+        add_avatars(session, data["singers"])
     if not all(data[k]["top"] for k in ("overall", "original", "cover")):
         raise ValueError("Missing recap records")
     DEST.parent.mkdir(exist_ok=True)

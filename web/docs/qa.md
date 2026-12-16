@@ -244,3 +244,5 @@ fixture 브라우저 테스트 `song-music-tags.spec.ts`, `song-artist-filters.s
 같은 날 우측 하단 미니 플레이어와 HACHI의 透明軌道 단일 곡 반복으로 변경 후 12건 재통과. 실제 영상 재생과 모바일 배치를 로컬 Chrome에서 확인했다.
 
 2026-12-16 리캡 방송 통계와 멤버별 최장 방송의 필터·시간·시작일을 PC와 모바일에서 확인했다. [검증 기록](../../docs/records/data/rk-recap-duration-2026-12-16.md)
+
+2026-12-16 라이브 차트 곡별 가창자 프로필 묶음(가창 횟수순 최대 5명, 모바일 3명)을 `recap.spec.ts` fixture 테스트(PC·모바일 12건 통과)와 화면 캡처로 확인했다.

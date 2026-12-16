@@ -5765,12 +5765,14 @@ div.result-count {
   transform: translateY(var(--stagger-distance));
   filter: blur(var(--stagger-blur));
   transition:
-    opacity   var(--stagger-dur) var(--stagger-ease),
+    opacity var(--stagger-dur) var(--stagger-ease),
     transform var(--stagger-dur) var(--stagger-ease),
-    filter    var(--stagger-dur) var(--stagger-ease);
+    filter var(--stagger-dur) var(--stagger-ease);
   will-change: transform, opacity, filter;
 }
-.t-stagger-line--2 { transition-delay: var(--stagger-stagger); }
+.t-stagger-line--2 {
+  transition-delay: var(--stagger-stagger);
+}
 
 .t-stagger.is-shown .t-stagger-line {
   opacity: 1;
@@ -5792,7 +5794,9 @@ div.result-count {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .t-stagger-line { transition: none !important; }
+  .t-stagger-line {
+    transition: none !important;
+  }
 }
 
 /* RK Music 2026 */
@@ -6594,6 +6598,37 @@ html:has(.recap) {
 .recap-live-counts.by-singers span:first-child {
   color: var(--muted-foreground);
   font-weight: 450;
+}
+/* Up to five overlapping singer avatars, most frequent first. */
+.recap-live-singers {
+  display: flex;
+  flex-shrink: 0;
+  isolation: isolate;
+}
+.recap-live-singers img,
+.recap-live-singers i {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--background);
+  object-fit: cover;
+  background: var(--muted);
+  position: relative;
+}
+.recap-live-singers > * + * {
+  margin-left: -8px;
+}
+.recap-live-singers i {
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  font-style: normal;
+  color: var(--muted-foreground);
+}
+@media (max-width: 480px) {
+  .recap-live-singers > :nth-child(n + 4) {
+    display: none;
+  }
 }
 .recap-video-filters {
   display: flex;
