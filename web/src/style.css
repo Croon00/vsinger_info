@@ -4957,10 +4957,10 @@ button.original-song-thumb {
   }
 }
 
-/* Eight menu items: keep the dock inside narrow phones (8 × 40 + 7 × 3 + padding ≈ 360px). */
+/* Leave room for eight links, panel spacing, and the page's scrollbar gutter. */
 @media (max-width: 430px) {
   .mobile-dock {
-    --dock-size: 40px;
+    --dock-size: min(40px, (100vw - 64px) / 8);
     --dock-gap: 3px;
   }
 }

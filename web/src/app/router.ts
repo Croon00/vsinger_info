@@ -8,10 +8,7 @@ export const router = createRouter({
   history: createWebHistory(),
   routes: [
     { path: '/', component: HomePage },
-    // Local review only: production builds leave the recap page and its data out (404).
-    ...(import.meta.env.DEV
-      ? [{ path: '/recap', component: () => import('@/pages/RecapPage.vue') }]
-      : []),
+    { path: '/recap', component: () => import('@/pages/RecapPage.vue') },
     { path: '/explore', component: () => import('@/pages/ExplorePage.vue') },
     { path: '/multiview', component: () => import('@/pages/MultiviewPage.vue') },
     { path: '/games', component: () => import('@/pages/GamesPage.vue') },

@@ -92,6 +92,6 @@ npm run build:mock        # 디자인 목업 배포 빌드
 
 백엔드의 구조·계약·후속 작업은 상위 docs에서 공통 관리합니다. 성능 원시 JSON과 당시 스크린샷은 검증 근거로 보존하되 최신 화면의 사양으로 사용하지 않습니다.
 
-## RK Music 2026 로컬 결산
+## RK Music 2026 결산
 
-`npm run dev` 후 [리캡](http://localhost:5174/recap)을 연다. 2026년 실데이터 집계 파일을 사용하므로 이 페이지 자체에는 API 서버가 필요 없다. 홈 등 다른 화면은 기존 API를 사용한다. [화면 계약](docs/design-plan.md) · [집계 도구](../scripts/README.md)
+사이드바 또는 모바일 하단 메뉴에서 `Recap`을 누르거나 `/recap`을 직접 연다. 개발 서버와 배포 빌드에서 같은 경로를 사용한다. 2026년 실데이터 집계 파일을 사용하므로 결산을 여는 데 API 서버가 필요 없다. [화면 계약](docs/design-plan.md) · [집계 도구](../scripts/README.md)

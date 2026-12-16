@@ -58,7 +58,11 @@ test('전체 순위의 연속 로드와 아티스트별 순위 및 신곡 표지
 
 test('RK Music 리캡의 챕터, 가창자, 월별 기록과 영상 링크', async ({ page }) => {
   await page.route('https://**/*', (route) => route.abort())
-  await page.goto('/recap')
+  await page.goto('/')
+  const entry = page.getByRole('link', { name: 'Recap', exact: true })
+  await expect(entry).toBeInViewport({ ratio: 1 })
+  await entry.click()
+  await expect(page).toHaveURL(/\/recap$/)
   const button = (name: string) => page.getByRole('button', { name, exact: true })
   await button('집계 기준').click()
   await expect(page.getByRole('dialog')).toContainText('2026.01.01')

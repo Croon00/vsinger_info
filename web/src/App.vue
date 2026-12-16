@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { useMediaQuery } from '@vueuse/core'
 import { ConfigProvider } from 'reka-ui'
-import { AudioLines, Heart } from '@lucide/vue'
+import { AudioLines, Disc3, Heart } from '@lucide/vue'
 import CalendarIcon from '@/components/icons/CalendarIcon.vue'
 import CompassIcon from '@/components/icons/CompassIcon.vue'
 import HomeIcon from '@/components/icons/HomeIcon.vue'
@@ -27,7 +27,6 @@ import { Button } from '@/components/ui/button'
 import { statusMessage } from '@/composables/preferences'
 import ContentOverlay from '@/components/ContentOverlay.vue'
 const route = useRoute()
-const isDev = import.meta.env.DEV
 const wide = useMediaQuery('(min-width: 1024px)')
 const mobile = useMediaQuery('(max-width: 768px)')
 const nav = [
@@ -37,6 +36,7 @@ const nav = [
   { title: '게임', href: '/games', icon: QuizIcon },
   { title: '멀티뷰', href: '/multiview', icon: MultiviewIcon },
   { title: '캘린더', href: '/calendar', icon: CalendarIcon },
+  { title: 'Recap', href: '/recap', icon: Disc3 },
   { title: '설정', href: '/settings', icon: SettingsIcon },
 ]
 const active = computed(() =>
@@ -56,7 +56,7 @@ const activeIndex = computed(() => nav.findIndex((item) => item.href === active.
   <ConfigProvider :scroll-body="false">
     <a href="#main-content" class="skip-link">본문으로 이동</a>
     <main
-      v-if="route.path === '/multiview' || (isDev && route.path === '/recap')"
+      v-if="route.path === '/multiview' || route.path === '/recap'"
       id="main-content"
       tabindex="-1"
     >
