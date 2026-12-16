@@ -9,12 +9,12 @@ import {
   AudioLines,
   CalendarDays,
   Check,
-  ChevronRight,
   Info,
   Link2,
   Play,
   RotateCcw,
   TrendingUp,
+  Users,
 } from '@lucide/vue'
 import { Button } from '@/components/ui/button'
 import {
@@ -31,6 +31,7 @@ import liveUrl from '@/data/rk-live-2026.json?url'
 import ArchiveThumbnail from '@/components/ArchiveThumbnail.vue'
 import RecapCatalog from '@/components/RecapCatalog.vue'
 import RecapArtwork from '@/components/RecapArtwork.vue'
+import RecapMusic from '@/components/RecapMusic.vue'
 import { recapLanguage } from '@/composables/preferences'
 import { useRecapLanguage } from '@/composables/useRecapLanguage'
 import { isRecapLanguage, recapLanguages } from '@/lib/recap-locales'
@@ -82,6 +83,8 @@ const copyState = ref<'copy' | 'copied' | 'copyError'>('copy')
 let copyTimer: ReturnType<typeof setTimeout>
 onBeforeUnmount(() => clearTimeout(copyTimer))
 const stage = ref<HTMLElement>()
+const shell = ref<HTMLElement>()
+const music = ref<InstanceType<typeof RecapMusic>>()
 const day = (iso: string) => iso.slice(0, 10).replaceAll('-', '.')
 const live = recap.overall
 const singer = computed(() => recap.singers.find((s) => String(s.id) === route.query.artist))
@@ -126,15 +129,37 @@ watch(
   },
   { immediate: true },
 )
-const chart = computed(() =>
-  chapter.value === 'live'
-    ? (liveCharts.value?.[singer.value?.id ?? 0] ?? stats.value.top)
-    : published.value,
-)
+const bySingers = computed(() => chapter.value === 'live' && route.query.sort === 'singers')
+const singerCounts = computed(() => {
+  const counts = new Map<number, number>()
+  const charts = liveCharts.value
+  if (!charts) return counts
+  // Each singer's complete chart has one row per song, including duets.
+  for (const artist of recap.singers) {
+    for (const row of charts[artist.id]) {
+      counts.set(row.songId, (counts.get(row.songId) ?? 0) + 1)
+    }
+  }
+  return counts
+})
+function singerCountLabel(songId: number) {
+  const count = singerCounts.value.get(songId)
+  if (!count) return ''
+  return count === 1 ? t('oneSinger') : t('singerCount', { count })
+}
+const chart = computed(() => {
+  if (chapter.value !== 'live') return published.value
+  const rows = liveCharts.value?.[singer.value?.id ?? 0]
+  if (!rows) return bySingers.value ? [] : stats.value.top
+  if (!bySingers.value) return rows
+  const counts = singerCounts.value
+  // Stable sorting preserves performance count and song ID as tie-breakers.
+  return [...rows].sort((a, b) => counts.get(b.songId)! - counts.get(a.songId)!)
+})
 const pageSize = 20
 const limit = ref(pageSize)
 const list = ref<HTMLElement>()
-watch([index, () => route.query.artist, videoMonth, byViews], () => {
+watch([index, () => route.query.artist, videoMonth, byViews, bySingers], () => {
   limit.value = pageSize
   list.value?.scrollTo(0, 0)
 })
@@ -175,8 +200,6 @@ function rowLink(row: { video: string; seconds?: number | null; title: string; s
   if (row.songId === undefined)
     return {
       href: videoUrl(row),
-      target: '_blank',
-      rel: 'noopener noreferrer',
       title: row.title + ' · ' + t('openYouTube'),
     }
   return {
@@ -194,6 +217,10 @@ function rowLink(row: { video: string; seconds?: number | null; title: string; s
     title: row.title + ' · ' + t('openSearch'),
   }
 }
+function startRecap() {
+  music.value?.start()
+  move(1)
+}
 function move(next: number) {
   if (next < 0 || next >= ids.length || next === index.value) return
   const keepFilters = isVideo(index.value) && isVideo(next)
@@ -205,6 +232,7 @@ function move(next: number) {
     },
   })
   window.scrollTo({ top: 0, behavior: 'instant' })
+  shell.value?.scrollTo(0, 0)
 }
 function filter(key: string, value: string | number) {
   router.replace({ query: { ...route.query, [key]: value || undefined } })
@@ -261,7 +289,7 @@ async function copy() {
 <template>
   <div class="recap dark" :class="{ 'recap-intro': !index }" :lang="language">
     <RecapArtwork :cover="false" />
-    <div class="recap-shell">
+    <div ref="shell" class="recap-shell">
       <header class="recap-header">
         <RouterLink to="/" class="brand" :aria-label="t('home')">
           <AudioLines :stroke-width="2.8" />
@@ -362,7 +390,7 @@ async function copy() {
               {{ t('introPrompt') }}
             </p>
             <div class="recap-start">
-              <Button size="lg" @click="move(1)">
+              <Button size="lg" @click="startRecap">
                 <Play fill="currentColor" data-icon="inline-start" />
                 {{ t('start') }}
               </Button>
@@ -400,8 +428,26 @@ async function copy() {
               <h1>
                 {{ t('liveLead') }}
                 <br />
-                <em>{{ t('liveTitle') }}</em>
+                <em>{{ t(bySingers ? 'mostSingers' : 'liveTitle') }}</em>
               </h1>
+              <div class="recap-sort" role="group" :aria-label="t('sort')">
+                <Button
+                  :variant="bySingers ? 'outline' : 'default'"
+                  :aria-pressed="!bySingers"
+                  @click="filter('sort', '')"
+                >
+                  <AudioLines data-icon="inline-start" />
+                  {{ t('byPerformances') }}
+                </Button>
+                <Button
+                  :variant="bySingers ? 'default' : 'outline'"
+                  :aria-pressed="bySingers"
+                  @click="filter('sort', 'singers')"
+                >
+                  <Users data-icon="inline-start" />
+                  {{ t('bySingers') }}
+                </Button>
+              </div>
               <NativeSelect
                 :aria-label="t('selectSinger')"
                 :model-value="String(singer?.id || '')"
@@ -422,6 +468,7 @@ async function copy() {
                 <br />
                 {{ t('livePrompt', { songs: number(stats.songs) }) }}
               </p>
+              <small v-if="singer">{{ t('singerScope') }}</small>
             </template>
             <template v-else-if="isVideo(index)">
               <h1>
@@ -523,7 +570,16 @@ async function copy() {
                 <li
                   v-for="(row, i) in chart.slice(0, limit)"
                   :key="row.video + ':' + i"
-                  v-memo="[row, artist?.id, videoMonth, byViews, language]"
+                  v-memo="[
+                    row,
+                    artist?.id,
+                    singer?.id,
+                    videoMonth,
+                    byViews,
+                    bySingers,
+                    language,
+                    singerCounts,
+                  ]"
                 >
                   <h2
                     v-if="'month' in row && !byViews && published[i - 1]?.month !== row.month"
@@ -536,6 +592,8 @@ async function copy() {
                     :is="'songId' in row ? RouterLink : 'a'"
                     class="recap-row"
                     v-bind="rowLink(row)"
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
                     <time
                       v-if="'month' in row && !byViews"
@@ -570,9 +628,11 @@ async function copy() {
                     >
                       {{ t('views', { count: number(row.views) }) }}
                     </span>
-                    <span v-else>{{ t('times', { count: number(row.count) }) }}</span>
-                    <ChevronRight v-if="'songId' in row" />
-                    <ArrowUpRight v-else />
+                    <div v-else class="recap-live-counts" :class="{ 'by-singers': bySingers }">
+                      <span>{{ t('times', { count: number(row.count) }) }}</span>
+                      <span v-if="liveCharts">{{ singerCountLabel(row.songId) }}</span>
+                    </div>
+                    <ArrowUpRight />
                   </component>
                 </li>
               </ol>
@@ -699,5 +759,6 @@ async function copy() {
         </div>
       </nav>
     </div>
+    <RecapMusic ref="music" />
   </div>
 </template>

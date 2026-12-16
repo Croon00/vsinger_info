@@ -2,6 +2,96 @@ import { test, expect } from '@playwright/test'
 import recap from '../../src/data/rk-recap-2026.json' with { type: 'json' }
 import catalog from '../../src/data/rk-catalog-2026.json' with { type: 'json' }
 
+test('리캡 우측 하단에서 HACHI 透明軌道 한 곡 반복과 재시도', async ({ page }) => {
+  await page.route('https://**/*', (route) => route.abort())
+  await page.route('https://www.youtube.com/iframe_api', (route) =>
+    route.fulfill({
+      contentType: 'application/javascript',
+      body: `
+        window.YT = { Player: class {
+          constructor(target, { videoId, events, playerVars }) {
+            this.events = events
+            this.blocked = true
+            document.body.dataset.loop = playerVars.loop + ':' + playerVars.playlist
+            document.body.dataset.song = videoId
+            window.onTestEnd = () => events.onStateChange({ data: 0 })
+            window.onTestError = () => events.onError({ data: 101 })
+            queueMicrotask(events.onReady)
+          }
+          playVideo() {
+            if (this.blocked) {
+              this.blocked = false
+              this.events.onAutoplayBlocked()
+              document.body.dataset.blocked = 'true'
+            } else this.events.onStateChange({ data: 1 })
+          }
+          pauseVideo() { this.events.onStateChange({ data: 2 }) }
+          destroy() { delete document.body.dataset.song }
+        }}
+        window.onYouTubeIframeAPIReady()
+      `,
+    }),
+  )
+  await page.goto('/recap')
+  const body = page.locator('body')
+  const song = () => body.getAttribute('data-song')
+  const pause = page.getByRole('button', { name: '음악 일시정지' })
+  const play = page.getByRole('button', { name: '음악 재생' })
+  await expect(body).toHaveAttribute('data-blocked', 'true')
+  const first = await song()
+  expect(first).toBe('0jNRwkn-VyA')
+  await expect(body).toHaveAttribute('data-loop', '1:0jNRwkn-VyA')
+  const player = page.locator('.recap-music')
+  await expect(player).toContainText('透明軌道')
+  await expect(player).toContainText('HACHI')
+  await expect(player).toBeInViewport({ ratio: 1 })
+  const bounds = await player.boundingBox()
+  expect(page.viewportSize()!.width - bounds!.x - bounds!.width).toBeLessThan(32)
+  expect(page.viewportSize()!.height - bounds!.y - bounds!.height).toBeLessThan(32)
+  await play.click()
+  await expect(pause).toBeVisible()
+  await page.getByRole('button', { name: '리캡 시작하기' }).click()
+  await expect(page).toHaveURL(/track=2/)
+  expect(await song()).toBe(first)
+  await pause.click()
+  await expect(play).toBeVisible()
+  await play.click()
+  await page.evaluate('window.onTestEnd()')
+  await expect(pause).toBeVisible()
+  expect(await song()).toBe(first)
+  await page.evaluate('window.onTestError()')
+  await page.getByRole('button', { name: '음악 다시 연결' }).click()
+  await expect(body).toHaveAttribute('data-song', '0jNRwkn-VyA')
+  await page.getByRole('link', { name: 'UtaMowa 홈' }).click()
+  await expect(body).not.toHaveAttribute('data-song')
+})
+
+test('라이브 차트에서 곡별 가창자 수와 순위, 개인 필터 유지', async ({ page }) => {
+  await page.route('https://**/*', (route) => route.abort())
+  await page.goto('/recap?track=5')
+  const rows = page.locator('.recap-ranking li')
+  await expect(rows.first()).toContainText('JANE DOE')
+  await expect(rows.first()).toContainText('125회')
+  await expect(rows.first()).toContainText('18명')
+  await page.getByRole('button', { name: '가창자 수순' }).click()
+  await expect(rows.first()).toContainText('からくりピエロ')
+  await expect(rows.first()).toContainText('20명')
+  await expect(rows.first()).toContainText('59회')
+  await expect(rows.nth(2)).toContainText('JANE DOE')
+  await page.getByLabel('가창자 선택').selectOption({ label: 'HACHI' })
+  await expect(page).toHaveURL(/artist=12/)
+  await page.reload()
+  await expect(page.getByRole('button', { name: '가창자 수순' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+  await expect(page.getByLabel('가창자 선택')).toHaveValue('12')
+  await expect(rows.first().locator('a')).toHaveAttribute('href', /artist_ids=12/)
+  await expect(rows.first().locator('.recap-live-counts')).toContainText(/\d{2}명/)
+  await page.getByRole('button', { name: '가창 횟수순' }).click()
+  await expect(rows.first()).toContainText(recap.singers.find((s) => s.id === 12)!.top[0].title)
+})
+
 test('전체 순위의 연속 로드와 아티스트별 순위 및 신곡 표지', async ({ page }) => {
   await page.route('https://**/*', (route) => route.abort())
   const artist = page.getByLabel('아티스트 선택')
@@ -126,12 +216,14 @@ test('RK Music 리캡의 챕터, 가창자, 월별 기록과 영상 링크', asy
   const top = singer.top[0]
   await expect(first).toContainText(top.title)
   await expectSearch(top.songId, top.title, singer.id)
+  const recapUrl = page.url()
+  const popup = page.waitForEvent('popup')
   await first.click()
-  await expect(page).toHaveURL(/\/search\?/)
-  await expect
-    .poll(() => new URL(page.url()).searchParams.get('song_key'))
-    .toBe('song:' + top.songId)
-  await page.goBack()
+  const search = await popup
+  await expect(search).toHaveURL(/\/search\?/)
+  expect(new URL(search.url()).searchParams.get('song_key')).toBe('song:' + top.songId)
+  await search.close()
+  await expect(page).toHaveURL(recapUrl)
   await expect(page.getByLabel('가창자 선택')).toHaveValue(String(singer.id))
   await page.keyboard.press('ArrowRight')
   await expect(button('월별')).toHaveAttribute('aria-pressed', 'true')

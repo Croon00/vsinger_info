@@ -1,5 +1,15 @@
 // Messages are ordered Korean, English, Japanese, matching the language picker.
 export const messages = {
+  soundtrack: ['리캡 미니 플레이어', 'Recap mini player', 'Recap ミニプレーヤー'],
+  playMusic: ['음악 재생', 'Play music', '音楽を再生'],
+  pauseMusic: ['음악 일시정지', 'Pause music', '音楽を一時停止'],
+  retryMusic: ['음악 다시 연결', 'Retry music', '音楽を再接続'],
+  musicLoading: ['음악 준비 중', 'Loading music', '音楽を読み込み中'],
+  musicUnavailable: [
+    '음악을 불러오지 못했어요.',
+    'Music unavailable.',
+    '音楽を読み込めませんでした。',
+  ],
   intro: ['인트로', 'Intro', 'イントロ'],
   summary: ['한 해의 기록', 'Year in review', '年間まとめ'],
   stats: ['방송 통계', 'Stream stats', '配信統計'],
@@ -58,6 +68,20 @@ export const messages = {
   videosUnit: ['편', '', '本'],
   liveLead: ['라이브에서', 'Live chart', 'ライブで'],
   liveTitle: ['가장 많이 부른 곡', 'Most-sung songs', '最も歌われた曲'],
+  mostSingers: [
+    '가장 많은 아티스트가 부른 곡',
+    'Songs with the most singers',
+    '最も多くの人が歌った曲',
+  ],
+  byPerformances: ['가창 횟수순', 'By performances', '歌唱回数順'],
+  bySingers: ['가창자 수순', 'By singers', '歌唱者数順'],
+  singerCount: ['{count}명', '{count} singers', '{count}人'],
+  oneSinger: ['1명', '1 singer', '1人'],
+  singerScope: [
+    '가창자 수는 올해 이 곡을 부른 RK Music 전체 인원이에요.',
+    'Singer counts include all RK Music artists who sang the song this year.',
+    '歌唱者数は今年その曲を歌ったRK Music全体の人数です。',
+  ],
   selectSinger: ['가창자 선택', 'Choose a singer', '歌唱者を選択'],
   selectArtist: ['아티스트 선택', 'Choose an artist', 'アーティストを選択'],
   allRK: ['RK Music 전체', 'All of RK Music', 'RK Music 全体'],
@@ -74,9 +98,9 @@ export const messages = {
   ],
   openYouTube: ['YouTube에서 열기', 'Open on YouTube', 'YouTubeで開く'],
   openSearch: [
-    '우타모와에서 올해 가창 기록 보기',
-    'See this year’s performances on UtaMowa',
-    'UtaMowaで今年の歌唱記録を見る',
+    '새 탭에서 올해 가창 기록 보기',
+    'Open this year’s performances in a new tab',
+    '新しいタブで今年の歌唱記録を見る',
   ],
   viewOrder: ['조회수로 보는', 'Ranked by views', '再生回数順で見る'],
   monthOrder: ['월별로 보는', 'By release month', '公開月別で見る'],
@@ -271,9 +295,9 @@ export const methodology = [
   {
     title: ['곡 순위', 'Song ranking', '曲ランキング'],
     body: [
-      '곡 ID가 확인된 노래를 가창 횟수 순으로 정렬합니다. 동률이면 ID가 작은 곡부터 표시합니다. 곡을 누르면 우타모와 검색에서 같은 곡의 올해 RK Music 가창 기록(가창자를 고른 경우 그 가창자만)을 보여줘요. 목록의 영상과 썸네일은 시작 시점이 있는 최신 가창 기준이에요.',
-      'Songs with a confirmed ID are ranked by performance count, then by song ID. Select a song to search this year’s RK Music performances, scoped to the selected singer if applicable. Videos and thumbnails come from the most recent performance with a timestamp.',
-      '曲IDが確認できた曲を歌唱回数順に並べ、同数の場合はIDの昇順で表示します。曲を選ぶと、今年のRK Musicの歌唱記録をUtaMowaで検索できます。歌唱者を選択済みの場合はその歌唱者に絞り込みます。動画とサムネイルには開始位置が確認できた最新の歌唱を使用します。',
+      '기본 순위는 가창 횟수순이에요. 가창자 수는 곡 ID별로 올해 노래한 RK Music 가창자를 한 명씩 세고, 합창은 각 참여자를 포함해요. 인원이 같으면 가창 횟수순, 횟수도 같으면 곡 ID순이에요. 곡을 누르면 선택한 가창자 범위의 올해 기록이 새 탭에서 열려요. 썸네일은 시작 시점이 있는 최신 가창 기준이에요.',
+      'Songs are ranked by performances by default. Singer counts include each RK Music singer once per song ID, including duet partners. Ties are broken by performance count, then song ID. Select a song to open this year’s performances for the selected singer in a new tab. Thumbnails use the latest performance with a timestamp.',
+      '初期表示は歌唱回数順です。歌唱者数は曲IDごとにRK Musicの歌唱者を重複なく数え、合唱の参加者も含めます。同人数の場合は歌唱回数順、同回数なら曲ID順です。曲を選ぶと選択中の歌唱者の今年の記録が新しいタブで開きます。サムネイルは開始位置が確認できた最新の歌唱のものです。',
     ],
   },
   {
