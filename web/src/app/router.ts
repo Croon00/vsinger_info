@@ -9,6 +9,15 @@ export const router = createRouter({
   routes: [
     { path: '/', component: HomePage },
     { path: '/recap', component: () => import('@/pages/RecapPage.vue') },
+    // Local review only: production builds leave this page and its data out (404).
+    ...(import.meta.env.DEV
+      ? [
+          {
+            path: '/kamitsubaki-recap',
+            component: () => import('@/pages/KamitsubakiRecapPage.vue'),
+          },
+        ]
+      : []),
     { path: '/explore', component: () => import('@/pages/ExplorePage.vue') },
     { path: '/multiview', component: () => import('@/pages/MultiviewPage.vue') },
     { path: '/games', component: () => import('@/pages/GamesPage.vue') },
@@ -69,6 +78,7 @@ router.beforeEach((to, from) => {
 })
 function pageTitle(path: string) {
   if (path === '/recap') return 'RK Music 2026 Recap'
+  if (import.meta.env.DEV && path === '/kamitsubaki-recap') return 'KAMITSUBAKI 2026 Recap'
   if (path === '/multiview') return '멀티뷰'
   if (path === '/games') return '게임'
   if (path === '/games/singer') return '누가 불렀게? · 게임'

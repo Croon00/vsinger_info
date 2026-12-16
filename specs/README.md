@@ -25,6 +25,7 @@
 | [023-taste-original-songs](023-taste-original-songs/spec.md) | 취향 유형 테스트 결과의 오리지널 곡 추천과 영상 재생 | 로컬 구현, 배포 남음 |
 | [024-x-concert-announcements](024-x-concert-announcements/spec.md) | 공식 X 공지(RK Music·KAMITSUBAKI)에서 오프라인 공연 날짜·장소·가격·접수 기간을 정리해 캘린더에 먼저 표시(`공식 X 공지 기반`), 공식 사이트 수집과 병합 | 로컬 구현·단위 테스트, migration 011·배포·실데이터 확인 남음 |
 | [025-rk-recap](025-rk-recap/spec.md) | RK Music 2026 가창·영상·월별 결산 | 배포 빌드와 메뉴 반영, 운영 확인 대기 |
+| [026-kamitsubaki-recap](026-kamitsubaki-recap/spec.md) | KAMITSUBAKI 2026 발매·영상·채널 활동 결산(`/kamitsubaki-recap`) | 로컬 개발 서버 전용, 공개 결정 대기 |
 | [019-utawaku-recommend](019-utawaku-recommend/spec.md) | 우타와꾸 가창 기반 아티스트 추천(곡 선택·태그 6그룹), LLM 추정 태그와 Claude·Codex 분담 태깅 | 테스트 단계 로컬 구현, 태그 확장·검수·배포 남음 |
 
 014는 2026-11-21 `003-original-song-availability`로 만들었으나 기존 `003-artist-catalog`와 번호가 겹쳐 2026-11-23 014로 바꿨다. 새 스펙은 기존 최대 번호 다음 번호를 쓴다.

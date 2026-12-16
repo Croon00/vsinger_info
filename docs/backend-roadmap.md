@@ -123,3 +123,7 @@
 [025](../specs/025-rk-recap/spec.md)의 웹 빌드를 배포한 뒤 사이드바·모바일 하단 메뉴, 리캡 상단의 언어 설정과 `/recap` 공유 주소를 확인한다. 연말 최종본을 만들 때는 [조회수 수집일과 누락 범위](records/data/rk-recap-2026-12-16.md)를 다시 확인하고 집계 파일을 갱신한다.
 
 2026-12-16 RK Music 리캡에 공개 방송 길이와 최장 기록을 반영했다. [검증 기록](records/data/rk-recap-duration-2026-12-16.md)
+
+## KAMITSUBAKI 연말 결산
+
+[026](../specs/026-kamitsubaki-recap/spec.md)은 로컬 개발 서버에서만 열린다. 공개를 결정하면 배포 경로·메뉴·다국어 범위를 정하고, 연말 최종 재집계 때 공연 형식·장소 데이터를 보정한다. [검증 기록](records/data/kamitsubaki-recap-2026-12-16.md)

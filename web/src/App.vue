@@ -33,6 +33,8 @@ const skip = computed(() =>
     ? recapLanguages.find(({ code }) => code === resolveRecapLanguage(route.query.lang, recapLanguage.value))
     : undefined,
 )
+// The KAMITSUBAKI recap is registered only in development (see router).
+const fullScreen = ['/multiview', '/recap', ...(import.meta.env.DEV ? ['/kamitsubaki-recap'] : [])]
 const wide = useMediaQuery('(min-width: 1024px)')
 const mobile = useMediaQuery('(max-width: 768px)')
 const nav = [
@@ -62,7 +64,7 @@ const activeIndex = computed(() => nav.findIndex((item) => item.href === active.
   <ConfigProvider :scroll-body="false">
     <a href="#main-content" class="skip-link" :lang="skip?.code">{{ skip?.skip ?? '본문으로 이동' }}</a>
     <main
-      v-if="route.path === '/multiview' || route.path === '/recap'"
+      v-if="fullScreen.includes(route.path)"
       id="main-content"
       tabindex="-1"
     >

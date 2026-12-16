@@ -246,3 +246,5 @@ fixture 브라우저 테스트 `song-music-tags.spec.ts`, `song-artist-filters.s
 2026-12-16 리캡 방송 통계와 멤버별 최장 방송의 필터·시간·시작일을 PC와 모바일에서 확인했다. [검증 기록](../../docs/records/data/rk-recap-duration-2026-12-16.md)
 
 2026-12-16 라이브 차트 곡별 가창자 프로필 묶음(가창 횟수순 최대 5명, 모바일 3명)을 `recap.spec.ts` fixture 테스트(PC·모바일 12건 통과)와 화면 캡처로 확인했다.
+
+2026-12-16 개발 전용 `/kamitsubaki-recap` 아홉 챕터를 `kamitsubaki-recap.spec.ts`와 PC·모바일 캡처로 확인하고, 배포 빌드에서 제외됨을 확인했다. [검증 기록](../../docs/records/data/kamitsubaki-recap-2026-12-16.md)

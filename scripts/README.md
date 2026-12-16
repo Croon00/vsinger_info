@@ -108,3 +108,7 @@ Re:AcT 신규 16개 채널의 과거 영상 수집 범위·진행 조회·재개
 ## RK Music 2026 리캡
 
 저장소 루트에서 `python scripts/fetch_rk_recap.py`로 YouTube API의 공개 영상과 조회수를 `.tmp/rk-uploads`에 저장한다. 같은 조회를 중단 후 재개할 때만 `--resume`을 사용한다. 완료한 다음 `python scripts/export_rk_recap.py`로 신규 DB를 읽기 전용 조회해 `web/src/data/rk-*-2026.json` 4개를 교체한다. 검수한 공연과 발매·영상 보완 자료는 `scripts/rk_recap_catalog.py`에 있다. DB 갱신은 하지 않는다. [집계 설계](../specs/025-rk-recap/plan.md)
+
+## KAMITSUBAKI 2026 리캡
+
+저장소 루트에서 `python scripts/fetch_kamitsubaki_recap.py`로 등록 YouTube 채널의 공개 업로드를 `.tmp/kamitsubaki-uploads`에 저장한 다음(재개는 `--resume`), `python scripts/export_kamitsubaki_recap.py`로 `web/src/data/kamitsubaki-recap-2026.json`을 교체한다. DB 갱신은 하지 않는다. 화면은 개발 서버의 `/kamitsubaki-recap`에서만 열린다. [집계 설계](../specs/026-kamitsubaki-recap/plan.md)
