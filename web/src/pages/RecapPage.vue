@@ -58,6 +58,7 @@ const ids = [
   'releases',
   'debuts',
   'shows',
+  'longest',
 ] as const
 type ChapterId = (typeof ids)[number]
 const chapters = computed(() => ids.map((id) => t(id)))
@@ -70,7 +71,8 @@ const index = computed(() => {
 const chapter = computed(() => ids[index.value])
 const catalogKind = computed(() => {
   const id = chapter.value
-  return id === 'stats' ||
+  return id === 'longest' ||
+    id === 'stats' ||
     id === 'collabs' ||
     id === 'releases' ||
     id === 'debuts' ||

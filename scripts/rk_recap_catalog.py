@@ -253,7 +253,7 @@ def public_streams(videos, cutoff, credits):
         if v["owner"] == 13 and "てぃなの冒険" in title:
             hosts = [15]
         result.append(dict(date=start.date().isoformat(), video=key, artists=hosts,
-                           singing=singing, title=v["snippet"]["title"]))
+                           durationSeconds=int(duration.total_seconds()), singing=singing, title=v["snippet"]["title"]))
     return sorted(result, key=lambda s: s["date"], reverse=True)
 
 

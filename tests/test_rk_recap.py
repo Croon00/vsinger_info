@@ -44,6 +44,7 @@ def test_recap_drilldowns_match_every_month_and_annual_total():
 
     data, streams = load("catalog"), load("streams")
     assert data["streams"] == len({s["video"] for s in streams}) == len(streams)
+    assert all(isinstance(s["durationSeconds"], int) and s["durationSeconds"] > 0 for s in streams)
     assert data["singing"] == sum(s["singing"] for s in streams)
     for key in ("all", "singing"):
         counts = Counter((artist, int(s["date"][5:7])) for s in streams

@@ -121,3 +121,5 @@
 연말 재집계 때 [두 공유 채널](records/data/rk-recap-shared-channels-2026-12-16.md)의 신규 게임 방송과 참여자, 12월 16일 집계 시각에 시작 전이던 방송을 대조한다.
 
 [025](../specs/025-rk-recap/spec.md)의 웹 빌드를 배포한 뒤 사이드바·모바일 하단 메뉴, 리캡 상단의 언어 설정과 `/recap` 공유 주소를 확인한다. 연말 최종본을 만들 때는 [조회수 수집일과 누락 범위](records/data/rk-recap-2026-12-16.md)를 다시 확인하고 집계 파일을 갱신한다.
+
+2026-12-16 RK Music 리캡에 공개 방송 길이와 최장 기록을 반영했다. [검증 기록](records/data/rk-recap-duration-2026-12-16.md)

@@ -218,6 +218,17 @@ export const messages = {
     '{count} public collabs between RK Music acts. Multiple viewpoints from the same collab count once. Concerts and guest appearances are excluded.',
     '異なるRK Music所属アーティストによる公開コラボ配信は{count}件。同じコラボの別視点は1件として集計し、公演やゲスト出演は除外しています。',
   ],
+  longest: ['최장 라이브', 'Longest streams', '最長配信'],
+  memberLead: ['멤버별', 'Each member’s', 'メンバー別'],
+  longestHint: [
+    '멤버마다 가장 길었던 방송을 시간순으로 정렬했어요. 날짜는 방송 시작일(KST), 시간은 시·분·초예요.',
+    'One record per member, longest first. Dates show the start day in KST. Durations are in hours, minutes and seconds.',
+    '各メンバーの最長配信を長い順に表示します。日付は配信開始日（KST）、長さは時・分・秒です。',
+  ],
+  noStreams: ['해당 방송 기록이 없어요.', 'No matching streams.', '該当する配信はありません。'],
+  totalTime: ['누적 시간', 'Total time', '累計時間'],
+  meanTime: ['평균 시간', 'Average', '平均時間'],
+  retryStreams: ['다시 시도', 'Retry', '再試行'],
   statsHint: [
     '숫자를 누르면 방송 목록이 열려요. 팀 방송과 진행자 미확인 방송은 그룹 행에 표시해요. 0은 확인된 기록이 없다는 뜻이에요.',
     'Select a count to see its streams. The group row includes team streams and streams with no identified host. A zero means no records were found.',
@@ -271,9 +282,9 @@ export const messages = {
     '公開配信 {count}件 · 新しい順',
   ],
   streamError: [
-    '방송 목록을 불러오지 못했어요. 닫은 뒤 다시 시도해 주세요.',
-    'Could not load the streams. Close this window and try again.',
-    '配信一覧を読み込めませんでした。閉じてからもう一度お試しください。',
+    '방송 목록을 불러오지 못했어요.',
+    'Could not load the streams.',
+    '配信一覧を読み込めませんでした。',
   ],
 } as const
 
@@ -330,6 +341,14 @@ export const methodology = [
       '서로 다른 RK Music 아티스트가 함께한 공개 방송을 제목과 방송 시각으로 찾고, 일부 게임 방송은 설명란과 썸네일로 참여자를 확인했어요. 같은 방송의 여러 시점은 한 번으로 묶어요. 같은 유닛끼리의 방송, 공연·생일 3D 라이브 게스트·동시 시청·노래 릴레이는 제외해요. 참여자를 확인하기 어려운 방송은 빠질 수 있어요.',
       'We identify public collabs between RK Music acts by title and start time. For some games we also checked descriptions and thumbnails. Multiple viewpoints count once. We exclude streams within a single unit, concerts, birthday 3D live guest spots, watch-alongs and singing relays. Some participants may be missing.',
       '異なるRK Music所属アーティストの公開コラボ配信をタイトルと開始時刻から判定し、一部のゲーム配信は概要欄やサムネイルで参加者を確認しました。別視点は1件にまとめます。同じユニット内の配信、公演、誕生日3Dライブのゲスト出演、同時視聴、歌枠リレーは除外します。参加者を確認できない配信は含まれない場合があります。',
+    ],
+  },
+  {
+    title: ['방송 시간', 'Stream duration', '配信時間'],
+    body: [
+      '실제 시작부터 종료까지의 시간을 시·분·초로 표시합니다. 평균은 누적 시간을 방송 횟수로 나눠 초 단위로 반올림합니다. 멤버별 최장 기록에서는 그룹 명의 방송을 제외합니다.',
+      'Durations run from actual start to end in hours, minutes and seconds. The average is total time divided by stream count, rounded to the nearest second. Member records exclude group-only streams.',
+      '実際の開始から終了までを時・分・秒で表示します。平均は累計時間を配信回数で割り、秒単位で四捨五入します。メンバー別の最長記録からグループ名義のみの配信を除きます。',
     ],
   },
   {

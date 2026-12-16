@@ -26,8 +26,8 @@ import ArchiveThumbnail from '@/components/ArchiveThumbnail.vue'
 import { useRecapLanguage } from '@/composables/useRecapLanguage'
 import { recapShowDetail } from '@/lib/recap-show-details'
 
-defineProps<{
-  kind: 'releases' | 'debuts' | 'shows' | 'stats' | 'collabs'
+const props = defineProps<{
+  kind: 'releases' | 'debuts' | 'shows' | 'stats' | 'collabs' | 'longest'
   track: number
   asOf: string
 }>()
@@ -43,7 +43,14 @@ function debutName(id: number, member: number) {
   return id === member ? artist.ko : artist.name + ' (' + artist.ko + ')'
 }
 const selected = computed(() => artistById.get(Number(route.query.artist)))
-const statsKind = computed(() => (route.query.kind === 'all' ? 'all' : 'singing'))
+const groups = new Set(catalog.artists.map((a) => a.group))
+const artists = computed(() =>
+  catalog.artists.filter((a) => a.id !== 11 && (props.kind !== 'longest' || !groups.has(a.id))),
+)
+const statsKind = computed(() => {
+  const kind = route.query.kind
+  return kind === 'all' || kind === 'singing' ? kind : props.kind === 'longest' ? 'all' : 'singing'
+})
 const label = computed(() => t(statsKind.value === 'all' ? 'allStreams' : 'singingStreams'))
 const matches = (item: { artists: number[] }) =>
   !selected.value ||
@@ -109,10 +116,11 @@ function pickPartner(ids: number[]) {
 }
 const sum = (values: number[]) => values.reduce((n, v) => n + v, 0)
 const rows = computed(() =>
-  catalog.artists
+  artists.value
     .filter((a) => a.id !== 11 && (!selected.value || a.id === selected.value.id))
     .map((a) => ({
       ...a,
+      times: summarize(byHost.value.get(a.id) ?? []),
       months: a[statsKind.value],
       total: sum(a[statsKind.value]),
     }))
@@ -142,26 +150,66 @@ function update(key: string, value: string) {
   })
 }
 const drill = ref<{ id: number; month: number }>()
-type Stream = { artists: number[]; date: string; singing: boolean; video: string; title: string }
+type Stream = {
+  durationSeconds: number
+  artists: number[]
+  date: string
+  singing: boolean
+  video: string
+  title: string
+}
 const {
   data: streams,
   error: loadFailed,
   execute: loadStreams,
   isFetching,
-} = useFetch(streamsUrl, { immediate: false }).json<Stream[]>()
+} = useFetch(streamsUrl, { immediate: props.kind === 'stats' || props.kind === 'longest' }).json<
+  Stream[]
+>()
+function duration(seconds: number) {
+  return [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60]
+    .map((n) => String(n).padStart(2, '0'))
+    .join(':')
+}
+function summarize(items: Stream[]) {
+  if (!items.length) return
+  const seconds = items.reduce((sum, item) => sum + item.durationSeconds, 0)
+  return { total: duration(seconds), mean: duration(Math.round(seconds / items.length)) }
+}
+const byHost = computed(() => {
+  const result = new Map<number, Stream[]>()
+  for (const stream of streams.value ?? []) {
+    if (statsKind.value === 'singing' && !stream.singing) continue
+    for (const id of stream.artists) {
+      const items = result.get(id) ?? []
+      items.push(stream)
+      result.set(id, items)
+    }
+  }
+  return result
+})
+const records = computed(() =>
+  rows.value
+    .flatMap((a) => {
+      const items = byHost.value.get(a.id)
+      if (!items?.length) return []
+      // The source is newest first, so equal durations keep the latest date.
+      const stream = items.reduce((best, s) =>
+        s.durationSeconds > best.durationSeconds ? s : best,
+      )
+      return [{ artist: a, stream }]
+    })
+    .sort((a, b) => b.stream.durationSeconds - a.stream.durationSeconds),
+)
 function open(id: number, month: number) {
   drill.value = { id, month }
-  if (!streams.value && !isFetching.value) void loadStreams()
 }
 const matchingStreams = computed(() =>
-  streams.value?.filter(
-    (s) =>
-      drill.value &&
-      s.artists.includes(drill.value.id) &&
-      (!drill.value.month || Number(s.date.slice(5, 7)) === drill.value.month) &&
-      (statsKind.value === 'all' || s.singing),
+  (byHost.value.get(drill.value?.id ?? -1) ?? []).filter(
+    (s) => !drill.value?.month || Number(s.date.slice(5, 7)) === drill.value.month,
   ),
 )
+const drillTimes = computed(() => summarize(matchingStreams.value))
 </script>
 
 <template>
@@ -184,6 +232,10 @@ const matchingStreams = computed(() =>
         <h1 v-else-if="kind === 'collabs'">
           {{ t('collabsLead') }}
           <em>{{ t('collabsTitle') }}</em>
+        </h1>
+        <h1 v-else-if="kind === 'longest'">
+          {{ t('memberLead') }}
+          <em>{{ t('longest') }}</em>
         </h1>
         <h1 v-else>
           {{ t('statsLead') }}
@@ -208,7 +260,7 @@ const matchingStreams = computed(() =>
           {{ t('singingOnly') }}
         </Button>
         <NativeSelect
-          v-if="kind === 'stats'"
+          v-if="kind === 'stats' || kind === 'longest'"
           :aria-label="t('streamType')"
           :model-value="statsKind"
           @update:model-value="update('kind', String($event))"
@@ -222,11 +274,7 @@ const matchingStreams = computed(() =>
           @update:model-value="update('artist', String($event))"
         >
           <NativeSelectOption value="">{{ t('allArtists') }}</NativeSelectOption>
-          <NativeSelectOption
-            v-for="a in catalog.artists.filter((a) => a.id !== 11)"
-            :key="a.id"
-            :value="String(a.id)"
-          >
+          <NativeSelectOption v-for="a in artists" :key="a.id" :value="String(a.id)">
             {{ a.name }}
           </NativeSelectOption>
         </NativeSelect>
@@ -244,6 +292,7 @@ const matchingStreams = computed(() =>
     <p v-else-if="kind === 'collabs'">
       {{ t('collabsHint', { count: number(collabPool.length) }) }}
     </p>
+    <p v-else-if="kind === 'longest'">{{ t('longestHint') }}</p>
     <p v-else>
       {{ t('statsHint') }}
     </p>
@@ -444,36 +493,83 @@ const matchingStreams = computed(() =>
           </a>
         </article>
       </template>
+      <div v-else-if="loadFailed" class="p-6">
+        {{ t('streamError') }}
+        <Button variant="outline" @click="loadStreams()">{{ t('retryStreams') }}</Button>
+      </div>
+      <div v-else-if="isFetching || !streams" class="p-6" role="status">…</div>
+      <template v-else-if="kind === 'longest'">
+        <div v-if="!records.length" class="p-6">{{ t('noStreams') }}</div>
+        <article
+          v-for="{ artist, stream } in records"
+          :key="artist.id"
+          class="recap-entry recap-collab"
+        >
+          <time :datetime="stream.date">{{ date(stream.date) }}</time>
+          <a
+            class="recap-visual"
+            :href="'https://www.youtube.com/watch?v=' + stream.video"
+            target="_blank"
+            rel="noopener noreferrer"
+            :aria-label="stream.title + ' YouTube'"
+          >
+            <ArchiveThumbnail :video-id="stream.video" />
+          </a>
+          <div class="min-w-0 flex-1">
+            <strong>
+              {{ artist.name }} ·
+              <span class="tabular-nums text-primary">{{ duration(stream.durationSeconds) }}</span>
+            </strong>
+            <small class="line-clamp-2">{{ stream.title }}</small>
+            <a
+              :href="'https://www.youtube.com/watch?v=' + stream.video"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Play />
+              {{ t('watchStream') }}
+            </a>
+          </div>
+        </article>
+      </template>
       <Table v-else>
         <TableHeader>
           <TableRow>
             <TableHead>{{ t('artist') }}</TableHead>
             <TableHead>{{ t('annual') }}</TableHead>
+            <TableHead>{{ t('totalTime') }}</TableHead>
+            <TableHead>{{ t('meanTime') }}</TableHead>
             <TableHead v-for="m in 12" :key="m">{{ monthLabel(m) }}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           <TableRow v-for="a in rows" :key="a.id">
             <TableCell>{{ a.name }}</TableCell>
-            <TableCell v-for="(count, m) in [a.total, ...a.months]" :key="m">
-              <button
-                v-if="count"
-                :aria-label="
-                  a.name +
-                  ' ' +
-                  (m ? monthLabel(m) : t('annual')) +
-                  ' ' +
-                  label +
-                  ' ' +
-                  t('times', { count: number(count) })
-                "
-                @click="open(a.id, m)"
-                :style="{ '--intensity': Math.min(48, count * 1.8 + 5) + '%' }"
-              >
-                {{ number(count) }}
-              </button>
-              <span v-else>0</span>
-            </TableCell>
+            <template v-for="(count, m) in [a.total, ...a.months]" :key="m">
+              <TableCell>
+                <button
+                  v-if="count"
+                  :aria-label="
+                    a.name +
+                    ' ' +
+                    (m ? monthLabel(m) : t('annual')) +
+                    ' ' +
+                    label +
+                    ' ' +
+                    t('times', { count: number(count) })
+                  "
+                  @click="open(a.id, m)"
+                  :style="{ '--intensity': Math.min(48, count * 1.8 + 5) + '%' }"
+                >
+                  {{ number(count) }}
+                </button>
+                <span v-else>0</span>
+              </TableCell>
+              <template v-if="m === 0">
+                <TableCell>{{ a.times?.total ?? '—' }}</TableCell>
+                <TableCell>{{ a.times?.mean ?? '—' }}</TableCell>
+              </template>
+            </template>
           </TableRow>
         </TableBody>
       </Table>
@@ -495,13 +591,16 @@ const matchingStreams = computed(() =>
           <DialogDescription>
             {{
               t('publicStreamCount', {
-                count: matchingStreams ? number(matchingStreams.length) : '…',
+                count: number(matchingStreams.length),
               })
             }}
+            <span v-if="drillTimes" class="block tabular-nums">
+              {{ t('totalTime') }} {{ drillTimes.total }} · {{ t('meanTime') }}
+              {{ drillTimes.mean }}
+            </span>
           </DialogDescription>
         </DialogHeader>
         <div class="grid max-h-[58svh] gap-4 overflow-auto">
-          <p v-if="loadFailed">{{ t('streamError') }}</p>
           <a
             v-for="s in matchingStreams"
             :key="s.video"
@@ -513,7 +612,8 @@ const matchingStreams = computed(() =>
             <div class="w-24 shrink-0"><ArchiveThumbnail :video-id="s.video" /></div>
             <div class="min-w-0">
               <small class="text-muted-foreground">
-                {{ date(s.date) }} {{ s.singing ? ' · ' + t('singingStreams') : '' }}
+                {{ date(s.date) }} · {{ duration(s.durationSeconds) }}
+                {{ s.singing ? ' · ' + t('singingStreams') : '' }}
               </small>
               <p class="line-clamp-2">{{ s.title }}</p>
             </div>
