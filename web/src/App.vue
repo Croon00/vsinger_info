@@ -24,9 +24,15 @@ import {
   SidebarProvider,
 } from '@/components/ui/sidebar'
 import { Button } from '@/components/ui/button'
-import { statusMessage } from '@/composables/preferences'
+import { recapLanguage, statusMessage } from '@/composables/preferences'
+import { recapLanguages, resolveRecapLanguage } from '@/lib/recap-locales'
 import ContentOverlay from '@/components/ContentOverlay.vue'
 const route = useRoute()
+const skip = computed(() =>
+  route.path === '/recap'
+    ? recapLanguages.find(({ code }) => code === resolveRecapLanguage(route.query.lang, recapLanguage.value))
+    : undefined,
+)
 const wide = useMediaQuery('(min-width: 1024px)')
 const mobile = useMediaQuery('(max-width: 768px)')
 const nav = [
@@ -54,7 +60,7 @@ const activeIndex = computed(() => nav.findIndex((item) => item.href === active.
 </script>
 <template>
   <ConfigProvider :scroll-body="false">
-    <a href="#main-content" class="skip-link">본문으로 이동</a>
+    <a href="#main-content" class="skip-link" :lang="skip?.code">{{ skip?.skip ?? '본문으로 이동' }}</a>
     <main
       v-if="route.path === '/multiview' || route.path === '/recap'"
       id="main-content"

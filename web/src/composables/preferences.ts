@@ -1,6 +1,7 @@
 import { ref, watch } from 'vue'
 
 import { isMock } from '@/api/config'
+import { isRecapLanguage, type RecapLanguage } from '@/lib/recap-locales'
 const prefix = isMock ? 'schedule-music-draft:' : 'schedule-music-api:'
 const favoriteKey = isMock ? 'favorites' : 'catalog-v1-favorites'
 function read<T>(key: string, fallback: T, validate: (v: unknown) => boolean): T {
@@ -22,6 +23,7 @@ export type Theme = 'system' | 'light' | 'dark'
 export const theme = ref(
   read<Theme>('theme', 'system', (v) => ['system', 'light', 'dark'].includes(v as string)),
 )
+export const recapLanguage = ref(read<RecapLanguage>('recap-language', 'ko', isRecapLanguage))
 export const calendarScope = ref(
   read<'favorites' | 'all'>(
     'calendar-scope',
@@ -116,6 +118,7 @@ function save(key: string, value: unknown) {
   }
 }
 watch(favoriteIds, (v) => save(favoriteKey, v), { deep: true })
+watch(recapLanguage, (v) => save('recap-language', v))
 watch(calendarScope, (v) => save('calendar-scope', v))
 watch(calendarView, (v) => save('calendar-view', v))
 watch(listViewChoices, (v) => save('list-view-choices', v), { deep: true })

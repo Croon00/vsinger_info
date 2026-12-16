@@ -56,7 +56,9 @@ async def main():
     # Individual streams surfaced by the registered KMNZ uploads playlist.
     channels.update({"UCh5pc3_3l8ouUgdUAI2TtNg": 16, "UCCPGAOlGQ-SEiThLjS-teQw": 15,
                      "UCMxpgHUmLm5m-K-GkcBLQ9A": 14, "UCFJh3MwlerM5ZReA5911JEQ": 12,
-                     "UC76CZmgDvzfaayKeeeJZR2g": 17})
+                     "UC76CZmgDvzfaayKeeeJZR2g": 17,
+                     "UC68J5pWEshmwhDH45qnpIsg": 13,  # @KMNZ (KMNCLUB)
+                     "UCIZdHFI1j5glJBzYJrH99pw": 17})  # @VESPERBELL_MEMBERSHIP
     CACHE.mkdir(parents=True, exist_ok=True)
     client = YouTubeClient(settings.youtube_api_key)
     data = await client.get("channels", part="contentDetails", id=",".join(channels), maxResults=50)

@@ -71,8 +71,32 @@ def test_recap_drilldowns_match_every_month_and_annual_total():
     assert any(len(c["streams"]) >= 2 and {12, 36, 37, 38} <= set(c["artists"]) for c in data["collabs"])
     # Points of view naming only their own host join by time and a shared hashtag (#RKVRC部).
     vrc = [c for c in data["collabs"] if any("#RKVRC部" in s["title"] for s in c["streams"])]
-    assert len(vrc) == 1 and len(vrc[0]["streams"]) == 3 and {12, 36} <= set(vrc[0]["artists"])
+    assert len(vrc) == 1 and len(vrc[0]["streams"]) == 4 and {12, 18, 36} <= set(vrc[0]["artists"])
     assert not any(r["title"] == "CHEMISTREAM" for r in data["releases"])
+
+
+def test_shared_game_streams_and_collab_views():
+    import json
+    from scripts.export_rk_recap import DEST
+    from scripts.rk_recap_catalog import reviewed_collabs
+
+    streams = json.loads(DEST.with_name("rk-streams-2026.json").read_text(encoding="utf8"))
+    hosts = {row["video"]: row["artists"] for row in streams}
+    assert hosts["EA3BcwSst-I"] == [14]
+    assert hosts["IS1UCHWUVq8"] == [15]
+    assert hosts["Ycj_LNltgK4"] == [16]
+    assert hosts["KZj1iIi_jjM"] == [18]
+    assert hosts["iX4MAHHLs9U"] == [17]
+    assert hosts["aCLenZXs7dI"] == [14, 15, 16]
+    reviewed = reviewed_collabs(streams)
+    events = {row["video"]: event for event in reviewed for row in event["streams"]}
+    assert {14, 16, 19} <= set(events["meGBIl5rSgE"]["artists"])
+    assert {15, 16, 18} <= set(events["hw3hPiSHU7M"]["artists"])
+    assert events["6RF3J5s0rjg"] is events["0x6XifhWJvo"]
+    assert events["6RF3J5s0rjg"]["artists"] == [15, 18, 29, 37, 38]
+    assert events["BBbWNVtiXyA"]["artists"] == [14, 15, 16, 40, 41]
+    assert events["BBbWNVtiXyA"] is not events["FuG5q3FFRSw"]
+    assert "aCLenZXs7dI" not in events
 
 
 def test_all_ranks_credits_and_release_artwork():

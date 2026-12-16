@@ -189,6 +189,35 @@ def stream_hosts(owner, title, credits):
     return named or sorted(set(credits).intersection(MEMBERS[owner])) or [owner]
 
 
+# Shared channels often use the same social links for every member. Only assign
+# hosts confirmed by the specific episode, thumbnail or linked series opener.
+REVIEWED_HOSTS = {
+    "euaz_2u4Khk": [16],  # NERO's RK Music Fes. series
+    "BNmzwXLCPdQ": [16],
+    "eeeqjPYsAfM": [16],
+    "meGBIl5rSgE": [16],
+    "hw3hPiSHU7M": [16],
+    "w42Vwgzjo10": [18],
+    "Pjqd7CL23Io": [18],  # YOMIBD2026
+    "rFZGH7VmfS4": [40],  # Among Us: MOCO POV
+    "7OpOdEDhhWI": [41],  # R.E.P.O.: BAMBI
+    "aCLenZXs7dI": [14, 15, 16],  # Overcooked 2
+    "BBbWNVtiXyA": [14, 15, 16],
+    "FuG5q3FFRSw": [14, 15, 16],
+    "wmiQ-SmNTUw": [15],
+    "J3AQmq5oNjU": [15],
+    "pHs8Cd03z4E": [15],
+    "sauMz9dbVbw": [15],
+    "IS1UCHWUVq8": [15],
+    "d2XRyGfsKbE": [15],
+    # 牧場物語 episodes 2–9 link to LITA's uDvVIRppzoI.
+    **{key: [14] for key in (
+        "EA3BcwSst-I", "_X68IXAGKmc", "_RBIFwX0nwU", "Fjbt-eJ440c",
+        "5RKPShjC17w", "l9rkIDI315s", "bRW_usWziE0", "aDTibUtZsZ0",
+    )},
+}
+
+
 def stream_rows(session, videos, cutoff):
     credits = dict(session.execute(text("""
         SELECT v.platform_video_id,array_agg(DISTINCT coalesce(pa.artist_id,l.primary_artist_id))
@@ -198,6 +227,10 @@ def stream_rows(session, videos, cutoff):
         WHERE l.archived_at IS NULL AND v.platform_video_id=ANY(:ids)
         GROUP BY v.platform_video_id
     """), {"ids": list(videos)}).all())
+    return public_streams(videos, cutoff, credits)
+
+
+def public_streams(videos, cutoff, credits):
     result = []
     for key, v in videos.items():
         live = v.get("liveStreamingDetails", {})
@@ -216,7 +249,9 @@ def stream_rows(session, videos, cutoff):
             r"歌練|歌わく|歌いたい|歌う枠|歌います|歌う配信|朝歌|歌耐久|Honeycomb Station|歌回|歌雑|歌\s*&\s*雑談|アカペラ|弾語り", title, re.I))
         if (key in ONLINE and "歌枠" not in title) or ("同時視聴" in title and "歌枠" not in title) or re.search(r"冒頭無料|ライブ本編|予定だったのだが", title):
             singing = False
-        hosts = [18] if key == "w42Vwgzjo10" else stream_hosts(v["owner"], title, credits.get(key, []))
+        hosts = REVIEWED_HOSTS.get(key) or stream_hosts(v["owner"], title, credits.get(key, []))
+        if v["owner"] == 13 and "てぃなの冒険" in title:
+            hosts = [15]
         result.append(dict(date=start.date().isoformat(), video=key, artists=hosts,
                            singing=singing, title=v["snippet"]["title"]))
     return sorted(result, key=lambda s: s["date"], reverse=True)
@@ -225,6 +260,7 @@ def stream_rows(session, videos, cutoff):
 # Reviewed against the official uploads and their vocal credits. Keep publication
 # separate from release (e.g. To Be Alive was distributed in 2025).
 ORIGINAL_VIDEOS = {
+    "FoKcuP4YrGM": ("^_−", [15]),
     "0jNRwkn-VyA": ("透明軌道", [12]),
     "kfDHCH0o8MA": ("∞", [12]),
     "zPxuJLwDCJw": ("To Be Alive", [12]),
@@ -237,6 +273,10 @@ ORIGINAL_VIDEOS = {
     "nmhQK5FR5ns": ("UNTAKEN", [34]),
 }
 COVER_VIDEOS = {
+    "FAQFkhbt_mc": ("ハビタブル", [13, 15]),
+    "M0ENoub4VNI": ("スターダストメドレー", [13, 15]),
+    "bl-oprJVBQY": ("イガク", [13, 15]),
+    "mgIqn9JTm78": ("再会", [13, 15]),
     "4iN_wRUlFWw": ("虚虚(UROBORO)", [38]),
     "C3RrabGMweQ": ("CURTSY", [36]),
     "LDVWRM2UpyI": ("君が夜の海に還るまで", [27]),
@@ -317,7 +357,7 @@ def releases(session, cutoff, videos):
                  "https://linkco.re/M6G0sTdu": "/rk-kmnz-here-we-go.webp"}.get(source)
         tracks[url, title] = dict(date="2026-"+date, title=title, artists=artists, video=video,
                                   url=url, image=image, mvOnly=video=="sSMet08HbfQ")
-    for key in ("UA7IN60dOyo", "17ZiZ6uXzew", "7L_pCWfK--s", "RgB6LBRClTA", "2eGhG0Fw1mI", "nmhQK5FR5ns"):
+    for key in ("UA7IN60dOyo", "17ZiZ6uXzew", "7L_pCWfK--s", "RgB6LBRClTA", "2eGhG0Fw1mI", "nmhQK5FR5ns", "FoKcuP4YrGM"):
         title, artists = ORIGINAL_VIDEOS[key]
         published = datetime.fromisoformat(videos[key]["snippet"]["publishedAt"])
         if published <= cutoff and not any(t["video"] == key for t in tracks.values()):
@@ -357,8 +397,52 @@ SHARED_NOISE = re.compile(
     r"rk ?music.*|ライブユニオン|すぺしゃりてサーバー.*|surgecity|koko芸夢祭|ガチグラ.*|minafes.*|アコースティックに溺れる.*)$", re.I)
 
 
-# Participants confirmed by hand when neither the title nor their own upload shows them.
-COLLAB_GUESTS = {"8-wFUPUPJRI": [18]}  # 11/23 #RKVRC部: ヨミ joined without her own stream.
+# Confirmed viewpoints and additional participants from episode descriptions.
+# A common Minecraft server or tournament hashtag alone is insufficient.
+REVIEWED_COLLABS = [
+    (["euaz_2u4Khk"], [32, 33, 26, 20]),
+    (["BNmzwXLCPdQ"], [38, 29, 30, 40, 41]),
+    (["eeeqjPYsAfM"], [12, 23, 27]),
+    (["meGBIl5rSgE"], [14, 36, 19, 25, 35]),
+    (["hw3hPiSHU7M"], [37, 18, 15, 34, 28]),
+    (["6Sfqr53b8jM"], [18, 19, 42, 43]),  # HOOLIGANS
+    (["6RF3J5s0rjg", "0x6XifhWJvo", "UnT5oYNxUW0", "PV__mHRvC8Y"], [38]),
+    (["cBwOEs-Khsc", "w8p3tKKQ8Bc", "GT9yJIHhPwQ", "NVaCZ-BJ4fc"], [38]),
+    (["BNQ8YK-0fw4", "6GFvzOmurAg", "qU_kPRgLVIQ", "y_ask2wl1Wk"], [18]),
+    (["66LLKYWFUB8", "W2e06d440hA", "1pxQajZxXSQ", "g6Wb-mATjFE",
+      "Yo094iCwWz8", "wmiQ-SmNTUw", "xLj5oPjhlpk"], [28, 35]),
+    (["SgmhHQCygjI", "QpgAGJxY07I", "-ExKiz8a-vQ", "YnR7gNp8tZQ"], []),
+    (["IxlVxabeXG4", "_2Y0SSSMGMs", "P7TEModoBUw", "Gk6yqoRdamE"], []),
+    (["UhKP8yooIkw", "KhlylnT0F8w", "A7TD6ZCwo7c", "9KNVDifcRCI", "rFZGH7VmfS4",
+      "I8DPog-cNYM", "Nc7wN-QwmNY", "4IgRh4zWg6Y", "Na4E6nS6D-8", "Npf-Y6ay_aE",
+      "xlad7vgk-wc"], [41]),
+    (["FtGjwDHKkOA", "Q7Y1H7qllac", "oKmGQoxlgTo", "_fdrAuHQBy0", "7OpOdEDhhWI",
+      "7wlCIDErA-c", "pgMv9WrZEXI", "bxYMCoXEGng"], []),
+    (["BBbWNVtiXyA", "R1NbmptFufo"], [40]),
+    (["txwJQKFD9ro", "UcsKqhpklHg", "mruT-TT277g", "BZi5CCtZEk8", "rpLLsj2ybKw"], [12]),
+    (["ftam-8DeYCI", "O7-QNRp_fzQ", "JTzsSTqSKPk"], [29]),
+    (["1f8_2BVxsGQ", "42ti1LdtGHo", "qw5Kx4NO6C4"], [29]),
+    (["FuG5q3FFRSw", "jF6pepfr_xw"], [40]),
+    (["8-wFUPUPJRI", "lGy8ScBj9sE", "I5uCJLIVwmU", "KZj1iIi_jjM"], [18]),
+]
+
+
+def reviewed_collabs(streams):
+    by_id = {s["video"]: s for s in streams}
+    events = []
+    for keys, guests in REVIEWED_COLLABS:
+        rows = [by_id[key] for key in keys if key in by_id]
+        if not rows:
+            continue
+        people = set(guests).union(*(row["artists"] for row in rows))
+        for unit, members in MEMBERS.items():
+            if people.intersection(members):
+                people.discard(unit)
+        if len(people) < 2 or any(people.issubset(members) for members in MEMBERS.values()):
+            continue
+        events.append(dict(date=rows[0]["date"], artists=sorted(people), singing=False,
+                           streams=[{k: row[k] for k in ("video", "title", "artists")} for row in rows]))
+    return events
 
 
 def shared_tokens(title):
@@ -383,8 +467,12 @@ def collabs(session, videos, streams, ids):
     act = lambda i: unit.get(i, i)
     acts = lambda people: {act(i) for i in people}
     patterns = name_patterns(session, ids)
+    events = reviewed_collabs(streams)
+    reviewed = {s["video"] for event in events for s in event["streams"]}
     items = []
     for stream in streams:
+        if stream["video"] in reviewed:
+            continue
         title = unicodedata.normalize("NFKC", stream["title"])
         if NOT_COLLAB.search(title) or stream["video"] in ONLINE:
             continue
@@ -425,10 +513,8 @@ def collabs(session, videos, streams, ids):
     groups = defaultdict(list)
     for i, item in enumerate(items):
         groups[root(i)].append(item)
-    events = []
     for group in groups.values():
         people = set().union(*(g["people"] for g in group))
-        people |= {i for g in group for i in COLLAB_GUESTS.get(g["stream"]["video"], [])}
         people -= {act(i) for i in people if act(i) != i}
         if len(acts(people)) < 2 or not (len(group) > 1 or group[0]["named"]):
             continue

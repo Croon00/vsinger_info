@@ -164,3 +164,85 @@ test('RK Music 리캡의 챕터, 가창자, 월별 기록과 영상 링크', asy
   await expect(page).toHaveURL(/\/recap$/)
   await expect(button('리캡 시작하기')).toBeVisible()
 })
+
+test('공유 채널의 멤버별 게임 방송과 콜라보 시점', async ({ page }) => {
+  await page.route('https://**/*', (route) => route.abort())
+  await page.goto('/recap?track=4&artist=15')
+  const artist = page.getByLabel('아티스트 선택')
+  const list = page.locator('.recap-collab')
+  const minecraft = list.filter({ has: page.locator('a[href*="6RF3J5s0rjg"]') })
+  await expect(minecraft).toHaveCount(1)
+  await expect(minecraft.locator('a[href*="0x6XifhWJvo"]')).toBeVisible()
+  await artist.selectOption({ label: 'カスカ' })
+  await expect(minecraft).toHaveCount(0)
+  await expect(list.filter({ has: page.locator('a[href*="meGBIl5rSgE"]') })).toHaveCount(1)
+  await artist.selectOption({ label: 'VESPERBELL' })
+  await expect(minecraft).toHaveCount(1)
+  await page.goto('/recap?track=3&artist=14&kind=all')
+  await page.locator('tbody button').first().click()
+  await expect(page.getByRole('dialog').locator('a[href*="EA3BcwSst-I"]')).toHaveCount(1)
+})
+
+test('리캡 언어 전환, 공유 주소와 저장된 기본값', async ({ page }) => {
+  await page.route('https://**/*', (route) => route.abort())
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText: async (value: string) => sessionStorage.setItem('copied-link', value) },
+    })
+  })
+  await page.goto('/recap?track=6&artist=12&sort=views')
+  const language = page.locator('.recap-header select')
+  const heading = page.locator('.recap h1')
+  const ranking = page.locator('.recap-ranking li').first()
+  await expect(language).toHaveValue('ko')
+  await expect(ranking).toContainText('조회수')
+
+  await language.selectOption('en')
+  await expect(language).toHaveAccessibleName('Recap language')
+  await expect(heading).toContainText('This year’s originals')
+  await expect(ranking).toContainText('views')
+  await expect(page.getByLabel('Choose an artist')).toHaveValue('12')
+  await expect(page.getByRole('button', { name: 'By views' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+  await page.getByRole('button', { name: 'Methodology' }).click()
+  const dialog = page.getByRole('dialog')
+  await expect(dialog).toHaveAttribute('lang', 'en')
+  await expect(dialog).toContainText('This unofficial recap')
+  await dialog.getByRole('button', { name: 'Close', exact: true }).click()
+  await page.getByRole('button', { name: 'Copy link' }).click()
+  await expect(page.getByRole('status')).toHaveText('Link copied')
+  const copied = new URL((await page.evaluate(() => sessionStorage.getItem('copied-link')))!)
+  expect(Object.fromEntries(copied.searchParams)).toEqual({
+    track: '6',
+    artist: '12',
+    sort: 'views',
+    lang: 'en',
+  })
+
+  await page.getByRole('button', { name: 'Next chapter' }).click()
+  await expect(heading).toContainText('This year’s covers')
+  await expect(page).toHaveURL(/lang=en/)
+  await page.reload()
+  await expect(language).toHaveValue('en')
+  await page.goto('/recap?track=11&lang=ja')
+  await expect(language).toHaveValue('ja')
+  await expect(page.locator('.recap')).toHaveAttribute('lang', 'ja')
+  await expect(heading).toContainText('ステージの')
+  await expect(page.locator('.recap-show-body small').first()).toContainText('ワンマン')
+  await page.goto('/recap?track=11&lang=en')
+  await expect(page.locator('.recap-show-body small').first()).toContainText('Solo show')
+  await page.goto('/recap?track=3&lang=ja')
+  await page.getByLabel('アーティストを選択').selectOption({ label: 'HACHI' })
+  await page.locator('tbody button').first().click()
+  await expect(dialog).toContainText('公開配信')
+  await expect(dialog).toHaveAttribute('lang', 'ja')
+  await dialog.getByRole('button', { name: '閉じる', exact: true }).click()
+  await page.goto('/recap?lang=unsupported')
+  await expect(language).toHaveValue('en')
+  await expect(page.getByRole('button', { name: 'Start the recap' })).toBeVisible()
+  await language.selectOption('ko')
+  await page.goto('/recap')
+  await expect(page.getByRole('button', { name: '리캡 시작하기' })).toBeVisible()
+})

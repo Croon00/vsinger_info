@@ -23,6 +23,8 @@ import {
 import catalog from '@/data/rk-catalog-2026.json'
 import streamsUrl from '@/data/rk-streams-2026.json?url'
 import ArchiveThumbnail from '@/components/ArchiveThumbnail.vue'
+import { useRecapLanguage } from '@/composables/useRecapLanguage'
+import { recapShowDetail } from '@/lib/recap-show-details'
 
 defineProps<{
   kind: 'releases' | 'debuts' | 'shows' | 'stats' | 'collabs'
@@ -31,13 +33,18 @@ defineProps<{
 }>()
 const route = useRoute()
 const router = useRouter()
+const { language, t, date, monthLabel, number } = useRecapLanguage()
 const artistById = new Map(catalog.artists.map((a) => [a.id, a]))
 const name = (id: number) => artistById.get(id)!.name
 const names = (ids: number[]) => ids.map(name).join(' · ')
-const date = (iso: string) => Number(iso.slice(5, 7)) + '월 ' + Number(iso.slice(8, 10)) + '일'
+function debutName(id: number, member: number) {
+  const artist = artistById.get(member)!
+  if (language.value !== 'ko' || !artist.ko) return id === member ? '' : artist.name
+  return id === member ? artist.ko : artist.name + ' (' + artist.ko + ')'
+}
 const selected = computed(() => artistById.get(Number(route.query.artist)))
 const statsKind = computed(() => (route.query.kind === 'all' ? 'all' : 'singing'))
-const label = computed(() => (statsKind.value === 'all' ? '전체 방송' : '우타와꾸'))
+const label = computed(() => t(statsKind.value === 'all' ? 'allStreams' : 'singingStreams'))
 const matches = (item: { artists: number[] }) =>
   !selected.value ||
   item.artists.includes(selected.value.id) ||
@@ -56,11 +63,17 @@ const partnerId = computed(() => {
 })
 const singingOnly = computed(() => route.query.sing === '1')
 const collabPool = computed(() =>
-  catalog.collabs.filter((c) => matches(c) && (!singingOnly.value || c.singing)),
+  catalog.collabs.filter((c) => {
+    if (singingOnly.value && !c.singing) return false
+    const artist = selected.value
+    return !artist || c.artists.some((id) => id === artist.id || act(id) === artist.id)
+  }),
 )
 const collabs = computed(() =>
   collabPool.value.filter(
-    (c) => !partnerId.value || c.artists.some((i) => i === partnerId.value || act(i) === partnerId.value),
+    (c) =>
+      !partnerId.value ||
+      c.artists.some((i) => i === partnerId.value || act(i) === partnerId.value),
   ),
 )
 // With an artist selected: who they collaborated with most. Otherwise: the most frequent pairs.
@@ -107,7 +120,13 @@ const rows = computed(() =>
 )
 const list = ref<HTMLElement>()
 watch(
-  () => route.fullPath,
+  [
+    () => route.query.artist,
+    () => route.query.with,
+    () => route.query.sing,
+    () => route.query.fes,
+    statsKind,
+  ],
   () => {
     list.value?.scrollTo(0, 0)
   },
@@ -151,24 +170,24 @@ const matchingStreams = computed(() =>
       <div>
         <div class="recap-kicker">RK Music 2026 / {{ String(track).padStart(2, '0') }}</div>
         <h1 v-if="kind === 'releases'">
-          올해의
-          <em>오리지널 신곡</em>
+          {{ t('releasesLead') }}
+          <em>{{ t('releasesTitle') }}</em>
         </h1>
         <h1 v-else-if="kind === 'debuts'">
-          올해 처음 만난
-          <em>여섯 명</em>
+          {{ t('debutsLead') }}
+          <em>{{ t('debutsTitle') }}</em>
         </h1>
         <h1 v-else-if="kind === 'shows'">
-          무대 위의
+          {{ t('showsLead') }}
           <em>RK Music</em>
         </h1>
         <h1 v-else-if="kind === 'collabs'">
-          함께해서 더 즐거웠던
-          <em>콜라보 방송</em>
+          {{ t('collabsLead') }}
+          <em>{{ t('collabsTitle') }}</em>
         </h1>
         <h1 v-else>
-          아티스트별
-          <em>월간 방송 기록</em>
+          {{ t('statsLead') }}
+          <em>{{ t('statsTitle') }}</em>
         </h1>
       </div>
       <div class="flex flex-wrap items-center gap-2" v-if="kind !== 'debuts'">
@@ -186,23 +205,23 @@ const matchingStreams = computed(() =>
           :aria-pressed="singingOnly"
           @click="update('sing', singingOnly ? '' : '1')"
         >
-          노래 방송만
+          {{ t('singingOnly') }}
         </Button>
         <NativeSelect
           v-if="kind === 'stats'"
-          aria-label="방송 유형"
+          :aria-label="t('streamType')"
           :model-value="statsKind"
           @update:model-value="update('kind', String($event))"
         >
-          <NativeSelectOption value="singing">우타와꾸</NativeSelectOption>
-          <NativeSelectOption value="all">전체 방송</NativeSelectOption>
+          <NativeSelectOption value="singing">{{ t('singingStreams') }}</NativeSelectOption>
+          <NativeSelectOption value="all">{{ t('allStreams') }}</NativeSelectOption>
         </NativeSelect>
         <NativeSelect
-          aria-label="아티스트 선택"
+          :aria-label="t('selectArtist')"
           :model-value="String(selected?.id || '')"
           @update:model-value="update('artist', String($event))"
         >
-          <NativeSelectOption value="">전체 아티스트</NativeSelectOption>
+          <NativeSelectOption value="">{{ t('allArtists') }}</NativeSelectOption>
           <NativeSelectOption
             v-for="a in catalog.artists.filter((a) => a.id !== 11)"
             :key="a.id"
@@ -214,26 +233,29 @@ const matchingStreams = computed(() =>
       </div>
     </div>
     <p v-if="kind === 'releases'">
-      총 {{ songs.length }}곡 · 발매일순으로 정리했어요. 멤버를 고르면 소속 유닛의 곡도 함께 보여요.
+      {{ t('releasesHint', { count: number(songs.length) }) }}
     </p>
     <p v-else-if="kind === 'debuts'">
-      공식 프로필의 데뷔일 기준이에요. 듀오 멤버는 팀 데뷔일을 표시했어요.
+      {{ t('debutsHint') }}
     </p>
     <p v-else-if="kind === 'shows'">
-      공연장에서 함께한 무대 {{ shows.length }}건 · 멤버를 고르면 소속 유닛 공연도 함께 보여요.
-      시간은 한국 기준이에요.
+      {{ t('showsHint', { count: number(shows.length) }) }}
     </p>
     <p v-else-if="kind === 'collabs'">
-      서로 다른 RK Music 아티스트가 함께한 공개 방송 {{ collabPool.length }}건 · 같은 콜라보의 각자
-      시점 방송은 하나로 묶었어요. 공연과 게스트 출연은 제외했어요.
+      {{ t('collabsHint', { count: number(collabPool.length) }) }}
     </p>
     <p v-else>
-      숫자를 누르면 방송 목록이 열려요. 팀 방송과 진행자 미확인 방송은 그룹 행에 표시해요. 0은
-      확인된 기록이 없다는 뜻이에요.
+      {{ t('statsHint') }}
     </p>
-    <div ref="list" class="recap-scroll" :key="statsKind" tabindex="0" aria-label="기록 목록">
+    <div
+      ref="list"
+      class="recap-scroll"
+      :key="statsKind"
+      tabindex="0"
+      :aria-label="t('recordList')"
+    >
       <template v-if="kind === 'releases'">
-        <div v-if="!songs.length" class="p-6">이 명의로 확인된 올해 신곡이 없어요.</div>
+        <div v-if="!songs.length" class="p-6">{{ t('noReleases') }}</div>
         <div
           v-for="song in songs"
           :key="(song.url || song.video) + song.title"
@@ -241,7 +263,7 @@ const matchingStreams = computed(() =>
         >
           <time :datetime="song.date">
             {{ date(song.date) }}
-            <small v-if="song.mvOnly">MV 공개</small>
+            <small v-if="song.mvOnly">{{ t('mv') }}</small>
           </time>
           <div class="recap-jacket" aria-hidden="true">
             <img
@@ -269,7 +291,7 @@ const matchingStreams = computed(() =>
               :aria-label="song.title + ' YouTube'"
             >
               <Play />
-              영상
+              {{ t('video') }}
             </a>
             <a
               v-if="song.url"
@@ -277,10 +299,12 @@ const matchingStreams = computed(() =>
               target="_blank"
               rel="noopener noreferrer"
               :aria-label="
-                song.title + (song.url.includes('spotify.com') ? ' Spotify' : ' 공식 링크')
+                song.title +
+                ' ' +
+                (song.url.includes('spotify.com') ? 'Spotify' : t('officialLink'))
               "
             >
-              {{ song.url.includes('spotify.com') ? 'Spotify' : '공식' }}
+              {{ song.url.includes('spotify.com') ? 'Spotify' : t('official') }}
               <ArrowUpRight />
             </a>
           </div>
@@ -294,17 +318,14 @@ const matchingStreams = computed(() =>
             <small>
               {{
                 item.members
-                  .map((i) =>
-                    item.id === i
-                      ? artistById.get(i)?.ko
-                      : name(i) + ' (' + artistById.get(i)?.ko + ')',
-                  )
+                  .map((id) => debutName(item.id, id))
+                  .filter(Boolean)
                   .join(' · ')
               }}
             </small>
           </div>
           <a :href="item.url" target="_blank" rel="noopener noreferrer">
-            프로필
+            {{ t('profile') }}
             <ArrowUpRight />
           </a>
         </div>
@@ -312,9 +333,9 @@ const matchingStreams = computed(() =>
       <template v-else-if="kind === 'collabs'">
         <section class="recap-partners" aria-labelledby="recap-partners-title">
           <h2 id="recap-partners-title">
-            {{ selected ? selected.name + ' · 가장 많이 함께한 멤버' : '가장 자주 함께한 조합' }}
+            {{ selected ? t('topPartners', { artist: selected.name }) : t('topPairs') }}
           </h2>
-          <p v-if="!partners.length">확인된 콜라보가 없어요.</p>
+          <p v-if="!partners.length">{{ t('noPartners') }}</p>
           <ol>
             <li v-for="(p, i) in partners" :key="p.ids.join()">
               <button
@@ -324,16 +345,16 @@ const matchingStreams = computed(() =>
               >
                 <b>{{ i + 1 }}</b>
                 <span>{{ p.ids.map(name).join(' × ') }}</span>
-                <small>{{ p.count }}회</small>
+                <small>{{ t('times', { count: number(p.count) }) }}</small>
               </button>
             </li>
           </ol>
         </section>
-        <div v-if="!collabs.length" class="p-6">선택한 조건에 맞는 콜라보 방송이 없어요.</div>
+        <div v-if="!collabs.length" class="p-6">{{ t('noCollabs') }}</div>
         <article v-for="c in collabs" :key="c.streams[0].video" class="recap-entry recap-collab">
           <time :datetime="c.date">
             {{ date(c.date) }}
-            <small v-if="c.singing">노래</small>
+            <small v-if="c.singing">{{ t('singing') }}</small>
           </time>
           <a
             class="recap-visual"
@@ -357,14 +378,18 @@ const matchingStreams = computed(() =>
                 :title="s.title"
               >
                 <Play />
-                {{ c.streams.length > 1 ? names(s.artists) + ' 시점' : '방송 보기' }}
+                {{
+                  c.streams.length > 1
+                    ? t('viewpoint', { artist: names(s.artists) })
+                    : t('watchStream')
+                }}
               </a>
             </div>
           </div>
         </article>
       </template>
       <template v-else-if="kind === 'shows'">
-        <div v-if="!shows.length" class="p-6">선택한 조건에 맞는 공연 기록이 없어요.</div>
+        <div v-if="!shows.length" class="p-6">{{ t('noShows') }}</div>
         <article
           v-for="show in shows"
           :key="show.date + show.title + show.url"
@@ -373,13 +398,13 @@ const matchingStreams = computed(() =>
         >
           <time :datetime="show.date">
             {{ date(show.date) }}
-            <small v-if="show.date > asOf.slice(0, 10)">예정</small>
+            <small v-if="show.date > asOf.slice(0, 10)">{{ t('upcoming') }}</small>
           </time>
           <div class="recap-visual">
             <img
               v-if="show.image && !missingCovers.has(show.image)"
               :src="show.image"
-              :alt="show.title + ' 키비주얼'"
+              :alt="show.title + ' ' + t('keyVisual')"
               width="320"
               height="180"
               loading="lazy"
@@ -392,9 +417,9 @@ const matchingStreams = computed(() =>
           <div class="recap-show-body min-w-0 flex-1">
             <strong>{{ show.title }}</strong>
             <p>{{ names(show.artists) }}</p>
-            <small>{{ show.detail }}</small>
+            <small>{{ recapShowDetail(show.detail, language) }}</small>
             <a v-if="show.note" :href="show.note" target="_blank" rel="noopener noreferrer">
-              X 출연 공지
+              {{ t('announcement') }}
               <ArrowUpRight />
             </a>
             <a
@@ -404,11 +429,17 @@ const matchingStreams = computed(() =>
               rel="noopener noreferrer"
             >
               <Play />
-              공식 하이라이트
+              {{ t('highlights') }}
             </a>
           </div>
           <a class="recap-show-source" :href="show.url" target="_blank" rel="noopener noreferrer">
-            {{ show.url.includes('youtube') ? '영상' : show.url.includes('x.com/') ? 'X' : '출처' }}
+            {{
+              show.url.includes('youtube')
+                ? t('video')
+                : show.url.includes('x.com/')
+                  ? 'X'
+                  : t('source')
+            }}
             <ArrowUpRight />
           </a>
         </article>
@@ -416,9 +447,9 @@ const matchingStreams = computed(() =>
       <Table v-else>
         <TableHeader>
           <TableRow>
-            <TableHead>아티스트</TableHead>
-            <TableHead>연간</TableHead>
-            <TableHead v-for="m in 12" :key="m">{{ m }}월</TableHead>
+            <TableHead>{{ t('artist') }}</TableHead>
+            <TableHead>{{ t('annual') }}</TableHead>
+            <TableHead v-for="m in 12" :key="m">{{ monthLabel(m) }}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -428,12 +459,18 @@ const matchingStreams = computed(() =>
               <button
                 v-if="count"
                 :aria-label="
-                  a.name + ' ' + (m ? m + '월' : '연간') + ' ' + label + ' ' + count + '회'
+                  a.name +
+                  ' ' +
+                  (m ? monthLabel(m) : t('annual')) +
+                  ' ' +
+                  label +
+                  ' ' +
+                  t('times', { count: number(count) })
                 "
                 @click="open(a.id, m)"
                 :style="{ '--intensity': Math.min(48, count * 1.8 + 5) + '%' }"
               >
-                {{ count }}
+                {{ number(count) }}
               </button>
               <span v-else>0</span>
             </TableCell>
@@ -449,17 +486,22 @@ const matchingStreams = computed(() =>
         }
       "
     >
-      <DialogContent class="sm:max-w-xl">
+      <DialogContent class="sm:max-w-xl" :lang="language" :close-label="t('close')">
         <DialogHeader v-if="drill">
           <DialogTitle>
-            {{ name(drill.id) }} · {{ drill.month ? drill.month + '월' : '연간' }} {{ label }}
+            {{ name(drill.id) }} · {{ drill.month ? monthLabel(drill.month) : t('annual') }}
+            {{ label }}
           </DialogTitle>
           <DialogDescription>
-            공개 방송 {{ matchingStreams?.length ?? '…' }}회 · 최근 방송부터 표시합니다.
+            {{
+              t('publicStreamCount', {
+                count: matchingStreams ? number(matchingStreams.length) : '…',
+              })
+            }}
           </DialogDescription>
         </DialogHeader>
         <div class="grid max-h-[58svh] gap-4 overflow-auto">
-          <p v-if="loadFailed">방송 목록을 불러오지 못했어요. 닫은 뒤 다시 시도해 주세요.</p>
+          <p v-if="loadFailed">{{ t('streamError') }}</p>
           <a
             v-for="s in matchingStreams"
             :key="s.video"
@@ -471,7 +513,7 @@ const matchingStreams = computed(() =>
             <div class="w-24 shrink-0"><ArchiveThumbnail :video-id="s.video" /></div>
             <div class="min-w-0">
               <small class="text-muted-foreground">
-                {{ date(s.date) }} {{ s.singing ? ' · 우타와꾸' : '' }}
+                {{ date(s.date) }} {{ s.singing ? ' · ' + t('singingStreams') : '' }}
               </small>
               <p class="line-clamp-2">{{ s.title }}</p>
             </div>
