@@ -14,6 +14,15 @@ import {
 } from '@lucide/vue'
 import { Button } from '@/components/ui/button'
 import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
+import KtPicks from '@/components/KtPicks.vue'
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogTrigger,
+} from '@/components/ui/dialog'
 import ArchiveThumbnail from '@/components/ArchiveThumbnail.vue'
 import recap from '@/data/kamitsubaki-recap-2026.json'
 
@@ -25,17 +34,29 @@ const router = useRouter()
 const ids = [
   'intro',
   'summary',
+  'timeline',
   'releases',
   'mv',
   'cover',
+  'voices',
   'channel',
   'collabs',
+  'units',
   'concerts',
   'utawaku',
+  'awards',
+  'picks',
+  'credits',
 ] as const
 type ChapterId = (typeof ids)[number]
 const labels: Record<ChapterId, string> = {
   intro: '시작',
+  credits: '엔딩',
+  picks: '내 결산',
+  awards: '어워즈',
+  units: '유닛',
+  voices: '목소리',
+  timeline: '타임라인',
   summary: '한눈에 보기',
   releases: '발매',
   mv: 'MV',
@@ -95,7 +116,7 @@ const metrics = [
   ['공연·이벤트', recap.concerts.length, '건'],
 ] as const
 
-/* 03 Releases */
+/* Releases */
 const releases = computed(() =>
   recap.releases.filter((r) => !selected.value || involves(r.artists, selected.value.id)),
 )
@@ -104,7 +125,7 @@ const originalRanking = [...recap.members]
   .sort((a, b) => b.originals - a.originals)
 const missing = ref(new Set<string>())
 
-/* 04–05 Videos */
+/* Videos */
 const isVideo = computed(() => chapter.value === 'mv' || chapter.value === 'cover')
 const byViews = computed(() => isVideo.value && query('sort') === 'views')
 const videoMonth = computed(() => {
@@ -148,7 +169,7 @@ function onScroll() {
 const watchUrl = (v: { video: string; seconds?: number | null }) =>
   'https://www.youtube.com/watch?v=' + v.video + (v.seconds ? '&t=' + v.seconds + 's' : '')
 
-/* 06 Channel */
+/* Channel */
 const channelSort = computed(() =>
   ['streams', 'hours', 'shorts'].includes(query('sort')) ? query('sort') : 'uploads',
 )
@@ -168,7 +189,7 @@ const monthlyUploads = Array.from({ length: 12 }, (_, i) =>
 const uploadPeak = Math.max(...monthlyUploads)
 const uploadPeakMonth = monthlyUploads.indexOf(uploadPeak) + 1
 
-/* 07 Collabs: works credited to two or more individual members */
+/* Collabs: works credited to two or more individual members */
 type Work = {
   title: string
   date: string
@@ -221,11 +242,198 @@ const collabList = computed(() =>
 )
 const collabMembers = solo.filter((m) => pairs.some((p) => p.ids.includes(m.id)))
 
-/* 08 Concerts: the stored event format is unreliable, so only upcoming dates are marked. */
+/* Concerts: the stored event format is unreliable, so only upcoming dates are marked. */
 const asOfDay = recap.asOf.slice(0, 10)
 
-/* 09 Utawaku */
+/* Utawaku */
 const utawaku = recap.utawaku
+const profileOpen = ref(false)
+const person = ref(solo[0]!)
+function profile(m: Member) {
+  person.value = m
+  profileOpen.value = true
+}
+const personal = computed(() => {
+  const id = person.value.id
+  const list = works.filter((w) => involves(w.artists, id))
+  const channel = recap.channels.find((c) => c.id === id)
+  return {
+    list: list.sort((a, b) => b.date.localeCompare(a.date)),
+    stats: [
+      ['발매곡', person.value.originals],
+      ['MV', list.filter((w) => w.kind === 'mv').length],
+      ['커버', list.filter((w) => w.kind === 'cover').length],
+      ['방송', channel?.streams ?? 0],
+      ['우타와꾸 가창', utawaku.singers.find((s) => s.id === id)?.performances ?? 0],
+      ['공연·이벤트', recap.concerts.filter((c) => involves(c.artists, id)).length],
+    ],
+  }
+})
+const units = recap.members.filter((m) => isUnit(m.id))
+const unit = computed(() => units.find((u) => u.id === selected.value?.id) ?? units[0]!)
+const unitWorks = computed(() =>
+  works
+    .filter((w) => w.artists.includes(unit.value.id))
+    .sort((a, b) => b.date.localeCompare(a.date)),
+)
+const completed = recap.concerts.filter((c) => c.date <= asOfDay)
+const events = [...works, ...completed.map((c) => ({ ...c, kind: '공연' }))]
+const calendar = monthlyUploads.map((uploads, i) => {
+  const rows = events
+    .filter((w) => monthOf(w.date) === i + 1)
+    .sort((a, b) => a.date.localeCompare(b.date))
+  const jacket = recap.releases.find((r) => monthOf(r.date) === i + 1)?.image
+  const video = recap.videos
+    .filter((v) => monthOf(v.date) === i + 1)
+    .sort((a, b) => b.views - a.views)[0]
+  return {
+    month: i + 1,
+    uploads,
+    rows,
+    image: jacket || (video && 'https://i.ytimg.com/vi/' + video.video + '/mqdefault.jpg'),
+    highlight: rows.find((w) => w.kind === '공연') ?? rows.find((w) => !('video' in w)) ?? video,
+  }
+})
+// Video IDs reviewed against the catalog song and original artist.
+const coverIds: Record<number, string[]> = {
+  115: ['dnGrfIv3wO4', 'WYuR9OheF5s'],
+  1293: ['9oM8Y0Zkmns'],
+}
+const voices = recap.voices
+  .map((s) => ({
+    ...s,
+    covers: kind('cover').filter((v) => coverIds[s.songId]?.includes(v.video)),
+  }))
+  .sort((a, b) => b.covers.length - a.covers.length)
+const tributes = kind('cover').filter((v) =>
+  [
+    'RTbwAHf7hJU',
+    'JktzAMa_dXw',
+    'Byr091EJ6sY',
+    '-mt8ATfkhb8',
+    'IqVylkoPClw',
+    'E4r8CKMy8kk',
+  ].includes(v.video),
+)
+const nodes = collabMembers.map((m, i) => {
+  const angle = (i * 2 * Math.PI) / collabMembers.length
+  return { ...m, x: 50 + 39 * Math.sin(angle), y: 50 - 39 * Math.cos(angle) }
+})
+const edges = pairs.map((p) => ({
+  ...p,
+  a: nodes.find((n) => n.id === p.ids[0])!,
+  b: nodes.find((n) => n.id === p.ids[1])!,
+  internal: units.some((u) => p.ids.every((id) => u.unit.includes(id))),
+}))
+function winners<T>(items: T[], score: (v: T) => number, label: (v: T) => string, suffix: string) {
+  const high = Math.max(...items.map(score))
+  return {
+    names: items
+      .filter((x) => score(x) === high)
+      .map(label)
+      .join(' · '),
+    value:
+      suffix === '초'
+        ? Math.floor(high / 3600) + '시간 ' + Math.floor((high % 3600) / 60) + '분'
+        : number(high) + suffix,
+  }
+}
+const dates = new Map<string, number>()
+for (const w of events) dates.set(w.date, (dates.get(w.date) ?? 0) + 1)
+const awards = [
+  ...['mv', 'cover'].map((k) => ({
+    title: k === 'mv' ? '올해의 MV' : '올해의 커버',
+    ...winners(
+      kind(k),
+      (v) => v.views,
+      (v) => v.title,
+      '회 조회',
+    ),
+  })),
+  {
+    title: '올해의 듀오',
+    ...winners(
+      pairs,
+      (p) => p.works.length,
+      (p) => p.ids.map(name).join(' × '),
+      '작품',
+    ),
+  },
+  {
+    title: '최다 발매곡',
+    ...winners(
+      solo,
+      (m) => m.originals,
+      (m) => m.name,
+      '곡',
+    ),
+  },
+  {
+    title: '최다 누적 방송 시간',
+    ...winners(
+      recap.channels.filter((c) => solo.some((m) => m.id === c.id)),
+      (c) => c.streamSeconds,
+      (c) => name(c.id),
+      '초',
+    ),
+  },
+  {
+    title: '우타와꾸 최다 가창',
+    ...winners(
+      utawaku.singers,
+      (s) => s.performances,
+      (s) => name(s.id),
+      '회',
+    ),
+  },
+  {
+    title: '가장 바빴던 하루',
+    ...winners(
+      [...dates],
+      (d) => d[1],
+      (d) => day(d[0]),
+      '건',
+    ),
+  },
+  {
+    title: '가장 많은 협업 상대',
+    ...winners(
+      solo,
+      (m) => pairs.filter((p) => p.ids.includes(m.id)).length,
+      (m) => m.name,
+      '명',
+    ),
+  },
+]
+const stories = {
+  timeline: [
+    '열두 달의',
+    '하이라이트',
+    '월별 대표 공연이나 작품을 골랐어요. 각 달을 열어 발매와 영상, 공연을 날짜순으로 만나 보세요.',
+  ],
+  voices: [
+    '같은 노래,',
+    '다른 목소리',
+    '같은 곡을 부른 서로 다른 멤버의 솔로 무대예요. 이름을 누르면 그 소절부터 재생돼요.',
+  ],
+  units: ['함께 만든', unit.value.name, '유닛 이름으로 크레딧된 발매작과 영상만 모았어요.'],
+  awards: [
+    '올해의',
+    '神椿 어워즈',
+    '영상은 수집 당시 조회수로, 협업은 함께 이름을 올린 작품으로 선정했어요. 가장 바빴던 날은 발매·MV·커버·공연을 합산했어요.',
+  ],
+  picks: [
+    '내가 고른',
+    '神椿 2026',
+    '기억에 남은 여섯 가지를 골라 한 장의 이미지로 간직하세요. 선택은 이 브라우저에만 저장돼요.',
+  ],
+  credits: [
+    '함께해 줘서',
+    '고마워요',
+    '올해의 목소리를 다시 만나 보세요. 이름을 누르면 멤버별 기록이 열려요.',
+  ],
+} as const
+const story = computed(() => stories[chapter.value as keyof typeof stories])
 
 function move(next: number) {
   if (next < 0 || next >= ids.length || next === index.value) return
@@ -245,7 +453,14 @@ watchPostEffect(() => {
   el.classList.add('is-shown')
 })
 useEventListener('keydown', (e) => {
-  if (e.altKey || e.ctrlKey || e.metaKey || (e.target as HTMLElement)?.closest('select')) return
+  if (
+    profileOpen.value ||
+    e.altKey ||
+    e.ctrlKey ||
+    e.metaKey ||
+    (e.target as HTMLElement)?.closest('select')
+  )
+    return
   if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
     e.preventDefault()
     move(index.value + (e.key === 'ArrowRight' ? 1 : -1))
@@ -259,6 +474,7 @@ useSwipe(stage, {
     if (direction === 'right') move(index.value - 1)
   },
 })
+const failedPortraits = ref(new Set<number>())
 const mosaic = solo.filter((m) => m.image)
 function avatars(artists: number[]): Member[] {
   return individuals(artists.length ? artists : [])
@@ -276,7 +492,47 @@ function avatars(artists: number[]): Member[] {
           <AudioLines :stroke-width="2.8" />
           UtaMowa
         </RouterLink>
-        <small class="kt-asof">2026.01.01 – {{ day(recap.asOf) }} (KST) · 로컬 미리보기</small>
+        <div class="flex items-center gap-3">
+          <Dialog v-model:open="profileOpen">
+            <DialogTrigger as-child>
+              <Button variant="outline" size="sm">멤버별 리캡</Button>
+            </DialogTrigger>
+            <DialogContent class="dark max-h-[85svh] overflow-auto" close-label="닫기">
+              <DialogHeader>
+                <DialogTitle>{{ person.name }} · 2026</DialogTitle>
+                <DialogDescription>유닛 참여작을 포함한 멤버별 기록</DialogDescription>
+              </DialogHeader>
+              <NativeSelect
+                aria-label="멤버 선택"
+                :model-value="String(person.id)"
+                @update:model-value="person = members.get(Number($event))!"
+              >
+                <NativeSelectOption v-for="m in solo" :key="m.id" :value="String(m.id)">
+                  {{ m.name }}
+                </NativeSelectOption>
+              </NativeSelect>
+              <dl class="grid grid-cols-3 gap-3">
+                <div v-for="[label, n] in personal.stats" :key="label">
+                  <dt class="text-muted-foreground text-xs">{{ label }}</dt>
+                  <dd class="text-xl font-bold">{{ n }}</dd>
+                </div>
+              </dl>
+              <component
+                :is="w.href ? 'a' : 'div'"
+                v-for="(w, i) in personal.list"
+                :key="i"
+                :href="w.href"
+                target="_blank"
+                rel="noopener"
+                class="text-sm hover:underline"
+              >
+                <small class="block text-muted-foreground">{{ day(w.date) }} · {{ w.kind }}</small>
+                {{ w.title }}
+              </component>
+            </DialogContent>
+          </Dialog>
+          <small class="kt-asof">2026.01.01 – {{ day(recap.asOf) }} (KST) · 로컬 미리보기</small>
+        </div>
       </header>
       <section ref="stage" :key="index" class="recap-stage t-stagger" :aria-label="labels[chapter]">
         <div v-if="chapter === 'intro'" class="recap-hero">
@@ -291,7 +547,7 @@ function avatars(artists: number[]): Member[] {
               작품 {{ number(recap.releases.length) }}개, MV {{ number(kind('mv').length) }}편, 커버
               {{ number(kind('cover').length) }}곡, 방송 {{ number(channelTotals.streams) }}회.
               <br />
-              神椿의 한 해를 아홉 장면으로 돌아봐요.
+              神椿의 한 해를 {{ ids.length }}개 장면으로 돌아봐요.
             </p>
             <div class="recap-start">
               <Button size="lg" @click="move(1)">
@@ -300,8 +556,22 @@ function avatars(artists: number[]): Member[] {
               </Button>
             </div>
           </div>
-          <div class="kt-mosaic t-stagger-line t-stagger-line--2" aria-hidden="true">
-            <img v-for="m in mosaic" :key="m.id" :src="m.image!" alt="" decoding="async" />
+          <div class="kt-mosaic t-stagger-line t-stagger-line--2">
+            <button
+              v-for="m in mosaic"
+              :key="m.id"
+              :aria-label="m.name + ' 리캡'"
+              @click="profile(m)"
+            >
+              <img
+                v-if="!failedPortraits.has(m.id)"
+                @error="failedPortraits.add(m.id)"
+                :src="m.image!"
+                :alt="m.name"
+                decoding="async"
+              />
+              <span v-else class="kt-initial">{{ m.name.slice(0, 1) }}</span>
+            </button>
           </div>
         </div>
         <template v-else>
@@ -311,7 +581,31 @@ function avatars(artists: number[]): Member[] {
               <span>/</span>
               {{ pad(index + 1) }}
             </div>
-            <template v-if="chapter === 'summary'">
+            <template v-if="story">
+              <h1>
+                {{ story[0] }}
+                <br />
+                <em>{{ chapter === 'units' ? unit.name : story[1] }}</em>
+              </h1>
+              <p>{{ story[2] }}</p>
+              <NativeSelect
+                v-if="chapter === 'units'"
+                aria-label="유닛 선택"
+                :model-value="String(unit.id)"
+                @update:model-value="filter('artist', String($event))"
+              >
+                <NativeSelectOption v-for="u in units" :key="u.id" :value="String(u.id)">
+                  {{ u.name }}
+                </NativeSelectOption>
+              </NativeSelect>
+              <small v-if="chapter === 'voices'">
+                곡 ID가 연결된 {{ voices.length }}곡과 확인한 커버 영상 · 멤버당 최근 가창 1회
+              </small>
+              <Button v-if="chapter === 'credits'" @click="move(at('picks'))">
+                내 결산 카드로 돌아가기
+              </Button>
+            </template>
+            <template v-else-if="chapter === 'summary'">
               <h1>
                 올해 神椿이 올린 영상
                 <br />
@@ -495,7 +789,151 @@ function avatars(artists: number[]): Member[] {
           </div>
 
           <div class="recap-side t-stagger-line t-stagger-line--2">
-            <dl v-if="chapter === 'summary'">
+            <KtPicks v-if="chapter === 'picks'" :collabs="collabWorks" />
+            <div
+              v-else-if="story"
+              class="recap-scroll recap-ranking kt-story"
+              tabindex="0"
+              :aria-label="labels[chapter]"
+            >
+              <template v-if="chapter === 'timeline'">
+                <details v-for="m in calendar" :key="m.month">
+                  <summary class="flex items-center gap-3 cursor-pointer">
+                    <b>{{ pad(m.month) }}월</b>
+                    <img v-if="m.image" class="kt-jacket" :src="m.image" alt="" loading="lazy" />
+                    <div class="min-w-0 flex-1">
+                      <small>업로드 {{ m.uploads }}개 · 주요 기록 {{ m.rows.length }}건</small>
+                      <strong class="line-clamp-2">{{ m.highlight?.title }}</strong>
+                    </div>
+                    <span>＋</span>
+                  </summary>
+                  <component
+                    v-for="(w, i) in m.rows"
+                    :key="i"
+                    :is="'href' in w && w.href ? 'a' : 'div'"
+                    :href="'href' in w ? w.href : undefined"
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    <small>{{ day(w.date) }} · {{ w.kind }} · {{ names(w.artists) }}</small>
+                    {{ w.title }}
+                  </component>
+                </details>
+              </template>
+              <template v-else-if="chapter === 'voices'">
+                <article v-for="s in voices" :key="s.songId">
+                  <strong>{{ s.title }}</strong>
+                  <div class="flex flex-wrap gap-3 mt-3">
+                    <a
+                      v-for="t in s.takes"
+                      :key="t.video + t.seconds"
+                      class="kt-listen"
+                      :href="watchUrl(t)"
+                      target="_blank"
+                      rel="noopener"
+                    >
+                      <Play class="size-4" />
+                      {{ name(t.singer) }}
+                      <small>{{ t.date.slice(5) }} 라이브</small>
+                    </a>
+                    <a
+                      v-for="v in s.covers"
+                      :key="v.video"
+                      class="kt-listen"
+                      :href="watchUrl(v)"
+                      target="_blank"
+                      rel="noopener"
+                    >
+                      <Play class="size-4" />
+                      {{ names(v.artists) }}
+                      <small>{{ v.date.slice(5) }} 커버</small>
+                    </a>
+                  </div>
+                </article>
+                <article>
+                  <b>멤버의 곡을 다시 부르다</b>
+                  <a
+                    v-for="v in tributes"
+                    :key="v.video"
+                    :href="watchUrl(v)"
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    {{ v.title }}
+                  </a>
+                </article>
+              </template>
+              <template v-else-if="chapter === 'units'">
+                <article>
+                  <b>{{ unitWorks.length }}작품</b>
+                  <div class="flex flex-wrap gap-2 mt-2">
+                    <Button
+                      v-for="m in solo.filter((x) => unit.unit.includes(x.id))"
+                      :key="m.id"
+                      variant="outline"
+                      size="sm"
+                      @click="profile(m)"
+                    >
+                      {{ m.name }}
+                    </Button>
+                  </div>
+                </article>
+                <component
+                  v-for="(w, i) in unitWorks"
+                  :is="w.href ? 'a' : 'div'"
+                  :key="i"
+                  :href="w.href"
+                  target="_blank"
+                  rel="noopener"
+                  class="flex items-center gap-3"
+                >
+                  <img
+                    v-if="w.video"
+                    :src="'https://i.ytimg.com/vi/' + w.video + '/mqdefault.jpg'"
+                    alt=""
+                    loading="lazy"
+                    class="w-1/4 rounded-lg"
+                  />
+                  <div>
+                    <small>{{ day(w.date) }} · {{ w.kind }}</small>
+                    {{ w.title }}
+                  </div>
+                </component>
+              </template>
+              <template v-else-if="chapter === 'awards'">
+                <article v-for="(a, i) in awards" :key="a.title">
+                  <b>{{ pad(i + 1) }} / {{ a.title }}</b>
+                  <strong class="block mt-2">{{ a.names }}</strong>
+                  <small>{{ a.value }}</small>
+                </article>
+              </template>
+              <template v-else-if="chapter === 'credits'">
+                <div class="grid grid-cols-3 sm:grid-cols-4 gap-4">
+                  <button v-for="m in solo" :key="m.id" @click="profile(m)">
+                    <img
+                      v-if="m.image && !failedPortraits.has(m.id)"
+                      @error="failedPortraits.add(m.id)"
+                      class="kt-avatar mx-auto mb-2"
+                      :src="m.image"
+                      alt=""
+                    />
+                    {{ m.name }}
+                  </button>
+                </div>
+                <article>
+                  <b>KAMITSUBAKI STUDIO</b>
+                  <p>{{ units.map((u) => u.name).join(' · ') }}</p>
+                  <small>
+                    음악과 영상 · Spotify / YouTube
+                    <br />
+                    공연과 세트리스트 · UtaMowa
+                    <br />
+                    {{ day(recap.asOf) }} KST 기준
+                  </small>
+                </article>
+              </template>
+            </div>
+            <dl v-else-if="chapter === 'summary'">
               <div v-for="[label, value, unit] in metrics" :key="label" class="recap-row">
                 <dt>{{ label }}</dt>
                 <dd>
@@ -655,6 +1093,55 @@ function avatars(artists: number[]): Member[] {
               tabindex="0"
               aria-label="콜라보 목록"
             >
+              <div class="kt-network">
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <line
+                    v-for="e in edges"
+                    :key="e.ids.join()"
+                    :x1="e.a.x"
+                    :y1="e.a.y"
+                    :x2="e.b.x"
+                    :y2="e.b.y"
+                    :stroke="e.internal ? 'var(--primary)' : 'var(--muted-foreground)'"
+                    :stroke-dasharray="e.internal ? undefined : '1 1'"
+                    :stroke-width="Math.min(2, 0.22 + e.works.length * 0.14)"
+                    :opacity="
+                      pair
+                        ? pair.ids === e.ids
+                          ? 1
+                          : 0.08
+                        : !selected || e.ids.includes(selected.id)
+                          ? 0.8
+                          : 0.08
+                    "
+                  />
+                </svg>
+                <button
+                  v-for="n in nodes"
+                  :key="n.id"
+                  :style="{ left: n.x + '%', top: n.y + '%' }"
+                  :aria-pressed="selected?.id === n.id"
+                  @click="
+                    router.replace({
+                      query: { track: index + 1, artist: selected?.id === n.id ? undefined : n.id },
+                    })
+                  "
+                >
+                  <img
+                    v-if="n.image && !failedPortraits.has(n.id)"
+                    @error="failedPortraits.add(n.id)"
+                    class="kt-avatar mx-auto"
+                    :src="n.image"
+                    alt=""
+                  />
+                  <span v-else class="kt-initial kt-avatar mx-auto">{{ n.name.slice(0, 1) }}</span>
+                  {{ n.name }}
+                </button>
+              </div>
+              <small>
+                멤버를 눌러 협업을 모아 보세요. 실선은 같은 유닛, 점선은 그 외 조합이며 굵을수록
+                함께한 작품이 많아요.
+              </small>
               <section class="recap-partners">
                 <h2>{{ selected ? selected.name + '와 많이 함께한 멤버' : '자주 함께한 조합' }}</h2>
                 <ol>
@@ -877,6 +1364,15 @@ function avatars(artists: number[]): Member[] {
   justify-self: center;
   rotate: -6deg;
 }
+.kt-initial {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-radius: 50%;
+  font-weight: 700;
+}
 .kt-mosaic img {
   aspect-ratio: 1;
   width: 100%;
@@ -885,7 +1381,7 @@ function avatars(artists: number[]): Member[] {
   border: 2px solid color-mix(in srgb, var(--primary) 45%, transparent);
   box-shadow: 0 6px 24px rgb(0 0 0 / 35%);
 }
-.kt-mosaic img:nth-child(odd) {
+.kt-mosaic button:nth-child(odd) {
   translate: 0 18%;
 }
 .kt-jacket {
@@ -960,5 +1456,78 @@ function avatars(artists: number[]): Member[] {
   .kt-bars {
     height: 100px;
   }
+}
+
+.kt-story {
+  overflow-wrap: anywhere;
+}
+.kt-story > * {
+  padding-block: 18px;
+}
+.kt-story > * + * {
+  border-top: 1px solid var(--border);
+}
+.kt-story b,
+.kt-story a:hover,
+.kt-network button[aria-pressed='true'],
+.kt-story button:hover {
+  color: var(--primary);
+}
+.kt-story strong {
+  font-size: clamp(16px, 1.3vw, 22px);
+}
+.kt-story summary b {
+  white-space: nowrap;
+}
+.kt-story details > :not(summary),
+.kt-story article > a {
+  display: block;
+  margin-top: 14px;
+}
+.kt-listen {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  border-radius: var(--radius);
+}
+.kt-story .kt-listen small {
+  margin: 0;
+}
+.kt-network {
+  position: relative;
+  aspect-ratio: 1;
+  width: min(100%, 420px);
+  margin: auto;
+}
+.kt-network button {
+  position: absolute;
+  translate: -50% -50%;
+  font-size: 12px;
+  white-space: nowrap;
+  text-shadow: 0 1px 3px var(--background);
+}
+.kt-network img {
+  background: var(--background);
+  border: 2px solid var(--border);
+}
+.kt-network button[aria-pressed='true'] img,
+.kt-mosaic button:hover img {
+  border-color: var(--primary);
+}
+.kt-recap button {
+  cursor: pointer;
+}
+.kt-recap .recap-tracks {
+  gap: 6px;
+}
+.kt-recap .recap-tracks button {
+  font-size: 12px;
+}
+.kt-recap .recap-lead {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 </style>

@@ -127,3 +127,5 @@
 ## KAMITSUBAKI 연말 결산
 
 [026](../specs/026-kamitsubaki-recap/spec.md)은 로컬 개발 서버에서만 열린다. 공개를 결정하면 배포 경로·메뉴·다국어 범위를 정하고, 연말 최종 재집계 때 공연 형식·장소 데이터를 보정한다. [검증 기록](records/data/kamitsubaki-recap-2026-12-16.md)
+
+[026 확장 검증](records/data/kamitsubaki-recap-2026-12-17.md) 이후 연말 재집계 시 비교 감상용 커버의 원곡자와 영상 ID 연결을 다시 검토한다.

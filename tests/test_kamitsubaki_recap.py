@@ -79,3 +79,16 @@ def test_utawaku_counts_members_per_performance():
     assert data["top"][0]["count"] == 2
     assert data["singers"] == [dict(id=60, performances=3, archives=2, songs=2),
                                dict(id=59, performances=1, archives=1, songs=1)]
+
+
+def test_voices_require_distinct_solo_singers_same_song_and_timestamp():
+    from scripts.export_kamitsubaki_recap import voices
+
+    def take(pid, singer, song=1, start=30):
+        return SimpleNamespace(id=pid, singer=singer, song_id=song, title="same title",
+                               video=str(pid), start_seconds=start, aired=datetime(2026, 5, 1, tzinfo=timezone.utc))
+
+    rows = [take(8, 1), take(7, 1), take(6, 2, 2), take(5, 3, start=None),
+            take(4, 2), take(4, 3), take(3, 2, None)]
+    assert voices(rows) == []
+    assert [t["video"] for t in voices(rows + [take(2, 2)])[0]["takes"]] == ["8", "2"]

@@ -171,17 +171,39 @@ def releases(rows, cutoff):
     return sorted(unique.values(), key=lambda r: (r["date"], r["title"]), reverse=True)
 
 
-def originals(session, cutoff):
+def recordings(session, cutoff):
     """Tracks released in 2026 per credited artist; unit tracks also count for members."""
     rows = session.execute(text("""
-        SELECT DISTINCT r.id, ra.artist_id FROM recordings r
+        SELECT DISTINCT r.id, ra.artist_id, r.title_native FROM recordings r
         JOIN album_tracks t ON t.recording_id=r.id JOIN albums al ON al.id=t.album_id
         JOIN recording_artists ra ON ra.recording_id=r.id JOIN artists a ON a.id=ra.artist_id
         JOIN agencies g ON g.id=a.agency_id
         WHERE g.name_native=:agency AND r.archived_at IS NULL AND al.archived_at IS NULL
           AND al.release_year=2026 AND make_date(2026, al.release_month, COALESCE(al.release_day, 1)) <= :day
+        ORDER BY 1, 2
     """), dict(agency=AGENCY, day=cutoff.date())).all()
-    return Counter(artist for _, artist in rows)
+    tracks = {}
+    for key, artist, title in rows:
+        tracks.setdefault(key, dict(id=key, title=title, artists=[]))["artists"].append(artist)
+    return list(tracks.values())
+
+
+def voices(rows):
+    """Compare distinct solo performances of the same catalog song."""
+    plays = defaultdict(list)
+    for row in rows:
+        if row.song_id is not None:
+            plays[row.id].append(row)
+    songs = {}
+    for cast in plays.values():
+        r = cast[0]
+        if len({p.singer for p in cast}) != 1 or r.start_seconds is None:
+            continue
+        song = songs.setdefault(r.song_id, dict(songId=r.song_id, title=r.title, takes={}))
+        song["takes"].setdefault(r.singer, dict(singer=r.singer, video=r.video,
+                                                seconds=r.start_seconds, date=local_date(r.aired.isoformat())))
+    return [dict(song, takes=list(song["takes"].values())) for song in songs.values()
+            if len(song["takes"]) > 1]
 
 
 def utawaku(rows):
@@ -226,7 +248,8 @@ def main():
             recording_credits[video].append(artist)
         videos, channels = build(uploads, artists, units, recording_credits, set(recording_credits), cutoff)
         release_rows = releases(session.execute(text(RELEASES), dict(agency=AGENCY)).all(), cutoff)
-        tracks = originals(session, cutoff)
+        catalog = recordings(session, cutoff)
+        tracks = Counter(a for track in catalog for a in track["artists"])
         live = session.execute(text(LIVE.replace("'RK Music'", ":agency")),
                                dict(start=START, cutoff=cutoff, agency=AGENCY)).all()
         concerts = [dict(date=r.event_date.isoformat(), title=r.title, venue=r.venue, city=r.city,
@@ -246,7 +269,8 @@ def main():
                     unit=units.get(a["id"], []), originals=tracks.get(a["id"], 0))
                for a in artists if a["id"] in active and a["id"] != STUDIO]
     data = dict(asOf=cutoff.isoformat(timespec="seconds"), members=members, releases=release_rows,
-                videos=videos, channels=channels, concerts=concerts, utawaku=utawaku(live))
+                 videos=videos, channels=channels, concerts=concerts, utawaku=utawaku(live),
+                 recordings=catalog, voices=voices(live))
     if not (members and release_rows and videos and channels):
         raise ValueError("Missing recap records")
     DEST.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")

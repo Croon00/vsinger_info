@@ -8,3 +8,6 @@
 - [ ] T006 연말 최종 재집계와 공연 형식·장소 데이터 보정
 
 2026-12-16 [검증 기록](../../docs/records/data/kamitsubaki-recap-2026-12-16.md)
+
+- [x] T007 FR-009 / SC-006 비교 감상용 집계, 타임라인, 관계도, 개인·유닛 기록, 시상과 엔딩
+- [x] T008 FR-010 / SC-007 개인 결산 선택 유지와 PNG 저장, PC·모바일 [검증](../../docs/records/data/kamitsubaki-recap-2026-12-17.md)
