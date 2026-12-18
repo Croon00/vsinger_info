@@ -334,6 +334,12 @@ for (let index = existingOnCrowdedDay; index < 5; index++) {
   const artist = artists[index % 5]
   concerts.push({
     id: 900 + index,
+    ...(index === 0 ? {
+      title_ko: '가을 공연',
+      venue_ko: '제프 신주쿠',
+      key_visual_url: '/rk-mikage-lament-memory.png',
+      stream_url: 'https://example.org/live/900',
+    } : {}),
     artist_id: artist.id,
     title: `${artist.name} — Autumn Session`,
     starts_at: `${crowdedDay}T${String(14 + index).padStart(2, '0')}:00:00+09:00`,
@@ -341,7 +347,7 @@ for (let index = existingOnCrowdedDay; index < 5; index++) {
     city: venues[index % venues.length][1],
     price_text: '¥6,000',
     source_url: artist.official_url,
-    event_format: 'onsite',
+    event_format: index === 0 ? 'hybrid' : 'onsite',
     is_sample: true,
   })
 }

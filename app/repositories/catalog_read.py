@@ -353,12 +353,21 @@ class CatalogReadRepository:
         return songs, months
 
     def concerts(self, offset, limit, artist_id=None, start=None, end=None, key=None):
+        from app.repositories.concert_presentation import available
+        presentation = "concert_presentation" if available(self.session) else """(
+            SELECT NULL::integer concert_id,NULL::text price_text,NULL::text key_visual_url,
+            NULL::text stream_url,NULL::text title_original,NULL::text title_ko,
+            NULL::text venue_original,NULL::text venue_ko WHERE false)"""
         day = "COALESCE((c.starts_at AT TIME ZONE 'Asia/Seoul')::date,c.event_date)"
         return self.page(f"""SELECT c.id,participants.ids artist_ids,
         COALESCE(CAST(:artist AS integer),participants.ids[1]) artist_id,c.title,
         c.starts_at,c.event_date,c.city,c.venue,c.event_format,c.status,
-        'live_event' event_type,doc.source_url,doc.source_kind,ticket.url ticket_url,price.price_text
+        'live_event' event_type,doc.source_url,doc.source_kind,ticket.url ticket_url,
+        COALESCE(price.price_text,p.price_text) price_text,p.key_visual_url,p.stream_url,
+        CASE WHEN p.title_original=c.title THEN p.title_ko END title_ko,
+        CASE WHEN p.venue_original=c.venue THEN p.venue_ko END venue_ko
         FROM concerts c
+        LEFT JOIN {presentation} p ON p.concert_id=c.id
         JOIN LATERAL (SELECT array_agg(ca.artist_id ORDER BY ca.position,ca.id) ids
           FROM concert_artists ca JOIN artists a ON a.id=ca.artist_id
           WHERE ca.concert_id=c.id AND a.archived_at IS NULL AND a.show_in_catalog) participants ON participants.ids IS NOT NULL

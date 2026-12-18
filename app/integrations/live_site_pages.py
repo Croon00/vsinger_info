@@ -48,6 +48,23 @@ class PublicLive:
     venue: str | None
     excerpt: str
     ticket_url: str | None = None
+    key_visual_url: str | None = None
+    stream_url: str | None = None
+    price_text: str | None = None
+
+
+def https_link(value: object, base: str = "") -> str | None:
+    if not isinstance(value, str) or not value.strip() or len(value) > 1500:
+        return None
+    try:
+        url = urljoin(base, value.strip())
+        parsed = urlparse(url)
+        if (parsed.scheme == "https" and parsed.hostname and not parsed.username
+                and not re.search(r"[\s\\]", url) and parsed.port in (None, 443)):
+            return url
+    except ValueError:
+        pass
+    return None
 
 
 class _Document(HTMLParser):
@@ -171,6 +188,44 @@ def page_text_chunks(html: str) -> tuple[str, list[str]]:
     return title, [chunk for chunk in doc.text if chunk]
 
 
+def _event_image(url: str, doc: _Document, event: dict) -> str | None:
+    image = event.get("image") or doc.meta.get("og:image") or doc.meta.get("twitter:image")
+    if isinstance(image, list):
+        image = next(iter(image), None)
+    if isinstance(image, dict):
+        image = image.get("url") or image.get("contentUrl")
+    image = https_link(image, url)
+    if image and not re.search(r"(?:logo|default|favicon|placeholder)", urlparse(image).path, re.I):
+        return image
+    return None
+
+
+def page_candidates(url: str, html: str) -> tuple[str | None, list[tuple[str, str]]]:
+    doc = _document(html)
+    links = []
+    for href, i in doc.links:
+        target = https_link(href, url)
+        label = " ".join(doc.text[max(0, i-1):i+1])[:120]
+        if target and re.search(r"配信|視聴|stream|스트리밍|시청", label, re.I):
+            links.append((target, label))
+    return _event_image(url, doc, _schema_event(doc) or {}), links[:5]
+
+
+def _prices(event: dict, summary: str) -> str | None:
+    offers = event.get("offers") or []
+    prices = []
+    for offer in offers if isinstance(offers, list) else [offers]:
+        if not isinstance(offer, dict):
+            continue
+        price = str(offer.get("price", ""))
+        currency = str(offer.get("priceCurrency", ""))
+        if re.fullmatch(r"\d+(?:[.,]\d+)*", price) and re.fullmatch("[A-Z]{3}", currency):
+            prices.append(f"{offer.get('name') or ''} {price} {currency}".strip())
+    if not prices:
+        prices = re.findall(r"(?:チケット|料金|価格|입장료|티켓|가격)\s*[:：]?\s*(?:[¥￥₩][\d,]+|[\d,]+\s*[円원])", summary)
+    return " / ".join(dict.fromkeys(prices))[:500] or None
+
+
 def parse_live_detail(url: str, html: str) -> PublicLive | None:
     """Use structured Event data first; fall back to visible Z-aN labels."""
     doc = _document(html)
@@ -223,10 +278,19 @@ def parse_live_detail(url: str, html: str) -> PublicLive | None:
             starts_at = datetime.combine(event_date, time(int(time_match[1]), int(time_match[2])), JST)
 
     location = (schema or {}).get("location")
-    venue = location.get("name") if isinstance(location, dict) else None
+    places = location if isinstance(location, list) else [location]
+    venue = next((p["name"] for p in places if isinstance(p, dict)
+                  and p.get("@type") != "VirtualLocation" and p.get("name")), None)
     if not venue:
         venue_match = re.search(r"[＜<]会場[＞>]\s*([^\s（）()]{2,80})", visible)
         venue = venue_match.group(1) if venue_match else None
+    if not venue:
+        for i, chunk in enumerate(doc.text):
+            match = re.match(r"^(?:会場|공연장|장소|Venue)(?:\s*[:：]\s*|\s+|$)(.*)", chunk, re.I)
+            if match:
+                name = match[1] or next(iter(doc.text[i+1:i+2]), "")
+                venue = re.split(r"\s+(?:開場|開演|配信|チケット|OPEN|START|입장|공연 시작)", name)[0][:200] or None
+                break
     summary = "" if riot_article else doc.meta.get("description", "")
     if not summary:
         # Z-aN repeats site-wide recommendations before the event body. Start at
@@ -241,8 +305,20 @@ def parse_live_detail(url: str, html: str) -> PublicLive | None:
     context = summary.lower()
     onsite = bool(venue or re.search(r"会場|행사장|現地|venue", context))
     streaming = bool(re.search(r"配信|스트리밍|streaming|온라인", context))
-    event_format = "hybrid" if onsite and streaming else "onsite" if onsite else "online"
-    return PublicLive(url, title, event_date, starts_at, event_format, venue, summary[:1800], ticket_url)
+    streaming = streaming and not re.search(r"配信(?:は)?(?:なし|無し|ありません)|스트리밍\s*없|no streaming", context)
+    stream = next((https_link(p.get("url")) for p in places if isinstance(p, dict)
+                   and p.get("@type") == "VirtualLocation" and https_link(p.get("url"))), None)
+    if streaming and not stream:
+        for href, index in doc.links:
+            if index < len(doc.text) and re.search(r"配信チケット|視聴|watch live|스트리밍|시청", doc.text[index], re.I):
+                stream = https_link(href, url)
+                if stream:
+                    break
+        if not stream and not riot_article:
+            stream = https_link(url)
+    event_format = ("hybrid" if stream or streaming else "onsite") if onsite else "online"
+    return PublicLive(url, title, event_date, starts_at, event_format, venue, summary[:1800], ticket_url,
+                      _event_image(url, doc, schema or {}), stream, _prices(schema or {}, summary))
 
 
 class PublicSiteReader:

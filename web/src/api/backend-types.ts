@@ -94,6 +94,10 @@ export interface BackendLyrics {
   lyrics_source_url?: string | null
 }
 export interface BackendEvent {
+  title_ko?: string | null
+  venue_ko?: string | null
+  key_visual_url?: string | null
+  stream_url?: string | null
   id: number
   artist_id?: number | null
   title: string

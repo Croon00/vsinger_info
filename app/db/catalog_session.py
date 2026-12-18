@@ -21,6 +21,7 @@ SUPPORTED_REVISIONS.add(tuple(f'{n:03}' for n in range(1, 11)))
 # 011 only adds source_item_links and concert_announcement_extractions. Deploy this code
 # before applying it: code that lacks this line rejects every connection once 011 exists.
 SUPPORTED_REVISIONS.add(tuple(f'{n:03}' for n in range(1, 12)))
+SUPPORTED_REVISIONS.add(tuple(f'{n:03}' for n in range(1, 13)))
 
 
 class CatalogIdentityError(RuntimeError):

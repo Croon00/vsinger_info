@@ -44,3 +44,5 @@ HACHI 활동량 그래프를 위해 18개월에 걸친 합성 아카이브 174�
 ## 2026년 RK Music 리캡 실자료
 
 신곡은 기존 Spotify 음반 표지와 공식 YouTube 썸네일을 사용한다. 로컬 미리보기용 표지 두 장은 [KMNZ Here we go!!!](https://linkco.re/M6G0sTdu)와 [深影 ラメントメモリー](https://rkmusic.jp/release/1122/)에서 가져왔다. 공개 배포 권한은 확인하지 않았다.
+
+2026-09-20 첫 목업 공연의 키비주얼은 기존 rk-mikage-lament-memory.png를 레이아웃 검증용으로 재사용했다. 번역과 example.org 스트리밍 링크도 합성 예시이며 실제 공연 정보와 무관하다.

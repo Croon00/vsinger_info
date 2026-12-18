@@ -1,6 +1,8 @@
 ﻿<script setup lang="ts">
 import { computed, ref } from 'vue'
-import { Check, ListFilter, Minus } from '@lucide/vue'
+import { Check, ChevronDown, ListFilter, Minus } from '@lucide/vue'
+import ArtistAvatar from '@/components/ArtistAvatar.vue'
+import { Separator } from '@/components/ui/separator'
 import type { Artist } from '@/api/types'
 import { calendarArtistIds, calendarScope } from '@/composables/preferences'
 import { Button } from '@/components/ui/button'
@@ -17,6 +19,7 @@ import { Field, FieldGroup } from '@/components/ui/field'
 
 const props = defineProps<{ artists: Artist[]; mobile: boolean }>()
 const open = ref(false)
+const expanded = ref<string | null>(null)
 const query = ref('')
 const draft = ref(new Set<number>())
 const active = computed(() => calendarScope.value === 'custom')
@@ -27,8 +30,8 @@ const groups = computed(() => {
     if (!map.has(agency)) map.set(agency, [])
     map.get(agency)!.push(artist)
   }
-  return Array.from(map, ([agency, members]) => ({ agency, members })).sort((a, b) =>
-    a.agency.localeCompare(b.agency, 'ko'),
+  return Array.from(map, ([agency, members]) => ({ agency, members })).sort(
+    (a, b) => Number(!a.agency) - Number(!b.agency) || a.agency.localeCompare(b.agency, 'ko'),
   )
 })
 function normalize(text: string) {
@@ -53,6 +56,7 @@ const results = computed(() => {
 function onOpen(value: boolean) {
   open.value = value
   if (!value) return
+  expanded.value = null
   query.value = ''
   const saved = new Set(calendarArtistIds.value)
   draft.value = new Set(props.artists.filter((a) => saved.has(a.id)).map((a) => a.id))
@@ -62,6 +66,10 @@ function select(members: Artist[], checked: boolean) {
     if (checked) draft.value.add(id)
     else draft.value.delete(id)
   }
+}
+function toggleGroup(label: string) {
+  expanded.value = query.value.trim() || expanded.value === label ? null : label
+  query.value = ''
 }
 function apply() {
   calendarArtistIds.value = [...draft.value]
@@ -84,12 +92,10 @@ function apply() {
         <span v-if="active">{{ calendarArtistIds.length }}</span>
       </Button>
     </DialogTrigger>
-    <DialogContent class="flex max-h-[85dvh] flex-col gap-4 sm:max-w-lg">
+    <DialogContent class="flex max-h-[85dvh] flex-col gap-3 sm:max-w-lg">
       <DialogHeader>
         <DialogTitle>소속사 · 아티스트 선택</DialogTitle>
-        <DialogDescription>
-          소속사를 누르면 소속 아티스트 전체를 선택하거나 해제해요.
-        </DialogDescription>
+        <DialogDescription>소속사를 펼쳐 아티스트를 골라보세요.</DialogDescription>
       </DialogHeader>
       <FieldGroup>
         <Field>
@@ -102,38 +108,64 @@ function apply() {
         </Field>
       </FieldGroup>
       <div class="min-h-0 overflow-y-auto overscroll-contain">
-        <section v-for="group in results" :key="group.label" class="mb-4">
-          <Button
-            variant="secondary"
-            class="w-full justify-start"
-            :aria-label="group.label + ' 전체 선택'"
-            :aria-pressed="
-              group.count === group.members.length ? true : group.count ? 'mixed' : false
-            "
-            @click="select(group.members, group.count !== group.members.length)"
-          >
-            <Check v-if="group.count === group.members.length" data-icon="inline-start" />
-            <Minus v-else-if="group.count" data-icon="inline-start" />
-            <span class="truncate">{{ group.label }}</span>
-            <span class="ml-auto">{{ group.count }} / {{ group.members.length }}</span>
-          </Button>
-          <div class="mt-2 flex flex-wrap gap-2 p-1">
+        <section v-for="group in results" :key="group.label">
+          <div class="flex items-center gap-1 py-1">
+            <Button
+              variant="ghost"
+              size="icon"
+              :aria-label="group.label + ' 전체 선택'"
+              :aria-pressed="
+                group.count === group.members.length ? true : group.count ? 'mixed' : false
+              "
+              @click="select(group.members, group.count !== group.members.length)"
+            >
+              <span
+                class="grid size-5 place-items-center rounded-md border"
+                :class="group.count > 0 && 'bg-primary text-primary-foreground'"
+              >
+                <Check v-if="group.count === group.members.length" />
+                <Minus v-else-if="group.count" />
+              </span>
+            </Button>
+            <Button
+              variant="ghost"
+              class="min-w-0 flex-1 justify-start"
+              :aria-expanded="!!query.trim() || expanded === group.label"
+              @click="toggleGroup(group.label)"
+            >
+              <span class="truncate">{{ group.label }}</span>
+              <span class="ml-auto text-xs tabular-nums text-muted-foreground">
+                {{ group.count ? group.count + ' / ' : '' }}{{ group.members.length }}명
+              </span>
+              <ChevronDown
+                data-icon="inline-end"
+                :class="(query.trim() || expanded === group.label) && 'rotate-180'"
+              />
+            </Button>
+          </div>
+          <div v-if="query.trim() || expanded === group.label" class="grid grid-cols-1 gap-1 pb-2">
             <Button
               v-for="a in group.rows"
               :key="a.id"
-              size="sm"
-              class="max-w-full"
-              :variant="draft.has(a.id) ? 'default' : 'outline'"
+              :variant="draft.has(a.id) ? 'secondary' : 'ghost'"
+              class="h-auto w-full min-w-0 justify-start gap-3 py-2"
               :aria-pressed="draft.has(a.id)"
               @click="select([a], !draft.has(a.id))"
             >
-              <Check v-if="draft.has(a.id)" data-icon="inline-start" />
-              <span class="truncate">
-                {{ a.name
-                }}{{ a.display_name && a.display_name !== a.name ? ' · ' + a.display_name : '' }}
+              <ArtistAvatar :artist="a" class="size-8 shrink-0" />
+              <span class="flex min-w-0 flex-col items-start">
+                <span class="max-w-full truncate">{{ a.name }}</span>
+                <small
+                  v-if="a.display_name && a.display_name !== a.name"
+                  class="max-w-full truncate text-muted-foreground"
+                >
+                  {{ a.display_name }}
+                </small>
               </span>
+              <Check v-if="draft.has(a.id)" class="ml-auto" data-icon="inline-end" />
             </Button>
           </div>
+          <Separator />
         </section>
         <p v-if="!results.length" class="py-6 text-center text-muted-foreground">
           검색 결과가 없습니다.

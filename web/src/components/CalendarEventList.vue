@@ -3,6 +3,7 @@ import { Cake, CalendarDays as CalendarIcon, ChevronRight } from '@lucide/vue'
 import type { Artist, CalendarEvent } from '@/api/types'
 import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
+import ConcertVisual from './ConcertVisual.vue'
 import ArtistAvatar from '@/components/ArtistAvatar.vue'
 import { formatDate } from '@/lib/dates'
 import { cn } from '@/lib/utils'
@@ -40,15 +41,29 @@ function subtitle(event: CalendarEvent) {
             }}
           </span>
         </span>
-        <ArtistAvatar :artist="artist(event.artist_id)" class="size-9" />
+        <ConcertVisual
+          v-if="event.concert"
+          :concert="event.concert"
+          :artist="artist(event.artist_id)"
+        />
+        <ArtistAvatar v-else :artist="artist(event.artist_id)" class="size-9" />
         <span class="entry-copy">
           <span class="entry-kind">
             <component :is="event.kind === 'birthday' ? Cake : CalendarIcon" />
             {{ event.kind === 'birthday' ? '생일' : '공연' }}
           </span>
-          <span class="entry-title">{{ event.title }}</span>
-          <span class="entry-place">
+          <span class="entry-title">
+            {{ event.title }}
+            <small v-if="event.concert?.title_ko" class="ml-1 text-muted-foreground" lang="ko">
+              {{ event.concert.title_ko }}
+            </small>
+          </span>
+          <span class="entry-place line-clamp-2 wrap-anywhere">
             {{ subtitle(event) }}
+            <small v-if="event.concert?.venue_ko" class="ml-1">{{ event.concert.venue_ko }}</small>
+            <span v-if="event.concert?.price_text" class="ml-1">
+              · {{ event.concert.price_text }}
+            </span>
           </span>
         </span>
         <ChevronRight data-icon="inline-end" />

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from app.repositories.concert_presentation import save_presentation
+
 import hashlib
 import json
 import re
@@ -89,9 +91,10 @@ def save_public_live(event: PublicLive, artist_ids: list[int]) -> bool:
         if current is None:
             # An official X announcement may already have this date (spec 024): complement it
             # with the ticket page instead of adding a second calendar entry.
-            announced = announcement_concert_for(session, event.event_date, artist_ids)
+            announced = announcement_concert_for(session, event.event_date, artist_ids, event.starts_at)
             if announced is not None:
                 _attach_official_page(conn, announced, event)
+                save_presentation(session, announced, event, replace=False, page_price=event.price_text)
                 return False
         unchanged = bool(current and current["content_hash"] == digest)
         document_id = None if unchanged else conn.exec_driver_sql("""
@@ -148,6 +151,7 @@ def save_public_live(event: PublicLive, artist_ids: list[int]) -> bool:
                     INSERT INTO concert_ticket_windows (concert_id,label,url)
                     VALUES (%s,'Official ticket page',%s)
                 """, (concert_id, event.ticket_url))
+        save_presentation(session, concert_id, event, replace=True, page_price=event.price_text)
         return current is None
 
 

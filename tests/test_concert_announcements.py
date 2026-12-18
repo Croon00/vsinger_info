@@ -86,7 +86,7 @@ def test_linked_pages_are_read_once_and_failures_skipped():
             calls.append(url)
             if "zan-live" in url:
                 raise PermissionError("robots")
-            return "<p>チケット 8,000円</p>"
+            return '<meta property="og:image" content="https://rkmusic.jp/visual.png"><p>チケット 8,000円</p>'
 
     cache = {}
     links = [expanded for _, expanded in LINKS] + ["https://example.com/other"]
@@ -98,6 +98,7 @@ def test_linked_pages_are_read_once_and_failures_skipped():
 
 def extraction(**concert):
     base = {
+        "title_ko": None, "venue_ko": None, "stream_url": None, "key_visual_url": None,
         "title": "OVER//LINK Vol.01 - 瀬戸乃とと×深影 -", "event_date": "2026-12-19",
         "timezone": "Asia/Tokyo",
         "shows": [{"label": "昼公演", "doors_open": "14:00", "starts": "14:30"},
@@ -205,7 +206,8 @@ def _no_network(monkeypatch):
 from test_catalog_migration import apply, database, local_server, row  # noqa: E402,F401
 
 
-def test_announcement_flow_creates_complements_and_never_duplicates(database, monkeypatch):
+def test_announcement_flow_creates_complements_and_never_duplicates(database, monkeypatch, request):
+    from app.db.catalog_session import catalog_engine
     from app.core.config import settings
     from app.integrations.live_site_pages import PublicLive
     from app.repositories.public_lives import save_public_live
@@ -216,6 +218,7 @@ def test_announcement_flow_creates_complements_and_never_duplicates(database, mo
     apply(database)
     info = database.info
     monkeypatch.setattr(settings, "database_url", f"postgresql://catalog_test@127.0.0.1:{info.port}/{info.dbname}")
+    request.addfinalizer(catalog_engine(settings.database_url).dispose)
     monkeypatch.setattr(settings, "new_database_instance_id", None)
     monkeypatch.setattr(settings, "openai_api_key", "test-key")
     monkeypatch.setattr(settings, "concert_announcement_x_handles", "RKMusic_inc")
@@ -237,19 +240,22 @@ def test_announcement_flow_creates_complements_and_never_duplicates(database, mo
         database.commit()
         return item
 
-    announced = post("100", TWO_MAN, LINKS)
+    announcement = TWO_MAN.replace("2026/12/19", day.isoformat())
+    announced = post("100", announcement, LINKS)
     goods = post("101", GOODS)
     prices = iter(["スタンダード 8,000円(税込)", "スタンダード 8,500円(税込)"])
 
     async def fake_extract(prompt):
         assert "https://rkmusic.jp/info/1071" in prompt and "t.co" not in prompt
         return extraction(event_date=day.isoformat(), price_text=next(prices),
+                          title_ko="오버링크", event_format="hybrid", stream_url=LINKS[0][1],
+                          key_visual_url="https://rkmusic.jp/visual.png",
                           ticket_windows=[{"label": "一般販売", "opens_at": None, "closes_at": None,
                                            "url": "https://www.zan-live.com/live/detail/11043"}])
 
     class Reader:
         async def get(self, url):
-            return "<p>チケット 8,000円</p>"
+            return '<meta property="og:image" content="https://rkmusic.jp/visual.png"><p>チケット 8,000円</p>'
 
     first = asyncio.run(monitor.process_announcements_once(extract=fake_extract, reader=Reader()))
     assert first["claimed"] == 2 and first["skipped_rule"] == 1 and first["llm_calls"] == 1
@@ -262,7 +268,7 @@ def test_announcement_flow_creates_complements_and_never_duplicates(database, mo
 
     # Re-running claims nothing; a later ticket post updates the same two entries.
     assert asyncio.run(monitor.process_announcements_once(extract=fake_extract, reader=Reader()))["claimed"] == 0
-    post("102", TWO_MAN, LINKS)
+    post("102", announcement, LINKS)
     second = asyncio.run(monitor.process_announcements_once(extract=fake_extract, reader=Reader()))
     assert second["concerts_created"] == 0 and second["concerts_updated"] == 2
     assert database.execute("SELECT count(*) FROM concerts").fetchone()[0] == 2
@@ -274,13 +280,28 @@ def test_announcement_flow_creates_complements_and_never_duplicates(database, mo
                       datetime.combine(day, datetime.min.time().replace(hour=14, minute=30), JST),
                       "hybrid", "W:IKE329", "excerpt", None)
     assert save_public_live(page, [toto]) is False
+    from dataclasses import replace
+    evening = replace(page, starts_at=page.starts_at.replace(hour=19, minute=0), price_text="evening only")
+    assert save_public_live(evening, [toto]) is False
+    assert database.execute("SELECT concert_id FROM concert_presentation WHERE price_text='evening only'").fetchall() == [(concerts[1][0],)]
     assert database.execute("SELECT count(*) FROM concerts").fetchone()[0] == 2
 
     engine = create_engine(f"postgresql+psycopg://catalog_test@127.0.0.1:{info.port}/{info.dbname}")
     try:
         with Session(engine) as session:
             detail = CatalogRead(session).concert(concerts[0][0])
+            from app.repositories.concert_presentation import missing_translations, save_translations
+            from sqlalchemy import text
+            session.execute(text("UPDATE concerts SET venue='東京劇場' WHERE id=:id"), {"id": detail["id"]})
+            pending = missing_translations(session)
+            assert [r["id"] for r in pending] == [detail["id"]]
+            save_translations(session, pending, {f"{detail['id']}:venue": "도쿄 극장"})
+            assert not missing_translations(session)
+            assert CatalogRead(session).concert(detail["id"])["venue_ko"] == "도쿄 극장"
         assert detail["source_kind"] == "announcement"
+        assert detail["title_ko"] == "오버링크"
+        assert detail["key_visual_url"] == "https://rkmusic.jp/visual.png"
+        assert detail["stream_url"] == LINKS[0][1]
         assert detail["price_text"] == "スタンダード 8,500円(税込)"
         assert detail["ticket_url"] == "https://www.zan-live.com/live/detail/11043"
         assert {w["label"] for w in detail["ticket_windows"]} >= {"一般販売"}
@@ -351,3 +372,36 @@ def test_date_stated_accepts_written_dates_and_ranges():
     assert not date_stated(date(2026, 12, 19), "一般販売中 1/24 各公演開始まで")
     assert not date_stated(date(2026, 12, 1), "12/11 開催")
     assert not date_stated(date(2027, 1, 2), "11/24 開催")
+
+
+def test_unverified_media_not_published():
+    result = extraction(event_format="hybrid", key_visual_url="https://unknown.example/1.jpg",
+                        stream_url="javascript:alert(1)")
+    show = normalize(result, POSTED, {"javascript:alert(1)"})[0]
+    assert show.stream_url is None and show.key_visual_url is None
+
+
+def test_translation_only_uses_requested_japanese_labels(monkeypatch):
+    from app.integrations import concert_translation as translation
+    from types import SimpleNamespace
+
+    class Client:
+        def __init__(self, **kwargs):
+            self.chat = self.completions = self
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *args):
+            pass
+
+        async def create(self, **kwargs):
+            assert "1:venue" in kwargs["messages"][1]["content"]
+            assert "1:title" not in kwargs["messages"][1]["content"]
+            result = '{"labels":[{"id":"1:venue","korean":"도쿄 극장"},{"id":"2:venue","korean":"다른 극장"}]}'
+            return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=result))])
+
+    monkeypatch.setattr(translation, "AsyncOpenAI", Client)
+    monkeypatch.setattr(translation.settings, "openai_api_key", "test-only")
+    rows = [{"id": 1, "title": "Summer Live", "venue": "東京劇場"}]
+    assert asyncio.run(translation.translate_labels(rows)) == {"1:venue": "도쿄 극장"}

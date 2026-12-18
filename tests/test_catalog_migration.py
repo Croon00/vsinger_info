@@ -101,6 +101,8 @@ def test_worldcup_eight_bracket_upgrade(database, monkeypatch):
     files_through_008 = [item for item in migration.migration_files() if item[0] <= "008"]
     with monkeypatch.context() as previous_release:
         previous_release.setattr(migration, "migration_files", lambda: files_through_008)
+        previous_release.setattr(migration, "COLUMN_CONTRACTS",
+                                 tuple(item for item in migration.COLUMN_CONTRACTS if item[0] <= "008"))
         apply(database)
 
     def record_run(size, song_kind):
@@ -112,7 +114,7 @@ def test_worldcup_eight_bracket_upgrade(database, monkeypatch):
     reject(database, "23514", lambda: record_run(8, "original"))
     database.commit()
 
-    assert apply(database)["applied_versions"] == ["009", "010", "011"]
+    assert apply(database)["applied_versions"] == ["009", "010", "011", "012"]
     assert database.execute("SELECT bracket_size FROM worldcup_runs WHERE id = %s",
                             (existing_run,)).fetchone() == (16,)
     for kind in ("original", "cover"):
@@ -123,15 +125,15 @@ def test_worldcup_eight_bracket_upgrade(database, monkeypatch):
 def test_schema_contract_and_empty_initial_state(database):
     report = apply(database)
     assert report["applied"] and report["non_identity_row_count"] == 0
-    assert report["applied_versions"] == ["001", "002", "003", "004", "005", "006", "007", "008", "009", "010", "011"]
+    assert report["applied_versions"] == ["001", "002", "003", "004", "005", "006", "007", "008", "009", "010", "011", "012"]
     assert report["schema_version"] == "catalog-v2"
     assert not report["initial_data_imported"]
-    assert len(migration.table_names(database)) == 49
+    assert len(migration.table_names(database)) == 54
     second = migration.migrate(database)
     assert not second["applied"]
     assert second["catalog_instance_id"] == report["catalog_instance_id"]
     expected = migration.expected_columns()
-    assert len(expected) == 47
+    assert len(expected) == 53
     assert {"title_latin", "language_code"} <= {f["name"] for f in expected["songs"]}
     assert "karaoke_numbers" in expected
     assert not {"artist_links", "song_credits", "recording_credits", "legacy_entity_map"} & expected.keys()
@@ -162,7 +164,7 @@ def test_upgrade_from_001_preserves_catalog_rows(database):
     database.commit()
 
     report = apply(database)
-    assert report["applied_versions"] == ["002", "003", "004", "005", "006", "007", "008", "009", "010", "011"]
+    assert report["applied_versions"] == ["002", "003", "004", "005", "006", "007", "008", "009", "010", "011", "012"]
     assert database.execute(
         "SELECT platform_id,collection_enabled FROM external_accounts WHERE id=%s", (account,)
     ).fetchone() == ("123", True)
@@ -374,7 +376,7 @@ def test_upgrade_from_002_adds_latin_constraints_and_keeps_rows(database):
     song = row(database, "songs", title_native="Lemon", title_latin="Lemon")
     database.commit()
     report = apply(database)
-    assert report["applied_versions"] == ["003", "004", "005", "006", "007", "008", "009", "010", "011"]
+    assert report["applied_versions"] == ["003", "004", "005", "006", "007", "008", "009", "010", "011", "012"]
     assert database.execute("SELECT title_latin FROM songs WHERE id=%s", (song,)).fetchone()[0] == "Lemon"
     database.execute("ALTER TABLE songs DROP CONSTRAINT songs_title_latin_ascii")
     with pytest.raises(migration.MigrationError, match="songs_title_latin_ascii"):
@@ -483,7 +485,7 @@ def test_upgrade_from_004_allows_isrc_and_keeps_spotify_rows(database):
     reject(database, "23514", lambda: row(database, "recording_external_ids", recording_id=recording,
                                           platform="isrc", external_id="JPU902602729"))
     report = apply(database)
-    assert report["applied_versions"] == ["005", "006", "007", "008", "009", "010", "011"]
+    assert report["applied_versions"] == ["005", "006", "007", "008", "009", "010", "011", "012"]
     assert migration.verify(database)["verified"] is True
     row(database, "recording_external_ids", recording_id=recording, platform="isrc", external_id="JPU902602729")
     assert database.execute("SELECT count(*) FROM recording_external_ids").fetchone()[0] == 2

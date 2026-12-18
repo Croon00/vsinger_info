@@ -8,7 +8,10 @@ import logging
 import httpx
 from sqlalchemy.exc import SQLAlchemyError
 
-from app.db.catalog_session import catalog_url
+from app.core.config import settings
+from app.db.catalog_session import catalog_runtime_session, catalog_url
+from app.integrations.concert_translation import translate_labels
+from app.repositories.concert_presentation import missing_translations, save_translations
 from app.integrations.live_site_pages import (
     USER_AGENT, RIOT_INFO_PAGES, ZAIKO_CHANNEL, ZAN_CHANNELS, PublicSiteReader,
     archive_page_links, event_links, parse_live_detail,
@@ -72,6 +75,18 @@ async def poll_live_sites() -> dict[str, int]:
     return counters
 
 
+async def translate_calendar_once():
+    if not catalog_url() or not settings.openai_api_key:
+        return 0
+    with catalog_runtime_session() as session:
+        rows = missing_translations(session)
+    translated = await translate_labels(rows)
+    if translated:
+        with catalog_runtime_session() as session:
+            save_translations(session, rows, translated)
+    return len(translated)
+
+
 async def live_site_loop() -> None:
     """Run on startup, then once a day while the Railway service is alive."""
     while True:
@@ -79,6 +94,10 @@ async def live_site_loop() -> None:
             logger.info("Live site polling finished: %s", await poll_live_sites())
         except Exception:
             logger.exception("Live site polling failed")
+        try:
+            logger.info("Concert labels translated: %d", await translate_calendar_once())
+        except Exception as exc:
+            logger.warning("Concert translation failed (%s)", type(exc).__name__)
         await asyncio.sleep(POLL_SECONDS)
 
 

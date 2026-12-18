@@ -114,3 +114,26 @@ def test_detail_recommendations_do_not_create_false_participants():
     assert event is not None
     assert "HACHI" not in event.excerpt
     assert artist_ids_for_event(rows, "rkmusic", event) == [2]
+
+
+def test_hybrid_concert_presentation_uses_event_sources():
+    event = parse_live_detail("https://www.zan-live.com/ko/live/detail/42", """
+      <script type="application/ld+json">{"@type":"MusicEvent","name":"公演",
+        "startDate":"2027-02-13","image":[{"url":"/art/42.jpg"}],
+        "location":[{"@type":"Place","name":"東京劇場"},
+                    {"@type":"VirtualLocation","url":"https://example.org/watch/42"}],
+        "offers":[{"name":"一般","price":6000,"priceCurrency":"JPY"}]}</script>""")
+    assert event.event_format == "hybrid"
+    assert event.key_visual_url == "https://www.zan-live.com/art/42.jpg"
+    assert event.stream_url == "https://example.org/watch/42"
+    assert event.price_text == "一般 6000 JPY"
+    assert event.venue == "東京劇場"
+
+
+def test_onsite_concert_does_not_use_logo_or_invent_stream():
+    event = parse_live_detail("https://www.zan-live.com/ko/live/detail/43", """
+        <meta property="og:image" content="/logo.png">
+        <meta property="og:title" content="公演">
+        <p>開催日：2027年2月13日 会場 東京 配信なし チケット：8,000円</p>""")
+    assert event.key_visual_url is None and event.stream_url is None
+    assert event.price_text == "チケット：8,000円"

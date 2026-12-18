@@ -83,6 +83,7 @@ async def process_announcements_once(*, extract=extract_announcement, reader: Pu
     owner = f"concert-{uuid4()}"
     since = datetime.now(timezone.utc) - timedelta(days=settings.concert_announcement_lookback_days)
     artists = await asyncio.to_thread(catalog_artist_rows)
+    media = {}
     page_cache: dict[str, str | None] = {}
     async with httpx.AsyncClient(headers={"User-Agent": USER_AGENT, "Accept-Language": "ja,ko;q=0.9,en;q=0.8"},
                                  follow_redirects=True) as client:
@@ -96,7 +97,7 @@ async def process_announcements_once(*, extract=extract_announcement, reader: Pu
             for index, post in enumerate(posts):
                 try:
                     await _process_post(post, owner=owner, artists=artists, reader=reader,
-                                        cache=page_cache, extract=extract, counters=counters)
+                                        cache=page_cache, media=media, extract=extract, counters=counters)
                 except ProviderPaused:
                     counters["provider_paused"] = 1
                     await asyncio.to_thread(_release, posts[index + 1:], owner)
@@ -113,7 +114,7 @@ def _release(posts: list[repo.ClaimedPost], owner: str) -> None:
                              retry_at=retry_at, error="provider paused")
 
 
-async def _process_post(post: repo.ClaimedPost, *, owner, artists, reader, cache, extract, counters) -> None:
+async def _process_post(post: repo.ClaimedPost, *, owner, artists, reader, cache, extract, counters, media=None) -> None:
     def finish(**values) -> None:
         with catalog_runtime_session() as session:
             repo.finish_post(session, post.item_id, owner=owner, **values)
@@ -123,11 +124,13 @@ async def _process_post(post: repo.ClaimedPost, *, owner, artists, reader, cache
         await asyncio.to_thread(finish, status="skipped_rule")
         return
     links = [expanded for _, expanded in post.links]
-    pages = await read_linked_pages(reader, links, cache)
+    if media is None:
+        media = {}
+    pages = await read_linked_pages(reader, links, cache, media=media)
     body = expand_text(post.raw_text, post.links)
     prompt = build_prompt(body, post.published_at, links, pages)
     # Dates must be written in the post or a linked page; the prompt's post-date line does not count.
-    grounding = "\n".join([body, *pages.values()])
+    grounding = "\n".join([body, *(cache[url] for url in pages if cache[url])])
     try:
         counters["llm_calls"] += 1
         result = await extract(prompt)
@@ -150,7 +153,10 @@ async def _process_post(post: repo.ClaimedPost, *, owner, artists, reader, cache
         counters["not_concert"] += 1
         await asyncio.to_thread(finish, status="not_concert", **common)
         return
-    shows = normalize(result, post.published_at, set(links), grounding)
+    sources = [media[url] for url in pages if url in media]
+    shows = normalize(result, post.published_at, set(links), grounding,
+                      images={image for image, _ in sources if image},
+                      streams={link for _, rows in sources for link, _ in rows})
     if not shows:
         counters["no_event"] += 1
         await asyncio.to_thread(finish, status="no_event", **common)

@@ -175,3 +175,7 @@ API는 기본 8000, 프론트는 http://localhost:5174 이다. `web/.env.local`�
 ## 프로필 이미지
 
 artists 응답에 `avatar_variants`(128/256/512 URL 객체)를 제공한다. 대표 이미지 필드 `spotify_image_url`은 호환성 때문에 이름을 유지하지만 값은 새 DB의 `avatar_url`이며 Spotify 조회를 뜻하지 않는다. 관리 이미지에만 변형 URL을 제공하고 외부 이미지에는 빈 객체를 반환한다. 요청 중 이미지 다운로드·변환은 하지 않는다. 저장소와 교체 절차는 [프로필 이미지 저장](avatar-storage.md)을 따른다.
+
+## 공연 부가 정보
+
+`GET /concerts`와 `GET /concerts/{id}`에 원문과 일치하는 `title_ko`·`venue_ko`, 공식 이미지 `key_visual_url`, 시청 안내 `stream_url`을 선택적으로 제공한다. migration 012 이전이나 정보가 없으면 null이다. `price_text`는 티켓 차수의 가격을 우선하고 없으면 공연 페이지 가격을 쓴다. 필터·정렬·페이지 규칙은 그대로이며 조회 중 번역하지 않는다. [검증](records/backend/calendar-presentation-2026-12-18.md)

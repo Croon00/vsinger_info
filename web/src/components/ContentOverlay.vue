@@ -20,6 +20,7 @@ import {
 } from '@/components/ui/drawer'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
+import ConcertVisual from './ConcertVisual.vue'
 import { safeUrl } from '@/api/backend'
 import { api } from '@/api/client'
 import type { ConcertTicketWindow, Track } from '@/api/types'
@@ -101,6 +102,12 @@ const error = computed(() => resources[mode.value].error.value)
 const lyrics = computed(() => (mode.value === 'lyrics' ? lyricsResource.data.value : null))
 const release = computed(() => (mode.value === 'album' ? albumResource.data.value : null))
 const concertDetail = computed(() => (mode.value === 'event' ? eventResource.data.value : null))
+const concertLink = computed(() => {
+  const detail = concertDetail.value
+  return safeUrl(
+    detail?.concert.ticket_url || detail?.concert.source_url || detail?.artist?.official_url,
+  )
+})
 const fromAnnouncement = computed(() => concertDetail.value?.concert.source_kind === 'announcement')
 function windowTime(value: string) {
   return value
@@ -205,7 +212,12 @@ async function restoreFocus(event: Event) {
           </div>
         </template>
         <template v-else>
-          <component :is="mobile ? DrawerTitle : DialogTitle">{{ title }}</component>
+          <component :is="mobile ? DrawerTitle : DialogTitle">
+            {{ title }}
+            <small v-if="concertDetail?.concert.title_ko" class="ml-1 text-muted-foreground">
+              {{ concertDetail.concert.title_ko }}
+            </small>
+          </component>
           <component :is="mobile ? DrawerDescription : DialogDescription">
             {{ description }}
           </component>
@@ -241,8 +253,17 @@ async function restoreFocus(event: Event) {
             @lyrics="openLyrics"
           />
           <div v-if="concertDetail" class="concert-detail">
+            <ConcertVisual
+              v-if="concertDetail.concert.key_visual_url"
+              large
+              :concert="concertDetail.concert"
+              :artist="concertDetail.artist ?? undefined"
+            />
             <div class="concert-detail-art">
-              <ArtistAvatar v-if="concertDetail.artist" :artist="concertDetail.artist" />
+              <ArtistAvatar
+                v-if="concertDetail.artist && !concertDetail.concert.key_visual_url"
+                :artist="concertDetail.artist"
+              />
               <div>
                 <h3>{{ concertDetail.artist?.name }}</h3>
                 <p>
@@ -285,6 +306,12 @@ async function restoreFocus(event: Event) {
                 </dt>
                 <dd>
                   {{ concertDetail.concert.venue || '장소 미정' }}
+                  <span
+                    v-if="concertDetail.concert.venue_ko"
+                    class="ml-1 text-xs text-muted-foreground"
+                  >
+                    {{ concertDetail.concert.venue_ko }}
+                  </span>
                   <small>{{ concertDetail.concert.city }}</small>
                 </dd>
               </div>
@@ -313,23 +340,26 @@ async function restoreFocus(event: Event) {
               </div>
             </dl>
             <Button
-              v-if="
-                concertDetail.concert.ticket_url ||
-                concertDetail.concert.source_url ||
-                concertDetail.artist?.official_url
-              "
+              v-if="safeUrl(concertDetail.concert.stream_url)"
               as-child
-              class="w-full"
+              variant="outline"
+              class="mb-2 w-full"
             >
               <a
-                :href="
-                  concertDetail.concert.ticket_url ||
-                  concertDetail.concert.source_url ||
-                  concertDetail.artist?.official_url
-                "
+                :href="safeUrl(concertDetail.concert.stream_url)"
                 target="_blank"
                 rel="noopener noreferrer"
               >
+                스트리밍 보기
+                <ArrowUpRight data-icon="inline-end" />
+              </a>
+            </Button>
+            <Button
+              v-if="concertLink && concertLink !== safeUrl(concertDetail.concert.stream_url)"
+              as-child
+              class="w-full"
+            >
+              <a :href="concertLink" target="_blank" rel="noopener noreferrer">
                 {{
                   concertDetail.concert.ticket_url
                     ? '티켓 페이지'

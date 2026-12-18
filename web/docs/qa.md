@@ -252,3 +252,5 @@ fixture 브라우저 테스트 `song-music-tags.spec.ts`, `song-artist-filters.s
 2026-12-17 [KAMITSUBAKI 리캡 검증](../../docs/records/data/kamitsubaki-recap-2026-12-17.md)에서 개인 기록·가창 링크·관계도·카드 저장을 확인했다.
 
 - [2026-12-18 캘린더 필터](../../docs/records/backend/calendar-filter-2026-12-18.md) PC·모바일 목업 검증 통과.
+
+- [2026-12-18 소속사 선택창과 공연 정보](../../docs/records/backend/calendar-presentation-2026-12-18.md) PC·모바일 캘린더 목업 검증 통과.

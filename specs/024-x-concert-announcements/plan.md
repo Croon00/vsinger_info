@@ -12,3 +12,7 @@
 - 조회: `catalog_read.concerts`가 `doc.source_kind`, URL 있는 첫 티켓 행, 가격 있는 첫 티켓 행을 따로 고른다. 상세는 `concert_ticket_windows` 전체를 `ticket_windows`로 준다.
 - 웹: `ContentOverlay.vue` 공연 상세에 배지·접수 기간·원문 링크·확인 안내.
 - 설정값(`CONCERT_ANNOUNCEMENT_*`)은 코드 기본값이며 운영 주기·대상 계정은 게시량과 비용을 보고 정한다.
+
+## FR-009 공연 정보 저장
+
+012의 concert_presentation에 공연 ID별로 이미지·스트리밍·공식 페이지 가격 및 번역 원문 쌍을 저장한다. X 공지의 기존 추출 요청에서 링크 후보와 번역을 처리한다. 공식 페이지 수집기는 구조화된 Event와 페이지 메타데이터를 읽는다. 공개 공연 loop에서 누락 번역을 최대 20개 공연씩 처리한다. 조회는 원문이 일치하는 번역만 반환한다.

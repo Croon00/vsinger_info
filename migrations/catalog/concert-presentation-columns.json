@@ -1,0 +1,44 @@
+{
+  "concert_presentation": [
+    {
+      "name": "concert_id",
+      "type": "INTEGER",
+      "nullable": false
+    },
+    {
+      "name": "title_original",
+      "type": "TEXT",
+      "nullable": true
+    },
+    {
+      "name": "title_ko",
+      "type": "TEXT",
+      "nullable": true
+    },
+    {
+      "name": "venue_original",
+      "type": "TEXT",
+      "nullable": true
+    },
+    {
+      "name": "venue_ko",
+      "type": "TEXT",
+      "nullable": true
+    },
+    {
+      "name": "key_visual_url",
+      "type": "TEXT",
+      "nullable": true
+    },
+    {
+      "name": "stream_url",
+      "type": "TEXT",
+      "nullable": true
+    },
+    {
+      "name": "price_text",
+      "type": "TEXT",
+      "nullable": true
+    }
+  ]
+}

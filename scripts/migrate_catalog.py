@@ -94,6 +94,7 @@ COLUMN_CONTRACTS = (
     ("008", "worldcup-columns.json"),
     ("010", "quiz-title-answer-columns.json"),
     ("011", "concert-announcement-columns.json"),
+    ("012", "concert-presentation-columns.json"),
 )
 
 

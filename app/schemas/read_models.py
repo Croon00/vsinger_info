@@ -145,6 +145,10 @@ class ConcertTicketWindowRead(BaseModel):
     price_text: str | None = None
 
 class ConcertRead(BaseModel):
+    title_ko: str | None = None
+    venue_ko: str | None = None
+    key_visual_url: str | None = None
+    stream_url: str | None = None
     id: int
     artist_id: int
     title: str

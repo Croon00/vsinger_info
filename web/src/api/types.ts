@@ -214,6 +214,10 @@ export interface ConcertTicketWindow {
   price_text: string
 }
 export interface Concert {
+  title_ko?: string | null
+  venue_ko?: string | null
+  key_visual_url?: string | null
+  stream_url?: string | null
   /** 'announcement' when the entry comes from an official X post (spec 024). */
   source_kind?: string
   ticket_windows?: ConcertTicketWindow[]

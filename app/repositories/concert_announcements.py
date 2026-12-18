@@ -1,6 +1,8 @@
 """SQL for concert announcements from stored X posts (spec 024, migration 011)."""
 from __future__ import annotations
 
+from app.repositories.concert_presentation import save_presentation
+
 import hashlib
 import json
 import re
@@ -247,6 +249,7 @@ def save_show(session: Session, post: ClaimedPost, show: ShowFacts, artist_ids: 
                   event_format=CASE WHEN event_format='online' THEN 'hybrid' ELSE event_format END
                 WHERE id=:id
             """), {"id": concert_id, "venue": show.venue, "city": show.city})
+        save_presentation(session, concert_id, show, replace=own)
         _upsert_windows(session, concert_id, show, overwrite=own)
         return concert_id, False
     concert_id = session.execute(text("""
@@ -264,11 +267,12 @@ def save_show(session: Session, post: ClaimedPost, show: ShowFacts, artist_ids: 
             INSERT INTO concert_artists (concert_id,artist_id,position) VALUES (:c,:a,:p)
             ON CONFLICT (concert_id,artist_id) DO NOTHING
         """), {"c": concert_id, "a": artist_id, "p": position})
+    save_presentation(session, concert_id, show, replace=True)
     _upsert_windows(session, concert_id, show, overwrite=True)
     return concert_id, True
 
 
-def announcement_concert_for(session: Session, event_date, artist_ids: list[int]) -> int | None:
+def announcement_concert_for(session: Session, event_date, artist_ids: list[int], starts_at=None) -> int | None:
     """An X-announcement concert the official-page collector should complement, not duplicate."""
     return session.execute(text("""
         SELECT c.id FROM concerts c JOIN source_documents d ON d.id=c.source_document_id
@@ -276,5 +280,6 @@ def announcement_concert_for(session: Session, event_date, artist_ids: list[int]
           AND d.source_metadata->>'collector'=:collector
           AND COALESCE((c.starts_at AT TIME ZONE COALESCE(c.timezone_name,'Asia/Tokyo'))::date, c.event_date)=:day
           AND EXISTS (SELECT 1 FROM concert_artists ca WHERE ca.concert_id=c.id AND ca.artist_id = ANY(:ids))
-        ORDER BY c.starts_at NULLS FIRST, c.id LIMIT 1
-    """), {"collector": COLLECTOR, "day": event_date, "ids": artist_ids}).scalar_one_or_none()
+          AND (CAST(:start AS timestamptz) IS NULL OR c.starts_at IS NULL OR c.starts_at=:start)
+        ORDER BY c.starts_at NULLS LAST, c.id LIMIT 1
+    """), {"collector": COLLECTOR, "day": event_date, "ids": artist_ids, "start": starts_at}).scalar_one_or_none()
