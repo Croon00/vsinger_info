@@ -6,6 +6,8 @@
 
 ## 1. 운영 전환과 배포
 
+- [ ] 003 T007 캘린더 필터 웹 배포 후 실데이터로 복수 출연 공연과 소속사별 생일을 확인한다.
+
 로컬 검증은 끝났으나 배포·실제 관찰이 남은 항목이다. 배포 전후에 `/ready`와 각 수집 결과를 확인한다.
 
 - [ ] **오리지널 곡 조회 복구 배포**: 운영 분류 파일 누락으로 기본 오리지널 API가 500을 반환한다(2026-11-21 확인). 새 백엔드와 `app/resources/classification/original_music_tags.json`을 배포한 뒤 운영 목록·분류 필터를 확인한다. [원인·계약](original-music-tags.md), [014-original-song-availability](../specs/014-original-song-availability/tasks.md)

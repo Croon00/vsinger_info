@@ -24,11 +24,15 @@ export const theme = ref(
   read<Theme>('theme', 'system', (v) => ['system', 'light', 'dark'].includes(v as string)),
 )
 export const recapLanguage = ref(read<RecapLanguage>('recap-language', 'ko', isRecapLanguage))
+export const calendarArtistIds = ref(
+  read<number[]>('calendar-artists', [], (v) => Array.isArray(v) && v.every(Number.isInteger)),
+)
 export const calendarScope = ref(
-  read<'favorites' | 'all'>(
+  read<'favorites' | 'all' | 'custom'>(
     'calendar-scope',
     isMock ? 'favorites' : 'all',
-    (v) => v === 'favorites' || v === 'all',
+    (v) =>
+      v === 'favorites' || v === 'all' || (v === 'custom' && calendarArtistIds.value.length > 0),
   ),
 )
 export const calendarView = ref<'calendar' | 'list'>(
@@ -120,6 +124,7 @@ function save(key: string, value: unknown) {
 watch(favoriteIds, (v) => save(favoriteKey, v), { deep: true })
 watch(recapLanguage, (v) => save('recap-language', v))
 watch(calendarScope, (v) => save('calendar-scope', v))
+watch(calendarArtistIds, (v) => save('calendar-artists', v))
 watch(calendarView, (v) => save('calendar-view', v))
 watch(listViewChoices, (v) => save('list-view-choices', v), { deep: true })
 watch(starredVideos, (v) => save('starred-videos', v))

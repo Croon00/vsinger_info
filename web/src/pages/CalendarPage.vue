@@ -42,7 +42,13 @@ import { capabilities } from '@/api/config'
 import { api } from '@/api/client'
 import type { CalendarEvent, Concert } from '@/api/types'
 import { useResource } from '@/composables/useResource'
-import { favoriteIds, calendarScope, calendarView } from '@/composables/preferences'
+import CalendarArtistFilter from '@/components/CalendarArtistFilter.vue'
+import {
+  favoriteIds,
+  calendarArtistIds,
+  calendarScope,
+  calendarView,
+} from '@/composables/preferences'
 import { calendarEvents, dateKey, formatDate, monthKey, todayKey, changeMonth } from '@/lib/dates'
 import { openOverlay } from '@/lib/overlays'
 import ResourceState from '@/components/ResourceState.vue'
@@ -181,6 +187,11 @@ function reload() {
   if (artistsError.value) void reloadArtists()
   if (concertsError.value) void reloadConcerts()
 }
+const scopeIds = computed(() =>
+  calendarScope.value === 'all'
+    ? null
+    : new Set(calendarScope.value === 'custom' ? calendarArtistIds.value : favoriteIds.value),
+)
 const allEvents = computed(() => {
   const artistRows = artists.value
   if (!hasMonthData.value || !artistRows) return []
@@ -195,8 +206,10 @@ const allEvents = computed(() => {
       (e) =>
         visible.has(`${e.date.slice(0, 7)}-01`) &&
         kinds.value.includes(e.kind) &&
-        (calendarScope.value === 'all' ||
-          (e.concert?.artist_ids ?? [e.artist_id]).some((id) => favoriteIds.value.includes(id))),
+        (!scopeIds.value ||
+          (e.concert?.artist_ids?.length ? e.concert.artist_ids : [e.artist_id]).some((id) =>
+            scopeIds.value?.has(id),
+          )),
     )
     .sort((a, b) => a.date.localeCompare(b.date))
 })
@@ -400,6 +413,7 @@ async function openEvent(event: CalendarEvent) {
             {{ mobile ? '전체' : '전체 아티스트' }}
           </ToggleGroupItem>
         </ToggleGroup>
+        <CalendarArtistFilter :artists="artists ?? []" :mobile="mobile" />
         <Button variant="outline" :aria-pressed="listView" @click="listView = !listView">
           <span class="contents" aria-hidden="true">
             <component :is="listView ? CalendarIcon : List" data-icon="inline-start" />

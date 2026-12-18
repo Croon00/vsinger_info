@@ -226,6 +226,8 @@ test('calendar changes month, filters birthdays, and opens concerts', async ({
   page,
   isMobile,
 }) => {
+  // Keep rolling mock concerts outside the fixed September schedule.
+  await page.clock.install({ time: new Date('2026-06-01T12:00:00+09:00') })
   await visit(page, '/calendar?month=2026-09-01')
   await recordCalendarMonthAnimations(page)
   const waitForMonthTransition = () =>

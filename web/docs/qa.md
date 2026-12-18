@@ -250,3 +250,5 @@ fixture 브라우저 테스트 `song-music-tags.spec.ts`, `song-artist-filters.s
 2026-12-16 개발 전용 `/kamitsubaki-recap` 아홉 챕터를 `kamitsubaki-recap.spec.ts`와 PC·모바일 캡처로 확인하고, 배포 빌드에서 제외됨을 확인했다. [검증 기록](../../docs/records/data/kamitsubaki-recap-2026-12-16.md)
 
 2026-12-17 [KAMITSUBAKI 리캡 검증](../../docs/records/data/kamitsubaki-recap-2026-12-17.md)에서 개인 기록·가창 링크·관계도·카드 저장을 확인했다.
+
+- [2026-12-18 캘린더 필터](../../docs/records/backend/calendar-filter-2026-12-18.md) PC·모바일 목업 검증 통과.
